@@ -37,6 +37,13 @@ class ItemPedido {
         return this.subtotal()
     }
    
+    get cantidad(){
+        return this.#cantidad
+    }
+
+    get producto(){
+        return this.#producto
+    }
 }
 
 export { ItemPedido }
