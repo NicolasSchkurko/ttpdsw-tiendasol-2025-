@@ -1,0 +1,68 @@
+
+import { TipoMoneda } from '../../utils/enum.js'
+import { Usuario } from './Usuario.js'
+import { Categoria } from './Categoria.js'
+
+class Producto {
+  /**
+   *
+   * @param {Strin} id
+   * @param {Usuario} vendedor
+   * @param {String} titulo 
+   * @param {String} descripcion 
+   * @param {Double} precio
+   * @param {Categoria[]} categorias // TODO: implementar clase Categoria
+   * @param {TipoMoneda} moneda
+   * @param {Integer} stock
+   * @param {String[]} fotos // Se van a guardar como urls supongo.
+   * @param {Boolean} disponible
+
+   */
+    constructor(
+        id,
+        vendedor,
+        titulo,
+        descripcion,
+        precioUnitario,
+        categorias = [],
+        moneda,
+        stock,
+        fotos = [],
+        disponible = true,
+    ) {
+        this.id = id
+        this.vendedor = vendedor
+        this.titulo = titulo
+        this.descripcion = descripcion
+        this.precioUnitario = precioUnitario
+        this.categorias = categorias
+        this.moneda = moneda
+        this.stock = stock
+        this.fotos = fotos
+        this.disponible = disponible
+    }
+
+    estaDisponible(cantidad) {
+        return this.disponible && this.stock >= cantidad
+    }
+
+    reducirStock(cantidad) {
+        if (cantidad > this.stock) {
+            throw new Error(`No hay suficiente stock para el producto ${this.titulo}`)
+        }
+        this.stock -= cantidad
+        if (this.stock === 0) {
+            this.disponible = false
+        }
+    }
+
+    aumentarStock(cantidad) {
+        this.stock += cantidad
+        if (this.stock > 0) {
+            this.disponible = true
+        }
+    }
+    
+}
+
+export { Producto }

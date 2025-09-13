@@ -1,0 +1,37 @@
+
+import { Producto } from '.Producto.js'
+
+class ItemPedido {
+  /**
+   *
+   * @param {Producto} producto 
+   * @param {Integrer} cantidad 
+   * @param {Double} precioUnitario // array de ids de items pedidos (cambiar a class item pedido)
+   */
+    constructor(
+        precioUnitario,
+        producto,
+        cantidad,
+    ) {
+        this.pedido = pedido
+        this.producto = producto 
+        this.precioUnitario = this.producto.precioUnitario
+    }
+
+    /* 
+        Si tenemos en cuenta la inflacion quiza no seria correcto que el precio total sea dinamico,
+        eso justificaria pq hay una clase intermedia itemPedido que almacena el precio unitario y no
+        solo cantidad y producto (calculando precio dinamicamente)
+    */
+
+    subtotal() {
+        return this.cantidad * this.precioUnitario
+    }
+
+    get precioTotal() {
+        return this.subtotal()
+    }
+   
+}
+
+export { ItemPedido }

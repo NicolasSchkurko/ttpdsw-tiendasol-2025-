@@ -1,20 +1,21 @@
 
 import { TipoMoneda } from '../../utils/enum.js'
 import { TipoEstadoPedido } from '../../utils/enum.js'
+import { ItemPedido } from './ItemPedido.js'
 import dayjs from 'dayjs'
 
 class Pedido {
   /**
    *
    * @param {Strin} id
-   * @param {String} comprador // Usuario que realiza el pedido (cambiaro a class usuario)
-   * @param {String[]} itemsPedidos // array de ids de items pedidos (cambiar a class item pedido)
+   * @param {Usuario} comprador
+   * @param {ItemPedido[]} itemsPedidos
    * @param {Double} total
    * @param {TipoMoneda} moneda
-   * @param {String} direccionDeEntrega // cambiar a class DireccionDeEntrega
+   * @param {DireccionDeEntrega} direccionDeEntrega     //TODO: implementar clase DireccionDeEntrega
    * @param {TipoEstadoPedido} estadoPedido
    * @param {dayjs.Dayjs} fechaCreacion
-   * @param {String[]} cambioEstadoPedido // cambiar a clase CambioEstadoPedido
+   * @param {CambioEstadoPedido[]} cambioEstadoPedido  //TODO: implementar clase CambioEstadoPedido
    */
     constructor(
         id,
