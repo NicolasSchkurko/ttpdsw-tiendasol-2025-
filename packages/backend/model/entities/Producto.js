@@ -18,6 +18,18 @@ class Producto {
    * @param {Boolean} disponible
 
    */
+
+    #id
+    #vendedor
+    #titulo
+    #descripcion
+    #precioUnitario
+    #categorias
+    #moneda
+    #stock
+    #fotos
+    #disponible
+
     constructor(
         id,
         vendedor,
@@ -30,36 +42,36 @@ class Producto {
         fotos = [],
         disponible = true,
     ) {
-        this.id = id
-        this.vendedor = vendedor
-        this.titulo = titulo
-        this.descripcion = descripcion
-        this.precioUnitario = precioUnitario
-        this.categorias = categorias
-        this.moneda = moneda
-        this.stock = stock
-        this.fotos = fotos
-        this.disponible = disponible
+        this.#id = id
+        this.#vendedor = vendedor
+        this.#titulo = titulo
+        this.#descripcion = descripcion
+        this.#precioUnitario = precioUnitario
+        this.#categorias = categorias
+        this.#moneda = moneda
+        this.#stock = stock
+        this.#fotos = fotos
+        this.#disponible = disponible
     }
 
     estaDisponible(cantidad) {
-        return this.disponible && this.stock >= cantidad
+        return this.#disponible && this.#stock >= cantidad
     }
 
     reducirStock(cantidad) {
-        if (cantidad > this.stock) {
-            throw new Error(`No hay suficiente stock para el producto ${this.titulo}`)
+        if (cantidad > this.#stock) {
+            throw new Error(`No hay suficiente stock para el producto ${this.#titulo}`)
         }
-        this.stock -= cantidad
-        if (this.stock === 0) {
-            this.disponible = false
+        this.#stock -= cantidad
+        if (this.#stock === 0) {
+            this.#disponible = false
         }
     }
 
     aumentarStock(cantidad) {
-        this.stock += cantidad
-        if (this.stock > 0) {
-            this.disponible = true
+        this.#stock += cantidad
+        if (this.#stock > 0) {
+            this.#disponible = true
         }
     }
     
