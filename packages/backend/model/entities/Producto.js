@@ -74,7 +74,10 @@ class Producto {
             this.#disponible = true
         }
     }
-    
+
+    get precioUnitario(){
+        return this.#precioUnitario
+    }
 }
 
 export { Producto }
