@@ -7,7 +7,7 @@ import dayjs from 'dayjs'
 class Pedido {
   /**
    *
-   * @param {Strin} id
+   * @param {String} id
    * @param {Usuario} comprador
    * @param {ItemPedido[]} itemsPedidos
    * @param {Double} total
@@ -17,6 +17,18 @@ class Pedido {
    * @param {dayjs.Dayjs} fechaCreacion
    * @param {CambioEstadoPedido[]} cambioEstadoPedido  //TODO: implementar clase CambioEstadoPedido
    */
+   
+    //=== Declaracion de atributos privadas (segun el diagrama de clases) ===
+    #id
+    #comprador
+    #itemsPedidos
+    #total
+    #moneda
+    #direccionDeEntrega
+    #estadoPedido
+    #fechaCreacion
+    #cambiosEstadoPedido
+
     constructor(
         id,
         comprador,
@@ -28,29 +40,29 @@ class Pedido {
         fechaCreacion,
         cambiosEstadoPedido = [],
     ) {
-        this.id = id
-        this.comprador = comprador
-        this.itemsPedidos = itemsPedidos
-        this.total = total
-        this.moneda = moneda
-        this.direccionDeEntrega = direccionDeEntrega
-        this.estadoPedido = estadoPedido
-        this.fechaCreacion = fechaCreacion
-        this.cambiosEstadoPedido = cambiosEstadoPedido
+        this.#id = id
+        this.#comprador = comprador
+        this.#itemsPedidos = itemsPedidos
+        this.#total = total
+        this.#moneda = moneda
+        this.#direccionDeEntrega = direccionDeEntrega
+        this.#estadoPedido = estadoPedido
+        this.#fechaCreacion = fechaCreacion
+        this.#cambiosEstadoPedido = cambiosEstadoPedido
     }
 
 
     calcularTotal() {
-        this.total = this.itemsPedidos.reduce((acc, item) => acc + item.precioTotal, 0)
+        this.#total = this.#itemsPedidos.reduce((acc, item) => acc + item.precioTotal, 0)
     }
 
     actualizarNuevoEstado(nuevoEstado) {
-        this.estadoPedido = nuevoEstado
-        this.cambiosEstadoPedido.push(cambioEstado) // CambiosEstadoPedido deberia tener su propio metodo para gestionar esto
+        this.#estadoPedido = nuevoEstado
+        this.#cambiosEstadoPedido.push(cambioEstado) // CambiosEstadoPedido deberia tener su propio metodo para gestionar esto
     }
 
     validarStock() {
-        for (const item of this.itemsPedidos) {
+        for (const item of this.#itemsPedidos) {
             if (item.cantidad > item.producto.stock) {
                 throw new Error(`No hay suficiente stock para el producto ${item.producto.nombre}`)
             }
