@@ -78,6 +78,14 @@ class Producto {
     get precioUnitario(){
         return this.#precioUnitario
     }
+
+    get stock(){
+        return this.#stock
+    }
+
+    get descripcion(){
+        return this.#descripcion
+    }
 }
 
 export { Producto }
