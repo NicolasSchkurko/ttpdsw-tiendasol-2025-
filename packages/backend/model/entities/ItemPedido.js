@@ -8,14 +8,19 @@ class ItemPedido {
    * @param {Integrer} cantidad 
    * @param {Double} precioUnitario // array de ids de items pedidos (cambiar a class item pedido)
    */
+
+    //=== Declaracion atributos privados ===
+    #producto
+    #cantidad
+    #precioUnitario
+    
     constructor(
-        precioUnitario,
         producto,
-        cantidad,
+        cantidad
     ) {
-        this.pedido = pedido
-        this.producto = producto 
-        this.precioUnitario = this.producto.precioUnitario
+        this.#producto = producto
+        this.#cantidad = cantidad 
+        this.#precioUnitario = this.producto.precioUnitario
     }
 
     /* 
@@ -25,7 +30,7 @@ class ItemPedido {
     */
 
     subtotal() {
-        return this.cantidad * this.precioUnitario
+        return this.#cantidad * this.#precioUnitario
     }
 
     get precioTotal() {
