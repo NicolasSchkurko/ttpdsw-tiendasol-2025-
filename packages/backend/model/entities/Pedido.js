@@ -3,6 +3,7 @@ import { TipoMoneda } from '../../utils/enum.js'
 import { TipoEstadoPedido } from '../../utils/enum.js'
 import { ItemPedido } from './ItemPedido.js'
 import dayjs from 'dayjs'
+import {CambioEstadoPedido} from './CambioEstadoPedido.js'
 
 class Pedido {
   /**
@@ -56,9 +57,14 @@ class Pedido {
         this.#total = this.#itemsPedidos.reduce((acc, item) => acc + item.precioTotal, 0)
     }
 
-    actualizarNuevoEstado(nuevoEstado) {
+    actualizarNuevoEstado(nuevoEstado, usuario, motivo) {
         this.#estadoPedido = nuevoEstado
-        this.#cambiosEstadoPedido.push(cambioEstado) // CambiosEstadoPedido deberia tener su propio metodo para gestionar esto
+        
+        const fechaActual = new Date()
+
+        const HistorialEstado = new CambioEstadoPedido(fechaActual, nuevoEstado, this, usuario, motivo)
+
+        this.#cambiosEstadoPedido.push(HistorialEstado) // CambiosEstadoPedido deberia tener su propio metodo para gestionar esto
     }
 
     validarStock() {
