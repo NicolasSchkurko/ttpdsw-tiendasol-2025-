@@ -59,13 +59,17 @@ class Producto {
     }
 
     reducirStock(cantidad) {
+        if(cantidad <= 0){
+            throw new Error(`La cantidad debe ser mayor a 0`)
+        }
+
         if (cantidad > this.#stock) {
             throw new Error(`No hay suficiente stock para el producto ${this.#titulo}`)
         }
+        
         this.#stock -= cantidad
-        if (this.#stock === 0) {
-            this.#disponible = false
-        }
+        
+        this.#disponible = this.#stock > 0
     }
 
     aumentarStock(cantidad) {
@@ -86,6 +90,11 @@ class Producto {
     get descripcion(){
         return this.#descripcion
     }
+    
+    get titulo(){
+        return this.titulo
+    }
 }
+
 
 export { Producto }

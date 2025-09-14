@@ -70,10 +70,25 @@ class Pedido {
     validarStock() {
         for (const item of this.#itemsPedidos) {
             if (item.cantidad > item.producto.stock) {
-                throw new Error(`No hay suficiente stock para el producto ${item.producto.descripcion}`)
+                throw new Error(`No hay suficiente stock para el producto ${item.producto.titulo}`)
             }
         }
     }
+
+    get comprador(){
+        return this.#comprador
+    }
+
+    get id(){
+        return this.#id
+    }
+
+    get estadoPedido(){
+        return this.#estadoPedido
+    }
+
 }
+
+
 
 export { Pedido }

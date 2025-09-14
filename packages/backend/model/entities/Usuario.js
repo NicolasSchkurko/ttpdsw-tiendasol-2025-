@@ -22,6 +22,11 @@ class Usuario{
         this.#nombre = nombre
         this.#email = email
         this.#telefono = telefono
+        this.#tipo = tipo
         this.#fechaAlta = fechaAlta
+    }
+
+    get fechaAlta(){
+        return this.#fechaAlta
     }
 }

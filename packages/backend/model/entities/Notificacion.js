@@ -33,6 +33,8 @@ class Notificacion {
 
     
     marcarComoLeida() {
-        
+        this.#leida = true
     }
 }
+
+export {Notificacion}

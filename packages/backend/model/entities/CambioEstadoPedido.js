@@ -21,3 +21,5 @@ class CambioEstadoPedido{
         this.#motivo = motivo
     }
 }
+
+export {CambioEstadoPedido}
