@@ -6,7 +6,7 @@ import { Categoria } from './Categoria.js'
 class Producto {
   /**
    *
-   * @param {Strin} id
+   * @param {String} id
    * @param {Usuario} vendedor
    * @param {String} titulo 
    * @param {String} descripcion 

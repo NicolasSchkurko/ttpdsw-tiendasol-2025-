@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { pedidoSchema } from "../utils/Schemas.js";
 
 export class pedidoController {
     constructor(pedidoService) {
@@ -17,6 +17,5 @@ export class pedidoController {
         const nuevoPedido = this.pedidoService.crear(resultBody.data);
         res.status(201).json(nuevoPedido);
     }
-
     
 }
