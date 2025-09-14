@@ -67,12 +67,13 @@ class Pedido {
         this.#cambiosEstadoPedido.push(HistorialEstado) // CambiosEstadoPedido deberia tener su propio metodo para gestionar esto
     }
 
-    validarStock() {
+    validarStock() {        //esto no deberia patearle la bocha a producto??
         for (const item of this.#itemsPedidos) {
             if (item.cantidad > item.producto.stock) {
                 throw new Error(`No hay suficiente stock para el producto ${item.producto.titulo}`)
             }
         }
+        return true
     }
 
     get comprador(){
