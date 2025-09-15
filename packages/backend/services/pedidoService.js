@@ -1,5 +1,4 @@
 import { Pedido } from "../model/entities/Pedido";
-import { TipoEstadoPedido } from "../model/enums/TipoEstadoPedido.js";
 
 export class pedidoService{
     constructor(pedidoRepository){
