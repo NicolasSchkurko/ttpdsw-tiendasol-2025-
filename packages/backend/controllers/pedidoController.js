@@ -1,6 +1,6 @@
 import { pedidoSchema } from "../utils/Schemas.js";
 
-export class pedidoController {
+class PedidoController {
     constructor(pedidoService) {
         this.pedidoService = pedidoService
     }
@@ -19,3 +19,5 @@ export class pedidoController {
     }
     
 }
+
+export {PedidoController}

@@ -1,4 +1,4 @@
-class DireccionEntrega {
+export default class DireccionEntrega {
     /**
    * @param {String} calle
    * @param {String} altura

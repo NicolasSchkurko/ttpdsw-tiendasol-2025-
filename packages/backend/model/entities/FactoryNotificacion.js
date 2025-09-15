@@ -24,7 +24,7 @@ class FactoryNotificacion {
         }
     }
 
-    crearSegunEstadoPedido(pedido){
+    crearSegunPedido(pedido){
         const mensaje = this.crearSegunEstadoPedido(pedido.estadoPedido) // NOTA EZE: no sabria que mensaje implementar
         const notificacion = new Notificacion(pedido.id , pedido.comprador, mensaje, pedido.comprador.fechaAlta) 
         return notificacion

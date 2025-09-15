@@ -1,6 +1,3 @@
-
-import { Producto } from '.Producto.js'
-
 class ItemPedido {
   /**
    *
