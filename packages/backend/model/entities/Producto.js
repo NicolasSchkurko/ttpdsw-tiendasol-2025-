@@ -79,6 +79,10 @@ class Producto {
         }
     }
 
+    tieneStock(cantidad){
+        return this.#stock >= cantidad
+    }
+
     get precioUnitario(){
         return this.#precioUnitario
     }

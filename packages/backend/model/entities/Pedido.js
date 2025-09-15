@@ -44,6 +44,11 @@ class Pedido {
         this.#id = id
         this.#comprador = comprador
         this.#itemsPedidos = itemsPedidos
+
+        if(!this.validarStock()){
+            throw new Error(`No hay suficiente stock en todos los productos`)
+        }
+
         this.#total = total
         this.#moneda = moneda
         this.#direccionDeEntrega = direccionDeEntrega
@@ -67,10 +72,10 @@ class Pedido {
         this.#cambiosEstadoPedido.push(HistorialEstado) // CambiosEstadoPedido deberia tener su propio metodo para gestionar esto
     }
 
-    validarStock() {        //esto no deberia patearle la bocha a producto??
+    validarStock() {
         for (const item of this.#itemsPedidos) {
-            if (item.cantidad > item.producto.stock) {
-                throw new Error(`No hay suficiente stock para el producto ${item.producto.titulo}`)
+            if (!item.producto.tieneStock(this.cantidad)) {
+                return false
             }
         }
         return true
