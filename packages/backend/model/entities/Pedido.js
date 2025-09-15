@@ -20,7 +20,7 @@ class Pedido {
    */
    
     //=== Declaracion de atributos privadas (segun el diagrama de clases) ===
-    #id
+    id
     #comprador
     #itemsPedidos
     #total
@@ -34,14 +34,10 @@ class Pedido {
         id,
         comprador,
         itemsPedidos,
-        total,
         moneda,
         direccionDeEntrega,
-        estadoPedido = TipoEstadoPedido.PENDIENTE,
-        fechaCreacion,
-        cambiosEstadoPedido = [],
     ) {
-        this.#id = id
+        this.id = id
         this.#comprador = comprador
         this.#itemsPedidos = itemsPedidos
 
@@ -49,12 +45,12 @@ class Pedido {
             throw new Error(`No hay suficiente stock en todos los productos`)
         }
 
-        this.#total = total
+        this.#total = this.calcularTotal()
         this.#moneda = moneda
-        this.#direccionDeEntrega = direccionDeEntrega
-        this.#estadoPedido = estadoPedido
-        this.#fechaCreacion = fechaCreacion
-        this.#cambiosEstadoPedido = cambiosEstadoPedido
+        this.#direccionDeEntrega = direccionDeEntrega    
+        this.#cambiosEstadoPedido = []
+        this.#estadoPedido = this.actualizarNuevoEstado(TipoEstadoPedido.PENDIENTE, comprador, "Creacion del pedido")
+        this.#fechaCreacion = new Date()
     }
 
 
@@ -83,10 +79,6 @@ class Pedido {
 
     get comprador(){
         return this.#comprador
-    }
-
-    get id(){
-        return this.#id
     }
 
     get estadoPedido(){
