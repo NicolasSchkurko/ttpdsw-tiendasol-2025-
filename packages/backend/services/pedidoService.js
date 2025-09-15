@@ -7,12 +7,15 @@ export class pedidoService{
 
     crear(nuevoPedidoJSON){
         const nuevoPedido = new Pedido(
-            null,                                   //se crea en el repository el id.
+            id = null,                                   //se crea en el repository el id.
             nuevoPedidoJSON.comprador,
             nuevoPedidoJSON.itemsPedidos,
-            nuevoPedidoJSON.total,
+            total = null,
             nuevoPedidoJSON.moneda,
-            nuevoPedidoJSON.direccionDeEntrega
+            nuevoPedidoJSON.direccionDeEntrega,
+            estadoPedido = null,
+            fechaCreacion = null,
+            cambiosEstadoPedido = null,
         )
         return this.pedidoRepository.crear(nuevoPedido)
     }
