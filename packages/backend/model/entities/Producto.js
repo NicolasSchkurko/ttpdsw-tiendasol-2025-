@@ -94,6 +94,10 @@ class Producto {
     get titulo(){
         return this.titulo
     }
+
+    get vendedor(){
+        return this.#vendedor
+    }
 }
 
 
