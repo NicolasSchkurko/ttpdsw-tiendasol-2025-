@@ -54,7 +54,7 @@ class Pedido {
 
 
     calcularTotal() {
-        this.#total = this.#itemsPedidos.reduce((acc, item) => acc + item.precioTotal, 0)
+        return this.#itemsPedidos.reduce((acc, item) => acc + item.precioTotal, 0)
     }
 
     actualizarNuevoEstado(nuevoEstado, usuario, motivo) {
