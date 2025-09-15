@@ -88,6 +88,21 @@ class Pedido {
         return this.#estadoPedido
     }
 
+    get total(){
+        return this.#total
+    }
+
+    get moneda(){
+        return this.#moneda
+    }
+
+    get direccionDeEntrega(){
+        return this.#direccionDeEntrega
+    }
+
+    get fechaCreacion(){
+        return this.#fechaCreacion
+    }
 }
 
 
