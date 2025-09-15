@@ -29,4 +29,24 @@ export default class Usuario{
     get fechaAlta(){
         return this.#fechaAlta
     }
+
+    get id(){
+        return this.#id
+    }
+
+    get nombre() {
+    return this.#nombre;
+  }
+
+    get email() {
+        return this.#email;
+    }
+
+    get telefono() {
+        return this.#telefono;
+    }
+
+    get tipo() {
+        return this.#tipo;
+    }
 }
