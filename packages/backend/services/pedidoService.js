@@ -20,4 +20,13 @@ export class pedidoService{
         const pedido = this.pedidoRepository.buscarPedido(id)
         return pedido || null
     }
+
+    cancelar(cancelacionPedidoJSON){
+        const id = cancelacionPedidoJSON.id
+        const usuario = cancelacionPedidoJSON.usuario
+        const motivo = cancelacionPedidoJSON.motivo
+        const pedido = this.pedidoRepository.cancelarPedido(id, usuario, motivo)
+        
+        return pedido
+    }
 }

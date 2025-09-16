@@ -1,3 +1,5 @@
+import {TipoEstadoPedido} from "../../utils/enums"
+
 export class PedidoRepository {
     constructor() {
         this.pedidos = [];
@@ -14,5 +16,17 @@ export class PedidoRepository {
         const pedidoBuscado = this.pedidos.find(p => p.id === idPedido);
 
         return pedidoBuscado || null //por no existe el pedido
+    }
+
+    cancelarPedido(idPedido, usuario, motivo){
+        const pedidoCancelado = this.pedidos.find(p => p.id === idPedido)
+
+        if (!pedidoCancelado) {
+            return null; // o lanzar un error si prefieres
+        }
+
+        pedidoCancelado.actualizarNuevoEstado(TipoEstadoPedido.CANCELADO, usuario, motivo)
+        
+        return pedidoCancelado 
     }
 }

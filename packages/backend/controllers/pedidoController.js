@@ -1,4 +1,5 @@
-import { pedidoSchema } from "../utils/Schemas.js";
+import { pedidoSchema, cambioEstadoPedidoSchema } from "../utils/Schemas.js";
+import {TipoEstadoPedido} from "../utils/enums.js"
 
 class PedidoController {
     constructor(pedidoService) {
@@ -34,6 +35,29 @@ class PedidoController {
         }
 
         res.status(200).json(pedido)
+    }
+
+    cancelar(req, res){
+        const body = req.body
+        const resultBody = cambioEstadoPedidoSchema.safeParse(body)
+
+        if(resultBody.error) {
+            res.status(400).json(resultBody.error.issues)
+            return
+        }
+
+        if (resultBody.data.estado !== TipoEstadoPedido.CANCELADO) {
+            return res.status(400).json({ error: "El estado debe ser CANCELADO para cancelar un pedido" })
+        }
+
+        const pedidoCancelado = this.pedidoService.cancelar(resultBody.data)
+
+        if(pedidoCancelado === null){
+            res.status(404).json({ error: "No existe el pedido o no encontrado" })
+        }
+
+        res.status(200).json(pedidoCancelado)
+
     }
     
 }
