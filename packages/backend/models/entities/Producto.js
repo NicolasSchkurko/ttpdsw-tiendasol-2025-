@@ -1,8 +1,3 @@
-
-import { TipoMoneda } from '../../utils/enum.js'
-import { Usuario } from './Usuario.js'
-import { Categoria } from './Categoria.js'
-
 class Producto {
   /**
    *
