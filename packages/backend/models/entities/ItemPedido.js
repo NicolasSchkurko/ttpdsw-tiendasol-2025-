@@ -15,12 +15,12 @@ class ItemPedido {
         producto,
         cantidad
     ) {
-        if(!this.haySuficienteStock()){
-            throw new Error(`No hay suficiente stock del producto`)
-        }
         this.#producto = producto
         this.#cantidad = cantidad 
         this.#precioUnitario = this.producto.precioUnitario
+        if(!this.haySuficienteStock()){
+            throw new Error(`No hay suficiente stock del producto`)
+        }
     }
 
     /* 
