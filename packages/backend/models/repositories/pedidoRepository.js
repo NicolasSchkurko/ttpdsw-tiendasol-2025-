@@ -13,16 +13,27 @@ export class PedidoRepository {
     }
 
     buscarPedido(idPedido){
-        const pedidoBuscado = this.pedidos.find(p => p.id === idPedido);
+        const pedidoBuscado = this.pedidos.find(p => p.id === idPedido)
 
-        return pedidoBuscado || null //por no existe el pedido
+        if(!pedidoBuscado){
+            throw new Error("Pedido no encontrado")
+        }
+
+        return pedidoBuscado
     }
 
     cancelarPedido(idPedido, usuario, motivo){
         const pedidoCancelado = this.pedidos.find(p => p.id === idPedido)
 
-        if (!pedidoCancelado || pedidoCancelado.estadoPedido === TipoEstadoPedido.ENTREGADO) {
-            return null; // o lanzar un error si prefieres
+        if (!pedidoCancelado) {
+            const error = new Error("No existe pedido")
+            error.code = 404
+            throw error
+        }
+        if(pedidoCancelado.estadoPedido === TipoEstadoPedido.ENVIADO){
+            const error = new Error("El pedido ya fue enviado")
+            error.code = 409
+            throw error
         }
 
         pedidoCancelado.actualizarNuevoEstado(TipoEstadoPedido.CANCELADO, usuario, motivo)
@@ -31,7 +42,7 @@ export class PedidoRepository {
     }
 
     historialUser(idUser){
-        const listaPedidos = this.pedidos.filter(p => p.comprador.id === idUser);
+        const listaPedidos = this.pedidos.filter(p => p.comprador.id === idUser)
         return listaPedidos
     }
 }
