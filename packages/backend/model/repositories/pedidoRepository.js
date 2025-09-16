@@ -21,7 +21,7 @@ export class PedidoRepository {
     cancelarPedido(idPedido, usuario, motivo){
         const pedidoCancelado = this.pedidos.find(p => p.id === idPedido)
 
-        if (!pedidoCancelado || pedidoCancelado.estadoPedido === TipoEstadoPedido.ENTREGADO) {
+        if (!pedidoCancelado || pedidoCancelado.estadoPedido === TipoEstadoPedido.ENVIADO) {
             return null; // o lanzar un error si prefieres
         }
 
