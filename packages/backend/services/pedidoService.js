@@ -18,7 +18,7 @@ export class pedidoService{
     consultar(consultaPedidoJSON){
         const id = consultaPedidoJSON.id // esperamos algo como { id: 1 }
         const pedido = this.pedidoRepository.buscarPedido(id)
-        return pedido || null
+        return pedido
     }
 
     cancelar(cancelacionPedidoJSON){

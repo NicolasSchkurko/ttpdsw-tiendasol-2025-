@@ -27,14 +27,14 @@ class PedidoController {
             res.status(400).json(resultBody.error.issues)
             return
         }
-        
-        const pedido = this.pedidoService.consultar(resultBody.data)
 
-        if(!pedido){
-            return res.status(404).json({error: "Pedido no encontrado o no existe"})
+        try{
+            const pedido = this.pedidoService.consultar(resultBody.data)
+            res.status(200).json(pedido)
+        }catch(error){
+            res.status(404).json({error: error.message})
         }
-
-        res.status(200).json(pedido)
+    
     }
 
     cancelar(req, res){
@@ -50,13 +50,14 @@ class PedidoController {
             return res.status(400).json({ error: "El estado debe ser CANCELADO para cancelar un pedido" })
         }
 
-        const pedidoCancelado = this.pedidoService.cancelar(resultBody.data)
+        try{
+            const pedidoCancelado = this.pedidoService.cancelar(resultBody.data)
+            res.status(200).json(pedidoCancelado)
 
-        if(pedidoCancelado === null){
-            res.status(404).json({ error: "No existe el pedido o no encontrado" })
+        } catch(error){
+            res.status(error.code).json({ error: error.message});
         }
-
-        res.status(200).json(pedidoCancelado)
+        
 
     }
 
