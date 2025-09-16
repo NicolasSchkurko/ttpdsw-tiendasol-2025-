@@ -1,8 +1,6 @@
-
-import { TipoMoneda } from '../../utils/enum.js'
-import { TipoEstadoPedido } from '../../utils/enum.js'
+import { TipoEstadoPedido } from '../../utils/enums.js'
 import { ItemPedido } from './ItemPedido.js'
-import dayjs from 'dayjs'
+//import dayjs from 'dayjs'
 import {CambioEstadoPedido} from './CambioEstadoPedido.js'
 import { Notificacion } from './Notificacion.js'
 import { FactoryNotificacion } from './FactoryNotificacion.js'
@@ -45,16 +43,15 @@ class Pedido {
         this.id = id
         this.#comprador = comprador
 
-
-        this.validarItems(itemsPedidos[0],itemsPedidos)
         this.#itemsPedidos = itemsPedidos
+        this.validarItems(itemsPedidos[0],itemsPedidos)
         this.validarStocks()
         this.#total = this.calcularTotal()
         this.#moneda = moneda
         this.#direccionDeEntrega = direccionDeEntrega
-        this.#estadoPedido = estadoPedido
-        this.#fechaCreacion = fechaCreacion
-        this.#cambiosEstadoPedido = cambiosEstadoPedido
+        this.#estadoPedido = TipoEstadoPedido.PENDIENTE
+        this.#fechaCreacion = new Date()
+        this.#cambiosEstadoPedido = []
         this.notificaciones = []
     }
 
@@ -90,11 +87,11 @@ class Pedido {
 
         this.#cambiosEstadoPedido.push(HistorialEstado) // CambiosEstadoPedido deberia tener su propio metodo para gestionar esto
 
-        nuevaNotificacion(this)// deberia recibir el usuario receptor
+        this.nuevaNotificacion(this)// deberia recibir el usuario receptor
     }
 
     nuevaNotificacion(pedido) {
-        this.#notificaciones.push(new FactoryNotificacion().crearSegunPedido(this)) // deberia recibir el usuario receptor
+        this.#notificaciones.push(new FactoryNotificacion().crearSegunPedido(pedido)) // deberia recibir el usuario receptor
     }
 
     /* 
