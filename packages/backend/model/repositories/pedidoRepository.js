@@ -29,4 +29,9 @@ export class PedidoRepository {
         
         return pedidoCancelado 
     }
+
+    historialUser(idUser){
+        const listaPedidos = this.pedidos.filter(p => p.comprador.id === idUser);
+        return listaPedidos
+    }
 }

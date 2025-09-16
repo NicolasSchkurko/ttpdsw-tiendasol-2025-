@@ -1,4 +1,4 @@
-import { pedidoSchema, cambioEstadoPedidoSchema } from "../utils/Schemas.js";
+import { pedidoSchema, cambioEstadoPedidoSchema, usuarioSchema } from "../utils/Schemas.js";
 import {TipoEstadoPedido} from "../utils/enums.js"
 
 class PedidoController {
@@ -58,6 +58,20 @@ class PedidoController {
 
         res.status(200).json(pedidoCancelado)
 
+    }
+
+    buscarHistorialUser(req, res){
+        const body = req.body
+        const resultBody = usuarioSchema.safeParse(body)
+
+        if(resultBody.error) {
+            res.status(400).json(resultBody.error.issues)
+            return
+        }
+
+        const listaPedido = this.pedidoService.buscarLista(resultBody.data)
+
+        res.status(200).json(listaPedido)
     }
     
 }
