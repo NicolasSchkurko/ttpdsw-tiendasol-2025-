@@ -2,7 +2,6 @@ import { TipoEstadoPedido } from '../../utils/enums.js'
 import { ItemPedido } from './ItemPedido.js'
 //import dayjs from 'dayjs'
 import {CambioEstadoPedido} from './CambioEstadoPedido.js'
-import { Notificacion } from './Notificacion.js'
 import { FactoryNotificacion } from './FactoryNotificacion.js'
 
 class Pedido {

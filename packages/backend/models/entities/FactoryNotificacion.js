@@ -1,5 +1,5 @@
-import {Notificacion} from './Notificacion'
-import {TipoEstadoPedido} from '../../utils/enums'
+import {Notificacion} from './Notificacion.js'
+import {TipoEstadoPedido} from '../../utils/enums.js'
 
 class FactoryNotificacion {
     crearSegunEstadoPedido(pedido) {
