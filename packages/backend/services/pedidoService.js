@@ -29,4 +29,11 @@ export class pedidoService{
         
         return pedido
     }
+
+    buscarLista(userJSON){
+        const idUser = userJSON.id
+        const listaPedido = this.pedidoRepository.historialUser(idUser)
+
+        return listaPedido
+    }
 }
