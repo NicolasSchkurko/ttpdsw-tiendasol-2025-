@@ -55,6 +55,7 @@ class Pedido {
         this.#estadoPedido = estadoPedido
         this.#fechaCreacion = fechaCreacion
         this.#cambiosEstadoPedido = cambiosEstadoPedido
+        this.notificaciones = []
     }
 
     agregarItemPedido(itemPedido) {
