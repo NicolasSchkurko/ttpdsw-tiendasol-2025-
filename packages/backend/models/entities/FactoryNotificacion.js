@@ -47,7 +47,7 @@ class FactoryNotificacion {
         }
     }
 
-    crearSegunPedido(pedido, receptor){
+    crearSegunPedido(pedido){
         const mensaje = this.crearSegunEstadoPedido(pedido.estadoPedido)
         const receptor = this.selecionarReceptor(pedido)
         const notificacion = new Notificacion(pedido.id, receptor, mensaje) 
