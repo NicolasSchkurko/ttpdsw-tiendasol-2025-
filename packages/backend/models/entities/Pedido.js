@@ -51,7 +51,7 @@ class Pedido {
         this.#estadoPedido = TipoEstadoPedido.PENDIENTE
         this.#fechaCreacion = new Date()
         this.#cambiosEstadoPedido = []
-        this.notificaciones = []
+        this.#notificaciones = []
     }
 
     agregarItemPedido(itemPedido) {
@@ -90,7 +90,9 @@ class Pedido {
     }
 
     nuevaNotificacion(pedido) {
-        this.#notificaciones.push(new FactoryNotificacion().crearSegunPedido(pedido)) // deberia recibir el usuario receptor
+        const factory = new FactoryNotificacion()
+        const notificacion = factory.crearSegunPedido(pedido)
+        this.#notificaciones.push(notificacion) // deberia recibir el usuario receptor
     }
 
     /* 
@@ -98,7 +100,7 @@ class Pedido {
         al metodo generico en la capa de presentacion limitando los tipos de estado a los que puede actualizar el vendedor
     */ 
     marcarComoEnviado(vendedor) {
-        if (this.#itemsPedidos.get(0).producto.vendedor!== vendedor) {
+        if (this.#itemsPedidos[0].producto.vendedor!== vendedor) {
             throw new Error('El id del vendedor no coincide con el vendedor de el/los producto del pedido')
         }
         this.actualizarNuevoEstado(TipoEstadoPedido.ENVIADO, vendedor, 'El pedido ha sido enviado')

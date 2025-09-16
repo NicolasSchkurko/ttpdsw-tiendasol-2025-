@@ -1,4 +1,4 @@
-import {Notificacion} from './Notificacion.js'
+import { Notificacion } from './Notificacion.js';
 import {TipoEstadoPedido} from '../../utils/enums.js'
 
 class FactoryNotificacion {
@@ -48,7 +48,7 @@ class FactoryNotificacion {
     }
 
     crearSegunPedido(pedido){
-        const mensaje = this.crearSegunEstadoPedido(pedido.estadoPedido)
+        const mensaje = this.crearSegunEstadoPedido(pedido)
         const receptor = this.selecionarReceptor(pedido)
         const notificacion = new Notificacion(pedido.id, receptor, mensaje) 
         return notificacion

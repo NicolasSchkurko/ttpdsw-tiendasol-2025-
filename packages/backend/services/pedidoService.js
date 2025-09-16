@@ -1,4 +1,4 @@
-import { Pedido } from "../model/entities/Pedido";
+import { Pedido } from "../model/entities/Pedido.js";
 
 export class pedidoService{
     constructor(pedidoRepository){

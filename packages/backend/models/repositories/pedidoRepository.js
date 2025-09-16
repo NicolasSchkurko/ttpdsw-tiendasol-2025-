@@ -1,4 +1,4 @@
-import {TipoEstadoPedido} from "../../utils/enums"
+import {TipoEstadoPedido} from "../../utils/enums.js"
 
 export class PedidoRepository {
     constructor() {
