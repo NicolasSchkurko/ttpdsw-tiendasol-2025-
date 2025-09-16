@@ -24,7 +24,7 @@ class Pedido {
    */
    
     //=== Declaracion de atributos privadas (segun el diagrama de clases) ===
-    #id
+    id
     #comprador
     #itemsPedidos
     #total
@@ -39,21 +39,17 @@ class Pedido {
         id,
         comprador,
         itemsPedidos,
-        total,
         moneda,
         direccionDeEntrega,
-        estadoPedido = TipoEstadoPedido.PENDIENTE,
-        fechaCreacion,
-        cambiosEstadoPedido = [],
     ) {
-        this.#id = id
+        this.id = id
         this.#comprador = comprador
 
 
         this.validarItems(itemsPedidos[0],itemsPedidos)
         this.#itemsPedidos = itemsPedidos
         this.validarStocks()
-        this.#total = total
+        this.#total = this.calcularTotal()
         this.#moneda = moneda
         this.#direccionDeEntrega = direccionDeEntrega
         this.#estadoPedido = estadoPedido
@@ -128,10 +124,6 @@ class Pedido {
 
     get comprador(){
         return this.#comprador
-    }
-
-    get id(){
-        return this.#id
     }
 
     get estadoPedido(){

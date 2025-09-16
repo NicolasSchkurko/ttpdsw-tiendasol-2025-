@@ -7,13 +7,26 @@ export class pedidoService{
 
     crear(nuevoPedidoJSON){
         const nuevoPedido = new Pedido(
-            null,                                   //se crea en el repository el id.
             nuevoPedidoJSON.comprador,
             nuevoPedidoJSON.itemsPedidos,
-            nuevoPedidoJSON.total,
             nuevoPedidoJSON.moneda,
-            nuevoPedidoJSON.direccionDeEntrega
+            nuevoPedidoJSON.direccionDeEntrega,
         )
         return this.pedidoRepository.crear(nuevoPedido)
+    }
+
+    consultar(consultaPedidoJSON){
+        const id = consultaPedidoJSON.id // esperamos algo como { id: 1 }
+        const pedido = this.pedidoRepository.buscarPedido(id)
+        return pedido || null
+    }
+
+    cancelar(cancelacionPedidoJSON){
+        const id = cancelacionPedidoJSON.id
+        const usuario = cancelacionPedidoJSON.usuario
+        const motivo = cancelacionPedidoJSON.motivo
+        const pedido = this.pedidoRepository.cancelarPedido(id, usuario, motivo)
+        
+        return pedido
     }
 }
