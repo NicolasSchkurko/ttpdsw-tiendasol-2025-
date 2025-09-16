@@ -4,6 +4,8 @@ import { TipoEstadoPedido } from '../../utils/enum.js'
 import { ItemPedido } from './ItemPedido.js'
 import dayjs from 'dayjs'
 import {CambioEstadoPedido} from './CambioEstadoPedido.js'
+import { Notificacion } from './Notificacion.js'
+import { FactoryNotificacion } from './FactoryNotificacion.js'
 
 class Pedido {
   /**
@@ -17,6 +19,8 @@ class Pedido {
    * @param {TipoEstadoPedido} estadoPedido
    * @param {dayjs.Dayjs} fechaCreacion
    * @param {CambioEstadoPedido[]} cambioEstadoPedido  //TODO: implementar clase CambioEstadoPedido
+   * @param {Notificacion[]} notificaciones  //TODO: implementar clase CambioEstadoPedido
+
    */
    
     //=== Declaracion de atributos privadas (segun el diagrama de clases) ===
@@ -29,6 +33,7 @@ class Pedido {
     #estadoPedido
     #fechaCreacion
     #cambiosEstadoPedido
+    #notificaciones
 
     constructor(
         id,
@@ -87,6 +92,12 @@ class Pedido {
         const HistorialEstado = new CambioEstadoPedido(fechaActual, nuevoEstado, this, usuario, motivo)
 
         this.#cambiosEstadoPedido.push(HistorialEstado) // CambiosEstadoPedido deberia tener su propio metodo para gestionar esto
+
+        nuevaNotificacion(this)// deberia recibir el usuario receptor
+    }
+
+    nuevaNotificacion(pedido) {
+        this.#notificaciones.push(new FactoryNotificacion().crearSegunPedido(this)) // deberia recibir el usuario receptor
     }
 
     /* 
@@ -109,6 +120,10 @@ class Pedido {
             }
         }
         return true
+    }
+
+    get vendedor(){
+        return this.#itemsPedidos[0].producto.vendedor
     }
 
     get comprador(){
