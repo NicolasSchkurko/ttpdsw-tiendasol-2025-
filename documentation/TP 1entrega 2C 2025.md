@@ -39,13 +39,13 @@ Respecto a las notificaciones, nuestro Tech Leader nos ha mencionado que:
 Para esta primera entrega las funcionalidades a implementar, no requieren tener una persistencia real contra Mongo. Para solucionar esto se puede usar cualquier estructura que les deje almacenar valores en memoria (Array, lista, mapa… etc), para usar de mock de DB.
 
 1. **Implementación** del endpoint “Health Check”  
-   1. Path que responda 200 en /health-check  
+   1. Path que responda 200 en /health-check  (LISTO)
 2. **Funcionalidades**  
-   1. Creación de un pedido, validando el stock disponible de cada producto  
+   1. Creación de un pedido, validando el stock disponible de cada producto  (LISTO)
    2. Consulta de un pedido ya hecho  
-   3. Cancelación de un pedido antes de que haya sido enviado  
-   4. Consulta del historial de pedidos de un usuario  
-   5. Marcado de un pedido como enviado por parte del vendedor  
+   3. Cancelación de un pedido antes de que haya sido enviado  (LISTO)
+   4. Consulta del historial de pedidos de un usuario   (On Going)
+   5. Marcado de un pedido como enviado por parte del vendedor  (LISTO)
 3. ***Explicación*** del Git flow definido para utilizar a lo largo del proyecto.
 
 #### Detalles a tener en cuenta

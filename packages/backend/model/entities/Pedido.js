@@ -43,18 +43,35 @@ class Pedido {
     ) {
         this.#id = id
         this.#comprador = comprador
+
+
+        this.validarItems(itemsPedidos[0],itemsPedidos)
         this.#itemsPedidos = itemsPedidos
-
-        if(!this.validarStock()){
-            throw new Error(`No hay suficiente stock en todos los productos`)
-        }
-
+        this.validarStocks()
         this.#total = total
         this.#moneda = moneda
         this.#direccionDeEntrega = direccionDeEntrega
         this.#estadoPedido = estadoPedido
         this.#fechaCreacion = fechaCreacion
         this.#cambiosEstadoPedido = cambiosEstadoPedido
+    }
+
+    agregarItemPedido(itemPedido) {
+        if (!(itemPedido instanceof ItemPedido)) {
+            throw new Error('El itemPedido debe ser una instancia de ItemPedido')
+        }
+        this.validarItems(itemPedido, this.#itemsPedidos)
+        this.#itemsPedidos.push(itemPedido)
+    }
+
+    validarItems(item, items) {
+        const sonTodosDelMismoVendedor = items.every(
+            (itemLista) => itemLista.producto.vendedor == item.producto.vendedor
+        );
+
+        if (!sonTodosDelMismoVendedor) {
+            throw new Error('Todos los items deben ser del mismo vendedor');
+        }
     }
 
 
@@ -72,10 +89,23 @@ class Pedido {
         this.#cambiosEstadoPedido.push(HistorialEstado) // CambiosEstadoPedido deberia tener su propio metodo para gestionar esto
     }
 
-    validarStock() {
+    /* 
+        yo lo puse aca pq lo pide el enunciado pero usaria el metodo generico de arriba, validando ahi y que el vendedor llame a 
+        al metodo generico en la capa de presentacion limitando los tipos de estado a los que puede actualizar el vendedor
+    */ 
+    marcarComoEnviado(vendedor) {
+        if (this.#itemsPedidos.get(0).producto.vendedor!== vendedor) {
+            throw new Error('El id del vendedor no coincide con el vendedor de el/los producto del pedido')
+        }
+        this.actualizarNuevoEstado(TipoEstadoPedido.ENVIADO, vendedor, 'El pedido ha sido enviado')
+    }
+
+
+
+    validarStocks() {
         for (const item of this.#itemsPedidos) {
-            if (!item.producto.tieneStock(this.cantidad)) {
-                return false
+            if (!item.haySuficienteStock()) {
+                throw new Error(`No hay suficiente stock del producto:` + item.producto.nombre)
             }
         }
         return true
