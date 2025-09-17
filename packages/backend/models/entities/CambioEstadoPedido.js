@@ -20,6 +20,26 @@ class CambioEstadoPedido {
     this.#usuario = usuario;
     this.#motivo = motivo;
   }
+
+  get fecha(){
+    return this.#fecha
+  }
+
+  get estado(){
+    return this.#estado
+  }
+
+  get pedido(){
+    return this.#pedido
+  }
+
+  get usuario(){
+    return this.#usuario
+  }
+
+  get motivo(){
+    return this.#motivo
+  }
 }
 
 export { CambioEstadoPedido };
