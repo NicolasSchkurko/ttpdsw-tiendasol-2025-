@@ -27,7 +27,10 @@ class PedidoController {
 
     try {
       const nuevoPedido = await this.pedidoService.crear(resultBody.data);
-      res.status(201).json(nuevoPedido);
+      res.status(201).json({
+        message: "Pedido creado exitosamente.",
+        pedidoId: nuevoPedido.id,
+      });
     } catch (error) {
       next(error); // Pasa el error al middleware 
     }
@@ -60,7 +63,11 @@ class PedidoController {
         motivo,
       };
       const pedidoCancelado = await this.pedidoService.cancelar(dto);
-      res.status(200).json(pedidoCancelado);
+      res.status(200).json({
+        message: "Pedido cancelado exitosamente.",
+        pedidoId: pedidoCancelado.id,
+        nuevoEstado: pedidoCancelado.estadoPedido,
+      });
     } catch (error) {
       next(error);
     }
