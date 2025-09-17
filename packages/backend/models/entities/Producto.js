@@ -92,37 +92,32 @@ class Producto {
     return this.#descripcion;
   }
 
-    get vendedor(){
-        return this.#vendedor
-    }
+  get vendedor(){
+    return this.#vendedor
+  }
 
-    get id() {
-        return this.#id;
-    }
+  get id() {
+    return this.#id;
+  }
 
-    toJSON() {
-        return {
-            id: this.#id,
-            vendedor: this.#vendedor?.toJSON?.() ?? this.#vendedor,
-            titulo: this.#titulo,
-            descripcion: this.#descripcion,
-            precioUnitario: this.#precioUnitario,
-            categorias: this.#categorias,
-            moneda: this.#moneda,
-            stock: this.#stock,
-            fotos: this.#fotos,
-            disponible: this.#disponible
-  };
-}
+  toJSON() {
+    return {
+      id: this.#id,
+      vendedor: this.#vendedor?.toJSON?.() ?? this.#vendedor,
+      titulo: this.#titulo,
+      descripcion: this.#descripcion,
+      precioUnitario: this.#precioUnitario,
+      categorias: this.#categorias,
+      moneda: this.#moneda,
+      stock: this.#stock,
+      fotos: this.#fotos,
+      disponible: this.#disponible
+    }
+  }
 
   get titulo() {
     return this.#titulo;
   }
-
-  get vendedor() {
-    return this.#vendedor;
-  }
-
 }
 
 export { Producto };
