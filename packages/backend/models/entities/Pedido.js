@@ -85,7 +85,7 @@ class Pedido {
       throw new Error(
         "El id del vendedor no coincide con el vendedor de el/los producto del pedido",
       );
-    } if (this.estadoPedido != TipoEstadoPedido.CANCELADO) {
+    } if (this.estadoPedido == TipoEstadoPedido.CANCELADO) {
       throw new Error(
         "El pedido ya fue cancelado",
       );
@@ -103,9 +103,9 @@ class Pedido {
         "El id del usuario no coincide con el usuario del pedido",
       );
     }
-    if (this.estadoPedido != TipoEstadoPedido.ENTREGADO) {
+    if (this.estadoPedido == TipoEstadoPedido.ENTREGADO) {
       throw new PedidoEntregado(this.id);
-    } if (this.estadoPedido != TipoEstadoPedido.ENVIADO) {
+    } if (this.estadoPedido == TipoEstadoPedido.ENVIADO) {
       throw new Error(
         "El pedido ya fue enviado",
       );
