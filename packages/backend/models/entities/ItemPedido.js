@@ -38,9 +38,9 @@ class ItemPedido {
     return this.subtotal();
   }
 
-    get producto(){
-        return this.#producto
-    }
+  get producto(){
+    return this.#producto
+  }
 
     toJSON() {
         return {
@@ -54,11 +54,6 @@ class ItemPedido {
   get cantidad() {
     return this.#cantidad;
   }
-
-  get producto() {
-    return this.#producto;
-  }
-
 }
 
 export { ItemPedido };
