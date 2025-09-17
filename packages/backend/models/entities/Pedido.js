@@ -2,6 +2,7 @@ import { TipoEstadoPedido } from "../../utils/enums.js";
 import { ItemPedido } from "./ItemPedido.js";
 import { CambioEstadoPedido } from "./CambioEstadoPedido.js";
 import { FactoryNotificacion } from "./FactoryNotificacion.js";
+import { PedidoEntregado } from "../../errors/PedidoEntregado.js";
 
 class Pedido {
   //Declaracion de atributos privados (segun el diagrama de clases)
@@ -98,7 +99,7 @@ class Pedido {
         "El id del usuario no coincide con el usuario del pedido",
       );
     }
-    if (this.estadoPedido != ENVIADO) {
+    if (this.estadoPedido != TipoEstadoPedido.ENVIADO) {
       throw new PedidoEntregado(this.id);
     }
     this.actualizarNuevoEstado(TipoEstadoPedido.CANCELADO, usuario, motivo);
