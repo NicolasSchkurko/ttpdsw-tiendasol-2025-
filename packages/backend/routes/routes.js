@@ -1,6 +1,4 @@
-import resourceRoutes from "./resourceRoutes.js"
+import resourceRoutes from "./resourceRoutes.js";
 
-const routes = [
-    resourceRoutes
-]
-export default routes
+const routes = [resourceRoutes];
+export default routes;

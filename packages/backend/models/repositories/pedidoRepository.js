@@ -1,46 +1,54 @@
 import { PedidoEntregado } from "../../errors/PedidoEntregado.js";
 import { PedidoNoExiste } from "../../errors/PedidoNoExiste.js";
-import {TipoEstadoPedido} from "../../utils/enums.js"
+import { TipoEstadoPedido } from "../../utils/enums.js";
 import { Pedido } from "../entities/Pedido.js";
 import { UsuarioRepositorio } from "./usuarioRepository.js";
 import { Producto } from "../entities/Producto.js";
 import { ItemPedido } from "../entities/ItemPedido.js";
+import { Usuario } from  "../entities/Usuario.js";
 import fs from "node:fs/promises";
 
 import path from "node:path";
 
 export class PedidoRepository {
-    static pedidoPath = path.join("data", "pedidos.json");
+  static pedidoPath = path.join("data", "pedidos.json");
 
-    async crear(pedido) {
-        const pedidos = await this.buscarTodos()
-        pedido.id = pedidos.length+1;
-        pedidos.push(pedido);
-        fs.writeFile(PedidoRepository.pedidoPath, JSON.stringify(pedidos))
-        return pedido;
+  async crear(pedido) {
+    const pedidos = await this.buscarTodos();
+    pedido.id = pedidos.length + 1;
+    pedidos.push(pedido);
+    fs.writeFile(PedidoRepository.pedidoPath, JSON.stringify(pedidos));
+    return pedido;
+  }
+
+  async cancelarPedido(idPedido, usuario, motivo) {
+    console.log("Entro a cancelar");
+    const pedidos = await this.buscarTodos();
+    const pedidoCancelado = pedidos.find((p) => p.id === idPedido);
+
+    if (!pedidoCancelado) {
+      console.log("El pedido no existe");
+      const error = new PedidoNoExiste(idPedido);
+      error.code = 404;
+      throw error;
+    }
+    if (pedidoCancelado.estadoPedido === TipoEstadoPedido.ENVIADO) {
+      const error = new PedidoEntregado(idPedido);
+      error.code = 409;
+      throw error;
     }
 
-    async cancelarPedido(idPedido, usuario, motivo){
-        console.log("Entro a cancelar")
-        const pedidos = await this.buscarTodos()
-        const pedidoCancelado = pedidos.find(p => p.id === idPedido)
-
-        if (!pedidoCancelado) {
-            console.log("El pedido no existe")
-            const error = new PedidoNoExiste(idPedido)
-            error.code = 404
-            throw error
-        }
-        if(pedidoCancelado.estadoPedido === TipoEstadoPedido.ENVIADO){
-            const error = new PedidoEntregado(idPedido)
-            error.code = 409
-            throw error
-        }
-
-        pedidoCancelado.actualizarNuevoEstado(TipoEstadoPedido.CANCELADO, usuario, motivo)
-        await fs.writeFile(PedidoRepository.pedidoPath, JSON.stringify(pedidos, null, 2));
-        return pedidoCancelado 
-    }
+    pedidoCancelado.actualizarNuevoEstado(
+      TipoEstadoPedido.CANCELADO,
+      usuario,
+      motivo,
+    );
+    await fs.writeFile(
+      PedidoRepository.pedidoPath,
+      JSON.stringify(pedidos, null, 2),
+    );
+    return pedidoCancelado;
+  }
 
     async buscarPedido(idPedido){
         console.log("Entro a buscar " + idPedido)
@@ -51,8 +59,8 @@ export class PedidoRepository {
             throw new PedidoNoExiste(idPedido)
         }
 
-        return pedidoBuscado
-    }
+    return pedidoBuscado;
+  }
 
     async buscarTodos() {
         const data = await fs.readFile(PedidoRepository.pedidoPath, "utf-8");
@@ -70,23 +78,53 @@ export class PedidoRepository {
 }
 
 async function mapToPedido(dataObject) {
-  const productos = await cargarProductos();
-
   const itemsConProducto = dataObject.itemsPedidos.map(item => {
-    const producto = productos.find(p => p.id === String(item.productoId));
-    if (!producto) throw new Error(`Producto con ID ${item.productoId} no encontrado`);
+    const productoPlano = item.producto;
+    const vendedorPlano = productoPlano.vendedor;
+
+    const vendedor = new Usuario(
+      vendedorPlano.id,
+      vendedorPlano.nombre,
+      vendedorPlano.email,
+      vendedorPlano.telefono,
+      vendedorPlano.tipo,
+      new Date(vendedorPlano.fechaAlta)
+    );
+
+    const producto = new Producto(
+      productoPlano.id,
+      vendedor,
+      productoPlano.titulo,
+      productoPlano.descripcion,
+      productoPlano.precioUnitario,
+      productoPlano.categorias,
+      productoPlano.moneda,
+      productoPlano.stock,
+      productoPlano.fotos,
+      productoPlano.disponible
+    );
+
     return new ItemPedido(producto, item.cantidad);
   });
 
+  const compradorPlano = dataObject.comprador;
+  const comprador = new Usuario(
+    compradorPlano.id,
+    compradorPlano.nombre,
+    compradorPlano.email,
+    compradorPlano.telefono,
+    compradorPlano.tipo,
+    new Date(compradorPlano.fechaAlta)
+  );
+
   return new Pedido(
     dataObject.id,
-    dataObject.comprador,
+    comprador,
     itemsConProducto,
     dataObject.moneda,
     dataObject.direccionDeEntrega
   );
 }
-
 
 async function mapToPedidos(dataObjects) {
   const pedidos = await Promise.all(dataObjects.map(mapToPedido));
@@ -97,12 +135,12 @@ async function mapToPedidos(dataObjects) {
 const productoPath = path.join("data", "productos.json");
 const usuarioRepo = new UsuarioRepositorio();
 
-async function cargarProductos() {
+export async function cargarProductos() {
   const data = await fs.readFile(productoPath, "utf-8");
   const productosJSON = JSON.parse(data);
 
   return productosJSON.map(p => {
-    const vendedor = p.vendedor; // ✅ ya es un objeto completo
+    const vendedor = p.vendedor;
     return new Producto(
       String(p.id),
       vendedor,
