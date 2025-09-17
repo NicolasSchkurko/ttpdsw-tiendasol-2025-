@@ -12,21 +12,21 @@ export class PedidoService {
 
   async crear(nuevoPedidoJSON) {
   // Paso 2: Reconstruir el comprador como instancia de Usuario
-  const compradorPlano = nuevoPedidoJSON.comprador;
-  const comprador = new Usuario(
-    compradorPlano.id,
-    compradorPlano.nombre,
-    compradorPlano.email,
-    compradorPlano.telefono,
-    compradorPlano.tipo,
-    new Date(compradorPlano.fechaAlta)
-  );
+    const compradorPlano = nuevoPedidoJSON.comprador;
+    const comprador = new Usuario(
+      compradorPlano.id,
+      compradorPlano.nombre,
+      compradorPlano.email,
+      compradorPlano.telefono,
+      compradorPlano.tipo,
+      new Date(compradorPlano.fechaAlta)
+    );
 
   // Paso 3: Cargar productos desde archivo
-  const productos = await cargarProductos(); // Usa el mismo método que ya tenés
+    const productos = await cargarProductos(); // Usa el mismo método que ya tenés
 
   // Paso 4: Reconstruir cada ItemPedido con Producto instanciado
-  const itemsPedidos = nuevoPedidoJSON.itemsPedidos.map(item => {
+    const itemsPedidos = nuevoPedidoJSON.itemsPedidos.map(item => {
     const productoPlano = item.producto;
     const vendedorPlano = productoPlano.vendedor;
 
