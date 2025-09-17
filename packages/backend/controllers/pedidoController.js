@@ -28,23 +28,23 @@ class PedidoController {
 }
 
 
-  cancelar(req, res, next) {
-    console.log("Entro aqui");
-    const resultBody = cambioEstadoPedidoSchema.safeParse(req.body);
+async cancelar(req, res, next) {
+  console.log("Entro aqui");
+  const resultBody = cambioEstadoPedidoSchema.safeParse(req.body);
 
-    if (resultBody.error) {
-      res.status(400).json(resultBody.error.issues);
-      return;
-    }
-
-    try {
-      const pedidoCancelado = this.pedidoService.cancelar(resultBody.data);
-      res.status(200).json(pedidoCancelado);
-    } catch (error) {
-      //hay que agregar si el usuario es el equivoco
-      next(error);
-    }
+  if (resultBody.error) {
+    res.status(400).json(resultBody.error.issues);
+    return;
   }
+
+  try {
+    const pedidoCancelado = await this.pedidoService.cancelar(resultBody.data); // 👈 faltaba el await
+    res.status(200).json(pedidoCancelado);
+  } catch (error) {
+    next(error);
+  }
+}
+
 
     async buscarHistorialUser(req, res, next) {
         console.log("controller");

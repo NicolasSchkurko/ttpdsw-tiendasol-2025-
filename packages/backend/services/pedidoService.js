@@ -77,18 +77,22 @@ export class PedidoService {
     return this.pedidoRepository.buscarTodos();
   }
 
-  cancelar(cancelacionPedidoJSON) {
-    //valido que el pedido exista --> hay que buscar otra forma
-    let pedido = this.pedidoRepository.buscarPedido(
-      cancelacionPedidoJSON.pedido,
-    );
-    // Validar existencia del usuario
-    const usuario = cancelacionPedidoJSON.usuario;
-    usuarioRepository.buscarUsuario(usuario);
-    const motivo = cancelacionPedidoJSON.motivo;
-    pedido = this.pedidoRepository.cancelarPedido(pedido.id, usuario, motivo);
-    return pedido;
-  }
+async cancelar(cancelacionPedidoJSON) {
+  const { pedido: idPedido, usuario: idUsuario, motivo } = cancelacionPedidoJSON;
+
+  // Validar existencia del pedido
+  const pedido = await this.pedidoRepository.buscarPedido(idPedido);
+
+  // Validar existencia del usuario
+  const usuario = await usuarioRepository.buscarUsuario(idUsuario);
+
+  // Cancelar el pedido
+  const pedidoCancelado = await this.pedidoRepository.cancelarPedido(idPedido, usuario, motivo);
+
+  return pedidoCancelado;
+}
+
+
 
   buscarLista(idUsuario) {
     console.log("service " + idUsuario);

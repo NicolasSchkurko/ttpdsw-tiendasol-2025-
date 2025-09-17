@@ -32,21 +32,21 @@ class Pedido {
   #cambiosEstadoPedido;
   #notificaciones;
 
-  constructor(id, comprador, itemsPedidos, moneda, direccionDeEntrega) {
-    this.id = id;
-    this.#comprador = comprador;
+  constructor(id, comprador, itemsPedidos, moneda, direccionDeEntrega, estadoPedido = TipoEstadoPedido.PENDIENTE, fechaCreacion = new Date(), cambiosEstadoPedido = [], notificaciones = []) {
+  this.id = id;
+  this.#comprador = comprador;
+  this.#itemsPedidos = itemsPedidos;
+  this.validarItems(itemsPedidos[0], itemsPedidos);
+  this.validarStocks();
+  this.#total = this.calcularTotal();
+  this.#moneda = moneda;
+  this.#direccionDeEntrega = direccionDeEntrega;
+  this.#estadoPedido = estadoPedido;
+  this.#fechaCreacion = new Date(fechaCreacion);
+  this.#cambiosEstadoPedido = cambiosEstadoPedido;
+  this.#notificaciones = notificaciones;
+}
 
-    this.#itemsPedidos = itemsPedidos;
-    this.validarItems(itemsPedidos[0], itemsPedidos);
-    this.validarStocks();
-    this.#total = this.calcularTotal();
-    this.#moneda = moneda;
-    this.#direccionDeEntrega = direccionDeEntrega;
-    this.#estadoPedido = TipoEstadoPedido.PENDIENTE;
-    this.#fechaCreacion = new Date();
-    this.#cambiosEstadoPedido = [];
-    this.#notificaciones = [];
-  }
 
   agregarItemPedido(itemPedido) {
     if (!(itemPedido instanceof ItemPedido)) {
@@ -163,17 +163,20 @@ class Pedido {
     }
 
     toJSON() {
-        return {
-            id: this.id,
-            comprador: this.comprador,
-            itemsPedidos: this.#itemsPedidos.map(item => item.toJSON?.() ?? item),
-            total: this.total,
-            moneda: this.moneda,
-            direccionDeEntrega: this.direccionDeEntrega,
-            estadoPedido: this.estadoPedido,
-            fechaCreacion: this.fechaCreacion,
+  return {
+    id: this.id,
+    comprador: this.comprador.toJSON?.() ?? this.comprador,
+    itemsPedidos: this.#itemsPedidos.map(item => item.toJSON?.() ?? item),
+    total: this.total,
+    moneda: this.moneda,
+    direccionDeEntrega: this.direccionDeEntrega,
+    estadoPedido: this.estadoPedido,
+    fechaCreacion: this.fechaCreacion.toISOString?.() ?? this.fechaCreacion,
+    cambiosEstadoPedido: this.#cambiosEstadoPedido.map(c => c.toJSON?.() ?? c),
+    notificaciones: this.#notificaciones.map(n => n.toJSON?.() ?? n)
   };
 }
+
 
   get fechaCreacion() {
     return this.#fechaCreacion;

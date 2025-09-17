@@ -22,33 +22,40 @@ export class PedidoRepository {
   }
 
   async cancelarPedido(idPedido, usuario, motivo) {
-    console.log("Entro a cancelar");
-    const pedidos = await this.buscarTodos();
-    const pedidoCancelado = pedidos.find((p) => p.id === idPedido);
+  console.log("Entro a cancelar");
+  const pedidos = await this.buscarTodos();
 
-    if (!pedidoCancelado) {
-      console.log("El pedido no existe");
-      const error = new PedidoNoExiste(idPedido);
-      error.code = 404;
-      throw error;
-    }
-    if (pedidoCancelado.estadoPedido === TipoEstadoPedido.ENVIADO) {
-      const error = new PedidoEntregado(idPedido);
-      error.code = 409;
-      throw error;
-    }
+  const pedidoCancelado = pedidos.find((p) => String(p.id) === String(idPedido));
+  console.log("Resultado del find:", pedidoCancelado);
 
-    pedidoCancelado.actualizarNuevoEstado(
-      TipoEstadoPedido.CANCELADO,
-      usuario,
-      motivo,
-    );
-    await fs.writeFile(
-      PedidoRepository.pedidoPath,
-      JSON.stringify(pedidos, null, 2),
-    );
-    return pedidoCancelado;
+  if (!pedidoCancelado) {
+    console.log("El pedido no existe");
+    const error = new PedidoNoExiste(idPedido);
+    error.code = 404;
+    throw error;
   }
+
+  if (pedidoCancelado.estadoPedido === TipoEstadoPedido.ENVIADO) {
+    const error = new PedidoEntregado(idPedido);
+    error.code = 409;
+    throw error;
+  }
+
+  pedidoCancelado.actualizarNuevoEstado(
+    TipoEstadoPedido.CANCELADO,
+    usuario,
+    motivo,
+  );
+
+  await fs.writeFile(
+  PedidoRepository.pedidoPath,
+  JSON.stringify(pedidos.map(p => p.toJSON()), null, 2)
+);
+
+
+  return pedidoCancelado;
+}
+
 
     async buscarPedido(idPedido){
         console.log("Entro a buscar " + idPedido)
@@ -118,12 +125,18 @@ async function mapToPedido(dataObject) {
   );
 
   return new Pedido(
-    dataObject.id,
-    comprador,
-    itemsConProducto,
-    dataObject.moneda,
-    dataObject.direccionDeEntrega
-  );
+  String(dataObject.id),
+  comprador,
+  itemsConProducto,
+  dataObject.moneda,
+  dataObject.direccionDeEntrega,
+  dataObject.estadoPedido,
+  dataObject.fechaCreacion,
+  dataObject.cambiosEstadoPedido ?? [],
+  dataObject.notificaciones ?? []
+);
+
+
 }
 
 async function mapToPedidos(dataObjects) {
