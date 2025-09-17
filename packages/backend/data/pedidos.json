@@ -87,9 +87,22 @@
     "fechaCreacion": "2025-09-17T16:42:39.727Z",
     "cambiosEstadoPedido": [
       {},
-      {}
+      {},
+      {
+        "fecha": "2025-09-17T17:56:56.370Z",
+        "estado": "CANCELADO",
+        "pedidoId": "201",
+        "usuario": {
+          "id": "2",
+          "nombre": "Stan Marsh",
+          "email": "stan@gmail.com",
+          "tipo": "VENDEDOR"
+        },
+        "motivo": "ya no lo quiere"
+      }
     ],
     "notificaciones": [
+      {},
       {},
       {}
     ]
