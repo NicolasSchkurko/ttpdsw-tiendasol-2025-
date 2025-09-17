@@ -3,7 +3,7 @@ class ItemPedido {
    *
    * @param {Producto} producto
    * @param {Integrer} cantidad
-   * @param {Double} precioUnitario // array de ids de items pedidos (cambiar a class item pedido)
+   * @param {Double} precioUnitario
    */
 
   //=== Declaracion atributos privados ===
@@ -38,18 +38,18 @@ class ItemPedido {
     return this.subtotal();
   }
 
-  get producto(){
-    return this.#producto
+  get producto() {
+    return this.#producto;
   }
 
-    toJSON() {
-        return {
-            producto: this.#producto?.toJSON?.() ?? this.#producto,
-            cantidad: this.#cantidad,
-            precioUnitario: this.#precioUnitario,
-            precioTotal: this.precioTotal
-        };
-    }
+  toJSON() {
+    return {
+      producto: this.#producto?.toJSON?.() ?? this.#producto,
+      cantidad: this.#cantidad,
+      precioUnitario: this.#precioUnitario,
+      precioTotal: this.precioTotal,
+    };
+  }
 
   get cantidad() {
     return this.#cantidad;

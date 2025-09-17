@@ -83,7 +83,7 @@
   {
     "id": "202",
     "comprador": {
-      "fechaAlta": null
+      "fechaAlta": "1970-01-01T00:00:00.000Z"
     },
     "itemsPedidos": [
       {
@@ -133,7 +133,7 @@
   {
     "id": "203",
     "comprador": {
-      "fechaAlta": null
+      "fechaAlta": "1970-01-01T00:00:00.000Z"
     },
     "itemsPedidos": [
       {
@@ -258,7 +258,7 @@
       "lat": "-31.4201",
       "lon": "-64.1888"
     },
-    "estadoPedido": "PENDIENTE",
+    "estadoPedido": "CANCELADO",
     "fechaCreacion": "2025-09-17T04:27:46.594Z"
   },
   {
@@ -311,5 +311,163 @@
     },
     "estadoPedido": "PENDIENTE",
     "fechaCreacion": "2025-09-17T04:27:46.592Z"
+  },
+  {
+    "id": "205",
+    "comprador": {
+      "id": "1",
+      "nombre": "Eric Cartman",
+      "email": "eric@gmail.com",
+      "telefono": "1123784567",
+      "tipo": "COMPRADOR",
+      "fechaAlta": "2025-09-16T00:00:00.000Z"
+    },
+    "itemsPedidos": [
+      {
+        "producto": {
+          "id": "1",
+          "vendedor": {
+            "id": "2",
+            "nombre": "Stan Marsh",
+            "email": "stan@gmail.com",
+            "telefono": "1156437890",
+            "tipo": "VENDEDOR",
+            "fechaAlta": "1995-07-22T00:00:00.000Z"
+          },
+          "titulo": "Laptop Dell XPS 13",
+          "descripcion": "Ultrabook con pantalla InfinityEdge, procesador Intel Core i7 y 16GB RAM.",
+          "precioUnitario": 1450,
+          "categorias": ["Computadoras", "Portátiles"],
+          "moneda": "DOLAR_USA",
+          "stock": 12,
+          "fotos": [
+            "https://m.media-amazon.com/images/I/81VRxCD5YAL.__AC_SY300_SX300_QL70_FMwebp_.jpg"
+          ],
+          "disponible": true
+        },
+        "cantidad": 1,
+        "precioUnitario": 1450,
+        "precioTotal": 1450
+      },
+      {
+        "producto": {
+          "id": "2",
+          "vendedor": {
+            "id": "2",
+            "nombre": "Stan Marsh",
+            "email": "stan@gmail.com",
+            "telefono": "1156437890",
+            "tipo": "VENDEDOR",
+            "fechaAlta": "1995-07-22T00:00:00.000Z"
+          },
+          "titulo": "Auriculares Sony WH-1000XM5",
+          "descripcion": "Auriculares inalámbricos con cancelación activa de ruido y sonido Hi-Res.",
+          "precioUnitario": 380,
+          "categorias": ["Audio", "Accesorios"],
+          "moneda": "DOLAR_USA",
+          "stock": 25,
+          "fotos": [
+            "https://m.media-amazon.com/images/I/51aXvjzcukL._AC_SL1500_.jpg"
+          ],
+          "disponible": true
+        },
+        "cantidad": 2,
+        "precioUnitario": 380,
+        "precioTotal": 760
+      }
+    ],
+    "total": 2210,
+    "moneda": "DOLAR_USA",
+    "direccionDeEntrega": {
+      "calle": "Av. Siempre Viva",
+      "altura": "742",
+      "piso": "1",
+      "departamento": "A",
+      "codigoPostal": "1234",
+      "ciudad": "Springfield",
+      "provincia": "Buenos Aires",
+      "pais": "Argentina"
+    },
+    "estadoPedido": "CANCELADO",
+    "fechaCreacion": "2025-09-17T15:20:30.234Z"
+  },
+  {
+    "id": "206",
+    "comprador": {
+      "id": "1",
+      "nombre": "Eric Cartman",
+      "email": "eric@gmail.com",
+      "telefono": "1123784567",
+      "tipo": "COMPRADOR",
+      "fechaAlta": "2025-09-16T00:00:00.000Z"
+    },
+    "itemsPedidos": [
+      {
+        "producto": {
+          "id": "1",
+          "vendedor": {
+            "id": "2",
+            "nombre": "Stan Marsh",
+            "email": "stan@gmail.com",
+            "telefono": "1156437890",
+            "tipo": "VENDEDOR",
+            "fechaAlta": "1995-07-22T00:00:00.000Z"
+          },
+          "titulo": "Laptop Dell XPS 13",
+          "descripcion": "Ultrabook con pantalla InfinityEdge, procesador Intel Core i7 y 16GB RAM.",
+          "precioUnitario": 1450,
+          "categorias": ["Computadoras", "Portátiles"],
+          "moneda": "DOLAR_USA",
+          "stock": 12,
+          "fotos": [
+            "https://m.media-amazon.com/images/I/81VRxCD5YAL.__AC_SY300_SX300_QL70_FMwebp_.jpg"
+          ],
+          "disponible": true
+        },
+        "cantidad": 1,
+        "precioUnitario": 1450,
+        "precioTotal": 1450
+      },
+      {
+        "producto": {
+          "id": "3",
+          "vendedor": {
+            "id": "2",
+            "nombre": "Stan Marsh",
+            "email": "stan@gmail.com",
+            "telefono": "1156437890",
+            "tipo": "VENDEDOR",
+            "fechaAlta": "1995-07-22T00:00:00.000Z"
+          },
+          "titulo": "Smartphone Samsung Galaxy S24",
+          "descripcion": "Pantalla AMOLED de 6.8'', cámara triple de 200MP y batería de 5000mAh.",
+          "precioUnitario": 1200,
+          "categorias": ["Celulares", "Samsung"],
+          "moneda": "PESO_ARG",
+          "stock": 8,
+          "fotos": [
+            "https://m.media-amazon.com/images/I/51bdK6FaR-L.__AC_SX300_SY300_QL70_FMwebp_.jpg"
+          ],
+          "disponible": true
+        },
+        "cantidad": 2,
+        "precioUnitario": 1200,
+        "precioTotal": 2400
+      }
+    ],
+    "total": 3850,
+    "moneda": "DOLAR_USA",
+    "direccionDeEntrega": {
+      "calle": "Av. Siempre Viva",
+      "altura": "742",
+      "piso": "1",
+      "departamento": "A",
+      "codigoPostal": "1234",
+      "ciudad": "Springfield",
+      "provincia": "Buenos Aires",
+      "pais": "Argentina"
+    },
+    "estadoPedido": "PENDIENTE",
+    "fechaCreacion": "2025-09-17T16:07:08.764Z"
   }
 ]

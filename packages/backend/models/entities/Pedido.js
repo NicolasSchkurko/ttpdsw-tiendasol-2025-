@@ -1,26 +1,10 @@
 import { TipoEstadoPedido } from "../../utils/enums.js";
 import { ItemPedido } from "./ItemPedido.js";
-//import dayjs from 'dayjs'
 import { CambioEstadoPedido } from "./CambioEstadoPedido.js";
 import { FactoryNotificacion } from "./FactoryNotificacion.js";
 
 class Pedido {
-  /**
-   *
-   * @param {String} id
-   * @param {Usuario} comprador
-   * @param {ItemPedido[]} itemsPedidos
-   * @param {Double} total
-   * @param {TipoMoneda} moneda
-   * @param {DireccionDeEntrega} direccionDeEntrega     //TODO: implementar clase DireccionDeEntrega
-   * @param {TipoEstadoPedido} estadoPedido
-   * @param {dayjs.Dayjs} fechaCreacion
-   * @param {CambioEstadoPedido[]} cambioEstadoPedido  //TODO: implementar clase CambioEstadoPedido
-   * @param {Notificacion[]} notificaciones  //TODO: implementar clase CambioEstadoPedido
-
-   */
-
-  //=== Declaracion de atributos privadas (segun el diagrama de clases) ===
+  //Declaracion de atributos privados (segun el diagrama de clases)
   id;
   #comprador;
   #itemsPedidos;
@@ -42,8 +26,8 @@ class Pedido {
     this.#total = this.calcularTotal();
     this.#moneda = moneda;
     this.#direccionDeEntrega = direccionDeEntrega;
-    this.#estadoPedido = TipoEstadoPedido.PENDIENTE;
-    this.#fechaCreacion = new Date();
+    this.#estadoPedido = TipoEstadoPedido.PENDIENTE; // Estado por defecto para pedidos NUEVOS
+    this.#fechaCreacion = new Date(); // Fecha por defecto para pedidos NUEVOS
     this.#cambiosEstadoPedido = [];
     this.#notificaciones = [];
   }
@@ -59,10 +43,11 @@ class Pedido {
   validarItems(item, items) {
     const vendedorBaseId = item.producto.vendedor.id;
     const sonTodosDelMismoVendedor = items.every(
-    (itemLista) => itemLista.producto.vendedor.id === vendedorBaseId);
+      (itemLista) => itemLista.producto.vendedor.id === vendedorBaseId,
+    );
 
     if (!sonTodosDelMismoVendedor) {
-      throw new Error('Todos los items deben ser del mismo vendedor');
+      throw new Error("Todos los items deben ser del mismo vendedor");
     }
   }
 
@@ -83,23 +68,19 @@ class Pedido {
       motivo,
     );
 
-    this.#cambiosEstadoPedido.push(HistorialEstado); // CambiosEstadoPedido deberia tener su propio metodo para gestionar esto
+    this.#cambiosEstadoPedido.push(HistorialEstado);
 
-    this.nuevaNotificacion(this); // deberia recibir el usuario receptor
+    this.nuevaNotificacion(this);
   }
 
   nuevaNotificacion(pedido) {
     const factory = new FactoryNotificacion();
     const notificacion = factory.crearSegunPedido(pedido);
-    this.#notificaciones.push(notificacion); // deberia recibir el usuario receptor
+    this.#notificaciones.push(notificacion);
   }
 
-  /* 
-        yo lo puse aca pq lo pide el enunciado pero usaria el metodo generico de arriba, validando ahi y que el vendedor llame a 
-        al metodo generico en la capa de presentacion limitando los tipos de estado a los que puede actualizar el vendedor
-    */
   marcarComoEnviado(vendedor) {
-    if (this.#itemsPedidos[0].producto.vendedor !== vendedor) {
+    if (this.#itemsPedidos[0].producto.vendedor.id !== vendedor.id) {
       throw new Error(
         "El id del vendedor no coincide con el vendedor de el/los producto del pedido",
       );
@@ -115,7 +96,7 @@ class Pedido {
     for (const item of this.#itemsPedidos) {
       if (!item.haySuficienteStock()) {
         throw new Error(
-          `No hay suficiente stock del producto:` + item.producto.nombre,
+          `No hay suficiente stock del producto: ${item.producto.titulo}`,
         );
       }
     }
@@ -130,8 +111,21 @@ class Pedido {
     return this.#comprador;
   }
 
+  // --- Getters y Setters para reconstrucción del repository ---
   get estadoPedido() {
     return this.#estadoPedido;
+  }
+
+  set estadoPedido(nuevoEstado) {
+    this.#estadoPedido = nuevoEstado;
+  }
+
+  get fechaCreacion() {
+    return this.#fechaCreacion;
+  }
+
+  set fechaCreacion(nuevaFecha) {
+    this.#fechaCreacion = nuevaFecha;
   }
 
   get total() {
@@ -146,23 +140,18 @@ class Pedido {
     return this.#direccionDeEntrega;
   }
 
-  get fechaCreacion(){
-    return this.#fechaCreacion
-  }
-
   toJSON() {
     return {
       id: this.id,
-      comprador: this.comprador,
-      itemsPedidos: this.#itemsPedidos.map(item => item.toJSON?.() ?? item),
+      comprador: this.comprador.toJSON(),
+      itemsPedidos: this.#itemsPedidos.map((item) => item.toJSON?.() ?? item),
       total: this.total,
       moneda: this.moneda,
       direccionDeEntrega: this.direccionDeEntrega,
       estadoPedido: this.estadoPedido,
-      fechaCreacion: this.fechaCreacion,
-    }
+      fechaCreacion: this.fechaCreacion.toISOString(),
+    };
   }
-
 }
 
 export { Pedido };

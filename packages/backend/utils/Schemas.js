@@ -1,6 +1,11 @@
 import { z } from "zod";
 
+// =================================================================
+// --- Tipos Base y Enums ---
+// =================================================================
+
 export const monedaSchema = z.enum(["DOLAR_USA", "PESO_ARG", "REALES"]);
+
 export const estadoPedidoSchema = z.enum([
   "PENDIENTE",
   "CONFIRMADO",
@@ -8,85 +13,64 @@ export const estadoPedidoSchema = z.enum([
   "ENTREGADO",
   "CANCELADO",
 ]);
+
 export const tipoUsuarioSchema = z.enum(["COMPRADOR", "VENDEDOR", "ADMIN"]);
-export const categoriaSchema = z.string();
 
-export const usuarioSchema = z.object({
-  id: z.string(),
-  nombre: z.string(),
-  email: z.string().email(),
-  telefono: z.string(),
-  tipo: tipoUsuarioSchema,
-  fechaAlta: z.string().transform(str => new Date(str)),
+// =================================================================
+// --- Schemas para requests ---
+// =================================================================
+
+/**
+ * Schema para validar cada item dentro del DTO de creación de pedido.
+ * Contiene solo el ID del producto y la cantidad.
+ */
+const itemPedidoDTOSchema = z.object({
+  productoId: z.string().min(1, "El ID del producto no puede estar vacío"),
+  cantidad: z
+    .number()
+    .int()
+    .positive("La cantidad debe ser un entero positivo"),
 });
 
-export const productoSchema = z.object({
-  id: z.string(),
-  vendedor: usuarioSchema,
-  titulo: z.string(),
-  descripcion: z.string(),
-  categorias: z.array(categoriaSchema),
-  precio: z.number(),
-  moneda: monedaSchema,
-  stock: z.number(),
-  fotos: z.array(z.string().url()),
-  activo: z.boolean(),
-});
-
-export const itemPedidoSchema = z.object({
-  producto: productoSchema,
-  cantidad: z.number(),
-  precioUnitario: z.number(),
-});
-
+/**
+ * Schema para validar el objeto de dirección de entrega.
+ */
 export const direccionEntregaSchema = z.object({
   calle: z.string(),
   altura: z.string(),
-  piso: z.string(),
-  departamento: z.string(),
+  piso: z.string().optional(),
+  departamento: z.string().optional(),
   codigoPostal: z.string(),
   ciudad: z.string(),
   provincia: z.string(),
   pais: z.string(),
-  lat: z.string(),
-  lon: z.string(),
+  lat: z.string().optional(),
+  lon: z.string().optional(),
 });
 
-export const cambioEstadoPedidoSchema = z.object({
-  usuario: z.lazy(() => idTransform),
-  pedido: z.lazy(() => idTransform), //da error de otra forma porque el idTransform aun no existe
+/**
+ * Schema principal para validar el BODY de una petición de CREACIÓN de pedido.
+ * Este es el DTO optimizado que contiene la mínima información necesaria.
+ */
+export const crearPedidoSchema = z.object({
+  compradorId: z.string().min(1, "El ID del comprador no puede estar vacío"),
+  items: z
+    .array(itemPedidoDTOSchema)
+    .nonempty("Debe haber al menos un item en el pedido"),
+  moneda: monedaSchema,
+  direccionDeEntrega: direccionEntregaSchema,
+});
+
+/**
+ * Schema principal para validar el BODY de una petición de CANCELACIÓN de pedido.
+ */
+export const cancelarPedidoSchema = z.object({
+  pedidoId: z.string().min(1, "El ID del pedido no puede estar vacío"),
+  usuarioId: z.string().min(1, "El ID del usuario no puede estar vacío"),
   motivo: z.string().optional(),
 });
 
-export const pedidoSchema = z.object({
-  id: z.string().optional(),
-  comprador: usuarioSchema,
-  itemsPedidos: z.array(itemPedidoSchema),
-  total: z.number(),
-  moneda: monedaSchema,
-  direccionDeEntrega: direccionEntregaSchema,
-  estadoPedido: estadoPedidoSchema,
-  fechaCreacion: z.string().transform(str => new Date(str)),
-  cambiosEstadoPedido: z.array(cambioEstadoPedidoSchema),
-});
-
-export const notificacionSchema = z.object({
-  id: z.string().optional(),
-  usuarioDestino: usuarioSchema,
-  mensaje: z.string(),
-  fechaAlta: z.string().transform(str => new Date(str)),
-  leido: z.boolean().default(false),
-  fechaLeida: z.string().transform(str => new Date(str)).optional(),
-});
-
-export const idTransform = z.string().transform((val, ctx) => {
-  const parsed = Number(val);
-  if (isNaN(parsed)) {
-    ctx.addIssue({
-      code: "custom",
-      message: "El id debe ser un número válido",
-    });
-    return z.NEVER;
-  }
-  return parsed;
-});
+/**
+ * Schema para validar IDs que vienen como parámetros en la URL (ej: /pedidos/:id).
+ */
+export const idSchema = z.string().min(1, "El ID no puede estar vacío");
