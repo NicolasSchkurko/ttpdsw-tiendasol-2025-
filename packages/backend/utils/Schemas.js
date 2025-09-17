@@ -65,11 +65,16 @@ export const crearPedidoSchema = z.object({
  * Schema principal para validar el BODY de una petición de CANCELACIÓN de pedido.
  */
 export const cancelarPedidoSchema = z.object({
-  pedidoId: z.string().min(1, "El ID del pedido no puede estar vacío"),
   usuarioId: z.string().min(1, "El ID del usuario no puede estar vacío"),
   motivo: z.string().optional(),
 });
 
+/**
+ * Schema principal para validar el BODY de una petición de Envio de pedido.
+ */
+export const enviarPedidoSchema = z.object({
+  usuarioId: z.string().min(1, "El ID del usuario no puede estar vacío"),
+});
 /**
  * Schema para validar IDs que vienen como parámetros en la URL (ej: /pedidos/:id).
  */

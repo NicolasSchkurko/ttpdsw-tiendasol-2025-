@@ -34,6 +34,11 @@ export default function alojamientoRoutes(getController) {
     pedidoController.cancelar(req, res, next);
   });
 
+  // POST /pedidos/:id/enviar - envia un pedido
+  router.post(`${pathPedido}/:id/enviar`, (req, res, next) => {
+    pedidoController.enviar(req, res, next);
+  });
+
   // POST /pedidos - Crea un pedido
   router.post(pathPedido, (req, res, next) => {
     pedidoController.crear(req, res, next);

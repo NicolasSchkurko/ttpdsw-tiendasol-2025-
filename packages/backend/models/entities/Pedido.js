@@ -80,7 +80,7 @@ class Pedido {
   }
 
   marcarComoEnviado(vendedor) {
-    if (this.#itemsPedidos[0].producto.vendedor.id !== vendedor.id) {
+    if (this.vendedor.id !== vendedor.id) {
       throw new Error(
         "El id del vendedor no coincide con el vendedor de el/los producto del pedido",
       );
@@ -90,6 +90,18 @@ class Pedido {
       vendedor,
       "El pedido ha sido enviado",
     );
+  }
+
+  marcarComoCancelado(usuario, motivo) {
+    if (this.comprador.id !== usuario.id) {
+      throw new Error(
+        "El id del usuario no coincide con el usuario del pedido",
+      );
+    }
+    if (this.estadoPedido != ENVIADO) {
+      throw new PedidoEntregado(this.id);
+    }
+    this.actualizarNuevoEstado(TipoEstadoPedido.CANCELADO, usuario, motivo);
   }
 
   validarStocks() {

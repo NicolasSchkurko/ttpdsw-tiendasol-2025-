@@ -47,6 +47,11 @@ export class PedidoService {
    * @param {object} cancelacionDTO - El DTO con la información para la cancelación.
    * @returns {Promise<Pedido>} El pedido actualizado al estado "CANCELADO".
    */
+  /**
+   * Orquesta la cancelación de un pedido.
+   * @param {object} cancelacionDTO - El DTO con la información para la cancelación.
+   * @returns {Promise<Pedido>} El pedido actualizado al estado "CANCELADO".
+   */
   async cancelar(cancelacionDTO) {
     // Validar que el usuario que cancela existe.
     const usuario = await this.usuarioRepository.buscarUsuario(
@@ -54,13 +59,26 @@ export class PedidoService {
     );
 
     // El repositorio se encarga de la lógica de buscar y actualizar el pedido.
-    const pedidoCancelado = await this.pedidoRepository.cancelarPedido(
+    return await this.pedidoRepository.cancelarPedido(
       cancelacionDTO.pedidoId,
       usuario,
       cancelacionDTO.motivo,
     );
+  }
 
-    return pedidoCancelado;
+  /**
+   * Orquesta el envío de un pedido.
+   * @param {object} envioDTO - El DTO con la información para el envío.
+   * @returns {Promise<Pedido>} El pedido actualizado al estado "ENVIADO".
+   */
+  async enviar(envioDTO) {
+    // Validar que el usuario que envía el pedido existe.
+    const usuario = await this.usuarioRepository.buscarUsuario(
+      envioDTO.usuarioId,
+    );
+
+    // El repositorio se encarga de la lógica de negocio y actualización.
+    return await this.pedidoRepository.enviarPedido(envioDTO.pedidoId, usuario);
   }
 
   async consultar(id) {

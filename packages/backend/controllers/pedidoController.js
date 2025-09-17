@@ -1,6 +1,7 @@
 import {
   crearPedidoSchema,
   cancelarPedidoSchema,
+  enviarPedidoSchema,
   idSchema,
 } from "../utils/Schemas.js";
 import { ProductoNoExiste } from "../errors/ProductoNoExiste.js";
@@ -49,24 +50,64 @@ class PedidoController {
         errors: resultId.error.issues,
       });
     }
-    const { usuarioId, motivo } = req.body;
-    if (!usuarioId) {
-      return res
-        .status(400)
-        .json({ message: "Falta el 'usuarioId' en el body." });
+
+    const resultBody = cancelarPedidoSchema.safeParse(req.body);
+    if (resultBody.error) {
+      return res.status(400).json({
+        message: "Error de validación en el cuerpo de la petición.",
+        errors: resultBody.error.issues,
+      });
     }
 
     try {
       const dto = {
-        pedidoId: resultId.data,
-        usuarioId,
-        motivo,
+        pedidoId: resultId.data, // ID de la URL
+        ...resultBody.data, // usuarioId y motivo del body
       };
+
       const pedidoCancelado = await this.pedidoService.cancelar(dto);
       res.status(200).json({
         message: "Pedido cancelado exitosamente.",
         pedidoId: pedidoCancelado.id,
         nuevoEstado: pedidoCancelado.estadoPedido,
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  /**
+   * Maneja el envio de un pedido.
+   * Responde con 200 (OK) si tiene éxito.
+   * Responde con 400 (Bad Request) si la validación del body/params falla.
+   */
+  async enviar(req, res, next) {
+    const resultId = idSchema.safeParse(req.params.id);
+    if (resultId.error) {
+      return res.status(400).json({
+        message: "El ID del pedido en la URL no es válido.",
+        errors: resultId.error.issues,
+      });
+    }
+    const resultBody = enviarPedidoSchema.safeParse(req.body);
+    if (resultBody.error) {
+      return res.status(400).json({
+        message: "Error de validación en el cuerpo de la petición.",
+        errors: resultBody.error.issues,
+      });
+    }
+
+    try {
+      const dto = {
+        pedidoId: resultId.data, // ID de la URL
+        ...resultBody.data, // usuarioId y motivo del body
+      };
+
+      const pedidoEnviado = await this.pedidoService.enviar(dto);
+      res.status(200).json({
+        message: "Pedido cancelado exitosamente.",
+        pedidoId: pedidoEnviado.id,
+        nuevoEstado: pedidoEnviado.estadoPedido,
       });
     } catch (error) {
       next(error);
