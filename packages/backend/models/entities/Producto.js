@@ -6,7 +6,7 @@ class Producto {
    * @param {String} titulo 
    * @param {String} descripcion 
    * @param {Double} precio
-   * @param {Categoria[]} categorias // TODO: implementar clase Categoria
+   * @param {Categoria[]} categorias 
    * @param {TipoMoneda} moneda
    * @param {Integer} stock
    * @param {String[]} fotos // Se van a guardar como urls supongo.
@@ -92,8 +92,8 @@ class Producto {
     return this.#descripcion;
   }
 
-  get vendedor(){
-    return this.#vendedor
+  get vendedor() {
+    return this.#vendedor;
   }
 
   get id() {
@@ -111,8 +111,8 @@ class Producto {
       moneda: this.#moneda,
       stock: this.#stock,
       fotos: this.#fotos,
-      disponible: this.#disponible
-    }
+      disponible: this.#disponible,
+    };
   }
 
   get titulo() {

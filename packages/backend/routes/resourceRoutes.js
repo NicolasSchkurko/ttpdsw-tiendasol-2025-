@@ -4,40 +4,39 @@ import { comercioErrorHandler } from "../middlewares/resourceErrorHandler.js";
 import { loggerMiddleware } from "../middlewares/loggerMiddleware.js";
 
 const pathPedido = "/pedidos";
-const pathClientes = "/clientes";
 
 export default function alojamientoRoutes(getController) {
   const router = express.Router();
+  const pedidoController = getController(PedidoController);
 
   router.use(loggerMiddleware);
-  //Devuelve todos los pedidos
-  router.get(pathPedido, async (req, res) => {
-    console.log(`Busco todos los pedidos`);
-    getController(PedidoController).buscarTodos(req, res);
+
+  // --- Rutas de Pedidos ---
+
+  // GET /pedidos - Devuelve todos los pedidos
+  router.get(pathPedido, (req, res, next) => {
+    pedidoController.buscarTodos(req, res, next);
   });
 
-  //Devuelve un pedido segun su id
-  router.get(pathPedido + "/:id", async (req, res, next) => {
-    console.log(`Busco pedido por id`);
-    getController(PedidoController).consultar(req, res, next);
+  // GET /pedidos/:id - Devuelve un pedido segun su id
+  router.get(`${pathPedido}/:id`, (req, res, next) => {
+    pedidoController.consultar(req, res, next);
   });
 
-  //Devuelve los pedidos de un usuario
-  router.get(pathClientes + "/:usuario", async (req, res, next) => {
-    console.log(`Busco los pedidos por usuario_id`);
-    getController(PedidoController).buscarHistorialUser(req, res, next);
+  // GET /pedidos/usuario/:usuarioId - Devuelve los pedidos de un usuario
+  router.get(`${pathPedido}/usuario/:usuarioId`, (req, res, next) => {
+    // Corregido para llamar al método correcto y usar el nombre de parámetro correcto.
+    pedidoController.buscarPorUsuarioId(req, res, next);
   });
 
-  //Cancelar un pedido
-  router.post(pathPedido + "/:id/cancelar", async (req, res, next) => {
-    console.log(`Cancelar un pedido dado un id`);
-    getController(PedidoController).cancelar(req, res, next);
+  // POST /pedidos/:id/cancelar - Cancela un pedido
+  router.post(`${pathPedido}/:id/cancelar`, (req, res, next) => {
+    pedidoController.cancelar(req, res, next);
   });
 
-  //Crear un pedido
-  router.post(pathPedido, async (req, res, next) => {
-    console.log(`Crear un pedido`);
-    getController(PedidoController).crear(req, res, next);
+  // POST /pedidos - Crea un pedido
+  router.post(pathPedido, (req, res, next) => {
+    pedidoController.crear(req, res, next);
   });
 
   router.use(comercioErrorHandler);
