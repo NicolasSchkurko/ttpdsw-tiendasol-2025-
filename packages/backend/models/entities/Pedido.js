@@ -80,10 +80,14 @@ class Pedido {
     this.#notificaciones.push(notificacion);
   }
 
-  marcarComoEnviado(vendedor) {
+  marcarComoEnviado(vendedor) { //todo: agregar mas validaciones. osea un pedido solo puede ser enviado si esta en estado PENDIENTE (creo).
     if (this.vendedor.id !== vendedor.id) {
       throw new Error(
         "El id del vendedor no coincide con el vendedor de el/los producto del pedido",
+      );
+    } if (this.estadoPedido != TipoEstadoPedido.CANCELADO) {
+      throw new Error(
+        "El pedido ya fue cancelado",
       );
     }
     this.actualizarNuevoEstado(
@@ -99,8 +103,12 @@ class Pedido {
         "El id del usuario no coincide con el usuario del pedido",
       );
     }
-    if (this.estadoPedido != TipoEstadoPedido.ENVIADO) {
+    if (this.estadoPedido != TipoEstadoPedido.ENTREGADO) {
       throw new PedidoEntregado(this.id);
+    } if (this.estadoPedido != TipoEstadoPedido.ENVIADO) {
+      throw new Error(
+        "El pedido ya fue enviado",
+      );
     }
     this.actualizarNuevoEstado(TipoEstadoPedido.CANCELADO, usuario, motivo);
   }
