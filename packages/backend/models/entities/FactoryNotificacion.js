@@ -1,34 +1,60 @@
-import {Notificacion} from './Notificacion'
-import {TipoEstadoPedido} from '../../utils/enums'
+import { Notificacion } from "./Notificacion.js";
+import { TipoEstadoPedido } from "../../utils/enums.js";
 
 class FactoryNotificacion {
-    crearSegunEstadoPedido(estado) {
-        switch (estado) {
-            case TipoEstadoPedido.PENDIENTE:
-                return "Su pedido está en estado PENDIENTE";
+  crearSegunEstadoPedido(pedido) {
+    const idPedido = pedido.id;
 
-            case TipoEstadoPedido.CONFIRMADO:
-                return "Su pedido ha sido CONFIRMADO";
+    // Usamos el ID del pedido para personalizar el mensaje
+    switch (pedido.estadoPedido) {
+      case TipoEstadoPedido.PENDIENTE:
+        return `Su pedido #${idPedido} está en estado PENDIENTE de confirmación.`;
 
-            case TipoEstadoPedido.EN_PREPARACION:
-                return "Su pedido se encuentra en PREPARACIÓN";
+      case TipoEstadoPedido.CONFIRMADO:
+        return `¡Buenas noticias! Su pedido #${idPedido} ha sido CONFIRMADO.`;
 
-            case TipoEstadoPedido.ENTREGADO:
-                return "Su pedido ha sido ENTREGADO";
+      case TipoEstadoPedido.EN_PREPARACION:
+        return `Su pedido #${idPedido} se encuentra en PREPARACIÓN.`;
 
-            case TipoEstadoPedido.CANCELADO:
-                return "Su pedido fue CANCELADO";
+      case TipoEstadoPedido.ENTREGADO:
+        return `El pedido #${idPedido} ha sido ENTREGADO. ¡Que lo disfrute!`;
 
-            default:
-                return "Estado de pedido no reconocido";
-        }
+      case TipoEstadoPedido.CANCELADO:
+        return `Lamentamos informarle que su pedido #${idPedido} fue CANCELADO.`;
+
+      case TipoEstadoPedido.ENVIADO:
+        return `¡Buenas noticias! Su pedido #${idPedido} ha sido ENVIADO y está en camino.`;
+
+      default:
+        return `El estado de su pedido #${idPedido} ha sido actualizado.`;
     }
+  }
 
-    crearSegunPedido(pedido){
-        const mensaje = this.crearSegunEstadoPedido(pedido.estadoPedido) // NOTA EZE: no sabria que mensaje implementar
-        const notificacion = new Notificacion(pedido.id , pedido.comprador, mensaje, pedido.comprador.fechaAlta) 
-        return notificacion
+  selecionarReceptor(pedido) {
+    // Logica para determinar el receptor segun el estado del pedido
+    switch (pedido.estadoPedido) {
+      case TipoEstadoPedido.CONFIRMADO:
+      case TipoEstadoPedido.EN_PREPARACION:
+      case TipoEstadoPedido.ENVIADO:
+        return pedido.comprador; // Notificar al comprador
+
+      case TipoEstadoPedido.PENDIENTE:
+      case TipoEstadoPedido.CANCELADO:
+      case TipoEstadoPedido.ENTREGADO:
+        return pedido.vendedor; // Notificar al vendedor
+      default:
+        throw new Error(
+          "Estado de pedido no reconocido para seleccionar receptor",
+        );
     }
+  }
+
+  crearSegunPedido(pedido) {
+    const mensaje = this.crearSegunEstadoPedido(pedido);
+    const receptor = this.selecionarReceptor(pedido);
+    const notificacion = new Notificacion(pedido.id, receptor, mensaje);
+    return notificacion;
+  }
 }
 
-export {FactoryNotificacion}
+export { FactoryNotificacion };

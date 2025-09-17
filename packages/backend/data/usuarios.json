@@ -1,0 +1,34 @@
+[
+  {
+    "id": "1",
+    "nombre": "Eric Cartman",
+    "email": "eric@gmail.com",
+    "telefono": "1123784567",
+    "tipo": "COMPRADOR",
+    "fechaAlta": "2025-09-16"
+  },
+  {
+    "id": "2",
+    "nombre": "Stan Marsh",
+    "email": "stan@gmail.com",
+    "telefono": "1156437890",
+    "tipo": "VENDEDOR",
+    "fechaAlta": "1995-07-22"
+  },
+  {
+    "id": "3",
+    "nombre": "Kyle Broflovski",
+    "email": "kyle@gmail.com",
+    "telefono": "1190874536",
+    "tipo": "ADMIN",
+    "fechaAlta": "2025-09-16"
+  },
+  {
+    "id": "4",
+    "nombre": "Kenny McCormick",
+    "email": "kenny@gmail.com",
+    "telefono": "1134288945",
+    "tipo": "COMPRADOR",
+    "fechaAlta": "2024-11-01"
+  }
+]
