@@ -47,10 +47,8 @@ export const direccionEntregaSchema = z.object({
 });
 
 export const cambioEstadoPedidoSchema = z.object({
-  fecha: z.date(),
-  estado: estadoPedidoSchema,
-  pedido: pedidoSchema,
-  usuario: usuarioSchema,
+  usuario: z.lazy(() => idTransform),
+  pedido: z.lazy(() => idTransform), //da error de otra forma porque el idTransform aun no existe
   motivo: z.string().optional(),
 });
 
@@ -73,4 +71,16 @@ export const notificacionSchema = z.object({
   fechaAlta: z.date(),
   leido: z.boolean().default(false),
   fechaLeida: z.date().optional(),
+});
+
+export const idTransform = z.string().transform((val, ctx) => {
+  const parsed = Number(val);
+  if (isNaN(parsed)) {
+    ctx.addIssue({
+      code: "custom",
+      message: "El id debe ser un número válido",
+    });
+    return z.NEVER;
+  }
+  return parsed;
 });

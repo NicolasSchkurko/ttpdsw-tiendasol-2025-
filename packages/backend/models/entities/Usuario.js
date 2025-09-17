@@ -50,3 +50,5 @@ export default class Usuario{
         return this.#tipo;
     }
 }
+
+export {Usuario}

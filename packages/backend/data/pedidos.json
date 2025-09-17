@@ -1,0 +1,176 @@
+[
+  {
+    "id": "201",
+    "comprador": "1",
+    "itemsPedidos": [
+      { "productoId": "1", "cantidad": 1 },
+      { "productoId": "2", "cantidad": 1 }
+    ],
+    "total": 1830.00,
+    "moneda": "DOLAR_USA",
+    "direccionDeEntrega": {
+      "calle": "Av. Siempre Viva",
+      "altura": "742",
+      "piso": "1",
+      "departamento": "A",
+      "codigoPostal": "1234",
+      "ciudad": "Springfield",
+      "provincia": "Buenos Aires",
+      "pais": "Argentina",
+      "lat": "-34.6037",
+      "lon": "-58.3816"
+    },
+    "estadoPedido": "CONFIRMADO",
+    "fechaCreacion": "2025-09-16",
+    "cambioEstadoPedido": [
+      {
+        "fecha": "2025-09-16",
+        "estado": "PENDIENTE",
+        "usuario": "2",
+        "motivo": "Pedido recibido"
+      },
+      {
+        "fecha": "2025-09-17",
+        "estado": "CONFIRMADO",
+        "usuario": "2",
+        "motivo": "Pago aprobado"
+      }
+    ]
+  },
+  {
+    "id": "202",
+    "comprador": "4",
+    "itemsPedidos": [
+      { "productoId": "3", "cantidad": 1 }
+    ],
+    "total": 1200.00,
+    "moneda": "PESO_ARG",
+    "direccionDeEntrega": {
+      "calle": "Calle Falsa",
+      "altura": "123",
+      "piso": "PB",
+      "departamento": "B",
+      "codigoPostal": "4567",
+      "ciudad": "South Park",
+      "provincia": "Colorado",
+      "pais": "USA",
+      "lat": "39.7392",
+      "lon": "-104.9903"
+    },
+    "estadoPedido": "EN_PREPARACION",
+    "fechaCreacion": "2025-09-15",
+    "cambioEstadoPedido": [
+      {
+        "fecha": "2025-09-15",
+        "estado": "PENDIENTE",
+        "usuario": "2",
+        "motivo": "Pedido creado"
+      },
+      {
+        "fecha": "2025-09-16",
+        "estado": "CONFIRMADO",
+        "usuario": "2",
+        "motivo": "Pago verificado"
+      },
+      {
+        "fecha": "2025-09-17",
+        "estado": "EN_PREPARACION",
+        "usuario": "2",
+        "motivo": "Preparando envío"
+      }
+    ]
+  },
+  {
+    "id": "203",
+    "comprador": "1",
+    "itemsPedidos": [
+      { "productoId": "5", "cantidad": 2 }
+    ],
+    "total": 190.00,
+    "moneda": "REALES",
+    "direccionDeEntrega": {
+      "calle": "Av. Tecnología",
+      "altura": "404",
+      "piso": "2",
+      "departamento": "C",
+      "codigoPostal": "1000",
+      "ciudad": "Buenos Aires",
+      "provincia": "Buenos Aires",
+      "pais": "Argentina",
+      "lat": "-34.6037",
+      "lon": "-58.3816"
+    },
+    "estadoPedido": "ENVIADO",
+    "fechaCreacion": "2025-09-14",
+    "cambioEstadoPedido": [
+      {
+        "fecha": "2025-09-14",
+        "estado": "PENDIENTE",
+        "usuario": "2",
+        "motivo": "Pedido registrado"
+      },
+      {
+        "fecha": "2025-09-15",
+        "estado": "CONFIRMADO",
+        "usuario": "2",
+        "motivo": "Pago recibido"
+      },
+      {
+        "fecha": "2025-09-16",
+        "estado": "ENVIADO",
+        "usuario": "2",
+        "motivo": "Despachado por correo"
+      }
+    ]
+  },
+  {
+    "id": "204",
+    "comprador": "4",
+    "itemsPedidos": [
+      { "productoId": "4", "cantidad": 1 },
+      { "productoId": "2", "cantidad": 1 }
+    ],
+    "total": 1000.00,
+    "moneda": "PESO_ARG",
+    "direccionDeEntrega": {
+      "calle": "Ruta 66",
+      "altura": "66",
+      "piso": "3",
+      "departamento": "D",
+      "codigoPostal": "5000",
+      "ciudad": "Córdoba",
+      "provincia": "Córdoba",
+      "pais": "Argentina",
+      "lat": "-31.4201",
+      "lon": "-64.1888"
+    },
+    "estadoPedido": "ENTREGADO",
+    "fechaCreacion": "2025-09-13",
+    "cambioEstadoPedido": [
+      {
+        "fecha": "2025-09-13",
+        "estado": "PENDIENTE",
+        "usuario": "2",
+        "motivo": "Pedido iniciado"
+      },
+      {
+        "fecha": "2025-09-14",
+        "estado": "CONFIRMADO",
+        "usuario": "2",
+        "motivo": "Pago confirmado"
+      },
+      {
+        "fecha": "2025-09-15",
+        "estado": "ENVIADO",
+        "usuario": "2",
+        "motivo": "En tránsito"
+      },
+      {
+        "fecha": "2025-09-16",
+        "estado": "ENTREGADO",
+        "usuario": "2",
+        "motivo": "Recibido por el cliente"
+      }
+    ]
+  }
+]

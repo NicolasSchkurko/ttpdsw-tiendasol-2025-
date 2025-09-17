@@ -1,25 +1,14 @@
-import { pedidoSchema, cambioEstadoPedidoSchema, usuarioSchema } from "../utils/Schemas.js";
+import { pedidoSchema, cambioEstadoPedidoSchema, usuarioSchema, idTransform } from "../utils/Schemas.js";
 import {TipoEstadoPedido} from "../utils/enums.js"
+import {PedidoNoExiste} from "../errors/PedidoNoExiste.js" 
+import { UsuarioNoExiste } from "../errors/UsuarioNoExiste.js";
 
 class PedidoController {
     constructor(pedidoService) {
         this.pedidoService = pedidoService
     }
 
-    crear(req, res) {
-        const body = req.body
-        const resultBody = pedidoSchema.safeParse(body)
-
-        if(resultBody.error) {
-            res.status(400).json(resultBody.error.issues)
-            return
-        }
-
-        const nuevoPedido = this.pedidoService.crear(resultBody.data);
-        res.status(201).json(nuevoPedido);
-    }
-
-    consultar(req, res){
+    crear(req, res, next) {
         const body = req.body
         const resultBody = pedidoSchema.safeParse(body)
 
@@ -29,25 +18,20 @@ class PedidoController {
         }
 
         try{
-            const pedido = this.pedidoService.consultar(resultBody.data)
-            res.status(200).json(pedido)
-        }catch(error){
-            res.status(404).json({error: error.message})
+            const nuevoPedido = this.pedidoService.crear(resultBody.data);
+            res.status(201).json(nuevoPedido);
+        } catch (error){
+            next(error);
         }
-    
     }
 
-    cancelar(req, res){
-        const body = req.body
-        const resultBody = cambioEstadoPedidoSchema.safeParse(body)
+    cancelar(req, res, next){
+        console.log("Entro aqui")
+        const resultBody = cambioEstadoPedidoSchema.safeParse(req.body)
 
-        if(resultBody.error) {
-            res.status(400).json(resultBody.error.issues)
-            return
-        }
-
-        if (resultBody.data.estado !== TipoEstadoPedido.CANCELADO) {
-            return res.status(400).json({ error: "El estado debe ser CANCELADO para cancelar un pedido" })
+        if (resultBody.error) {
+            res.status(400).json(resultBody.error.issues);
+            return;
         }
 
         try{
@@ -55,26 +39,47 @@ class PedidoController {
             res.status(200).json(pedidoCancelado)
 
         } catch(error){
-            res.status(error.code).json({ error: error.message});
+            //hay que agregar si el usuario es el equivoco
+            next(error);
         }
-        
-
     }
 
-    buscarHistorialUser(req, res){
-        const body = req.body
-        const resultBody = usuarioSchema.safeParse(body)
+    buscarHistorialUser(req, res, next){
+        console.log("controller")
+        const resultId = idTransform.safeParse(req.params.usuario)
 
-        if(resultBody.error) {
-            res.status(400).json(resultBody.error.issues)
+        if(resultId.error) {
+            res.status(400).json(resultId.error.issues)
             return
         }
 
-        const listaPedido = this.pedidoService.buscarLista(resultBody.data)
-
-        res.status(200).json(listaPedido)
+        try{
+            const listaPedido = this.pedidoService.buscarLista(resultId.data)
+            res.status(200).json(listaPedido)
+        }catch(error){
+            next(error);
+        }
     }
-    
+
+    consultar(req, res, next){
+        const resultId = idTransform.safeParse(req.params.id)
+
+        if(resultId.error) {
+            res.status(400).json(resultId.error.issues)
+            return
+        }
+        try{
+            const pedido = this.pedidoService.consultar(resultId.data)
+            res.status(200).json(pedido)
+        }catch(error){
+            next(error);
+        }
+    }
+
+    buscarTodos(req, res){
+        const pedidos = this.pedidoService.buscarTodos()
+        res.status(200).json(pedidos)
+    }
 }
 
 export {PedidoController}
