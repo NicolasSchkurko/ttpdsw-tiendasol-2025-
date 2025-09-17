@@ -12,6 +12,7 @@ import { PedidoEntregado } from "../../errors/PedidoEntregado.js";
 export class PedidoRepository {
   static pedidoPath = path.join("data", "pedidos.json");
 
+
   /**
    * Crea un pedido.
    * @param {Pedido} pedido - El pedido a crear
@@ -19,7 +20,7 @@ export class PedidoRepository {
    */
   async crear(pedido) {
     const pedidos = await this.buscarTodos();
-
+    
     // TODO: habria que hacerlo mas expresivo
     const maxId = pedidos.reduce(
       (max, p) => (parseInt(p.id) > max ? parseInt(p.id) : max),
@@ -34,7 +35,7 @@ export class PedidoRepository {
     );
     return pedido;
   }
-  /**
+  /** 
    * Maneja la cancelación de un pedido.
    * @param {string} idPedido - El ID del pedido a cancelar.
    * @param {Usuario} usuario - El usuario que realiza la cancelación.
@@ -43,9 +44,7 @@ export class PedidoRepository {
    */
   async cancelarPedido(idPedido, usuario, motivo) {
     const pedidos = await this.buscarTodos();
-    const pedidoIndex = pedidos.findIndex(
-      (p) => String(p.id) === String(idPedido),
-    );
+    const pedidoIndex = pedidos.findIndex((p) => String(p.id) === String(idPedido));
 
     if (pedidoIndex === -1) {
       throw new PedidoNoExiste(idPedido);
@@ -62,7 +61,7 @@ export class PedidoRepository {
       usuario,
       motivo,
     );
-
+    
     pedidos[pedidoIndex] = pedidoACancelar;
 
     await fs.writeFile(
@@ -71,10 +70,10 @@ export class PedidoRepository {
     );
     return pedidoACancelar;
   }
-  /**
+  /** 
    * Busca un pedido por su ID.
    * @param {string} idPedido - El ID del pedido a cancelar.
-   * @returns {Promise<Pedido>} El pedido solicitado.
+    * @returns {Promise<Pedido>} El pedido solicitado.
    */
   async buscarPedido(idPedido) {
     const pedidos = await this.buscarTodos();
@@ -88,33 +87,40 @@ export class PedidoRepository {
 
     return pedidoBuscado;
   }
-  /**
+  /** 
    * trae todos los pedidos.
    * @returns {Promise<Pedido[]>} Una lista de todos los pedidos.
    */
   async buscarTodos() {
     try {
-      const data = await fs.readFile(PedidoRepository.pedidoPath, "utf-8");
-      const dataObjects = JSON.parse(data);
-      return mapToPedidos(dataObjects);
+        const data = await fs.readFile(PedidoRepository.pedidoPath, "utf-8");
+        const dataObjects = JSON.parse(data);
+        return mapToPedidos(dataObjects);
     } catch (error) {
-      if (error.code === "ENOENT") return [];
-      throw error;
+        if (error.code === 'ENOENT') return [];
+        throw error;
     }
   }
-  /**
+  /** 
    * Busca el historial de pedidos para un usuario concreto.
    * @param {string} idUser - El ID del usuario a consultar.
    * @returns {Promise<Pedido[]>} Una lista de los pedidos del usuario.
    */
   async historialUser(idUser) {
     const pedidos = await this.buscarTodos();
-    return pedidos.filter((p) => String(p.comprador.id) === String(idUser));
+    return pedidos.filter(
+      (p) => String(p.comprador.id) === String(idUser),
+    );
   }
 }
 
 // --- Funciones de Mapeo ---
 
+/** 
+ * Mapea un objeto plano a una instancia de Pedido.
+ * @param {object} dataObject - El objeto plano a mapear.
+ * @returns {Pedido} La instancia de Pedido mapeada.
+ */
 function mapToPedido(dataObject) {
   const compradorPlano = dataObject.comprador;
   const comprador = new Usuario(
@@ -142,7 +148,7 @@ function mapToPedido(dataObject) {
       vendedor,
       productoPlano.titulo,
       productoPlano.descripcion,
-      productoPlano.precioUnitario,
+      productoPlano.precioUnitario, 
       productoPlano.categorias,
       productoPlano.moneda,
       productoPlano.stock,
@@ -159,13 +165,20 @@ function mapToPedido(dataObject) {
     dataObject.moneda,
     dataObject.direccionDeEntrega,
   );
-
+  
   pedido.estadoPedido = dataObject.estadoPedido;
   pedido.fechaCreacion = new Date(dataObject.fechaCreacion);
 
   return pedido;
 }
 
+  /** 
+    * Mapea una lista de objetos planos a una lista de instancias de Pedido.
+    * @param {object[]} dataObjects - La lista de objetos planos a mapear.
+    * @returns {Pedido[]} La lista de instancias de Pedido mapeadas.
+    */
+
 function mapToPedidos(dataObjects) {
   return dataObjects.map(mapToPedido);
 }
+
