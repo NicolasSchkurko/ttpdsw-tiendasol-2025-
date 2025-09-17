@@ -32,7 +32,7 @@ class PedidoController {
         pedidoId: nuevoPedido.id,
       });
     } catch (error) {
-      next(error); // Pasa el error al middleware 
+      next(error); // Pasa el error al middleware
     }
   }
 
@@ -135,7 +135,5 @@ class PedidoController {
     }
   }
 }
-
-
 
 export { PedidoController };

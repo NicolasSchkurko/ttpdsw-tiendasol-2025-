@@ -124,7 +124,6 @@ class Pedido {
     return this.#fechaCreacion;
   }
 
- 
   set fechaCreacion(nuevaFecha) {
     this.#fechaCreacion = nuevaFecha;
   }

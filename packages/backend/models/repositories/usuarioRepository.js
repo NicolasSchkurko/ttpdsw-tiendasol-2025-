@@ -12,7 +12,6 @@ export class UsuarioRepositorio {
    * @returns {Promise<Usuario>} El usuario guardado con su nuevo ID.
    */
   async crear(usuario) {
-
     const usuarios = await this.buscarTodos();
     const maxId = usuarios.reduce(
       (max, u) => (parseInt(u.id) > max ? parseInt(u.id) : max),

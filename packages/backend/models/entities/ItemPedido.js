@@ -3,7 +3,7 @@ class ItemPedido {
    *
    * @param {Producto} producto
    * @param {Integrer} cantidad
-   * @param {Double} precioUnitario 
+   * @param {Double} precioUnitario
    */
 
   //=== Declaracion atributos privados ===

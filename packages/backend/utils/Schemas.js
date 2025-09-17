@@ -26,7 +26,10 @@ export const tipoUsuarioSchema = z.enum(["COMPRADOR", "VENDEDOR", "ADMIN"]);
  */
 const itemPedidoDTOSchema = z.object({
   productoId: z.string().min(1, "El ID del producto no puede estar vacío"),
-  cantidad: z.number().int().positive("La cantidad debe ser un entero positivo"),
+  cantidad: z
+    .number()
+    .int()
+    .positive("La cantidad debe ser un entero positivo"),
 });
 
 /**
@@ -71,4 +74,3 @@ export const cancelarPedidoSchema = z.object({
  * Schema para validar IDs que vienen como parámetros en la URL (ej: /pedidos/:id).
  */
 export const idSchema = z.string().min(1, "El ID no puede estar vacío");
-

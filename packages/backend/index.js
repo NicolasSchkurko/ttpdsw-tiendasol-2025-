@@ -35,7 +35,6 @@ const pedidoService = new PedidoService(
 // Se inyecta el servicio al controlador.
 const pedidoController = new PedidoController(pedidoService);
 
-
 app.get("/health-check", (req, res) => {
   res.status(200).json({ status: "ok" });
 });
