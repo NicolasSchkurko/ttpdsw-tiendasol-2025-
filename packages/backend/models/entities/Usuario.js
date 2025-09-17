@@ -46,9 +46,9 @@ export default class Usuario {
     return this.#telefono;
   }
 
-    get tipo() {
-        return this.#tipo;
-    }
+  get tipo() {
+    return this.#tipo;
+  }
 
     toJSON() {
         return {
@@ -60,11 +60,6 @@ export default class Usuario {
             fechaAlta: this.#fechaAlta
         };
     }
-
-  get tipo() {
-    return this.#tipo;
-  }
-
 }
 
 export { Usuario };
