@@ -39,6 +39,10 @@ app.get("/health-check", (req, res) => {
   res.status(200).json({ status: "ok" });
 });
 
+app.get("/test-logger", (req, res) => {
+  res.json({ loggerCalled: req.loggerCalled });
+});
+
 server.setController(PedidoController, pedidoController);
 
 routes.forEach((route) => server.addRoute(route));
