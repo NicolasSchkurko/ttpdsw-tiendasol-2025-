@@ -2,6 +2,7 @@ import express from "express";
 import request from "supertest";
 import resourceRoutes from "../routes/resourceRoutes.js";
 
+//simula el logger sin imprimir en consola
 jest.mock("../middlewares/loggerMiddleware.js", () => ({
   loggerMiddleware: jest.fn((req, res, next) => {
     req.loggerCalled = true;
@@ -9,6 +10,7 @@ jest.mock("../middlewares/loggerMiddleware.js", () => ({
   })
 }));
 
+//simula el errorHandler para interceptar errores y verificar que responde correctamente
 jest.mock("../middlewares/resourceErrorHandler.js", () => ({
   comercioErrorHandler: jest.fn((err, req, res, next) => {
     res.status(500).json({ error: "Middleware capturó el error" });
@@ -30,9 +32,10 @@ describe("resourceRoutes", () => {
 
     app = express();
     app.use(express.json());
-    app.use(resourceRoutes(() => mockController));
+    app.use(resourceRoutes(() => mockController)); //inyecta el controlador simulado
   });
 
+  //cada test verifica que la ruta llama al metodo esperado del controlador y tiene el status correspondiente
   test("GET /pedidos llama a buscarTodos", async () => {
     const res = await request(app).get("/pedidos");
     expect(mockController.buscarTodos).toHaveBeenCalled();
@@ -68,11 +71,11 @@ describe("resourceRoutes", () => {
     expect(res.status).toBe(201);
   });
 
-test("comercioErrorHandler captura errores", async () => {
-  mockController.buscarTodos = (req, res, next) => next(new Error("Falla"));
-  const res = await request(app).get("/pedidos");
-  expect(res.status).toBe(500);
-  expect(res.body.error).toBe("Middleware capturó el error");
-});
-
+  //simula un error y verifica que el middleware lo capture y responda correctamente
+  test("comercioErrorHandler captura errores", async () => {
+    mockController.buscarTodos = (req, res, next) => next(new Error("Falla"));
+    const res = await request(app).get("/pedidos");
+    expect(res.status).toBe(500);
+    expect(res.body.error).toBe("Middleware capturó el error");
+  });
 });

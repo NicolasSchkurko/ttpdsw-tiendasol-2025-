@@ -1,11 +1,11 @@
 import { PedidoRepository } from "../models/repositories/pedidoRepository.js";
 import { PedidoNoExiste } from "../errors/PedidoNoExiste.js";
-import { Pedido } from "../models/entities/Pedido.js";
 import fs from "node:fs/promises";
 
+//intercepta las llamadas de lectura/escritura para simular la escritura
 jest.mock("node:fs/promises");
 
-describe("PedidoRepository (unit tests)", () => {
+describe("PedidoRepository", () => {
   let repo;
 
   const pedidoMock = {
@@ -59,6 +59,7 @@ describe("PedidoRepository (unit tests)", () => {
     expect(result).toEqual([]);
   });
 
+  //simula un archivo con un pedido y verifica que se parsea correctamente y se recontruye como instancia
   test("buscarTodos parsea y devuelve pedidos", async () => {
     fs.readFile.mockResolvedValue(JSON.stringify([pedidoMock]));
     const result = await repo.buscarTodos();
@@ -66,17 +67,20 @@ describe("PedidoRepository (unit tests)", () => {
     expect(result[0].id).toBe("1");
   });
 
+  //valida que se encuentre el pedido correspondiente
   test("buscarPedido devuelve el pedido si existe", async () => {
     fs.readFile.mockResolvedValue(JSON.stringify([pedidoMock]));
     const result = await repo.buscarPedido("1");
     expect(result.id).toBe("1");
   });
 
+  //verifica que se lance la excepcion
   test("buscarPedido lanza PedidoNoExiste si no está", async () => {
     fs.readFile.mockResolvedValue(JSON.stringify([]));
     await expect(repo.buscarPedido("999")).rejects.toThrow(PedidoNoExiste);
   });
 
+  //verifica que se filtre correctamente por comprador
   test("historialUser filtra pedidos por comprador.id", async () => {
     const otroPedido = { ...pedidoMock, id: "2", comprador: { ...pedidoMock.comprador, id: "u2" } };
     fs.readFile.mockResolvedValue(JSON.stringify([pedidoMock, otroPedido]));
@@ -85,6 +89,7 @@ describe("PedidoRepository (unit tests)", () => {
     expect(result[0].id).toBe("1");
   });
 
+  //simula un archivo con un pedido, que el nuevo pedido reciba id=2 y confirma que se llamó a escritura
   test("crear asigna ID incremental y guarda el pedido", async () => {
     fs.readFile.mockResolvedValue(JSON.stringify([pedidoMock]));
     fs.writeFile.mockResolvedValue();
