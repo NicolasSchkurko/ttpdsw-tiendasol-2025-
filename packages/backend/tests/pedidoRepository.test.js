@@ -1,24 +1,104 @@
-/*
-✅ Métodos a testear
-1. crear(pedido)
-- Asigna ID automáticamente
-- Guarda el pedido en el archivo
-- Devuelve el pedido creado
-2. cancelarPedido(idPedido, usuario, motivo)
-- Busca el pedido
-- Valida si existe
-- Valida si ya fue enviado
-- Actualiza estado y guarda
-- Devuelve el pedido cancelado
-3. buscarPedido(id)
-- Devuelve el pedido si existe
-- Lanza PedidoNoExiste si no
-4. buscarTodos()
-- Lee y reconstruye todos los pedidos
-5. historialUser(idUser)
-- Filtra pedidos por comprador
-*/
+import { PedidoRepository } from "../models/repositories/pedidoRepository.js";
+import { PedidoNoExiste } from "../errors/PedidoNoExiste.js";
+import { Pedido } from "../models/entities/Pedido.js";
+import fs from "node:fs/promises";
 
-test("test inicial", () => {
-  expect(true).toBe(true);
+jest.mock("node:fs/promises");
+
+describe("PedidoRepository (unit tests)", () => {
+  let repo;
+
+  const pedidoMock = {
+    id: "1",
+    comprador: {
+      id: "u1",
+      nombre: "Brisa",
+      email: "brisa@example.com",
+      telefono: "123456",
+      tipo: "CLIENTE",
+      fechaAlta: new Date().toISOString()
+    },
+    itemsPedidos: [
+      {
+        producto: {
+          id: "p1",
+          titulo: "Producto A",
+          descripcion: "Desc",
+          precioUnitario: 100,
+          categorias: ["cat1"],
+          moneda: "ARS",
+          stock: 10,
+          fotos: [],
+          disponible: true,
+          vendedor: {
+            id: "v1",
+            nombre: "Vendedor",
+            email: "vendedor@example.com",
+            telefono: "789456",
+            tipo: "VENDEDOR",
+            fechaAlta: new Date().toISOString()
+          }
+        },
+        cantidad: 2
+      }
+    ],
+    moneda: "ARS",
+    direccionDeEntrega: "Calle Falsa 123",
+    estadoPedido: "CREADO",
+    fechaCreacion: new Date().toISOString()
+  };
+
+  beforeEach(() => {
+    repo = new PedidoRepository();
+    jest.clearAllMocks();
+  });
+
+  test("buscarTodos devuelve lista vacía si archivo no existe", async () => {
+    fs.readFile.mockRejectedValue({ code: "ENOENT" });
+    const result = await repo.buscarTodos();
+    expect(result).toEqual([]);
+  });
+
+  test("buscarTodos parsea y devuelve pedidos", async () => {
+    fs.readFile.mockResolvedValue(JSON.stringify([pedidoMock]));
+    const result = await repo.buscarTodos();
+    expect(result).toHaveLength(1);
+    expect(result[0].id).toBe("1");
+  });
+
+  test("buscarPedido devuelve el pedido si existe", async () => {
+    fs.readFile.mockResolvedValue(JSON.stringify([pedidoMock]));
+    const result = await repo.buscarPedido("1");
+    expect(result.id).toBe("1");
+  });
+
+  test("buscarPedido lanza PedidoNoExiste si no está", async () => {
+    fs.readFile.mockResolvedValue(JSON.stringify([]));
+    await expect(repo.buscarPedido("999")).rejects.toThrow(PedidoNoExiste);
+  });
+
+  test("historialUser filtra pedidos por comprador.id", async () => {
+    const otroPedido = { ...pedidoMock, id: "2", comprador: { ...pedidoMock.comprador, id: "u2" } };
+    fs.readFile.mockResolvedValue(JSON.stringify([pedidoMock, otroPedido]));
+    const result = await repo.historialUser("u1");
+    expect(result).toHaveLength(1);
+    expect(result[0].id).toBe("1");
+  });
+
+  test("crear asigna ID incremental y guarda el pedido", async () => {
+    fs.readFile.mockResolvedValue(JSON.stringify([pedidoMock]));
+    fs.writeFile.mockResolvedValue();
+
+    const nuevoPedido = {
+      comprador: pedidoMock.comprador,
+      itemsPedidos: pedidoMock.itemsPedidos,
+      moneda: "ARS",
+      direccionDeEntrega: "Calle Nueva 456"
+    };
+
+    const creado = await repo.crear(nuevoPedido);
+    expect(creado.id).toBe("2");
+    expect(fs.writeFile).toHaveBeenCalled();
+  });
+
 });
