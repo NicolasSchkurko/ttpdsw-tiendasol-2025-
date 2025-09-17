@@ -1,10 +1,10 @@
-import { PedidoController } from "../controllers/pedidoController.js"
-import express from "express"
-import { comercioErrorHandler } from "../middlewares/resourceErrorHandler.js"
-import { loggerMiddleware } from "../middlewares/loggerMiddleware.js"
+import { PedidoController } from "../controllers/pedidoController.js";
+import express from "express";
+import { comercioErrorHandler } from "../middlewares/resourceErrorHandler.js";
+import { loggerMiddleware } from "../middlewares/loggerMiddleware.js";
 
-const pathPedido = "/pedidos"
-const pathClientes = "/clientes"
+const pathPedido = "/pedidos";
+const pathClientes = "/clientes";
 
 export default function alojamientoRoutes(getController) {
   const router = express.Router();

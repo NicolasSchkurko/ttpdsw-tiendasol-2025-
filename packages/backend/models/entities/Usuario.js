@@ -1,5 +1,5 @@
-export default class Usuario{
-    /**
+export default class Usuario {
+  /**
    *
    * @param {String} id
    * @param {String} nombre
@@ -10,45 +10,45 @@ export default class Usuario{
 
    */
 
-    #id
-    #nombre
-    #email
-    #telefono
-    #tipo
-    #fechaAlta
+  #id;
+  #nombre;
+  #email;
+  #telefono;
+  #tipo;
+  #fechaAlta;
 
-    constructor(id, nombre, email, telefono, tipo, fechaAlta){
-        this.#id = id
-        this.#nombre = nombre
-        this.#email = email
-        this.#telefono = telefono
-        this.#tipo = tipo
-        this.#fechaAlta = fechaAlta
-    }
+  constructor(id, nombre, email, telefono, tipo, fechaAlta) {
+    this.#id = id;
+    this.#nombre = nombre;
+    this.#email = email;
+    this.#telefono = telefono;
+    this.#tipo = tipo;
+    this.#fechaAlta = fechaAlta;
+  }
 
-    get fechaAlta(){
-        return this.#fechaAlta
-    }
+  get fechaAlta() {
+    return this.#fechaAlta;
+  }
 
-    get id(){
-        return this.#id
-    }
+  get id() {
+    return this.#id;
+  }
 
-    get nombre() {
+  get nombre() {
     return this.#nombre;
   }
 
-    get email() {
-        return this.#email;
-    }
+  get email() {
+    return this.#email;
+  }
 
-    get telefono() {
-        return this.#telefono;
-    }
+  get telefono() {
+    return this.#telefono;
+  }
 
-    get tipo() {
-        return this.#tipo;
-    }
+  get tipo() {
+    return this.#tipo;
+  }
 }
 
-export {Usuario}
+export { Usuario };

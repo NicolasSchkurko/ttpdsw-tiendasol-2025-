@@ -8,12 +8,12 @@ import { TipoUsuario, TipoMoneda } from "../../utils/enums.js";
 
 // ==== Crear usuarios ====
 const usuarioVendedor = new Usuario(
-    "U1",
-    "Carlos Pérez",
-    "carlos@tienda.com",
-    "+5491112345678",
-    TipoUsuario.VENDEDOR,
-    new Date("2023-01-10")
+  "U1",
+  "Carlos Pérez",
+  "carlos@tienda.com",
+  "+5491112345678",
+  TipoUsuario.VENDEDOR,
+  new Date("2023-01-10"),
 );
 
 const usuarioComprador = new Usuario(
@@ -22,7 +22,7 @@ const usuarioComprador = new Usuario(
   "maria@gmail.com",
   "+5491198765432",
   TipoUsuario.COMPRADOR,
-  new Date("2023-03-21")
+  new Date("2023-03-21"),
 );
 
 // ==== Crear categorías ====
@@ -31,16 +31,16 @@ const categoriaCalzado = new Categoria("Calzado");
 
 // ==== Crear producto ====
 const producto1 = new Producto(
-    "P1",
-    usuarioVendedor,
-    "Zapatillas deportivas",
-    "Zapatillas cómodas para correr",
-    150,                        // precio unitario
-    [categoriaCalzado],         // categorías
-    TipoMoneda.DOLAR_USA,       // moneda
-    10,                         // stock inicial
-    ["https://fotos.com/zapas.jpg"], // fotos
-    true
+  "P1",
+  usuarioVendedor,
+  "Zapatillas deportivas",
+  "Zapatillas cómodas para correr",
+  150, // precio unitario
+  [categoriaCalzado], // categorías
+  TipoMoneda.DOLAR_USA, // moneda
+  10, // stock inicial
+  ["https://fotos.com/zapas.jpg"], // fotos
+  true,
 );
 
 // ==== Pruebas de Producto ====
@@ -90,17 +90,17 @@ const direccion1 = new DireccionEntrega(
   "Illinois",
   "USA",
   "-34.6037",
-  "-58.3816"
+  "-58.3816",
 );
 
 // ==== Crear Pedido ====
 console.log("==== 🔎 PRUEBA DE PEDIDO ====");
 const pedido1 = new Pedido(
-    "PED1",
-    usuarioComprador,
-    [itemPedido1],
-    TipoMoneda.DOLAR_USA,
-    direccion1
+  "PED1",
+  usuarioComprador,
+  [itemPedido1],
+  TipoMoneda.DOLAR_USA,
+  direccion1,
 );
 
 console.log("Vendedor:", pedido1.vendedor.nombre);

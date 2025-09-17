@@ -1,7 +1,13 @@
 import { z } from "zod";
 
 export const monedaSchema = z.enum(["DOLAR_USA", "PESO_ARG", "REALES"]);
-export const estadoPedidoSchema = z.enum(["PENDIENTE", "CONFIRMADO", "EN_PREPARACION","ENTREGADO" ,"CANCELADO"]);
+export const estadoPedidoSchema = z.enum([
+  "PENDIENTE",
+  "CONFIRMADO",
+  "EN_PREPARACION",
+  "ENTREGADO",
+  "CANCELADO",
+]);
 export const tipoUsuarioSchema = z.enum(["COMPRADOR", "VENDEDOR", "ADMIN"]);
 export const categoriaSchema = z.string();
 
@@ -11,7 +17,7 @@ export const usuarioSchema = z.object({
   email: z.string().email(),
   telefono: z.string(),
   tipo: tipoUsuarioSchema,
-  fechaAlta: z.date(), 
+  fechaAlta: z.date(),
 });
 
 export const productoSchema = z.object({
@@ -19,12 +25,12 @@ export const productoSchema = z.object({
   vendedor: usuarioSchema,
   titulo: z.string(),
   descripcion: z.string(),
-  categorias: z.array(categoriaSchema), 
+  categorias: z.array(categoriaSchema),
   precio: z.number(),
   moneda: monedaSchema,
   stock: z.number(),
   fotos: z.array(z.string().url()),
-  activo: z.boolean() 
+  activo: z.boolean(),
 });
 
 export const itemPedidoSchema = z.object({

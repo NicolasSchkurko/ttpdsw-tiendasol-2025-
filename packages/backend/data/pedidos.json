@@ -6,7 +6,7 @@
       { "productoId": "1", "cantidad": 1 },
       { "productoId": "2", "cantidad": 1 }
     ],
-    "total": 1830.00,
+    "total": 1830.0,
     "moneda": "DOLAR_USA",
     "direccionDeEntrega": {
       "calle": "Av. Siempre Viva",
@@ -40,10 +40,8 @@
   {
     "id": "202",
     "comprador": "4",
-    "itemsPedidos": [
-      { "productoId": "3", "cantidad": 1 }
-    ],
-    "total": 1200.00,
+    "itemsPedidos": [{ "productoId": "3", "cantidad": 1 }],
+    "total": 1200.0,
     "moneda": "PESO_ARG",
     "direccionDeEntrega": {
       "calle": "Calle Falsa",
@@ -83,10 +81,8 @@
   {
     "id": "203",
     "comprador": "1",
-    "itemsPedidos": [
-      { "productoId": "5", "cantidad": 2 }
-    ],
-    "total": 190.00,
+    "itemsPedidos": [{ "productoId": "5", "cantidad": 2 }],
+    "total": 190.0,
     "moneda": "REALES",
     "direccionDeEntrega": {
       "calle": "Av. Tecnología",
@@ -130,7 +126,7 @@
       { "productoId": "4", "cantidad": 1 },
       { "productoId": "2", "cantidad": 1 }
     ],
-    "total": 1000.00,
+    "total": 1000.0,
     "moneda": "PESO_ARG",
     "direccionDeEntrega": {
       "calle": "Ruta 66",

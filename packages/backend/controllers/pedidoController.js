@@ -1,85 +1,85 @@
-import { pedidoSchema, cambioEstadoPedidoSchema, usuarioSchema, idTransform } from "../utils/Schemas.js";
-import {TipoEstadoPedido} from "../utils/enums.js"
-import {PedidoNoExiste} from "../errors/PedidoNoExiste.js" 
-import { UsuarioNoExiste } from "../errors/UsuarioNoExiste.js";
+import {
+  pedidoSchema,
+  cambioEstadoPedidoSchema,
+  idTransform,
+} from "../utils/Schemas.js";
 
 class PedidoController {
-    constructor(pedidoService) {
-        this.pedidoService = pedidoService
+  constructor(pedidoService) {
+    this.pedidoService = pedidoService;
+  }
+
+  crear(req, res, next) {
+    const body = req.body;
+    const resultBody = pedidoSchema.safeParse(body);
+
+    if (resultBody.error) {
+      res.status(400).json(resultBody.error.issues);
+      return;
     }
 
-    crear(req, res, next) {
-        const body = req.body
-        const resultBody = pedidoSchema.safeParse(body)
+    try {
+      const nuevoPedido = this.pedidoService.crear(resultBody.data);
+      res.status(201).json(nuevoPedido);
+    } catch (error) {
+      next(error);
+    }
+  }
 
-        if(resultBody.error) {
-            res.status(400).json(resultBody.error.issues)
-            return
-        }
+  cancelar(req, res, next) {
+    console.log("Entro aqui");
+    const resultBody = cambioEstadoPedidoSchema.safeParse(req.body);
 
-        try{
-            const nuevoPedido = this.pedidoService.crear(resultBody.data);
-            res.status(201).json(nuevoPedido);
-        } catch (error){
-            next(error);
-        }
+    if (resultBody.error) {
+      res.status(400).json(resultBody.error.issues);
+      return;
     }
 
-    cancelar(req, res, next){
-        console.log("Entro aqui")
-        const resultBody = cambioEstadoPedidoSchema.safeParse(req.body)
+    try {
+      const pedidoCancelado = this.pedidoService.cancelar(resultBody.data);
+      res.status(200).json(pedidoCancelado);
+    } catch (error) {
+      //hay que agregar si el usuario es el equivoco
+      next(error);
+    }
+  }
 
-        if (resultBody.error) {
-            res.status(400).json(resultBody.error.issues);
-            return;
-        }
+  buscarHistorialUser(req, res, next) {
+    console.log("controller");
+    const resultId = idTransform.safeParse(req.params.usuario);
 
-        try{
-            const pedidoCancelado = this.pedidoService.cancelar(resultBody.data)
-            res.status(200).json(pedidoCancelado)
-
-        } catch(error){
-            //hay que agregar si el usuario es el equivoco
-            next(error);
-        }
+    if (resultId.error) {
+      res.status(400).json(resultId.error.issues);
+      return;
     }
 
-    buscarHistorialUser(req, res, next){
-        console.log("controller")
-        const resultId = idTransform.safeParse(req.params.usuario)
-
-        if(resultId.error) {
-            res.status(400).json(resultId.error.issues)
-            return
-        }
-
-        try{
-            const listaPedido = this.pedidoService.buscarLista(resultId.data)
-            res.status(200).json(listaPedido)
-        }catch(error){
-            next(error);
-        }
+    try {
+      const listaPedido = this.pedidoService.buscarLista(resultId.data);
+      res.status(200).json(listaPedido);
+    } catch (error) {
+      next(error);
     }
+  }
 
-    consultar(req, res, next){
-        const resultId = idTransform.safeParse(req.params.id)
+  consultar(req, res, next) {
+    const resultId = idTransform.safeParse(req.params.id);
 
-        if(resultId.error) {
-            res.status(400).json(resultId.error.issues)
-            return
-        }
-        try{
-            const pedido = this.pedidoService.consultar(resultId.data)
-            res.status(200).json(pedido)
-        }catch(error){
-            next(error);
-        }
+    if (resultId.error) {
+      res.status(400).json(resultId.error.issues);
+      return;
     }
-
-    buscarTodos(req, res){
-        const pedidos = this.pedidoService.buscarTodos()
-        res.status(200).json(pedidos)
+    try {
+      const pedido = this.pedidoService.consultar(resultId.data);
+      res.status(200).json(pedido);
+    } catch (error) {
+      next(error);
     }
+  }
+
+  buscarTodos(req, res) {
+    const pedidos = this.pedidoService.buscarTodos();
+    res.status(200).json(pedidos);
+  }
 }
 
-export {PedidoController}
+export { PedidoController };
