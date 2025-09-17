@@ -50,16 +50,16 @@ export default class Usuario {
     return this.#tipo;
   }
 
-    toJSON() {
-        return {
-            id: this.#id,
-            nombre: this.#nombre,
-            email: this.#email,
-            telefono: this.#telefono,
-            tipo: this.#tipo,
-            fechaAlta: this.#fechaAlta
-        };
-    }
+  toJSON() {
+    return {
+      id: this.#id,
+      nombre: this.#nombre,
+      email: this.#email,
+      telefono: this.#telefono,
+      tipo: this.#tipo,
+      fechaAlta: this.#fechaAlta
+    };
+  }
 }
 
 export { Usuario };

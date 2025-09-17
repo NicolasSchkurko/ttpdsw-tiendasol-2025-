@@ -26,7 +26,7 @@ const usuarioComprador = new Usuario(
 );
 
 // ==== Crear categorías ====
-const categoriaRopa = new Categoria("Ropa");
+//const categoriaRopa = new Categoria("Ropa");
 const categoriaCalzado = new Categoria("Calzado");
 
 // ==== Crear producto ====
