@@ -48,6 +48,15 @@ class ItemPedido {
     get producto(){
         return this.#producto
     }
+
+    toJSON() {
+        return {
+            producto: this.#producto?.toJSON?.() ?? this.#producto,
+            cantidad: this.#cantidad,
+            precioUnitario: this.#precioUnitario,
+            precioTotal: this.precioTotal
+        };
+    }
 }
 
 export { ItemPedido }

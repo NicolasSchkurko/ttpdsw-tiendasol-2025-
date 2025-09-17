@@ -63,14 +63,16 @@ class Pedido {
     }
 
     validarItems(item, items) {
+        const vendedorBaseId = item.producto.vendedor.id;
         const sonTodosDelMismoVendedor = items.every(
-            (itemLista) => itemLista.producto.vendedor == item.producto.vendedor
+            (itemLista) => itemLista.producto.vendedor.id === vendedorBaseId
         );
 
-        if (!sonTodosDelMismoVendedor) {
-            throw new Error('Todos los items deben ser del mismo vendedor');
-        }
-    }
+  if (!sonTodosDelMismoVendedor) {
+    throw new Error('Todos los items deben ser del mismo vendedor');
+  }
+}
+
 
 
     calcularTotal() {
@@ -144,6 +146,20 @@ class Pedido {
     get fechaCreacion(){
         return this.#fechaCreacion
     }
+
+    toJSON() {
+        return {
+            id: this.id,
+            comprador: this.comprador,
+            itemsPedidos: this.#itemsPedidos.map(item => item.toJSON?.() ?? item),
+            total: this.total,
+            moneda: this.moneda,
+            direccionDeEntrega: this.direccionDeEntrega,
+            estadoPedido: this.estadoPedido,
+            fechaCreacion: this.fechaCreacion,
+  };
+}
+
 }
 
 

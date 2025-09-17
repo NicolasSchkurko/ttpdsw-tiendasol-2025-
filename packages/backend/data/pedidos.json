@@ -1,7 +1,14 @@
 [
   {
     "id": "201",
-    "comprador": "1",
+    "comprador": {
+      "id": "1",
+      "nombre": "Eric Cartman",
+      "email": "cartman@gmail.com",
+      "telefono": "1156437890",
+      "tipo": "COMPRADOR",
+      "fechaAlta": "1995-07-22"
+    },
     "itemsPedidos": [
       { "productoId": "1", "cantidad": 1 },
       { "productoId": "2", "cantidad": 1 }
@@ -39,7 +46,14 @@
   },
   {
     "id": "202",
-    "comprador": "4",
+    "comprador": {
+      "id": "1",
+      "nombre": "Eric Cartman",
+      "email": "cartman@gmail.com",
+      "telefono": "1156437890",
+      "tipo": "COMPRADOR",
+      "fechaAlta": "1995-07-22"
+    },
     "itemsPedidos": [
       { "productoId": "3", "cantidad": 1 }
     ],
@@ -82,7 +96,14 @@
   },
   {
     "id": "203",
-    "comprador": "1",
+    "comprador": {
+      "id": "1",
+      "nombre": "Eric Cartman",
+      "email": "cartman@gmail.com",
+      "telefono": "1156437890",
+      "tipo": "COMPRADOR",
+      "fechaAlta": "1995-07-22"
+    },
     "itemsPedidos": [
       { "productoId": "5", "cantidad": 2 }
     ],
@@ -125,7 +146,14 @@
   },
   {
     "id": "204",
-    "comprador": "4",
+    "comprador": {
+      "id": "1",
+      "nombre": "Eric Cartman",
+      "email": "cartman@gmail.com",
+      "telefono": "1156437890",
+      "tipo": "COMPRADOR",
+      "fechaAlta": "1995-07-22"
+    },
     "itemsPedidos": [
       { "productoId": "4", "cantidad": 1 },
       { "productoId": "2", "cantidad": 1 }

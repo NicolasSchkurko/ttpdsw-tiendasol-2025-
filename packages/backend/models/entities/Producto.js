@@ -97,6 +97,27 @@ class Producto {
     get vendedor(){
         return this.#vendedor
     }
+
+    get id() {
+        return this.#id;
+    }
+
+    toJSON() {
+        return {
+            id: this.#id,
+            vendedor: this.#vendedor?.toJSON?.() ?? this.#vendedor,
+            titulo: this.#titulo,
+            descripcion: this.#descripcion,
+            precioUnitario: this.#precioUnitario,
+            categorias: this.#categorias,
+            moneda: this.#moneda,
+            stock: this.#stock,
+            fotos: this.#fotos,
+            disponible: this.#disponible
+  };
+}
+
+
 }
 
 

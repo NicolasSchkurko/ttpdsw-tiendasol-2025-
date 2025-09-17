@@ -17,7 +17,7 @@ export class UsuarioRepositorio {
     async buscarUsuario(id){
         console.log(`En repository`);
         const usuarios = await this.buscarTodos()
-        const usuarioBuscado = usuarios.find(p => p.id === id)
+        const usuarioBuscado = usuarios.find(p => String(p.id) === String(id));
 
         if(!usuarioBuscado){
             throw new UsuarioNoExiste(id)
@@ -36,10 +36,9 @@ export class UsuarioRepositorio {
 
 function mapToUsuario(dataObject) {
   const { id, nombre, email, telefono, tipo, fechaAlta } = dataObject;
-  const aloj = new Usuario(id, nombre, email, telefono, tipo, fechaAlta);
-  aloj.id = dataObject.id;
-  return aloj;
+  return new Usuario(id, nombre, email, telefono, tipo, fechaAlta);
 }
+
 
 function mapToUsuarios(dataObjects) {
   return dataObjects.map(mapToUsuario);

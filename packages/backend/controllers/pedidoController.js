@@ -44,42 +44,41 @@ class PedidoController {
         }
     }
 
-    buscarHistorialUser(req, res, next){
-        console.log("controller")
-        const resultId = idTransform.safeParse(req.params.usuario)
-
-        if(resultId.error) {
-            res.status(400).json(resultId.error.issues)
-            return
+    async buscarHistorialUser(req, res, next) {
+        console.log("controller");
+        const resultId = idTransform.safeParse(req.params.usuario);
+        if (resultId.error) {
+            res.status(400).json(resultId.error.issues);
+            return;
         }
-
-        try{
-            const listaPedido = this.pedidoService.buscarLista(resultId.data)
-            res.status(200).json(listaPedido)
-        }catch(error){
+        try {
+            const listaPedido = await this.pedidoService.buscarLista(resultId.data);
+            res.status(200).json(listaPedido);
+        } catch (error) {
             next(error);
         }
     }
 
-    consultar(req, res, next){
-        const resultId = idTransform.safeParse(req.params.id)
-
-        if(resultId.error) {
-            res.status(400).json(resultId.error.issues)
-            return
+    async consultar(req, res, next) {
+        const resultId = idTransform.safeParse(req.params.id);
+        if (resultId.error) {
+            res.status(400).json(resultId.error.issues);
+            return;
         }
-        try{
-            const pedido = this.pedidoService.consultar(resultId.data)
-            res.status(200).json(pedido)
-        }catch(error){
+        try {
+            const pedido = await this.pedidoService.consultar(resultId.data);
+            res.status(200).json(pedido);
+        } catch (error) {
             next(error);
         }
     }
 
-    buscarTodos(req, res){
-        const pedidos = this.pedidoService.buscarTodos()
-        res.status(200).json(pedidos)
-    }
+
+    async buscarTodos(req, res){
+    const pedidos = await this.pedidoService.buscarTodos()
+    res.status(200).json(pedidos)
+}
+
 }
 
 export {PedidoController}

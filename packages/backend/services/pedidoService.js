@@ -20,10 +20,10 @@ export class PedidoService{
         return this.pedidoRepository.crear(nuevoPedido)
     }
 
-    consultar(id){// esperamos algo como { id: 1 }
-        const pedido = this.pedidoRepository.buscarPedido(id)
-        return pedido
+    async consultar(id) {
+        return await this.pedidoRepository.buscarPedido(id);
     }
+
 
     buscarTodos(){
         return this.pedidoRepository.buscarTodos()
@@ -41,7 +41,7 @@ export class PedidoService{
     }
 
     buscarLista(idUsuario){
-        console.log("service")
+        console.log("service " + idUsuario)
         // Validar existencia del usuario
         usuarioRepository.buscarUsuario(idUsuario);
         // Si existe, buscar sus pedidos
