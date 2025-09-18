@@ -2,27 +2,22 @@ import express from "express";
 
 // El server recibe las rutas y recibe el puerto
 export class Server {
-  #controllers = {};
-  #app;
-  #routes;
+  controllers = {};
+  app;
+  routes = [];
 
   constructor(app, port) {
-    this.#app = app;
+    this.app = app;
     this.port = port;
-    this.#routes = [];
-    this.#app.use(express.json());
-  }
-
-  get app() {
-    return this.#app;
+    this.app.use(express.json());
   }
 
   setController(controllerClass, controller) {
-    this.#controllers[controllerClass.name] = controller;
+    this.controllers[controllerClass.name] = controller;
   }
 
   getController(controllerClass) {
-    const controller = this.#controllers[controllerClass.name];
+    const controller = this.controllers[controllerClass.name];
     if (!controller) {
       throw new Error("Controller missing for the given route.");
     }
@@ -30,12 +25,12 @@ export class Server {
   }
 
   addRoute(route) {
-    this.#routes.push(route);
+    this.routes.push(route);
   }
 
   configureRoutes() {
-    this.#routes.forEach((route) =>
-      this.#app.use(route(this.getController.bind(this))),
+    this.routes.forEach((route) =>
+      this.app.use(route(this.getController.bind(this))),
     );
   }
 
