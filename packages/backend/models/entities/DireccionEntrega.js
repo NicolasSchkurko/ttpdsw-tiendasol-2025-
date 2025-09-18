@@ -1,4 +1,4 @@
-export default class DireccionEntrega {
+class DireccionEntrega {
   /**
    * @param {String} calle
    * @param {String} altura
@@ -36,3 +36,6 @@ export default class DireccionEntrega {
     this.lon = lon
   }
 }
+
+
+export {DireccionEntrega}

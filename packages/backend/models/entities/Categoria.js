@@ -1,4 +1,4 @@
-export default class Categoria {
+class Categoria {
   /*   
     @param {String} nombre
    */
@@ -8,3 +8,5 @@ export default class Categoria {
     this.nombre = nombre;
   }
 }
+
+export {Categoria}

@@ -1,4 +1,4 @@
-export default class Usuario {
+class Usuario {
   /**
    *
    * @param {String} id
@@ -35,3 +35,5 @@ export default class Usuario {
     }
   }
 }
+
+export {Usuario}
