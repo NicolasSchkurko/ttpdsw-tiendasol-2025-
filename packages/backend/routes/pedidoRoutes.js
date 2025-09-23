@@ -23,12 +23,6 @@ export default function alojamientoRoutes(getController) {
     pedidoController.consultar(req, res, next);
   });
 
-  // GET /pedidos/usuario/:usuarioId - Devuelve los pedidos de un usuario
-  router.get(`${pathPedido}/usuario/:usuarioId`, (req, res, next) => {
-    // Corregido para llamar al método correcto y usar el nombre de parámetro correcto.
-    pedidoController.buscarPorUsuarioId(req, res, next);
-  });
-
   // POST /pedidos/:id/cancelar - Cancela un pedido
   router.post(`${pathPedido}/:id/cancelar`, (req, res, next) => {
     pedidoController.cancelar(req, res, next);

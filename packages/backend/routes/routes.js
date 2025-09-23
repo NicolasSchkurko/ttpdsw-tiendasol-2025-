@@ -1,4 +1,5 @@
-import resourceRoutes from "./resourceRoutes.js";
+import pedidoRoutes from "./pedidoRoutes.js";
+import usuarioRoutes from "./usuarioRoutes.js";
 
-const routes = [resourceRoutes];
+const routes = [pedidoRoutes, usuarioRoutes];
 export default routes;
