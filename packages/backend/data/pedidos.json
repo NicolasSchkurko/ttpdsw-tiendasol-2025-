@@ -24,10 +24,7 @@
           "titulo": "Laptop Dell XPS 13",
           "descripcion": "Ultrabook con pantalla InfinityEdge, procesador Intel Core i7 y 16GB RAM.",
           "precioUnitario": 1450,
-          "categorias": [
-            "Computadoras",
-            "Portátiles"
-          ],
+          "categorias": ["Computadoras", "Portátiles"],
           "moneda": "DOLAR_USA",
           "stock": 12,
           "fotos": [
@@ -53,10 +50,7 @@
           "titulo": "Auriculares Sony WH-1000XM5",
           "descripcion": "Auriculares inalámbricos con cancelación activa de ruido y sonido Hi-Res.",
           "precioUnitario": 380,
-          "categorias": [
-            "Audio",
-            "Accesorios"
-          ],
+          "categorias": ["Audio", "Accesorios"],
           "moneda": "DOLAR_USA",
           "stock": 25,
           "fotos": [
@@ -111,10 +105,7 @@
           "titulo": "Smartphone Samsung Galaxy S24",
           "descripcion": "Pantalla AMOLED de 6.8'', cámara triple de 200MP y batería de 5000mAh.",
           "precioUnitario": 1200,
-          "categorias": [
-            "Celulares",
-            "Samsung"
-          ],
+          "categorias": ["Celulares", "Samsung"],
           "moneda": "PESO_ARG",
           "stock": 8,
           "fotos": [
@@ -164,11 +155,7 @@
           "titulo": "Raspberry Pi 5 Kit",
           "descripcion": "Kit completo con placa Raspberry Pi 5, carcasa, fuente y tarjeta SD.",
           "precioUnitario": 95,
-          "categorias": [
-            "Electrónica",
-            "Educación",
-            "IoT"
-          ],
+          "categorias": ["Electrónica", "Educación", "IoT"],
           "moneda": "REALES",
           "stock": 30,
           "fotos": [
@@ -223,10 +210,7 @@
           "titulo": "Monitor LG UltraGear 27''",
           "descripcion": "Monitor gamer 2K con 144Hz, 1ms de respuesta y tecnología G-Sync.",
           "precioUnitario": 620,
-          "categorias": [
-            "Monitores",
-            "Gaming"
-          ],
+          "categorias": ["Monitores", "Gaming"],
           "moneda": "PESO_ARG",
           "stock": 15,
           "fotos": [
@@ -252,10 +236,7 @@
           "titulo": "Auriculares Sony WH-1000XM5",
           "descripcion": "Auriculares inalámbricos con cancelación activa de ruido y sonido Hi-Res.",
           "precioUnitario": 380,
-          "categorias": [
-            "Audio",
-            "Accesorios"
-          ],
+          "categorias": ["Audio", "Accesorios"],
           "moneda": "DOLAR_USA",
           "stock": 25,
           "fotos": [
@@ -310,10 +291,7 @@
           "titulo": "Laptop Dell XPS 13",
           "descripcion": "Ultrabook con pantalla InfinityEdge, procesador Intel Core i7 y 16GB RAM.",
           "precioUnitario": 1450,
-          "categorias": [
-            "Computadoras",
-            "Portátiles"
-          ],
+          "categorias": ["Computadoras", "Portátiles"],
           "moneda": "DOLAR_USA",
           "stock": 12,
           "fotos": [
@@ -339,10 +317,7 @@
           "titulo": "Auriculares Sony WH-1000XM5",
           "descripcion": "Auriculares inalámbricos con cancelación activa de ruido y sonido Hi-Res.",
           "precioUnitario": 380,
-          "categorias": [
-            "Audio",
-            "Accesorios"
-          ],
+          "categorias": ["Audio", "Accesorios"],
           "moneda": "DOLAR_USA",
           "stock": 25,
           "fotos": [
@@ -395,10 +370,7 @@
           "titulo": "Laptop Dell XPS 13",
           "descripcion": "Ultrabook con pantalla InfinityEdge, procesador Intel Core i7 y 16GB RAM.",
           "precioUnitario": 1450,
-          "categorias": [
-            "Computadoras",
-            "Portátiles"
-          ],
+          "categorias": ["Computadoras", "Portátiles"],
           "moneda": "DOLAR_USA",
           "stock": 12,
           "fotos": [
@@ -424,10 +396,7 @@
           "titulo": "Smartphone Samsung Galaxy S24",
           "descripcion": "Pantalla AMOLED de 6.8'', cámara triple de 200MP y batería de 5000mAh.",
           "precioUnitario": 1200,
-          "categorias": [
-            "Celulares",
-            "Samsung"
-          ],
+          "categorias": ["Celulares", "Samsung"],
           "moneda": "PESO_ARG",
           "stock": 8,
           "fotos": [
@@ -480,10 +449,7 @@
           "titulo": "Laptop Dell XPS 13",
           "descripcion": "Ultrabook con pantalla InfinityEdge, procesador Intel Core i7 y 16GB RAM.",
           "precioUnitario": 1450,
-          "categorias": [
-            "Computadoras",
-            "Portátiles"
-          ],
+          "categorias": ["Computadoras", "Portátiles"],
           "moneda": "DOLAR_USA",
           "stock": 12,
           "fotos": [
@@ -509,10 +475,7 @@
           "titulo": "Auriculares Sony WH-1000XM5",
           "descripcion": "Auriculares inalámbricos con cancelación activa de ruido y sonido Hi-Res.",
           "precioUnitario": 380,
-          "categorias": [
-            "Audio",
-            "Accesorios"
-          ],
+          "categorias": ["Audio", "Accesorios"],
           "moneda": "DOLAR_USA",
           "stock": 25,
           "fotos": [
@@ -565,10 +528,7 @@
           "titulo": "Monitor LG UltraGear 27''",
           "descripcion": "Monitor gamer 2K con 144Hz, 1ms de respuesta y tecnología G-Sync.",
           "precioUnitario": 620,
-          "categorias": [
-            "Monitores",
-            "Gaming"
-          ],
+          "categorias": ["Monitores", "Gaming"],
           "moneda": "PESO_ARG",
           "stock": 15,
           "fotos": [
@@ -594,10 +554,7 @@
           "titulo": "Auriculares Sony WH-1000XM5",
           "descripcion": "Auriculares inalámbricos con cancelación activa de ruido y sonido Hi-Res.",
           "precioUnitario": 380,
-          "categorias": [
-            "Audio",
-            "Accesorios"
-          ],
+          "categorias": ["Audio", "Accesorios"],
           "moneda": "DOLAR_USA",
           "stock": 25,
           "fotos": [

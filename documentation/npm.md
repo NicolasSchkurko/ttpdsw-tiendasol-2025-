@@ -54,7 +54,7 @@ Busca de errores de sintaxis y style según las reglas de ESLint.
 npm run lint
 ```
 
-### `npm run format`
+### `npm run lint`
 
 Formatea automáticamente todo el código del proyecto utilizando Prettier.
 

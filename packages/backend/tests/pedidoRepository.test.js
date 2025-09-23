@@ -16,7 +16,7 @@ describe("PedidoRepository", () => {
       email: "brisa@example.com",
       telefono: "123456",
       tipo: "CLIENTE",
-      fechaAlta: new Date().toISOString()
+      fechaAlta: new Date().toISOString(),
     },
     itemsPedidos: [
       {
@@ -36,16 +36,16 @@ describe("PedidoRepository", () => {
             email: "vendedor@example.com",
             telefono: "789456",
             tipo: "VENDEDOR",
-            fechaAlta: new Date().toISOString()
-          }
+            fechaAlta: new Date().toISOString(),
+          },
         },
-        cantidad: 2
-      }
+        cantidad: 2,
+      },
     ],
     moneda: "ARS",
     direccionDeEntrega: "Calle Falsa 123",
     estadoPedido: "CREADO",
-    fechaCreacion: new Date().toISOString()
+    fechaCreacion: new Date().toISOString(),
   };
 
   beforeEach(() => {
@@ -82,7 +82,11 @@ describe("PedidoRepository", () => {
 
   //verifica que se filtre correctamente por comprador
   test("historialUser filtra pedidos por comprador.id", async () => {
-    const otroPedido = { ...pedidoMock, id: "2", comprador: { ...pedidoMock.comprador, id: "u2" } };
+    const otroPedido = {
+      ...pedidoMock,
+      id: "2",
+      comprador: { ...pedidoMock.comprador, id: "u2" },
+    };
     fs.readFile.mockResolvedValue(JSON.stringify([pedidoMock, otroPedido]));
     const result = await repo.historialUser("u1");
     expect(result).toHaveLength(1);
@@ -98,12 +102,11 @@ describe("PedidoRepository", () => {
       comprador: pedidoMock.comprador,
       itemsPedidos: pedidoMock.itemsPedidos,
       moneda: "ARS",
-      direccionDeEntrega: "Calle Nueva 456"
+      direccionDeEntrega: "Calle Nueva 456",
     };
 
     const creado = await repo.crear(nuevoPedido);
     expect(creado.id).toBe("2");
     expect(fs.writeFile).toHaveBeenCalled();
   });
-
 });
