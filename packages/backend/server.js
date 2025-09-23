@@ -1,8 +1,6 @@
 import express from "express";
 
-// El server recibe las rutas y recibe el puerto
 export class Server {
-  #controllers = {};
   #app;
   #routes;
 
@@ -17,31 +15,17 @@ export class Server {
     return this.#app;
   }
 
-  setController(controllerClass, controller) {
-    this.#controllers[controllerClass.name] = controller;
-  }
-
-  getController(controllerClass) {
-    const controller = this.#controllers[controllerClass.name];
-    if (!controller) {
-      throw new Error("Controller missing for the given route.");
-    }
-    return controller;
-  }
-
   addRoute(route) {
     this.#routes.push(route);
   }
 
   configureRoutes() {
-    this.#routes.forEach((route) =>
-      this.#app.use(route(this.getController.bind(this))),
-    );
+    this.#routes.forEach((route) => this.#app.use(route));
   }
 
   launch() {
     this.app.listen(this.port, () => {
-      console.log("Server running on port " + this.port);
+      console.log(`Server running on port ${this.port}`);
     });
   }
 }

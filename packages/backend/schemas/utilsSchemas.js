@@ -34,6 +34,3 @@ export const direccionEntregaSchema = z.object({
   lat: z.string().optional(),
   lon: z.string().optional(),
 });
-
-
-

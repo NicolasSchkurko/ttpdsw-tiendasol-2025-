@@ -3,7 +3,7 @@ import {
   cancelarPedidoSchema,
   enviarPedidoSchema,
   idSchema,
-} from "../schemas/utilsSchemas.js";
+} from "../schemas/requestSchemas.js";
 import { ProductoNoExiste } from "../errors/ProductoNoExiste.js";
 import { UsuarioNoExiste } from "../errors/UsuarioNoExiste.js";
 
