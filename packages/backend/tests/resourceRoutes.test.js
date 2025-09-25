@@ -58,12 +58,12 @@ describe("resourceRoutes", () => {
     expect(res.status).toBe(200);
   });
 
-  test("GET /usuarios/pedidos/1 llama a buscarPorUsuarioId", async () => {
+  /*test("GET /usuarios/pedidos/1 llama a buscarPorUsuarioId", async () => {
     const res = await request(app).get("/usuarios/pedidos/1");
     expect(mockController.buscarPorUsuarioId).toHaveBeenCalled();
     expect(res.status).toBe(200);
   });
-
+  */
   test("POST /pedidos/:id/cancelar llama a cancelar", async () => {
     const res = await request(app)
       .post("/pedidos/123/cancelar")

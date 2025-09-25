@@ -3,9 +3,22 @@ export class NotificacionController {
     this.notificacionService = notificacionService;
   }
 
-  marcarComoLeida(req, res) {
-    const { id } = req.params;
-    const notificacion = this.notificacionService.marcarComoLeida(id);
-    res.json(notificacion);
+  listarPorUsuario(req, res, next) {
+    this.notificacionService
+      .listarPorUsuario(req.params.idUsuario)
+      .then((notificaciones) => {
+        res.json(notificaciones);
+      })
+      .catch(next);
+  }
+
+  marcarComoLeida(req, res, next) {
+    this.notificacionService
+      .marcarComoLeida(req.params.id)
+      .then((notificacion) => {
+        res.json(notificacion);
+      })
+      .catch(next);
   }
 }
+
