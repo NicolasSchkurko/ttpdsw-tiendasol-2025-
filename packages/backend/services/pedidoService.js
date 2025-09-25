@@ -4,8 +4,8 @@ import { ItemPedido } from "../models/entities/ItemPedido.js";
 export class PedidoService {
   constructor(pedidoRepository, usuarioRepository, productoRepository, notificacionService) {
     this.pedidoRepository = pedidoRepository;
-    this.usuarioRepository = usuarioRepository;
-    this.productoRepository = productoRepository;
+    this.usuarioRepository = usuarioRepository; //TODO usuario service, no el repo
+    this.productoRepository = productoRepository; //TODO producto service, no el repo
     this.notificacionService = notificacionService;
   }
 

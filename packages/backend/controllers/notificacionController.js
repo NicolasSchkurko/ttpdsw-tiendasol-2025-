@@ -3,7 +3,7 @@ export class NotificacionController {
     this.notificacionService = notificacionService;
   }
 
-  listarPorUsuario(req, res) {
+  listarPorUsuario(req, res) {      //TODO para que sea mas restfull /usuarios/:id/notificaciones
     const { idUsuario } = req.params;
     const notificaciones = this.notificacionService.listarPorUsuario(idUsuario);
     res.json(notificaciones);
