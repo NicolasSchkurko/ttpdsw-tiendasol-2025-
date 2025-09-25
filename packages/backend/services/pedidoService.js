@@ -2,10 +2,11 @@ import { Pedido } from "../models/entities/Pedido.js";
 import { ItemPedido } from "../models/entities/ItemPedido.js";
 
 export class PedidoService {
-  constructor(pedidoRepository, usuarioRepository, productoRepository) {
+  constructor(pedidoRepository, usuarioRepository, productoRepository, notificacionService) {
     this.pedidoRepository = pedidoRepository;
-    this.usuarioRepository = usuarioRepository;
-    this.productoRepository = productoRepository;
+    this.usuarioRepository = usuarioRepository; //TODO usuario service, no el repo
+    this.productoRepository = productoRepository; //TODO producto service, no el repo
+    this.notificacionService = notificacionService;
   }
 
   /**
@@ -39,7 +40,17 @@ export class PedidoService {
     );
 
     // Persistir el nuevo pedido.
-    return await this.pedidoRepository.crear(nuevoPedido);
+    const pedido = await this.pedidoRepository.crear(nuevoPedido);
+
+    await this.notificacionService.notificarPedidoCreado(
+    pedido.vendedor, // o como obtengas el vendedor
+    pedido.comprador,
+    pedido.itemsPedidos,
+    pedido.total,
+    pedido.direccionDeEntrega
+    );
+
+    return pedido;
   }
 
   /**
@@ -59,11 +70,19 @@ export class PedidoService {
     );
 
     // El repositorio se encarga de la lógica de buscar y actualizar el pedido.
-    return await this.pedidoRepository.cancelarPedido(
+    const pedidoCancelado = await this.pedidoRepository.cancelarPedido(
       cancelacionDTO.pedidoId,
       usuario,
       cancelacionDTO.motivo,
     );
+
+    await this.notificacionService.notificarPedidoCancelado(
+      pedidoCancelado.vendedor,
+      pedidoCancelado.comprador,
+      pedidoCancelado
+    );
+
+    return pedidoCancelado;
   }
 
   /**
@@ -78,7 +97,14 @@ export class PedidoService {
     );
 
     // El repositorio se encarga de la lógica de negocio y actualización.
-    return await this.pedidoRepository.enviarPedido(envioDTO.pedidoId, usuario);
+    const pedidoEnviado = await this.pedidoRepository.enviarPedido(envioDTO.pedidoId, usuario);
+
+    await this.notificacionService.notificarPedidoEnviado(
+      pedidoEnviado.comprador,
+      pedidoEnviado
+    );
+
+    return pedidoEnviado;
   }
 
   async consultar(id) {
