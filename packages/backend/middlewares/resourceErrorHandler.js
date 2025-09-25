@@ -1,16 +1,23 @@
 import { PedidoNoExiste } from "../errors/PedidoNoExiste.js";
 import { UsuarioNoExiste } from "../errors/UsuarioNoExiste.js";
+import { ProductoNoExiste } from "../errors/ProductoNoExiste.js";
+import { ErrorDeValidacion } from "../errors/ErrorDeValidacion.js";
 
 export function comercioErrorHandler(err, _req, res, _next) {
-  console.log(err.message);
+  console.error(err); // Es buena práctica loguear el error
 
-  if (
-    err.constructor.name == PedidoNoExiste.name ||
-    err.constructor.name == UsuarioNoExiste.name
-  ) {
-    res.status(404).json({ id: err.id, message: err.message });
-    return;
+  switch (true) {
+    case err instanceof ErrorDeValidacion:
+      return res.status(400).json({ message: err.message });
+
+    case err instanceof ProductoNoExiste:
+    case err instanceof PedidoNoExiste:
+    case err instanceof UsuarioNoExiste:
+      return res.status(404).json({ message: err.message });
+
+    default:
+      return res
+        .status(500)
+        .json({ message: "Ups. Algo sucedió en el servidor." });
   }
-
-  res.status(500).json({ error: "Ups. Algo sucedio en el servidor." });
 }

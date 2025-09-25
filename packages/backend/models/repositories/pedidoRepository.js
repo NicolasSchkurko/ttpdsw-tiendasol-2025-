@@ -5,10 +5,7 @@ import { Pedido } from "../entities/Pedido.js";
 import { Usuario } from "../entities/Usuario.js";
 import { Producto } from "../entities/Producto.js";
 import { ItemPedido } from "../entities/ItemPedido.js";
-import { TipoEstadoPedido } from "../../utils/enums.js";
 import { PedidoNoExiste } from "../../errors/PedidoNoExiste.js";
-import { PedidoEntregado } from "../../errors/PedidoEntregado.js";
-
 export class PedidoRepository {
   static pedidoPath = path.join("data", "pedidos.json");
 
