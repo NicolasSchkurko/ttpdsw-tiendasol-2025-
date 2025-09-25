@@ -4,8 +4,6 @@ import {
   enviarPedidoSchema,
   idSchema,
 } from "../utils/Schemas.js";
-import { ProductoNoExiste } from "../errors/ProductoNoExiste.js";
-import { UsuarioNoExiste } from "../errors/UsuarioNoExiste.js";
 
 class PedidoController {
   constructor(pedidoService) {
