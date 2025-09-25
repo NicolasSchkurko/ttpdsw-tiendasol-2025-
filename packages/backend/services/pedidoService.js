@@ -2,10 +2,10 @@ import { Pedido } from "../models/entities/Pedido.js";
 import { ItemPedido } from "../models/entities/ItemPedido.js";
 
 export class PedidoService {
-  constructor(pedidoRepository, usuarioRepository, productoRepository, notificacionService) {
+  constructor(pedidoRepository, usuarioService, productoService, notificacionService) {
     this.pedidoRepository = pedidoRepository;
-    this.usuarioRepository = usuarioRepository; //TODO usuario service, no el repo
-    this.productoRepository = productoRepository; //TODO producto service, no el repo
+    this.usuarioService = usuarioService;
+    this.productoService = productoService;
     this.notificacionService = notificacionService;
   }
 
@@ -16,14 +16,14 @@ export class PedidoService {
    */
   async crear(pedidoDTO) {
     //  Buscar el objeto de usuario completo.
-    const comprador = await this.usuarioRepository.buscarUsuario(
+    const comprador = await this.usuarioService.buscarPorId(
       pedidoDTO.compradorId,
     );
 
     // Busca cada producto y crea los objetos ItemPedido.
     const itemsPedidos = await Promise.all(
       pedidoDTO.items.map(async (item) => {
-        const producto = await this.productoRepository.buscarProducto(
+        const producto = await this.productoService.buscarPorId(
           item.productoId,
         );
         return new ItemPedido(producto, item.cantidad);
@@ -65,7 +65,7 @@ export class PedidoService {
    */
   async cancelar(cancelacionDTO) {
     // Validar que el usuario que cancela existe.
-    const usuario = await this.usuarioRepository.buscarUsuario(
+    const usuario = await this.usuarioService.buscarPorId(
       cancelacionDTO.usuarioId,
     );
 
@@ -122,7 +122,7 @@ export class PedidoService {
    */
   async buscarListaPorUsuario(usuarioId) {
     // 1. Validar que el usuario existe.
-    await this.usuarioRepository.buscarUsuario(usuarioId);
+    await this.usuarioService.buscarPorId(usuarioId);
 
     // 2. Si existe, buscar su historial.
     return this.pedidoRepository.historialUser(usuarioId);
