@@ -21,4 +21,3 @@ export class NotificacionController {
       .catch(next);
   }
 }
-

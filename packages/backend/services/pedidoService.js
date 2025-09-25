@@ -41,7 +41,9 @@ export class PedidoService {
     // Busca cada producto y crea los objetos ItemPedido.
     const itemsPedidos = await Promise.all(
       validatedData.items.map(async (item) => {
-        const producto = await this.productoService.buscarPorId(item.productoId);
+        const producto = await this.productoService.buscarPorId(
+          item.productoId,
+        );
         return new ItemPedido(producto, item.cantidad);
       }),
     );
@@ -80,13 +82,11 @@ export class PedidoService {
 
     const resultBody = cancelarPedidoSchema.safeParse(cancelacionBody);
     if (resultBody.error) throw new ErrorDeValidacion("body");
-    
+
     const { usuarioId, motivo } = resultBody.data;
 
     // Validar que el usuario que cancela existe.
-    const usuario = await this.usuarioService.buscarPorId(
-      usuarioId,
-    );
+    const usuario = await this.usuarioService.buscarPorId(usuarioId);
 
     // El repositorio se encarga de la lógica de buscar y actualizar el pedido.
     const pedidoCancelado = await this.pedidoRepository.cancelarPedido(
@@ -145,7 +145,4 @@ export class PedidoService {
   async buscarTodos() {
     return this.pedidoRepository.buscarTodos();
   }
-
-
 }
-

@@ -23,11 +23,7 @@ const pedidoService = new PedidoService(
   productoRepository,
 );
 
-const usuarioService = new UsuarioService(
-  usuarioRepository,
-  pedidoRepository
-);
-
+const usuarioService = new UsuarioService(usuarioRepository, pedidoRepository);
 
 // --- 3. Creación de Controladores ---
 const pedidoController = new PedidoController(pedidoService);

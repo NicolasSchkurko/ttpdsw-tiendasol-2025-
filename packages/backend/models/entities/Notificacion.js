@@ -4,29 +4,29 @@ class Notificacion {
    * @param {Usuario} usuarioDestino
    * @param {String} mensaje
    * @param {Date} fechaAlta
-   * @param {boolean} leida 
+   * @param {boolean} leida
    * @param {Date} fechaLeida
    **/
-  id
-  usuarioDestino
-  mensaje
-  fechaAlta
-  leida
-  fechaLeida
+  id;
+  usuarioDestino;
+  mensaje;
+  fechaAlta;
+  leida;
+  fechaLeida;
 
   constructor(id, usuarioDestino, mensaje) {
-    this.id = id
-    this.usuarioDestino = usuarioDestino
-    this.mensaje = mensaje
-    this.fechaAlta = new Date()
-    this.leida = false
-    this.fechaLeida = null
+    this.id = id;
+    this.usuarioDestino = usuarioDestino;
+    this.mensaje = mensaje;
+    this.fechaAlta = new Date();
+    this.leida = false;
+    this.fechaLeida = null;
   }
 
   marcarComoLeida() {
-    this.leida = true
-    this.fechaLeida = new Date()
+    this.leida = true;
+    this.fechaLeida = new Date();
   }
 }
 
-export { Notificacion }
+export { Notificacion };

@@ -11,11 +11,11 @@ export class NotificacionRepository {
   }
 
   listarPorUsuario(idUsuario) {
-    return this.notificaciones.filter(n => n.usuarioDestino.id === idUsuario);
+    return this.notificaciones.filter((n) => n.usuarioDestino.id === idUsuario);
   }
 
   marcarComoLeida(id) {
-    const notificacion = this.notificaciones.find(n => n.id == id);
+    const notificacion = this.notificaciones.find((n) => n.id == id);
     if (notificacion) {
       notificacion.leida = true;
       notificacion.fechaLeida = new Date();

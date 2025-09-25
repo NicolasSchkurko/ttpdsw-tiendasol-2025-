@@ -41,4 +41,3 @@ export class ProductoService {
     return this.productoRepository.buscarTodos();
   }
 }
-

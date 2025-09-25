@@ -61,4 +61,3 @@ class PedidoController {
 }
 
 export { PedidoController };
-

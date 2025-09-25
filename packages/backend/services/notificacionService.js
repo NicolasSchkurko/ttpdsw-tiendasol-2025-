@@ -30,7 +30,8 @@ export class NotificacionService {
    * @returns {Promise<Notificacion>} La notificacion creada.
    */
   async notificarPedidoCreado(pedidoCreadoDTO) {
-    const { vendedor, comprador, productos, total, direccion } = pedidoCreadoDTO;
+    const { vendedor, comprador, productos, total, direccion } =
+      pedidoCreadoDTO;
     const mensaje = notificacionTemplates.pedidoCreado(
       comprador.nombre,
       productos.map((p) => p.titulo),
@@ -93,4 +94,3 @@ export class NotificacionService {
     return this.notificacionRepository.marcarComoLeida(result.data);
   }
 }
-

@@ -3,25 +3,25 @@ class Producto {
    *
    * @param {String} id
    * @param {Usuario} vendedor
-   * @param {String} titulo 
-   * @param {String} descripcion 
+   * @param {String} titulo
+   * @param {String} descripcion
    * @param {Number} precioUnitario
-   * @param {Categoria[]} categorias 
+   * @param {Categoria[]} categorias
    * @param {TipoMoneda} moneda
    * @param {Number} stock
    * @param {String[]} fotos // Se van a guardar como urls supongo.
    * @param {Boolean} disponible
    */
-  id
-  vendedor
-  titulo
-  descripcion
-  precioUnitario
-  categorias
-  moneda
-  stock
-  fotos
-  disponible
+  id;
+  vendedor;
+  titulo;
+  descripcion;
+  precioUnitario;
+  categorias;
+  moneda;
+  stock;
+  fotos;
+  disponible;
 
   constructor(
     id,
@@ -33,44 +33,46 @@ class Producto {
     moneda,
     stock,
     fotos = [],
-    disponible = true
+    disponible = true,
   ) {
-    this.id = id
-    this.vendedor = vendedor
-    this.titulo = titulo
-    this.descripcion = descripcion
-    this.precioUnitario = precioUnitario
-    this.categorias = categorias
-    this.moneda = moneda
-    this.stock = stock
-    this.fotos = fotos
-    this.disponible = disponible
+    this.id = id;
+    this.vendedor = vendedor;
+    this.titulo = titulo;
+    this.descripcion = descripcion;
+    this.precioUnitario = precioUnitario;
+    this.categorias = categorias;
+    this.moneda = moneda;
+    this.stock = stock;
+    this.fotos = fotos;
+    this.disponible = disponible;
   }
 
   estaDisponible(cantidad) {
-    return this.disponible && this.stock >= cantidad
+    return this.disponible && this.stock >= cantidad;
   }
 
   reducirStock(cantidad) {
     if (cantidad <= 0) {
-      throw new Error(`La cantidad debe ser mayor a 0`)
+      throw new Error(`La cantidad debe ser mayor a 0`);
     }
     if (cantidad > this.stock) {
-      throw new Error(`No hay suficiente stock para el producto ${this.titulo}`)
+      throw new Error(
+        `No hay suficiente stock para el producto ${this.titulo}`,
+      );
     }
-    this.stock -= cantidad
-    this.disponible = this.stock > 0
+    this.stock -= cantidad;
+    this.disponible = this.stock > 0;
   }
 
   aumentarStock(cantidad) {
-    this.stock += cantidad
+    this.stock += cantidad;
     if (this.stock > 0) {
-      this.disponible = true
+      this.disponible = true;
     }
   }
 
   tieneStock(cantidad) {
-    return this.stock >= cantidad
+    return this.stock >= cantidad;
   }
 
   toJSON() {
@@ -84,9 +86,9 @@ class Producto {
       moneda: this.moneda,
       stock: this.stock,
       fotos: this.fotos,
-      disponible: this.disponible
-    }
+      disponible: this.disponible,
+    };
   }
 }
 
-export { Producto }
+export { Producto };

@@ -58,4 +58,3 @@ export class UsuarioService {
     return this.pedidoRepository.historialUser(resultId.data);
   }
 }
-

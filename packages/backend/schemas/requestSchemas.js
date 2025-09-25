@@ -57,7 +57,6 @@ export const crearUsuarioSchema = z.object({
   email: z.string().email("Debe ser un email válido"),
 });
 
-
 // =================================================================
 // --- Schemas para requests generales ---
 // =================================================================
