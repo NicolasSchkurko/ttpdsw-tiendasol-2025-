@@ -12,7 +12,7 @@ export default function usuarioRoutes(usuarioController) {
   // GET /usuarios/pedidos/:usuarioId - Devuelve los pedidos de un usuario
   router.get(
     `${pathUsuario}/pedidos/:usuarioId`,
-    usuarioController.buscarPedidosPorUsuarioId.bind(usuarioController),
+    usuarioController.buscarPedidosPorUsuarioId,
   );
 
   router.use(comercioErrorHandler);
