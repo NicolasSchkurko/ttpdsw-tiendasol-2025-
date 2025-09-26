@@ -1,7 +1,6 @@
 import express from "express";
 import { comercioErrorHandler } from "../middlewares/resourceErrorHandler.js";
 import { loggerMiddleware } from "../middlewares/loggerMiddleware.js";
-import { UsuarioController } from "../controllers/usuarioController.js";
 
 const pathUsuario = "/usuarios";
 

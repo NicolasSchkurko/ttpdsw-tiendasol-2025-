@@ -11,14 +11,14 @@ import { ErrorDeValidacion } from "../errors/ErrorDeValidacion.js";
 export class PedidoService {
   constructor(
     pedidoRepository,
-    usuarioService,
-    productoService,
-    notificacionService,
+    usuarioRepository,
+    productoRespository,
+    notificacionRespository,
   ) {
     this.pedidoRepository = pedidoRepository;
-    this.usuarioService = usuarioService;
-    this.productoService = productoService;
-    this.notificacionService = notificacionService;
+    this.usuarioRepository = usuarioRepository;
+    this.productoRespository = productoRespository;
+    this.notificacionRespository = notificacionRespository;
   }
 
   /**
@@ -34,14 +34,14 @@ export class PedidoService {
     const validatedData = resultBody.data;
 
     //  Buscar el objeto de usuario completo.
-    const comprador = await this.usuarioService.buscarPorId(
+    const comprador = await this.usuarioRepository.buscarPorId(
       validatedData.compradorId,
     );
 
     // Busca cada producto y crea los objetos ItemPedido.
     const itemsPedidos = await Promise.all(
       validatedData.items.map(async (item) => {
-        const producto = await this.productoService.buscarPorId(
+        const producto = await this.productoRespository.buscarPorId(
           item.productoId,
         );
         return new ItemPedido(producto, item.cantidad);
@@ -60,7 +60,7 @@ export class PedidoService {
     // Persistir el nuevo pedido.
     const pedido = await this.pedidoRepository.crear(nuevoPedido);
 
-    await this.notificacionService.notificarPedidoCreado(
+    await this.notificacionRespository.notificarPedidoCreado(
       pedido.vendedor,
       pedido.comprador,
       pedido.itemsPedidos,
@@ -86,7 +86,7 @@ export class PedidoService {
     const { usuarioId, motivo } = resultBody.data;
 
     // Validar que el usuario que cancela existe.
-    const usuario = await this.usuarioService.buscarPorId(usuarioId);
+    const usuario = await this.usuarioRepository.buscarPorId(usuarioId);
 
     // El repositorio se encarga de la lógica de buscar y actualizar el pedido.
     const pedidoCancelado = await this.pedidoRepository.cancelarPedido(
@@ -95,7 +95,7 @@ export class PedidoService {
       motivo,
     );
 
-    await this.notificacionService.notificarPedidoCancelado(
+    await this.notificacionRespository.notificarPedidoCancelado(
       pedidoCancelado.vendedor,
       pedidoCancelado.comprador,
       pedidoCancelado,
@@ -117,7 +117,7 @@ export class PedidoService {
     if (resultBody.error) throw new ErrorDeValidacion("body");
 
     // Validar que el usuario que envía el pedido existe.
-    const usuario = await this.usuarioService.buscarPorId(
+    const usuario = await this.usuarioRepository.buscarPorId(
       resultBody.data.usuarioId,
     );
 
@@ -127,7 +127,7 @@ export class PedidoService {
       usuario,
     );
 
-    await this.notificacionService.notificarPedidoEnviado(
+    await this.notificacionRespository.notificarPedidoEnviado(
       pedidoEnviado.comprador,
       pedidoEnviado,
     );
