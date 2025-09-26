@@ -1,12 +1,12 @@
 import express from "express";
 import { comercioErrorHandler } from "../middlewares/resourceErrorHandler.js";
-import { loggerMiddleware } from "../middlewares/loggerMiddleware.js";
+//import { loggerMiddleware } from "../middlewares/loggerMiddleware.js";
 
 const pathPedido = "/pedidos";
 
 export default function pedidoRoutes(pedidoController) {
   const router = express.Router();
-  router.use(loggerMiddleware);
+  //router.use(loggerMiddleware);
 
   // --- Rutas de Pedidos ---
 

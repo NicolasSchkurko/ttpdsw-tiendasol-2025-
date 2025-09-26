@@ -1,4 +1,5 @@
 import express from "express";
+import morgan from "morgan";
 
 export class Server {
   routes = [];
@@ -7,6 +8,8 @@ export class Server {
     this.app = app;
     this.port = port;
     this.app.use(express.json());
+
+    this.app.use(morgan(":method :url :status - :response-time ms"));
   }
 
   addRoute(route) {
