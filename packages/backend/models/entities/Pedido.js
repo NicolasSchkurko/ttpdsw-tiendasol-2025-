@@ -129,7 +129,7 @@ class Pedido {
       moneda: this.moneda,
       direccionDeEntrega: this.direccionDeEntrega,
       estadoPedido: this.estadoPedido,
-      fechaCreacion: this.fechaCreacion.toISOString()
+      fechaCreacion: this.fechaCreacion.toISOString(),
     }
   }
 }

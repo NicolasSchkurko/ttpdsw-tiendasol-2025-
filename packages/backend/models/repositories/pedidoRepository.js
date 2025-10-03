@@ -37,7 +37,7 @@ export class PedidoRepository {
       (max, p) => (parseInt(p.id) > max ? parseInt(p.id) : max),
       0,
     );
-    
+
     pedido.id = String(maxId + 1);
 
     pedidos.push(pedido);
@@ -55,6 +55,7 @@ export class PedidoRepository {
    * @param {string} motivo - El motivo de la cancelación.
    * @returns {Promise<Pedido>} El pedido actualizado al estado "CANCELADO".
    */
+  /*
   async cancelarPedido(idPedido, usuario, motivo) {
     const pedidos = await this.buscarTodos();
 
@@ -78,6 +79,22 @@ export class PedidoRepository {
       JSON.stringify(pedidos, null, 2),
     );
     return pedidoACancelar;
+  }*/
+
+  async cancelarPedido(idPedido, usuario, motivo) {
+
+    const pedidoACancelar = await this.buscarPedido(idPedido)
+
+    const pedidoEntity = mapToPedido(pedidoACancelar)
+    
+    pedidoEntity.marcarComoCancelado(usuario, motivo)
+
+    //LOGICA DE ACTUALIZACION EN MONGO (Intente si pasa algo si lo hago manual pero no pasa nada)
+    //await PedidoModel.updateOne({id: '202'}, { $set: {estadoPedido: 'CANCELADO'}})
+
+    console.log(pedidoEntity.toJSON())
+
+    return await pedidoEntity
   }
 
   async enviarPedido(idPedido, vendedor) {
@@ -112,7 +129,7 @@ export class PedidoRepository {
    */
 
   async buscarPedido(idPedido){
-    const pedidoBuscado = await PedidoModel.findOne({id: idPedido}, { _id: 0 })
+    const pedidoBuscado = await PedidoModel.findOne({id: idPedido}, { _id: 0 }).lean()
     
     if (!pedidoBuscado) {
       throw new PedidoNoExiste(idPedido);
@@ -125,18 +142,7 @@ export class PedidoRepository {
    * trae todos los pedidos.
    * @returns {Promise<Pedido[]>} Una lista de todos los pedidos.
    */
-/*
-  async buscarTodos() {
-    try {
-      const data = await fs.readFile(PedidoRepository.pedidoPath, "utf-8");
-      const dataObjects = JSON.parse(data);
-      return mapToPedidos(dataObjects);
-    } catch (error) {
-      if (error.code === "ENOENT") return [];
-      throw error;
-    }
-  }
-*/
+
   async buscarTodos() {
     const pedidos = await PedidoModel.find({}, { _id: 0 }).lean()
     return pedidos
@@ -157,12 +163,23 @@ export class PedidoRepository {
 // --- Funciones de Mapeo ---
 
 /**
+ * Mapea una lista de objetos planos a una lista de instancias de Pedido.
+ * @param {object[]} dataObjects - La lista de objetos planos a mapear.
+ * @returns {Pedido[]} La lista de instancias de Pedido mapeadas.
+ */
+
+function mapToPedidos(dataObjects) {
+  return dataObjects.map(mapToPedido);
+}
+
+/**
  * Mapea un objeto plano a una instancia de Pedido.
  * @param {object} dataObject - El objeto plano a mapear.
  * @returns {Pedido} La instancia de Pedido mapeada.
  */
 function mapToPedido(dataObject) {
   const compradorPlano = dataObject.comprador;
+  console.log(compradorPlano.id)
   const comprador = new Usuario(
     compradorPlano.id,
     compradorPlano.nombre,
@@ -183,6 +200,7 @@ function mapToPedido(dataObject) {
       vendedorPlano.tipo,
       new Date(vendedorPlano.fechaAlta),
     );
+
     const producto = new Producto(
       productoPlano.id,
       vendedor,
@@ -212,12 +230,6 @@ function mapToPedido(dataObject) {
   return pedido;
 }
 
-/**
- * Mapea una lista de objetos planos a una lista de instancias de Pedido.
- * @param {object[]} dataObjects - La lista de objetos planos a mapear.
- * @returns {Pedido[]} La lista de instancias de Pedido mapeadas.
- */
-
-/*function mapToPedidos(dataObjects) {
-  return dataObjects.map(mapToPedido);
-}*/
+function actualizarAtrinutoPedido(idPedido, atributo, valor){
+  PedidoModel.updateOne({id: String(idPedido)}, { $set: {atributo: valor} })
+}

@@ -1,9 +1,4 @@
-import mongoose from "mongoose"
-
-//NOTA EZE: puede que zod te lo resuelva, pero dejo esto por las dudas
-//en teoria los datos en la base de datos ya estan validados antes de ser guardados
-//asi que no deberia haber problemas de validacion al leerlos
-//pero bueno, por las dudas lo dejo
+import mongoose from "mongoose";
 
 const usuarioSchema = new mongoose.Schema({
   id: String,
@@ -57,7 +52,7 @@ const direccionSchema = new mongoose.Schema({
 });
 
 const pedidoSchema = new mongoose.Schema({
-  id: String,
+  id: String,   // <-- ahora es String
   comprador: usuarioSchema,
   itemsPedidos: [itemPedidoSchema],
   total: Number,
@@ -67,5 +62,4 @@ const pedidoSchema = new mongoose.Schema({
   fechaCreacion: Date
 });
 
-
-export default {pedidoSchema}
+export default { pedidoSchema, usuarioSchema };
