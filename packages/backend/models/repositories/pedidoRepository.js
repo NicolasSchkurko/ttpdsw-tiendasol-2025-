@@ -6,6 +6,21 @@ import { Usuario } from "../entities/Usuario.js";
 import { Producto } from "../entities/Producto.js";
 import { ItemPedido } from "../entities/ItemPedido.js";
 import { PedidoNoExiste } from "../../errors/PedidoNoExiste.js";
+import dotenv from "dotenv"
+import mongoose from "mongoose"
+import pedidoSchema from "../../schemas/pedidoSchemaMongo.js"
+
+dotenv.config()
+
+const DB_USERS_URI = process.env.DB_USERS_URI
+
+mongoose.connect(DB_USERS_URI)
+.then(() => {console.log("Conectado a MongoDB")})
+.catch((err) => {console.error("Error de conexion", err)})
+
+const PedidoModel = mongoose.model('Pedidos', pedidoSchema, 'Pedidos')
+
+
 export class PedidoRepository {
   static pedidoPath = path.join("data", "pedidos.json");
 
@@ -22,6 +37,7 @@ export class PedidoRepository {
       (max, p) => (parseInt(p.id) > max ? parseInt(p.id) : max),
       0,
     );
+    
     pedido.id = String(maxId + 1);
 
     pedidos.push(pedido);
@@ -31,6 +47,7 @@ export class PedidoRepository {
     );
     return pedido;
   }
+
   /**
    * Maneja la cancelación de un pedido.
    * @param {string} idPedido - El ID del pedido a cancelar.
@@ -87,27 +104,28 @@ export class PedidoRepository {
     );
     return pedidoAEnviar;
   }
+
   /**
    * Busca un pedido por su ID.
    * @param {string} idPedido - El ID del pedido a cancelar.
    * @returns {Promise<Pedido>} El pedido solicitado.
    */
-  async buscarPedido(idPedido) {
-    const pedidos = await this.buscarTodos();
-    const pedidoBuscado = pedidos.find(
-      (p) => String(p.id) === String(idPedido),
-    );
 
+  async buscarPedido(idPedido){
+    const pedidoBuscado = await PedidoModel.findOne({id: idPedido}, { _id: 0 })
+    
     if (!pedidoBuscado) {
       throw new PedidoNoExiste(idPedido);
     }
 
-    return pedidoBuscado;
+    return pedidoBuscado
   }
+
   /**
    * trae todos los pedidos.
    * @returns {Promise<Pedido[]>} Una lista de todos los pedidos.
    */
+/*
   async buscarTodos() {
     try {
       const data = await fs.readFile(PedidoRepository.pedidoPath, "utf-8");
@@ -118,14 +136,21 @@ export class PedidoRepository {
       throw error;
     }
   }
+*/
+  async buscarTodos() {
+    const pedidos = await PedidoModel.find({}, { _id: 0 }).lean()
+    return pedidos
+  }
+
   /**
    * Busca el historial de pedidos para un usuario concreto.
    * @param {string} idUser - El ID del usuario a consultar.
    * @returns {Promise<Pedido[]>} Una lista de los pedidos del usuario.
    */
+  
   async historialUser(idUser) {
-    const pedidos = await this.buscarTodos();
-    return pedidos.filter((p) => String(p.comprador.id) === String(idUser));
+    const pedidosUser = await PedidoModel.find({'comprador.id': idUser}, { _id: 0 })
+    return pedidosUser
   }
 }
 
@@ -193,6 +218,6 @@ function mapToPedido(dataObject) {
  * @returns {Pedido[]} La lista de instancias de Pedido mapeadas.
  */
 
-function mapToPedidos(dataObjects) {
+/*function mapToPedidos(dataObjects) {
   return dataObjects.map(mapToPedido);
-}
+}*/
