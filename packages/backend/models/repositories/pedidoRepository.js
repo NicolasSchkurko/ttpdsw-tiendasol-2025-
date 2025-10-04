@@ -6,7 +6,7 @@ import { PedidoNoExiste } from "../../errors/PedidoNoExiste.js";
 
 import dotenv from "dotenv";
 import mongoose from "mongoose";
-import { pedidoSchema } from "../../schemas/pedidoSchemaMongo.js";
+import { pedidoSchema, notificacionSchema } from "../../schemas/pedidoSchemaMongo.js";
 
 dotenv.config();
 
@@ -15,6 +15,7 @@ export class PedidoRepository {
     this.mongoose = mongoose;
     this.ur = process.env.DB_USERS_URI;
     this.PedidoModel = mongoose.model('Pedidos', pedidoSchema, 'Pedidos');
+    this.NotificacionModel = mongoose.model('Notificaciones', notificacionSchema, 'Notificaciones')
   }
 
   /**
@@ -47,6 +48,10 @@ export class PedidoRepository {
     const pedidoEntity = await this.buscarPedido(idPedido);
 
     await pedidoEntity.marcarComoCancelado(usuario, motivo);
+
+    const notificacionNueva = pedidoEntity.notificaciones[0].toJSON() //mejorable
+
+    await this.NotificacionModel.create(notificacionNueva)
 
     await this.PedidoModel.updateOne({ id: idPedido }, { $set: pedidoEntity.toJSON() }, { strict: false });
     
