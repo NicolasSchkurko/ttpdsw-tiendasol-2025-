@@ -51,10 +51,13 @@ export class PedidoRepository {
   }
 
   async enviarPedido(idPedido, vendedor) {
+    
     const pedidoEntity = await this.buscarPedido(idPedido);
+    
     await pedidoEntity.marcarComoEnviado(vendedor);
     
     await this.PedidoModel.updateOne({ id: idPedido }, { $set: pedidoEntity.toJSON() }, { strict: false });
+    
     return pedidoEntity;
   }
 
