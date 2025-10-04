@@ -23,12 +23,12 @@ export class PedidoRepository {
    * @returns {Promise<Pedido>} El pedido creado.
    */
   async crear(pedido) {
-    const ultimoPedido = await this.PedidoModel.findOne().sort({ id: -1 }); // -1 es descendente (mayora a menor)
-    const maxId = ultimoPedido ? parseInt(ultimoPedido.id) : 0;
+    const id = await this.crearID()
 
-    pedido.id = String(maxId + 1);
+    pedido.id = id
 
     const newPedido = await this.PedidoModel.create(pedido.toJSON());
+    
     return mapToPedido(newPedido);
   }
 
@@ -40,10 +40,13 @@ export class PedidoRepository {
    * @returns {Promise<Pedido>} El pedido actualizado.
    */
   async cancelarPedido(idPedido, usuario, motivo) {
+    
     const pedidoEntity = await this.buscarPedido(idPedido);
+
     await pedidoEntity.marcarComoCancelado(usuario, motivo);
 
     await this.PedidoModel.updateOne({ id: idPedido }, { $set: pedidoEntity.toJSON() }, { strict: false });
+    
     return pedidoEntity;
   }
 
@@ -97,6 +100,15 @@ export class PedidoRepository {
       .then(() => { console.log("Conectado a MongoDB de Pedidos Repo"); })
       .catch((err) => { console.error("Error de conexion en Pedidos Repo", err); });
   }
+
+  async crearID(){
+    const maxId = await this.PedidoModel.findOne().sort({id:-1})
+
+    const numberMaxId = parseInt(maxId.id) + 1
+
+    return String(numberMaxId)
+  }
+
 }
 
 // --- Funciones de Mapeo ---
