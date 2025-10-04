@@ -17,7 +17,7 @@ export class ProductoService {
       productoDTO.vendedorId,
     );
 
-    if (vendedor.tipo !== "VENDEDOR") {
+    if (vendedor.tipo !== "vendedor") {
       throw new Error(
         `El usuario con ID ${productoDTO.vendedorId} no es un vendedor.`,
       );
