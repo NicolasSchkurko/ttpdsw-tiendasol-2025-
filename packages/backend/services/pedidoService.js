@@ -59,11 +59,13 @@ export class PedidoService {
     );
 
     // El repositorio se encarga de la lógica de buscar y actualizar el pedido.
-    return await this.pedidoRepository.cancelarPedido(
+    const respuesta = await this.pedidoRepository.cancelarPedido(
       cancelacionDTO.pedidoId,
       usuario,
       cancelacionDTO.motivo,
     );
+
+    return respuesta;
   }
 
   /**
