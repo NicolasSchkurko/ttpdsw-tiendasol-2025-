@@ -65,7 +65,7 @@ export const crearPedidoSchema = z.object({
 
 export const cancelarPedidoSchema = z.object({
   usuarioId: z.string().min(1, "El usuarioId no puede estar vacío."),
-  pedidoId: z.string().min(1, "Debe haber algun nro de pedido"),
+  
   motivo: z.string().min(5, "El motivo debe tener al menos 5 caracteres.").optional(),
 });
 
