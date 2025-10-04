@@ -1,13 +1,14 @@
 import mongoose from "mongoose";
 
+// Subdocumentos sin _id
 const usuarioSchema = new mongoose.Schema({
   id: String,
   nombre: String,
   email: String,
   telefono: String,
   tipo: String,
-  fechaAlta: Date
-});
+  fechaAlta: String
+}, { _id: false });
 
 const vendedorSchema = new mongoose.Schema({
   id: String,
@@ -15,8 +16,8 @@ const vendedorSchema = new mongoose.Schema({
   email: String,
   telefono: String,
   tipo: String,
-  fechaAlta: Date
-});
+  fechaAlta: String
+}, { _id: false });
 
 const productoSchema = new mongoose.Schema({
   id: String,
@@ -29,14 +30,14 @@ const productoSchema = new mongoose.Schema({
   stock: Number,
   fotos: [String],
   disponible: Boolean
-});
+}, { _id: false });
 
 const itemPedidoSchema = new mongoose.Schema({
   producto: productoSchema,
   cantidad: Number,
   precioUnitario: Number,
   precioTotal: Number
-});
+}, { _id: false });
 
 const direccionSchema = new mongoose.Schema({
   calle: String,
@@ -49,17 +50,18 @@ const direccionSchema = new mongoose.Schema({
   pais: String,
   lat: String,
   lon: String
-});
+}, { _id: false });
 
+// Documento principal con _id y __v
 const pedidoSchema = new mongoose.Schema({
-  id: String,   // <-- ahora es String
+  id: String,   // tu ID de negocio
   comprador: usuarioSchema,
   itemsPedidos: [itemPedidoSchema],
   total: Number,
   moneda: String,
   direccionDeEntrega: direccionSchema,
   estadoPedido: String,
-  fechaCreacion: Date
-});
+  fechaCreacion: String
+}, { timestamps: true }); // opcional, agrega createdAt y upStringdAt
 
-export default { pedidoSchema, usuarioSchema };
+export default { pedidoSchema, usuarioSchema, productoSchema };

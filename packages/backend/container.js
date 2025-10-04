@@ -17,6 +17,7 @@ const productoRepository = new ProductoRepository();
 
 pedidoRepository.connectDB()
 usuarioRepository.connectDB()
+productoRepository.connectDB()
 
 // --- 2. Creación de Servicios ---
 const pedidoService = new PedidoService(

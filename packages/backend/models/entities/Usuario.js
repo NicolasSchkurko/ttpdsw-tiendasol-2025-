@@ -31,7 +31,7 @@ class Usuario {
       email: this.email,
       telefono: this.telefono,
       tipo: this.tipo,
-      fechaAlta: this.fechaAlta
+      fechaAlta: this.fechaAlta.toISOString(),
     }
   }
 }

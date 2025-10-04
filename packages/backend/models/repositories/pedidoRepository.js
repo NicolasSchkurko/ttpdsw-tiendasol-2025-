@@ -29,21 +29,29 @@ export class PedidoRepository {
    * @returns {Promise<Pedido>} El pedido creado con su ID asignado.
    */
   async crear(pedido) {
+    //console.log("Creando pedido en repo...")
+
     const pedidos = await this.buscarTodos();
 
-    // TODO: habria que hacerlo mas expresivo
-    const maxId = pedidos.reduce(
-      (max, p) => (parseInt(p.id) > max ? parseInt(p.id) : max),
-      0,
-    );
+    const maxId = await this.crearID()
 
-    pedido.id = String(maxId + 1);
 
+    pedido.id = String(maxId);
+    
     pedidos.push(pedido);
     await fs.writeFile(
       PedidoRepository.pedidoPath,
       JSON.stringify(pedidos, null, 2),
     );
+
+    console.log("Pedido a guardar: ", pedido.toJSON())
+
+    const pedidoAGuardar = pedido.toJSON()
+
+    const respuesta = await this.PedidoModel.create(pedidoAGuardar)
+
+    console.log(respuesta.toJSON())
+
     return pedido;
   }
 
@@ -65,11 +73,6 @@ export class PedidoRepository {
 
     //LOGICA DE MORGAN PARA GUARDAR EN MONGO (PERO NO FUNCIONA)
     await this.PedidoModel.updateOne({id: idPedido}, {$set: pedidoEntity.toJSON() }, {strict: false})
-
-    //console.log(pedidoEntity.toJSON())
-
-    //console.log(resultado)
-    
     
     return await pedidoEntity
   }
@@ -109,7 +112,7 @@ export class PedidoRepository {
    */
 
   async buscarTodos() {
-    const pedidos = await this.PedidoModel.find({}, { _id: 0 }).lean()
+    const pedidos = await this.PedidoModel.find({}, { _id: 0 })
     return pedidos
   }
 
@@ -122,6 +125,16 @@ export class PedidoRepository {
   async historialUser(idUser) {
     const pedidosUser = await this.PedidoModel.find({'comprador.id': String(idUser)}, { _id: 0 }).lean()
     return pedidosUser
+  }
+
+  async crearID(){
+    const maxID = await this.PedidoModel.findOne().sort({ id: -1 }).lean()
+
+    const numberMaxId = parseInt(maxID.id) +1
+
+    console.log("Max ID: ", numberMaxId)
+
+    return String(numberMaxId)
   }
 
   async connectDB(){

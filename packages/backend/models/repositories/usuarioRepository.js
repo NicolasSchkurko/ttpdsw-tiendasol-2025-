@@ -48,12 +48,12 @@ export class UsuarioRepositorio {
    */
   async buscarUsuario(id) {
     const usuarioBuscado = await this.UsuarioModel.findOne({id: id}, {_id: 0}).lean()
-
+    //console.log(usuarioBuscado)
     if (!usuarioBuscado) {
       throw new UsuarioNoExiste(id);
     }
 
-    return usuarioBuscado;
+    return mapToUsuario(usuarioBuscado);
   }
 
   /**

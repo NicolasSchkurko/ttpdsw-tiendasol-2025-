@@ -28,7 +28,7 @@ export class PedidoService {
         return new ItemPedido(producto, item.cantidad);
       }),
     );
-
+    //console.log("ITEMS: ", itemsPedidos)
     //Crea el Pedido
     const nuevoPedido = new Pedido(
       null, // El ID se asigna en el repo.
@@ -37,6 +37,8 @@ export class PedidoService {
       pedidoDTO.moneda,
       pedidoDTO.direccionDeEntrega,
     );
+
+    //await console.log("Nuevo Pedido a crear: ", nuevoPedido.toJSON())
 
     // Persistir el nuevo pedido.
     return await this.pedidoRepository.crear(nuevoPedido);
