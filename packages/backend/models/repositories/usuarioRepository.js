@@ -3,7 +3,20 @@ import path from "node:path";
 import { Usuario } from "../entities/Usuario.js";
 import { UsuarioNoExiste } from "../../errors/UsuarioNoExiste.js";
 
+import mongoose from "mongoose";
+import dotenv from "dotenv"
+import usuarioSchema from "../../schemas/pedidoSchemaMongo.js"
+
+dotenv.config()
+
 export class UsuarioRepositorio {
+
+  constructor() {
+    this.mongoose = mongoose
+    this.ur = process.env.DB_USERS_URI
+    this.UsuarioModel =  mongoose.model('Users', usuarioSchema, 'Users')
+  }
+
   static usuarioPath = path.join("data", "usuarios.json");
 
   /**
@@ -34,8 +47,7 @@ export class UsuarioRepositorio {
    * @throws {UsuarioNoExiste} Si no se encuentra el usuario.
    */
   async buscarUsuario(id) {
-    const usuarios = await this.buscarTodos();
-    const usuarioBuscado = usuarios.find((u) => String(u.id) === String(id));
+    const usuarioBuscado = await this.UsuarioModel.findOne({id: id}, {_id: 0}).lean()
 
     if (!usuarioBuscado) {
       throw new UsuarioNoExiste(id);
@@ -49,10 +61,15 @@ export class UsuarioRepositorio {
    * @returns {Promise<Usuario[]>} Un array de instancias de Usuario.
    */
   async buscarTodos() {
-    const data = await fs.readFile(UsuarioRepositorio.usuarioPath, "utf-8");
-    const dataObjects = JSON.parse(data);
-    return mapToUsuarios(dataObjects);
+    const usuarios = await this.UsuarioModel.find({}, {_id: 0}).lean()
+    return usuarios
   }
+
+  async connectDB(){
+      this.mongoose.connect(this.ur)
+      .then(() => {console.log("Conectado a MongoDB de Usuarios Repo")})
+      .catch((err) => {console.error("Error de conexion", err)})
+    }
 }
 
 // Funciones de Mapeo
