@@ -7,12 +7,15 @@ import { UsuarioRepositorio } from "./models/repositories/usuarioRepository.js";
 import { ProductoRepository } from "./models/repositories/productoRepository.js";
 
 import routes from "./routes/routes.js";
+
 const [pedidoRoutes, usuarioRoutes] = routes;
 
 // --- 1. Creación de Repositorios ---
 const pedidoRepository = new PedidoRepository();
 const usuarioRepository = new UsuarioRepositorio();
 const productoRepository = new ProductoRepository();
+
+pedidoRepository.connectDB()
 
 // --- 2. Creación de Servicios ---
 const pedidoService = new PedidoService(
