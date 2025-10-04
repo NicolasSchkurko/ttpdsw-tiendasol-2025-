@@ -26,6 +26,17 @@ class Notificacion {
   marcarComoLeida() {
     this.leida = true
   }
+
+  toJSON(){
+    return {
+      id: this.id,
+      usuarioDestino: this.usuarioDestino?.toJSON?.(),
+      mensaje: this.mensaje,
+      fechaAlta: this.fechaAlta,
+      leida: this.leida,
+      fechaLeida: this.fechaLeida ? this.fechaLeida.toISOString() : null
+    }
+  }
 }
 
 export { Notificacion }
