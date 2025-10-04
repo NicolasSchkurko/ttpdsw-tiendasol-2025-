@@ -16,6 +16,12 @@ export class ProductoService {
     const vendedor = await this.usuarioRepository.buscarUsuario(
       productoDTO.vendedorId,
     );
+
+    if (vendedor.tipo !== "VENDEDOR") {
+      throw new Error(
+        `El usuario con ID ${productoDTO.vendedorId} no es un vendedor.`,
+      );
+    }
     // Si el usuario no existe, buscarUsuario lanza un error que se propaga.
 
     // 2. Crear la entidad Producto con el vendedor.
