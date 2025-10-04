@@ -6,6 +6,7 @@ import { Usuario } from "../entities/Usuario.js";
 import { Producto } from "../entities/Producto.js";
 import { ItemPedido } from "../entities/ItemPedido.js";
 import { PedidoNoExiste } from "../../errors/PedidoNoExiste.js";
+
 import dotenv from "dotenv"
 import mongoose from "mongoose"
 import pedidoSchema from "../../schemas/pedidoSchemaMongo.js"
@@ -63,7 +64,7 @@ export class PedidoRepository {
     await pedidoEntity.marcarComoCancelado(usuario, motivo)
 
     //LOGICA DE MORGAN PARA GUARDAR EN MONGO (PERO NO FUNCIONA)
-    const resultado = await this.PedidoModel.updateOne({id: idPedido}, {$set: pedidoEntity.toJSON() }, {strict: false})
+    await this.PedidoModel.updateOne({id: idPedido}, {$set: pedidoEntity.toJSON() }, {strict: false})
 
     //console.log(pedidoEntity.toJSON())
 
@@ -74,27 +75,15 @@ export class PedidoRepository {
   }
 
   async enviarPedido(idPedido, vendedor) {
-    const pedidos = await this.buscarTodos();
+    
+    const pedidoAEnviar = await this.buscarPedido(idPedido)
 
-    // esto creo que es ineficiente para volumenes grandes de datos pero bueno
-    const pedidoIndex = pedidos.findIndex(
-      (p) => String(p.id) === String(idPedido),
-    );
+    const pedidoEntity = mapToPedido(pedidoAEnviar)
+    
+    await pedidoEntity.marcarComoEnviado(vendedor)
+    
+    await this.PedidoModel.updateOne({id: idPedido}, {$set: pedidoEntity.toJSON() }, {strict: false})
 
-    if (pedidoIndex === -1) {
-      throw new PedidoNoExiste(idPedido);
-    }
-
-    const pedidoAEnviar = pedidos[pedidoIndex];
-
-    pedidoAEnviar.marcarComoEnviado(vendedor);
-
-    pedidos[pedidoIndex] = pedidoAEnviar;
-
-    await fs.writeFile(
-      PedidoRepository.pedidoPath,
-      JSON.stringify(pedidos, null, 2),
-    );
     return pedidoAEnviar;
   }
 
