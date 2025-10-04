@@ -1,50 +1,35 @@
-import fs from "node:fs/promises";
-import path from "node:path";
-
 import { Pedido } from "../entities/Pedido.js";
 import { Usuario } from "../entities/Usuario.js";
 import { Producto } from "../entities/Producto.js";
 import { ItemPedido } from "../entities/ItemPedido.js";
 import { PedidoNoExiste } from "../../errors/PedidoNoExiste.js";
 
-import dotenv from "dotenv"
-import mongoose from "mongoose"
-import pedidoSchema from "../../schemas/pedidoSchemaMongo.js"
+import dotenv from "dotenv";
+import mongoose from "mongoose";
+import { pedidoSchema } from "../../schemas/pedidoSchemaMongo.js";
 
-dotenv.config()
+dotenv.config();
 
 export class PedidoRepository {
-
   constructor() {
-    this.mongoose = mongoose
-    this.ur = process.env.DB_USERS_URI
-    this.PedidoModel =  mongoose.model('Pedidos', pedidoSchema, 'Pedidos')
+    this.mongoose = mongoose;
+    this.ur = process.env.DB_USERS_URI;
+    this.PedidoModel = mongoose.model('Pedidos', pedidoSchema, 'Pedidos');
   }
 
-  static pedidoPath = path.join("data", "pedidos.json");
-
   /**
-   * Crea un pedido.
+   * Crea un pedido en Mongo.
    * @param {Pedido} pedido - El pedido a crear
-   * @returns {Promise<Pedido>} El pedido creado con su ID asignado.
+   * @returns {Promise<Pedido>} El pedido creado.
    */
   async crear(pedido) {
-    const pedidos = await this.buscarTodos();
-
-    // TODO: habria que hacerlo mas expresivo
-    const maxId = pedidos.reduce(
-      (max, p) => (parseInt(p.id) > max ? parseInt(p.id) : max),
-      0,
-    );
+    const ultimoPedido = await this.PedidoModel.findOne().sort({ id: -1 }); // -1 es descendente (mayora a menor)
+    const maxId = ultimoPedido ? parseInt(ultimoPedido.id) : 0;
 
     pedido.id = String(maxId + 1);
 
-    pedidos.push(pedido);
-    await fs.writeFile(
-      PedidoRepository.pedidoPath,
-      JSON.stringify(pedidos, null, 2),
-    );
-    return pedido;
+    const newPedido = await this.PedidoModel.create(pedido.toJSON());
+    return mapToPedido(newPedido);
   }
 
   /**
@@ -52,147 +37,98 @@ export class PedidoRepository {
    * @param {string} idPedido - El ID del pedido a cancelar.
    * @param {Usuario} usuario - El usuario que realiza la cancelación.
    * @param {string} motivo - El motivo de la cancelación.
-   * @returns {Promise<Pedido>} El pedido actualizado al estado "CANCELADO".
+   * @returns {Promise<Pedido>} El pedido actualizado.
    */
-  
   async cancelarPedido(idPedido, usuario, motivo) {
+    const pedidoEntity = await this.buscarPedido(idPedido);
+    await pedidoEntity.marcarComoCancelado(usuario, motivo);
 
-    const pedidoACancelar = await this.buscarPedido(idPedido)
-
-    const pedidoEntity = mapToPedido(pedidoACancelar)
-    
-    await pedidoEntity.marcarComoCancelado(usuario, motivo)
-
-    //LOGICA DE MORGAN PARA GUARDAR EN MONGO (PERO NO FUNCIONA)
-    await this.PedidoModel.updateOne({id: idPedido}, {$set: pedidoEntity.toJSON() }, {strict: false})
-
-    //console.log(pedidoEntity.toJSON())
-
-    //console.log(resultado)
-    
-    
-    return await pedidoEntity
+    await this.PedidoModel.updateOne({ id: idPedido }, { $set: pedidoEntity.toJSON() }, { strict: false });
+    return pedidoEntity;
   }
 
   async enviarPedido(idPedido, vendedor) {
+    const pedidoEntity = await this.buscarPedido(idPedido);
+    await pedidoEntity.marcarComoEnviado(vendedor);
     
-    const pedidoAEnviar = await this.buscarPedido(idPedido)
-
-    const pedidoEntity = mapToPedido(pedidoAEnviar)
-    
-    await pedidoEntity.marcarComoEnviado(vendedor)
-    
-    await this.PedidoModel.updateOne({id: idPedido}, {$set: pedidoEntity.toJSON() }, {strict: false})
-
+    await this.PedidoModel.updateOne({ id: idPedido }, { $set: pedidoEntity.toJSON() }, { strict: false });
     return pedidoEntity;
   }
 
   /**
-   * Busca un pedido por su ID.
-   * @param {string} idPedido - El ID del pedido a cancelar.
-   * @returns {Promise<Pedido>} El pedido solicitado.
+   * Busca un pedido por su ID en Mongo.
+   * @param {string} idPedido - El ID del pedido a buscar.
+   * @returns {Promise<Pedido>} El pedido solicitado como una entidad.
    */
-
-  async buscarPedido(idPedido){
-    const pedidoBuscado = await this.PedidoModel.findOne({id: idPedido}, { _id: 0 }).lean()
+  async buscarPedido(idPedido) {
+    const pedidoBuscado = await this.PedidoModel.findOne({ id: String(idPedido) }, { _id: 0 }).lean();
     
     if (!pedidoBuscado) {
       throw new PedidoNoExiste(idPedido);
     }
-
-    return pedidoBuscado
+    
+    return mapToPedido(pedidoBuscado);
   }
 
   /**
-   * trae todos los pedidos.
+   * Trae todos los pedidos desde Mongo.
    * @returns {Promise<Pedido[]>} Una lista de todos los pedidos.
    */
-
   async buscarTodos() {
-    const pedidos = await this.PedidoModel.find({}, { _id: 0 }).lean()
-    return pedidos
+    const pedidos = await this.PedidoModel.find({}, { _id: 0 }).lean();
+    return mapToPedidos(pedidos);
   }
 
   /**
-   * Busca el historial de pedidos para un usuario concreto.
+   * Busca el historial de pedidos para un usuario concreto en Mongo.
+   * NOTA DE NICO: Me parece que tiene  mas sentido que este aca a que este en el usuarioService
+   * porque es el pedidoRepository el que sabe como buscar pedidos en la base de datos.
+   * 
    * @param {string} idUser - El ID del usuario a consultar.
    * @returns {Promise<Pedido[]>} Una lista de los pedidos del usuario.
    */
-  
   async historialUser(idUser) {
-    const pedidosUser = await this.PedidoModel.find({'comprador.id': String(idUser)}, { _id: 0 }).lean()
-    return pedidosUser
+    const pedidosUser = await this.PedidoModel.find({ 'comprador.id': String(idUser) }, { _id: 0 }).lean();
+    return mapToPedidos(pedidosUser);
   }
 
-  async connectDB(){
+  async connectDB() {
     this.mongoose.connect(this.ur)
-    .then(() => {console.log("Conectado a MongoDB de Pedidos Repo")})
-    .catch((err) => {console.error("Error de conexion", err)})
+      .then(() => { console.log("Conectado a MongoDB de Pedidos Repo"); })
+      .catch((err) => { console.error("Error de conexion en Pedidos Repo", err); });
   }
 }
 
 // --- Funciones de Mapeo ---
 
-/**
- * Mapea una lista de objetos planos a una lista de instancias de Pedido.
- * @param {object[]} dataObjects - La lista de objetos planos a mapear.
- * @returns {Pedido[]} La lista de instancias de Pedido mapeadas.
- */
-
 function mapToPedidos(dataObjects) {
   return dataObjects.map(mapToPedido);
 }
 
-/**
- * Mapea un objeto plano a una instancia de Pedido.
- * @param {object} dataObject - El objeto plano a mapear.
- * @returns {Pedido} La instancia de Pedido mapeada.
- */
 function mapToPedido(dataObject) {
   const compradorPlano = dataObject.comprador;
-
   const comprador = new Usuario(
-    compradorPlano.id,
-    compradorPlano.nombre,
-    compradorPlano.email,
-    compradorPlano.telefono,
-    compradorPlano.tipo,
-    new Date(compradorPlano.fechaAlta),
+    compradorPlano.id, compradorPlano.nombre, compradorPlano.email,
+    compradorPlano.telefono, compradorPlano.tipo, new Date(compradorPlano.fechaAlta)
   );
 
   const itemsPedidos = dataObject.itemsPedidos.map((item) => {
     const productoPlano = item.producto;
     const vendedorPlano = productoPlano.vendedor;
     const vendedor = new Usuario(
-      vendedorPlano.id,
-      vendedorPlano.nombre,
-      vendedorPlano.email,
-      vendedorPlano.telefono,
-      vendedorPlano.tipo,
-      new Date(vendedorPlano.fechaAlta),
+      vendedorPlano.id, vendedorPlano.nombre, vendedorPlano.email,
+      vendedorPlano.telefono, vendedorPlano.tipo, new Date(vendedorPlano.fechaAlta)
     );
-
     const producto = new Producto(
-      productoPlano.id,
-      vendedor,
-      productoPlano.titulo,
-      productoPlano.descripcion,
-      productoPlano.precioUnitario,
-      productoPlano.categorias,
-      productoPlano.moneda,
-      productoPlano.stock,
-      productoPlano.fotos,
-      productoPlano.disponible,
+      productoPlano.id, vendedor, productoPlano.titulo, productoPlano.descripcion,
+      productoPlano.precioUnitario, productoPlano.categorias, productoPlano.moneda,
+      productoPlano.stock, productoPlano.fotos, productoPlano.disponible
     );
     return new ItemPedido(producto, item.cantidad);
   });
 
   const pedido = new Pedido(
-    dataObject.id,
-    comprador,
-    itemsPedidos,
-    dataObject.moneda,
-    dataObject.direccionDeEntrega,
+    dataObject.id, comprador, itemsPedidos, dataObject.moneda, dataObject.direccionDeEntrega
   );
 
   pedido.estadoPedido = dataObject.estadoPedido;

@@ -18,7 +18,7 @@ const vendedorSchema = new mongoose.Schema({
   fechaAlta: Date
 });
 
-const productoSchema = new mongoose.Schema({
+export const productoSchema = new mongoose.Schema({
   id: String,
   vendedor: vendedorSchema,
   titulo: String,
@@ -51,8 +51,8 @@ const direccionSchema = new mongoose.Schema({
   lon: String
 });
 
-const pedidoSchema = new mongoose.Schema({
-  id: String,   // <-- ahora es String
+export const pedidoSchema = new mongoose.Schema({
+  id: String,
   comprador: usuarioSchema,
   itemsPedidos: [itemPedidoSchema],
   total: Number,
@@ -62,4 +62,5 @@ const pedidoSchema = new mongoose.Schema({
   fechaCreacion: Date
 });
 
-export default { pedidoSchema, usuarioSchema };
+// Exportamos los schemas que se usan en los repositorios de forma nombrada
+export { usuarioSchema };

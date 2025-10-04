@@ -1,54 +1,74 @@
 import { z } from "zod";
-import { direccionEntregaSchema, monedaSchema } from "./utilsSchemas.js";
-
-// =================================================================
-// --- Schemas para requests de pedidos ---
-// =================================================================
-
-/**
- * Schema para validar cada item dentro del DTO de creación de pedido.
- * Contiene solo el ID del producto y la cantidad.
- */
-const itemPedidoDTOSchema = z.object({
-  productoId: z.string().min(1, "El ID del producto no puede estar vacío"),
-  cantidad: z
-    .number()
-    .int()
-    .positive("La cantidad debe ser un entero positivo"),
-});
-
-/**
- * Schema principal para validar el BODY de una petición de CREACIÓN de pedido.
- * Este es el DTO optimizado que contiene la mínima información necesaria.
- */
-export const crearPedidoSchema = z.object({
-  compradorId: z.string().min(1, "El ID del comprador no puede estar vacío"),
-  items: z
-    .array(itemPedidoDTOSchema)
-    .nonempty("Debe haber al menos un item en el pedido"),
-  moneda: monedaSchema,
-  direccionDeEntrega: direccionEntregaSchema,
-});
-
-/**
- * Schema principal para validar el BODY de una petición de CANCELACIÓN de pedido.
- */
-export const cancelarPedidoSchema = z.object({
-  usuarioId: z.string().min(1, "El ID del usuario no puede estar vacío"),
-  motivo: z.string().optional(),
-});
-
-/**
- * Schema principal para validar el BODY de una petición de Envio de pedido.
- */
-export const enviarPedidoSchema = z.object({
-  usuarioId: z.string().min(1, "El ID del usuario no puede estar vacío"),
-});
 
 // =================================================================
 // --- Schemas para requests generales ---
 // =================================================================
+
 /**
- * Schema para validar IDs que vienen como parámetros en la URL (ej: /pedidos/:id o /usuarios/pedidos/:id).
+ * Schema para validar IDs que vienen como parámetros en la URL.
  */
 export const idSchema = z.string().min(1, "El ID no puede estar vacío");
+
+// =================================================================
+// --- Schemas para requests de Usuario ---
+// =================================================================
+
+export const crearUsuarioSchema = z.object({
+  nombre: z.string().min(1, "El nombre es requerido."),
+  email: z.email("El formato del email no es válido."),
+  telefono: z.string().min(1, "El teléfono es requerido."),
+  tipo: z.enum(["comprador", "vendedor"], "El tipo debe ser 'comprador' o 'vendedor'."),
+});
+
+// =================================================================
+// --- Schemas para requests de Producto ---
+// =================================================================
+
+export const crearProductoSchema = z.object({
+  vendedorId: z.string().min(1, "El vendedorId no puede estar vacío."),
+  titulo: z.string().min(3, "El título debe tener al menos 3 caracteres."),
+  descripcion: z.string().optional(),
+  precioUnitario: z.number().positive("El precio debe ser un número positivo."),
+  moneda: z.string().default("ARS"),
+  categorias: z.array(z.string()).optional(),
+  stock: z.number().int().min(0, "El stock no puede ser negativo."),
+  fotos: z.array(z.url("Debe ser una URL válida.")).optional(),
+  disponible: z.boolean().default(true),
+});
+
+// =================================================================
+// --- Schemas para requests de Pedido ---
+// =================================================================
+
+const itemPedidoSchema = z.object({
+  productoId: z.string().min(1, "El productoId no puede estar vacío."),
+  cantidad: z.number().int().positive("La cantidad debe ser un entero positivo."),
+});
+
+const direccionSchema = z.object({
+  calle: z.string(),
+  altura: z.string(),
+  piso: z.string().optional(),
+  departamento: z.string().optional(),
+  codigoPostal: z.string(),
+  ciudad: z.string(),
+  provincia: z.string(),
+  pais: z.string(),
+});
+
+export const crearPedidoSchema = z.object({
+  compradorId: z.string().min(1, "El compradorId no puede estar vacío."),
+  items: z.array(itemPedidoSchema).min(1, "El pedido debe tener al menos un item."),
+  moneda: z.string().default("ARS"),
+  direccionDeEntrega: direccionSchema,
+});
+
+export const cancelarPedidoSchema = z.object({
+  usuarioId: z.string().min(1, "El usuarioId no puede estar vacío."),
+  motivo: z.string().min(5, "El motivo debe tener al menos 5 caracteres.").optional(),
+});
+
+export const enviarPedidoSchema = z.object({
+  usuarioId: z.string().min(1, "El usuarioId (vendedor) no puede estar vacío."),
+});
+

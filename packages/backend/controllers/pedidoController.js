@@ -6,7 +6,7 @@ import {
 } from "../schemas/requestSchemas.js";
 import { ErrorDeValidacion } from "../errors/ErrorDeValidacion.js";
 
-class PedidoController {
+export class PedidoController {
   constructor(pedidoService) {
     this.pedidoService = pedidoService;
   }
@@ -14,7 +14,7 @@ class PedidoController {
   crear(req, res, next) {
     const resultBody = crearPedidoSchema.safeParse(req.body);
     if (resultBody.error) {
-      return next(new ErrorDeValidacion("body"));
+      return next(new ErrorDeValidacion("body", resultBody.error.errors));
     }
 
     this.pedidoService
@@ -25,15 +25,15 @@ class PedidoController {
           pedidoId: nuevoPedido.id,
         });
       })
-      .catch(next); // Abreviatura de .catch(error => next(error))
+      .catch(next);
   }
 
   cancelar(req, res, next) {
     const resultId = idSchema.safeParse(req.params.id);
-    if (resultId.error) return next(new ErrorDeValidacion("params"));
+    if (resultId.error) return next(new ErrorDeValidacion("params", resultId.error.errors));
 
     const resultBody = cancelarPedidoSchema.safeParse(req.body);
-    if (resultBody.error) return next(new ErrorDeValidacion("body"));
+    if (resultBody.error) return next(new ErrorDeValidacion("body", resultBody.error.errors));
 
     const dto = { pedidoId: resultId.data, ...resultBody.data };
 
@@ -51,10 +51,10 @@ class PedidoController {
 
   enviar(req, res, next) {
     const resultId = idSchema.safeParse(req.params.id);
-    if (resultId.error) return next(new ErrorDeValidacion("params"));
+    if (resultId.error) return next(new ErrorDeValidacion("params", resultId.error.errors));
 
     const resultBody = enviarPedidoSchema.safeParse(req.body);
-    if (resultBody.error) return next(new ErrorDeValidacion("body"));
+    if (resultBody.error) return next(new ErrorDeValidacion("body", resultBody.error.errors));
 
     const dto = { pedidoId: resultId.data, ...resultBody.data };
 
@@ -70,21 +70,9 @@ class PedidoController {
       .catch(next);
   }
 
-  buscarPorUsuarioId(req, res, next) {
-    const resultId = idSchema.safeParse(req.params.usuarioId);
-    if (resultId.error) return next(new ErrorDeValidacion("params"));
-
-    this.pedidoService
-      .buscarListaPorUsuario(resultId.data)
-      .then((listaPedidos) => {
-        res.status(200).json(listaPedidos);
-      })
-      .catch(next);
-  }
-
   consultar(req, res, next) {
     const resultId = idSchema.safeParse(req.params.id);
-    if (resultId.error) return next(new ErrorDeValidacion("params"));
+    if (resultId.error) return next(new ErrorDeValidacion("params", resultId.error.errors));
 
     this.pedidoService
       .consultar(resultId.data)
@@ -104,4 +92,3 @@ class PedidoController {
   }
 }
 
-export { PedidoController };

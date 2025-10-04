@@ -1,47 +1,70 @@
-import fs from "node:fs/promises";
-import path from "node:path";
 import { Producto } from "../entities/Producto.js";
 import { Usuario } from "../entities/Usuario.js";
 import { ProductoNoExiste } from "../../errors/ProductoNoExiste.js";
 
+import mongoose from "mongoose";
+import dotenv from "dotenv";
+import { productoSchema } from "../../schemas/pedidoSchemaMongo.js";
+
+dotenv.config();
+
 export class ProductoRepository {
-  static productoPath = path.join("data", "productos.json");
+  constructor() {
+    this.mongoose = mongoose;
+    this.ur = process.env.DB_USERS_URI;
+    this.ProductoModel = mongoose.model('Productos', productoSchema, 'Productos');
+  }
 
   /**
-   * Busca un producto por su ID.
+   * Crea un nuevo producto en la bdd.
+   * @param {Producto} producto - El producto a crear.
+   * @returns {Promise<Producto>} El producto creado.
+   */
+  async crear(producto) {
+    const ultimoProducto = await this.ProductoModel.findOne().sort({ id: -1 });
+    const maxId = ultimoProducto ? parseInt(ultimoProducto.id) : 0;
+    
+    producto.id = String(maxId + 1);
+
+    const newProduct = await this.ProductoModel.create(producto.toJSON());
+    return mapToProducto(newProduct);
+  }
+
+  /**
+   * Busca un producto por su ID en Mongo.
    * @param {string} id - El ID del producto a buscar.
    * @returns {Promise<Producto>} El producto encontrado.
    * @throws {ProductoNoExiste} Si no se encuentra el producto.
    */
   async buscarProducto(id) {
-    const productos = await this.buscarTodos();
-    const productoBuscado = productos.find((p) => String(p.id) === String(id));
+    const productoBuscado = await this.ProductoModel.findOne({ id: String(id) }, { _id: 0 }).lean();
 
     if (!productoBuscado) {
       throw new ProductoNoExiste(id);
     }
 
-    return productoBuscado;
+    return mapToProducto(productoBuscado);
   }
 
   /**
-   * Devuelve todos los productos, mapeados a instancias de la clase Producto.
+   * Devuelve todos los productos desde Mongo.
    * @returns {Promise<Producto[]>} Un array con todos los productos.
    */
   async buscarTodos() {
-    const data = await fs.readFile(ProductoRepository.productoPath, "utf-8");
-    const dataObjects = JSON.parse(data);
-    return mapToProductos(dataObjects);
+    const productos = await this.ProductoModel.find({}, { _id: 0 }).lean();
+    return mapToProductos(productos);
+  }
+
+  async connectDB() {
+    this.mongoose.connect(this.ur)
+      .then(() => { console.log("Conectado a MongoDB de Productos Repo"); })
+      .catch((err) => { console.error("Error de conexion en Productos Repo", err); });
   }
 }
 
-/**
- * Mapea un objeto de datos de producto a una instancia de la clase Producto.
- * @param {object} dataObject - El objeto de datos crudos.
- * @returns {Producto} Una instancia de Producto.
- */
+// --- Funciones de Mapeo ---
+
 function mapToProducto(dataObject) {
-  // El vendedor es un objeto anidado que también necesita ser instanciado.
   const vendedorPlano = dataObject.vendedor;
   const vendedor = new Usuario(
     vendedorPlano.id,
@@ -52,13 +75,12 @@ function mapToProducto(dataObject) {
     new Date(vendedorPlano.fechaAlta),
   );
 
-  // El constructor de Producto espera el precio como 'precioUnitario'.
   return new Producto(
     String(dataObject.id),
     vendedor,
     dataObject.titulo,
     dataObject.descripcion,
-    dataObject.precio, // El JSON tiene 'precio', la clase podría esperar 'precioUnitario'.
+    dataObject.precioUnitario,
     dataObject.categorias,
     dataObject.moneda,
     dataObject.stock,
@@ -67,11 +89,6 @@ function mapToProducto(dataObject) {
   );
 }
 
-/**
- * Mapea un array de objetos de datos a un array de instancias de Producto.
- * @param {Array<object>} dataObjects - El array de objetos de datos.
- * @returns {Array<Producto>} Un array de instancias de Producto.
- */
 function mapToProductos(dataObjects) {
   return dataObjects.map(mapToProducto);
 }

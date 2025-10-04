@@ -1,14 +1,10 @@
 import express from "express";
 import { comercioErrorHandler } from "../middlewares/resourceErrorHandler.js";
-//import { loggerMiddleware } from "../middlewares/loggerMiddleware.js";
 
 const pathPedido = "/pedidos";
 
 export default function pedidoRoutes(pedidoController) {
   const router = express.Router();
-  //router.use(loggerMiddleware);
-
-  // --- Rutas de Pedidos ---
 
   // GET /pedidos - Devuelve todos los pedidos
   router.get(pathPedido, pedidoController.buscarTodos.bind(pedidoController));
