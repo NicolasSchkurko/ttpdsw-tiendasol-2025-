@@ -95,6 +95,7 @@ class Pedido {
   }
 
   marcarComoCancelado(usuario, motivo) {
+    
     if (this.comprador.id !== usuario.id) {
       throw new Error("El id del usuario no coincide con el usuario del pedido")
     }
@@ -103,6 +104,9 @@ class Pedido {
     }
     if (this.estadoPedido == TipoEstadoPedido.ENVIADO) {
       throw new Error("El pedido ya fue enviado");
+    }
+    if (this.estadoPedido == TipoEstadoPedido.CANCELADO) {
+      throw new Error("El pedido ya fue cancelado");
     }
     this.actualizarNuevoEstado(TipoEstadoPedido.CANCELADO, usuario, motivo)
   }
