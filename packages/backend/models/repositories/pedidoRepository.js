@@ -84,7 +84,7 @@ export class PedidoRepository {
     
     await this.PedidoModel.updateOne({id: idPedido}, {$set: pedidoEntity.toJSON() }, {strict: false})
 
-    return pedidoAEnviar;
+    return pedidoEntity;
   }
 
   /**
