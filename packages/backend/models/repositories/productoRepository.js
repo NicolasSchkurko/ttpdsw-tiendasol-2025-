@@ -43,11 +43,7 @@ export class ProductoRepository {
       throw new ProductoNoExiste(id);
     }
 
-    console.log("JSON PROD ",productoBuscado)
-
     const respuesta = mapToProducto(productoBuscado)
-
-    console.log(respuesta)
 
     return respuesta;
   }
