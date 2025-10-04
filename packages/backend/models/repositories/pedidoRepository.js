@@ -12,16 +12,14 @@ import pedidoSchema from "../../schemas/pedidoSchemaMongo.js"
 
 dotenv.config()
 
-const DB_USERS_URI = process.env.DB_USERS_URI
-
-mongoose.connect(DB_USERS_URI)
-.then(() => {console.log("Conectado a MongoDB")})
-.catch((err) => {console.error("Error de conexion", err)})
-
-const PedidoModel = mongoose.model('Pedidos', pedidoSchema, 'Pedidos')
-
-
 export class PedidoRepository {
+
+  constructor() {
+    this.mongoose = mongoose
+    this.ur = process.env.DB_USERS_URI
+    this.PedidoModel =  mongoose.model('Pedidos', pedidoSchema, 'Pedidos')
+  }
+
   static pedidoPath = path.join("data", "pedidos.json");
 
   /**
@@ -55,45 +53,23 @@ export class PedidoRepository {
    * @param {string} motivo - El motivo de la cancelación.
    * @returns {Promise<Pedido>} El pedido actualizado al estado "CANCELADO".
    */
-  /*
-  async cancelarPedido(idPedido, usuario, motivo) {
-    const pedidos = await this.buscarTodos();
-
-    // esto creo que es ineficiente para volumenes grandes de datos pero bueno
-    const pedidoIndex = pedidos.findIndex(
-      (p) => String(p.id) === String(idPedido),
-    );
-
-    if (pedidoIndex === -1) {
-      throw new PedidoNoExiste(idPedido);
-    }
-
-    const pedidoACancelar = pedidos[pedidoIndex];
-
-    pedidoACancelar.marcarComoCancelado(usuario, motivo);
-
-    pedidos[pedidoIndex] = pedidoACancelar;
-
-    await fs.writeFile(
-      PedidoRepository.pedidoPath,
-      JSON.stringify(pedidos, null, 2),
-    );
-    return pedidoACancelar;
-  }*/
-
+  
   async cancelarPedido(idPedido, usuario, motivo) {
 
     const pedidoACancelar = await this.buscarPedido(idPedido)
 
     const pedidoEntity = mapToPedido(pedidoACancelar)
     
-    pedidoEntity.marcarComoCancelado(usuario, motivo)
+    await pedidoEntity.marcarComoCancelado(usuario, motivo)
 
-    //LOGICA DE ACTUALIZACION EN MONGO (Intente si pasa algo si lo hago manual pero no pasa nada)
-    //await PedidoModel.updateOne({id: '202'}, { $set: {estadoPedido: 'CANCELADO'}})
+    //LOGICA DE MORGAN PARA GUARDAR EN MONGO (PERO NO FUNCIONA)
+    const resultado = await this.PedidoModel.updateOne({id: idPedido}, {$set: pedidoEntity.toJSON() }, {strict: false})
 
-    console.log(pedidoEntity.toJSON())
+    //console.log(pedidoEntity.toJSON())
 
+    //console.log(resultado)
+    
+    
     return await pedidoEntity
   }
 
@@ -129,7 +105,7 @@ export class PedidoRepository {
    */
 
   async buscarPedido(idPedido){
-    const pedidoBuscado = await PedidoModel.findOne({id: idPedido}, { _id: 0 }).lean()
+    const pedidoBuscado = await this.PedidoModel.findOne({id: idPedido}, { _id: 0 }).lean()
     
     if (!pedidoBuscado) {
       throw new PedidoNoExiste(idPedido);
@@ -144,7 +120,7 @@ export class PedidoRepository {
    */
 
   async buscarTodos() {
-    const pedidos = await PedidoModel.find({}, { _id: 0 }).lean()
+    const pedidos = await this.PedidoModel.find({}, { _id: 0 }).lean()
     return pedidos
   }
 
@@ -155,8 +131,14 @@ export class PedidoRepository {
    */
   
   async historialUser(idUser) {
-    const pedidosUser = await PedidoModel.find({'comprador.id': idUser}, { _id: 0 })
+    const pedidosUser = await this.PedidoModel.find({'comprador.id': idUser}, { _id: 0 })
     return pedidosUser
+  }
+
+  async connectDB(){
+    this.mongoose.connect(this.ur)
+    .then(() => {console.log("Conectado a MongoDB")})
+    .catch((err) => {console.error("Error de conexion", err)})
   }
 }
 
@@ -179,7 +161,7 @@ function mapToPedidos(dataObjects) {
  */
 function mapToPedido(dataObject) {
   const compradorPlano = dataObject.comprador;
-  console.log(compradorPlano.id)
+
   const comprador = new Usuario(
     compradorPlano.id,
     compradorPlano.nombre,
@@ -228,8 +210,4 @@ function mapToPedido(dataObject) {
   pedido.fechaCreacion = new Date(dataObject.fechaCreacion);
 
   return pedido;
-}
-
-function actualizarAtrinutoPedido(idPedido, atributo, valor){
-  PedidoModel.updateOne({id: String(idPedido)}, { $set: {atributo: valor} })
 }
