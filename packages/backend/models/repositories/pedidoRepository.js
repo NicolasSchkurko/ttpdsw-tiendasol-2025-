@@ -120,13 +120,13 @@ export class PedidoRepository {
    */
   
   async historialUser(idUser) {
-    const pedidosUser = await this.PedidoModel.find({'comprador.id': idUser}, { _id: 0 })
+    const pedidosUser = await this.PedidoModel.find({'comprador.id': String(idUser)}, { _id: 0 }).lean()
     return pedidosUser
   }
 
   async connectDB(){
     this.mongoose.connect(this.ur)
-    .then(() => {console.log("Conectado a MongoDB")})
+    .then(() => {console.log("Conectado a MongoDB de Pedidos Repo")})
     .catch((err) => {console.error("Error de conexion", err)})
   }
 }
