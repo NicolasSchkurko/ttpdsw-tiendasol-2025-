@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 
+// --- Subdocumentos sin _id ---
 const usuarioSchema = new mongoose.Schema({
   id: String,
   nombre: String,
@@ -7,7 +8,7 @@ const usuarioSchema = new mongoose.Schema({
   telefono: String,
   tipo: String,
   fechaAlta: Date
-});
+}, { _id: false });
 
 const vendedorSchema = new mongoose.Schema({
   id: String,
@@ -16,7 +17,7 @@ const vendedorSchema = new mongoose.Schema({
   telefono: String,
   tipo: String,
   fechaAlta: Date
-});
+}, { _id: false });
 
 export const productoSchema = new mongoose.Schema({
   id: String,
@@ -29,14 +30,14 @@ export const productoSchema = new mongoose.Schema({
   stock: Number,
   fotos: [String],
   disponible: Boolean
-});
+}, { _id: false });
 
 const itemPedidoSchema = new mongoose.Schema({
   producto: productoSchema,
   cantidad: Number,
   precioUnitario: Number,
   precioTotal: Number
-});
+}, { _id: false });
 
 const direccionSchema = new mongoose.Schema({
   calle: String,
@@ -49,8 +50,9 @@ const direccionSchema = new mongoose.Schema({
   pais: String,
   lat: String,
   lon: String
-});
+}, { _id: false });
 
+// --- Documento principal sin __v ---
 export const pedidoSchema = new mongoose.Schema({
   id: String,
   comprador: usuarioSchema,
@@ -60,7 +62,7 @@ export const pedidoSchema = new mongoose.Schema({
   direccionDeEntrega: direccionSchema,
   estadoPedido: String,
   fechaCreacion: Date
-});
+}, { versionKey: false });
 
-// Exportamos los schemas que se usan en los repositorios de forma nombrada
+// Exportación
 export { usuarioSchema };

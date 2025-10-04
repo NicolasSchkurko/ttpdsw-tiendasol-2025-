@@ -29,6 +29,8 @@ export class PedidoService {
       }),
     );
 
+    console.log(itemsPedidos)
+
     // 3. Crea la entidad Pedido con los objetos completos.
     const nuevoPedido = new Pedido(
       null, // El ID se asigna en el repositorio.

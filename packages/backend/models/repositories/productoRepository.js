@@ -43,7 +43,13 @@ export class ProductoRepository {
       throw new ProductoNoExiste(id);
     }
 
-    return mapToProducto(productoBuscado);
+    console.log("JSON PROD ",productoBuscado)
+
+    const respuesta = mapToProducto(productoBuscado)
+
+    console.log(respuesta)
+
+    return respuesta;
   }
 
   /**
@@ -80,7 +86,7 @@ function mapToProducto(dataObject) {
     vendedor,
     dataObject.titulo,
     dataObject.descripcion,
-    dataObject.precioUnitario,
+    dataObject.precio,
     dataObject.categorias,
     dataObject.moneda,
     dataObject.stock,
