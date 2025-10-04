@@ -19,6 +19,15 @@ const vendedorSchema = new mongoose.Schema({
   fechaAlta: Date
 }, { _id: false });
 
+export const notificacionSchema = new mongoose.Schema({
+  id: String,
+  usuarioDestino: usuarioSchema,
+  mensaje: String,
+  fechaAlta: Date,
+  leida: Boolean,
+  fechaLeida: Date
+},{ versionKey: false})
+
 export const productoSchema = new mongoose.Schema({
   id: String,
   vendedor: vendedorSchema,
