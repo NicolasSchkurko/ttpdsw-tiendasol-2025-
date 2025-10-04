@@ -37,7 +37,7 @@ export class PedidoService {
       pedidoDTO.moneda,
       pedidoDTO.direccionDeEntrega,
     );
-
+    
     // 4. Persistir el nuevo pedido a través del repositorio.
     return await this.pedidoRepository.crear(nuevoPedido);
   }

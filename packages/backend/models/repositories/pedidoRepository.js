@@ -23,6 +23,9 @@ export class PedidoRepository {
    * @returns {Promise<Pedido>} El pedido creado.
    */
   async crear(pedido) {
+
+    await pedido.esDelMismoVendedor()
+
     const id = await this.crearID()
 
     pedido.id = id

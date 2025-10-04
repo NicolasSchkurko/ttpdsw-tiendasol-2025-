@@ -124,6 +124,21 @@ class Pedido {
     return this.itemsPedidos[0].producto.vendedor
   }
 
+  esDelMismoVendedor(){
+    if(this.itemsPedidos.length  === 0){
+      throw new Error(`El pedido no contiene items`)
+    }
+
+    const vendedorBaseId = this.vendedor.id
+    const respuesta = this.itemsPedidos.every((item) => item.producto.vendedor.id === vendedorBaseId)
+  
+    if(!respuesta){
+      throw new Error(`Los productos no pertenecen al mismo vendedor`)
+    }
+
+    return respuesta
+  }
+
   toJSON() {
     return {
       id: this.id,
