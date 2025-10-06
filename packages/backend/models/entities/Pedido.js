@@ -3,6 +3,10 @@ import { ItemPedido } from "./ItemPedido.js"
 import { CambioEstadoPedido } from "./CambioEstadoPedido.js"
 import { FactoryNotificacion } from "./FactoryNotificacion.js"
 import { PedidoEntregado } from "../../errors/PedidoEntregado.js"
+import { PedidoEnviado } from "../../errors/PedidoEnviado.js"
+import { PedidoCancelado } from "../../errors/PedidoCancelado.js"
+import { ErrorDeValidacionUser } from "../../errors/ErrorValidacionUser.js"
+import { ErrorItems } from "../../errors/ErrorItems.js"
 
 class Pedido {
   // Declaracion de atributos
@@ -47,7 +51,7 @@ class Pedido {
     )
 
     if (!sonTodosDelMismoVendedor) {
-      throw new Error("Todos los items deben ser del mismo vendedor")
+      throw new ErrorItems(this.id)
     }
   }
 
@@ -79,14 +83,10 @@ class Pedido {
 
   marcarComoEnviado(vendedor) {
     //todo: agregar mas validaciones. osea un pedido solo puede ser enviado si esta en estado PENDIENTE (creo).
-    if (this.vendedor.id !== vendedor.id) {
-      throw new Error(
-        "El id del vendedor no coincide con el vendedor de el/los producto del pedido",
-      );
-    }
-    if (this.estadoPedido == TipoEstadoPedido.CANCELADO) {
-      throw new Error("El pedido ya fue cancelado");
-    }
+    const respuesta = "El id del vendedor no coincide con el vendedor de el/los producto del pedido"
+
+    this.verificarEstado(this.vendedor.id, vendedor.id, respuesta)
+
     this.actualizarNuevoEstado(
       TipoEstadoPedido.ENVIADO,
       vendedor,
@@ -95,20 +95,15 @@ class Pedido {
   }
 
   marcarComoCancelado(usuario, motivo) {
+  
+    const respuesta = "El id del usuario no coincide con el usuario del pedido"
     
-    if (this.comprador.id !== usuario.id) {
-      throw new Error("El id del usuario no coincide con el usuario del pedido")
-    }
-    if (this.estadoPedido == TipoEstadoPedido.ENTREGADO) {
-      throw new PedidoEntregado(this.id);
-    }
-    if (this.estadoPedido == TipoEstadoPedido.ENVIADO) {
-      throw new Error("El pedido ya fue enviado");
-    }
-    if (this.estadoPedido == TipoEstadoPedido.CANCELADO) {
-      throw new Error("El pedido ya fue cancelado");
-    }
-    this.actualizarNuevoEstado(TipoEstadoPedido.CANCELADO, usuario, motivo)
+    this.verificarEstado(this.comprador.id, usuario.id, respuesta)
+
+    this.actualizarNuevoEstado(
+      TipoEstadoPedido.CANCELADO,
+      usuario, 
+      motivo)
   }
 
   validarStocks() {
@@ -133,10 +128,26 @@ class Pedido {
     const respuesta = this.itemsPedidos.every((item) => item.producto.vendedor.id === vendedorBaseId)
   
     if(!respuesta){
-      throw new Error(`Los productos no pertenecen al mismo vendedor`)
+      throw ErrorItems(this.id)
     }
 
     return respuesta
+  }
+
+  verificarEstado(id1, id2, respuesta){
+    if(id1 !== id2){
+      throw new ErrorDeValidacionUser(respuesta)
+    }
+
+    if (this.estadoPedido == TipoEstadoPedido.ENTREGADO) {
+      throw new PedidoEntregado(this.id);
+    }
+    if (this.estadoPedido == TipoEstadoPedido.ENVIADO) {
+      throw new PedidoEnviado(this.id);
+    }
+    if (this.estadoPedido == TipoEstadoPedido.CANCELADO) {
+      throw new PedidoCancelado(this.id);
+    }
   }
 
   toJSON() {
