@@ -13,9 +13,7 @@ export class PedidoController {
 
   crear(req, res, next) {
     const resultBody = crearPedidoSchema.safeParse(req.body);
-    if (resultBody.error) {
-      return next(new ErrorDeValidacion("body", resultBody.error.errors));
-    }
+    if (resultBody.error) return next(new ErrorDeValidacion("body", resultBody.error.errors));
 
     this.pedidoService
       .crear(resultBody.data)
@@ -91,4 +89,3 @@ export class PedidoController {
       .catch(next);
   }
 }
-
