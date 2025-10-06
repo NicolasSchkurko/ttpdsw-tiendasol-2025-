@@ -55,8 +55,22 @@ export class ProductoService {
    * Busca todos los productos.
    * @returns {Promise<Producto[]>} Una lista de todos los productos.
    */
-  async buscarTodos() {
-    return await this.productoRepository.buscarTodos();
+  async buscarTodos(req) {
+    
+    const {nombre, categoria, descripcion, precioMin, precioMax} = req.query
+    const filtro = {}
+
+    if(nombre) filtro["vendedor.nombre"] = nombre 
+    if(categoria) filtro.categorias = {$in: [categoria]} // aunquese haya una categoria de ese tipo
+    if(descripcion) filtro["descripcion"] = descripcion
+    if (precioMin || precioMax) {
+      filtro.precio = {}
+      if (precioMin) filtro.precio.$gte = Number(precioMin)
+      if (precioMax) filtro.precio.$lte = Number(precioMax)
+    }
+    console.log(filtro)
+
+    return await this.productoRepository.buscarTodos(filtro);
   }
 }
 

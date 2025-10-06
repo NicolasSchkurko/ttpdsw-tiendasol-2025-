@@ -23,9 +23,9 @@ export class ProductoController {
       .catch(next);
   }
 
-  buscarTodos(_, res, next) {
+  buscarTodos(req, res, next) {
     this.productoService
-      .buscarTodos()
+      .buscarTodos(req)
       .then((productos) => {
         res.status(200).json(productos);
       })

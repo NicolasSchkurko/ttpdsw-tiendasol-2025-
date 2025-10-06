@@ -52,8 +52,8 @@ export class ProductoRepository {
    * Devuelve todos los productos desde Mongo.
    * @returns {Promise<Producto[]>} Un array con todos los productos.
    */
-  async buscarTodos() {
-    const productos = await this.ProductoModel.find({}, { _id: 0 }).lean();
+  async buscarTodos(filtro) {
+    const productos = await this.ProductoModel.find(filtro, { _id: 0 }).lean();
     return mapToProductos(productos);
   }
 
