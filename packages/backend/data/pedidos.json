@@ -2,12 +2,12 @@
   {
     "id": "201",
     "comprador": {
-      "id": "1",
-      "nombre": "Eric Cartman",
-      "email": "cartman@gmail.com",
-      "telefono": "1156437890",
-      "tipo": "COMPRADOR",
-      "fechaAlta": "1995-07-22T00:00:00.000Z"
+      "id": "3",
+      "nombre": "Kyle Broflovski",
+      "email": "kyle@gmail.com",
+      "telefono": "1190874536",
+      "tipo": "ADMIN",
+      "fechaAlta": "2025-09-16T00:00:00.000Z"
     },
     "itemsPedidos": [
       {
@@ -24,10 +24,7 @@
           "titulo": "Laptop Dell XPS 13",
           "descripcion": "Ultrabook con pantalla InfinityEdge, procesador Intel Core i7 y 16GB RAM.",
           "precioUnitario": 1450,
-          "categorias": [
-            "Computadoras",
-            "Portátiles"
-          ],
+          "categorias": ["Computadoras", "Portátiles"],
           "moneda": "DOLAR_USA",
           "stock": 12,
           "fotos": [
@@ -53,10 +50,7 @@
           "titulo": "Auriculares Sony WH-1000XM5",
           "descripcion": "Auriculares inalámbricos con cancelación activa de ruido y sonido Hi-Res.",
           "precioUnitario": 380,
-          "categorias": [
-            "Audio",
-            "Accesorios"
-          ],
+          "categorias": ["Audio", "Accesorios"],
           "moneda": "DOLAR_USA",
           "stock": 25,
           "fotos": [
@@ -83,34 +77,18 @@
       "lat": "-34.6037",
       "lon": "-58.3816"
     },
-    "estadoPedido": "CANCELADO",
-    "fechaCreacion": "2025-09-17T16:42:39.727Z",
-    "cambiosEstadoPedido": [
-      {},
-      {},
-      {
-        "fecha": "2025-09-17T17:56:56.370Z",
-        "estado": "CANCELADO",
-        "pedidoId": "201",
-        "usuario": {
-          "id": "2",
-          "nombre": "Stan Marsh",
-          "email": "stan@gmail.com",
-          "tipo": "VENDEDOR"
-        },
-        "motivo": "ya no lo quiere"
-      }
-    ],
-    "notificaciones": [
-      {},
-      {},
-      {}
-    ]
+    "estadoPedido": "PENDIENTE",
+    "fechaCreacion": "2025-09-17T04:27:46.594Z"
   },
   {
     "id": "202",
     "comprador": {
-      "fechaAlta": "1970-01-01T00:00:00.000Z"
+      "id": "3",
+      "nombre": "Kyle Broflovski",
+      "email": "kyle@gmail.com",
+      "telefono": "1190874536",
+      "tipo": "ADMIN",
+      "fechaAlta": "2025-09-16T00:00:00.000Z"
     },
     "itemsPedidos": [
       {
@@ -127,10 +105,7 @@
           "titulo": "Smartphone Samsung Galaxy S24",
           "descripcion": "Pantalla AMOLED de 6.8'', cámara triple de 200MP y batería de 5000mAh.",
           "precioUnitario": 1200,
-          "categorias": [
-            "Celulares",
-            "Samsung"
-          ],
+          "categorias": ["Celulares", "Samsung"],
           "moneda": "PESO_ARG",
           "stock": 8,
           "fotos": [
@@ -158,9 +133,7 @@
       "lon": "-104.9903"
     },
     "estadoPedido": "PENDIENTE",
-    "fechaCreacion": "2025-09-17T16:42:39.727Z",
-    "cambiosEstadoPedido": [],
-    "notificaciones": []
+    "fechaCreacion": "2025-09-17T04:27:46.594Z"
   },
   {
     "id": "203",
@@ -182,11 +155,7 @@
           "titulo": "Raspberry Pi 5 Kit",
           "descripcion": "Kit completo con placa Raspberry Pi 5, carcasa, fuente y tarjeta SD.",
           "precioUnitario": 95,
-          "categorias": [
-            "Electrónica",
-            "Educación",
-            "IoT"
-          ],
+          "categorias": ["Electrónica", "Educación", "IoT"],
           "moneda": "REALES",
           "stock": 30,
           "fotos": [
@@ -214,19 +183,17 @@
       "lon": "-58.3816"
     },
     "estadoPedido": "PENDIENTE",
-    "fechaCreacion": "2025-09-17T16:42:39.727Z",
-    "cambiosEstadoPedido": [],
-    "notificaciones": []
+    "fechaCreacion": "2025-09-17T04:27:46.594Z"
   },
   {
     "id": "204",
     "comprador": {
-      "id": "1",
-      "nombre": "Eric Cartman",
-      "email": "cartman@gmail.com",
-      "telefono": "1156437890",
+      "id": "4",
+      "nombre": "Kenny McCormick",
+      "email": "kenny@gmail.com",
+      "telefono": "1134288945",
       "tipo": "COMPRADOR",
-      "fechaAlta": "1995-07-22T00:00:00.000Z"
+      "fechaAlta": "2024-11-01T00:00:00.000Z"
     },
     "itemsPedidos": [
       {
@@ -243,10 +210,7 @@
           "titulo": "Monitor LG UltraGear 27''",
           "descripcion": "Monitor gamer 2K con 144Hz, 1ms de respuesta y tecnología G-Sync.",
           "precioUnitario": 620,
-          "categorias": [
-            "Monitores",
-            "Gaming"
-          ],
+          "categorias": ["Monitores", "Gaming"],
           "moneda": "PESO_ARG",
           "stock": 15,
           "fotos": [
@@ -272,10 +236,7 @@
           "titulo": "Auriculares Sony WH-1000XM5",
           "descripcion": "Auriculares inalámbricos con cancelación activa de ruido y sonido Hi-Res.",
           "precioUnitario": 380,
-          "categorias": [
-            "Audio",
-            "Accesorios"
-          ],
+          "categorias": ["Audio", "Accesorios"],
           "moneda": "DOLAR_USA",
           "stock": 25,
           "fotos": [
@@ -302,9 +263,325 @@
       "lat": "-31.4201",
       "lon": "-64.1888"
     },
-    "estadoPedido": "PENDIENTE",
-    "fechaCreacion": "2025-09-17T16:42:39.727Z",
-    "cambiosEstadoPedido": [],
-    "notificaciones": []
+    "estadoPedido": "CANCELADO",
+    "fechaCreacion": "2025-09-17T04:27:46.594Z"
+  },
+  {
+    "id": "205",
+    "comprador": {
+      "id": "1",
+      "nombre": "Eric Cartman",
+      "email": "eric@gmail.com",
+      "telefono": "1123784567",
+      "tipo": "COMPRADOR",
+      "fechaAlta": "2025-09-16T00:00:00.000Z"
+    },
+    "itemsPedidos": [
+      {
+        "producto": {
+          "id": "1",
+          "vendedor": {
+            "id": "2",
+            "nombre": "Stan Marsh",
+            "email": "stan@gmail.com",
+            "telefono": "1156437890",
+            "tipo": "VENDEDOR",
+            "fechaAlta": "1995-07-22T00:00:00.000Z"
+          },
+          "titulo": "Laptop Dell XPS 13",
+          "descripcion": "Ultrabook con pantalla InfinityEdge, procesador Intel Core i7 y 16GB RAM.",
+          "precioUnitario": 1450,
+          "categorias": ["Computadoras", "Portátiles"],
+          "moneda": "DOLAR_USA",
+          "stock": 12,
+          "fotos": [
+            "https://m.media-amazon.com/images/I/81VRxCD5YAL.__AC_SY300_SX300_QL70_FMwebp_.jpg"
+          ],
+          "disponible": true
+        },
+        "cantidad": 1,
+        "precioUnitario": 1450,
+        "precioTotal": 1450
+      },
+      {
+        "producto": {
+          "id": "2",
+          "vendedor": {
+            "id": "2",
+            "nombre": "Stan Marsh",
+            "email": "stan@gmail.com",
+            "telefono": "1156437890",
+            "tipo": "VENDEDOR",
+            "fechaAlta": "1995-07-22T00:00:00.000Z"
+          },
+          "titulo": "Auriculares Sony WH-1000XM5",
+          "descripcion": "Auriculares inalámbricos con cancelación activa de ruido y sonido Hi-Res.",
+          "precioUnitario": 380,
+          "categorias": ["Audio", "Accesorios"],
+          "moneda": "DOLAR_USA",
+          "stock": 25,
+          "fotos": [
+            "https://m.media-amazon.com/images/I/51aXvjzcukL._AC_SL1500_.jpg"
+          ],
+          "disponible": true
+        },
+        "cantidad": 2,
+        "precioUnitario": 380,
+        "precioTotal": 760
+      }
+    ],
+    "total": 2210,
+    "moneda": "DOLAR_USA",
+    "direccionDeEntrega": {
+      "calle": "Av. Siempre Viva",
+      "altura": "742",
+      "piso": "1",
+      "departamento": "A",
+      "codigoPostal": "1234",
+      "ciudad": "Springfield",
+      "provincia": "Buenos Aires",
+      "pais": "Argentina"
+    },
+    "estadoPedido": "CANCELADO",
+    "fechaCreacion": "2025-09-17T15:20:30.234Z"
+  },
+  {
+    "id": "206",
+    "comprador": {
+      "id": "1",
+      "nombre": "Eric Cartman",
+      "email": "eric@gmail.com",
+      "telefono": "1123784567",
+      "tipo": "COMPRADOR",
+      "fechaAlta": "2025-09-16T00:00:00.000Z"
+    },
+    "itemsPedidos": [
+      {
+        "producto": {
+          "id": "1",
+          "vendedor": {
+            "id": "2",
+            "nombre": "Stan Marsh",
+            "email": "stan@gmail.com",
+            "telefono": "1156437890",
+            "tipo": "VENDEDOR",
+            "fechaAlta": "1995-07-22T00:00:00.000Z"
+          },
+          "titulo": "Laptop Dell XPS 13",
+          "descripcion": "Ultrabook con pantalla InfinityEdge, procesador Intel Core i7 y 16GB RAM.",
+          "precioUnitario": 1450,
+          "categorias": ["Computadoras", "Portátiles"],
+          "moneda": "DOLAR_USA",
+          "stock": 12,
+          "fotos": [
+            "https://m.media-amazon.com/images/I/81VRxCD5YAL.__AC_SY300_SX300_QL70_FMwebp_.jpg"
+          ],
+          "disponible": true
+        },
+        "cantidad": 1,
+        "precioUnitario": 1450,
+        "precioTotal": 1450
+      },
+      {
+        "producto": {
+          "id": "3",
+          "vendedor": {
+            "id": "2",
+            "nombre": "Stan Marsh",
+            "email": "stan@gmail.com",
+            "telefono": "1156437890",
+            "tipo": "VENDEDOR",
+            "fechaAlta": "1995-07-22T00:00:00.000Z"
+          },
+          "titulo": "Smartphone Samsung Galaxy S24",
+          "descripcion": "Pantalla AMOLED de 6.8'', cámara triple de 200MP y batería de 5000mAh.",
+          "precioUnitario": 1200,
+          "categorias": ["Celulares", "Samsung"],
+          "moneda": "PESO_ARG",
+          "stock": 8,
+          "fotos": [
+            "https://m.media-amazon.com/images/I/51bdK6FaR-L.__AC_SX300_SY300_QL70_FMwebp_.jpg"
+          ],
+          "disponible": true
+        },
+        "cantidad": 2,
+        "precioUnitario": 1200,
+        "precioTotal": 2400
+      }
+    ],
+    "total": 3850,
+    "moneda": "DOLAR_USA",
+    "direccionDeEntrega": {
+      "calle": "Av. Siempre Viva",
+      "altura": "742",
+      "piso": "1",
+      "departamento": "A",
+      "codigoPostal": "1234",
+      "ciudad": "Springfield",
+      "provincia": "Buenos Aires",
+      "pais": "Argentina"
+    },
+    "estadoPedido": "CANCELADO",
+    "fechaCreacion": "2025-09-17T16:07:08.764Z"
+  },
+  {
+    "id": "207",
+    "comprador": {
+      "id": "1",
+      "nombre": "Eric Cartman",
+      "email": "eric@gmail.com",
+      "telefono": "1123784567",
+      "tipo": "COMPRADOR",
+      "fechaAlta": "2025-09-16T00:00:00.000Z"
+    },
+    "itemsPedidos": [
+      {
+        "producto": {
+          "id": "1",
+          "vendedor": {
+            "id": "2",
+            "nombre": "Stan Marsh",
+            "email": "stan@gmail.com",
+            "telefono": "1156437890",
+            "tipo": "VENDEDOR",
+            "fechaAlta": "1995-07-22T00:00:00.000Z"
+          },
+          "titulo": "Laptop Dell XPS 13",
+          "descripcion": "Ultrabook con pantalla InfinityEdge, procesador Intel Core i7 y 16GB RAM.",
+          "precioUnitario": 1450,
+          "categorias": ["Computadoras", "Portátiles"],
+          "moneda": "DOLAR_USA",
+          "stock": 12,
+          "fotos": [
+            "https://m.media-amazon.com/images/I/81VRxCD5YAL.__AC_SY300_SX300_QL70_FMwebp_.jpg"
+          ],
+          "disponible": true
+        },
+        "cantidad": 1,
+        "precioUnitario": 1450,
+        "precioTotal": 1450
+      },
+      {
+        "producto": {
+          "id": "2",
+          "vendedor": {
+            "id": "2",
+            "nombre": "Stan Marsh",
+            "email": "stan@gmail.com",
+            "telefono": "1156437890",
+            "tipo": "VENDEDOR",
+            "fechaAlta": "1995-07-22T00:00:00.000Z"
+          },
+          "titulo": "Auriculares Sony WH-1000XM5",
+          "descripcion": "Auriculares inalámbricos con cancelación activa de ruido y sonido Hi-Res.",
+          "precioUnitario": 380,
+          "categorias": ["Audio", "Accesorios"],
+          "moneda": "DOLAR_USA",
+          "stock": 25,
+          "fotos": [
+            "https://m.media-amazon.com/images/I/51aXvjzcukL._AC_SL1500_.jpg"
+          ],
+          "disponible": true
+        },
+        "cantidad": 2,
+        "precioUnitario": 380,
+        "precioTotal": 760
+      }
+    ],
+    "total": 2210,
+    "moneda": "DOLAR_USA",
+    "direccionDeEntrega": {
+      "calle": "Av. Siempre Viva",
+      "altura": "742",
+      "piso": "1",
+      "departamento": "A",
+      "codigoPostal": "1234",
+      "ciudad": "Springfield",
+      "provincia": "Buenos Aires",
+      "pais": "Argssdsentina"
+    },
+    "estadoPedido": "ENVIADO",
+    "fechaCreacion": "2025-09-17T18:01:58.718Z"
+  },
+  {
+    "id": "208",
+    "comprador": {
+      "id": "1",
+      "nombre": "Eric Cartman",
+      "email": "eric@gmail.com",
+      "telefono": "1123784567",
+      "tipo": "COMPRADOR",
+      "fechaAlta": "2025-09-16T00:00:00.000Z"
+    },
+    "itemsPedidos": [
+      {
+        "producto": {
+          "id": "4",
+          "vendedor": {
+            "id": "2",
+            "nombre": "Stan Marsh",
+            "email": "stan@gmail.com",
+            "telefono": "1156437890",
+            "tipo": "VENDEDOR",
+            "fechaAlta": "1995-07-22T00:00:00.000Z"
+          },
+          "titulo": "Monitor LG UltraGear 27''",
+          "descripcion": "Monitor gamer 2K con 144Hz, 1ms de respuesta y tecnología G-Sync.",
+          "precioUnitario": 620,
+          "categorias": ["Monitores", "Gaming"],
+          "moneda": "PESO_ARG",
+          "stock": 15,
+          "fotos": [
+            "https://m.media-amazon.com/images/I/81z8iO86p9L.__AC_SX300_SY300_QL70_FMwebp_.jpg"
+          ],
+          "disponible": true
+        },
+        "cantidad": 1,
+        "precioUnitario": 620,
+        "precioTotal": 620
+      },
+      {
+        "producto": {
+          "id": "2",
+          "vendedor": {
+            "id": "2",
+            "nombre": "Stan Marsh",
+            "email": "stan@gmail.com",
+            "telefono": "1156437890",
+            "tipo": "VENDEDOR",
+            "fechaAlta": "1995-07-22T00:00:00.000Z"
+          },
+          "titulo": "Auriculares Sony WH-1000XM5",
+          "descripcion": "Auriculares inalámbricos con cancelación activa de ruido y sonido Hi-Res.",
+          "precioUnitario": 380,
+          "categorias": ["Audio", "Accesorios"],
+          "moneda": "DOLAR_USA",
+          "stock": 25,
+          "fotos": [
+            "https://m.media-amazon.com/images/I/51aXvjzcukL._AC_SL1500_.jpg"
+          ],
+          "disponible": true
+        },
+        "cantidad": 2,
+        "precioUnitario": 380,
+        "precioTotal": 760
+      }
+    ],
+    "total": 1380,
+    "moneda": "DOLAR_USA",
+    "direccionDeEntrega": {
+      "calle": "Av. Siempre Viva",
+      "altura": "742",
+      "piso": "1",
+      "departamento": "A",
+      "codigoPostal": "1234",
+      "ciudad": "Springfield",
+      "provincia": "Buenos Aires",
+      "pais": "Argentina",
+      "lat": "-34.6037",
+      "lon": "-58.3816"
+    },
+    "estadoPedido": "CANCELADO",
+    "fechaCreacion": "2025-09-17T22:47:14.031Z"
   }
 ]

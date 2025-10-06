@@ -1,86 +1,91 @@
 import {
-  pedidoSchema,
-  cambioEstadoPedidoSchema,
-  idTransform,
-} from "../utils/Schemas.js";
+  crearPedidoSchema,
+  cancelarPedidoSchema,
+  enviarPedidoSchema,
+  idSchema,
+} from "../schemas/requestSchemas.js";
+import { ErrorDeValidacion } from "../errors/ErrorDeValidacion.js";
 
-class PedidoController {
+export class PedidoController {
   constructor(pedidoService) {
     this.pedidoService = pedidoService;
   }
 
-  async crear(req, res, next) {
-  const body = req.body;
-  const resultBody = pedidoSchema.safeParse(body);
+  crear(req, res, next) {
+    const resultBody = crearPedidoSchema.safeParse(req.body);
+    if (resultBody.error) return next(new ErrorDeValidacion("body", resultBody.error.errors));
 
-  if (resultBody.error) {
-    res.status(400).json(resultBody.error.issues);
-    return;
+    this.pedidoService
+      .crear(resultBody.data)
+      .then((nuevoPedido) => {
+        res.status(201).json({
+          message: "Pedido creado exitosamente.",
+          pedidoId: nuevoPedido.id,
+        });
+      })
+      .catch(next);
   }
 
-  try {
-    const nuevoPedido = await this.pedidoService.crear(resultBody.data);
-    res.status(201).json(nuevoPedido);
-  } catch (error) {
-    console.error("Error al crear pedido:", error);
-    next(error);
+  cancelar(req, res, next) {
+    const resultId = idSchema.safeParse(req.params.id);
+    if (resultId.error) return next(new ErrorDeValidacion("params", resultId.error.errors));
+
+    const resultBody = cancelarPedidoSchema.safeParse(req.body);
+    if (resultBody.error) return next(new ErrorDeValidacion("body", resultBody.error.errors));
+
+    const dto = { pedidoId: resultId.data, ...resultBody.data };
+
+    this.pedidoService
+      .cancelar(dto)
+      .then((pedidoCancelado) => {
+        res.status(200).json({
+          message: "Pedido cancelado exitosamente.",
+          pedidoId: pedidoCancelado.id,
+          nuevoEstado: pedidoCancelado.estadoPedido,
+        });
+      })
+      .catch(next);
+  }
+
+  enviar(req, res, next) {
+    const resultId = idSchema.safeParse(req.params.id);
+    if (resultId.error) return next(new ErrorDeValidacion("params", resultId.error.errors));
+
+    const resultBody = enviarPedidoSchema.safeParse(req.body);
+    if (resultBody.error) return next(new ErrorDeValidacion("body", resultBody.error.errors));
+
+    const dto = { pedidoId: resultId.data, ...resultBody.data };
+
+    this.pedidoService
+      .enviar(dto)
+      .then((pedidoEnviado) => {
+        res.status(200).json({
+          message: "Pedido enviado exitosamente.",
+          pedidoId: pedidoEnviado.id,
+          nuevoEstado: pedidoEnviado.estadoPedido,
+        });
+      })
+      .catch(next);
+  }
+
+  consultar(req, res, next) {
+    const resultId = idSchema.safeParse(req.params.id);
+    if (resultId.error) return next(new ErrorDeValidacion("params", resultId.error.errors));
+
+    this.pedidoService
+      .consultar(resultId.data)
+      .then((pedido) => {
+        res.status(200).json(pedido);
+      })
+      .catch(next);
+  }
+
+  buscarTodos(_, res, next) {
+    this.pedidoService
+      .buscarTodos()
+      .then((pedidos) => {
+        res.status(200).json(pedidos);
+      })
+      .catch(next);
   }
 }
-
-
-async cancelar(req, res, next) {
-  console.log("Entro aqui");
-  const resultBody = cambioEstadoPedidoSchema.safeParse(req.body);
-
-  if (resultBody.error) {
-    res.status(400).json(resultBody.error.issues);
-    return;
-  }
-
-  try {
-    const pedidoCancelado = await this.pedidoService.cancelar(resultBody.data); // 👈 faltaba el await
-    res.status(200).json(pedidoCancelado);
-  } catch (error) {
-    next(error);
-  }
-}
-
-
-    async buscarHistorialUser(req, res, next) {
-        console.log("controller");
-        const resultId = idTransform.safeParse(req.params.usuario);
-        if (resultId.error) {
-            res.status(400).json(resultId.error.issues);
-            return;
-        }
-        try {
-            const listaPedido = await this.pedidoService.buscarLista(resultId.data);
-            res.status(200).json(listaPedido);
-        } catch (error) {
-            next(error);
-        }
-    }
-
-    async consultar(req, res, next) {
-        const resultId = idTransform.safeParse(req.params.id);
-        if (resultId.error) {
-            res.status(400).json(resultId.error.issues);
-            return;
-        }
-        try {
-            const pedido = await this.pedidoService.consultar(resultId.data);
-            res.status(200).json(pedido);
-        } catch (error) {
-            next(error);
-        }
-    }
-
-
-    async buscarTodos(req, res){
-    const pedidos = await this.pedidoService.buscarTodos()
-    res.status(200).json(pedidos)
-}
-
-}
-
-export { PedidoController };

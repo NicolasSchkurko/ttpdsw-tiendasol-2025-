@@ -1,14 +1,12 @@
-export default class Categoria {
+class Categoria {
   /*   
     @param {String} nombre
    */
 
-  #nombre;
+  nombre
   constructor(nombre) {
-    this.#nombre = nombre;
-  }
-
-  get nombre() {
-    return this.#nombre;
+    this.nombre = nombre;
   }
 }
+
+export {Categoria}

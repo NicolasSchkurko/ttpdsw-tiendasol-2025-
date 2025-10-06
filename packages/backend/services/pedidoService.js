@@ -1,106 +1,95 @@
 import { Pedido } from "../models/entities/Pedido.js";
-import { UsuarioRepositorio } from "../models/repositories/usuarioRepository.js";
-import { Usuario } from "../models/entities/Usuario.js";
-import { cargarProductos } from "../models/repositories/pedidoRepository.js";
-import { Producto } from "../models/entities/Producto.js";
 import { ItemPedido } from "../models/entities/ItemPedido.js";
 
 export class PedidoService {
-  constructor(pedidoRepository) {
+  constructor(pedidoRepository, usuarioRepository, productoRepository) {
     this.pedidoRepository = pedidoRepository;
+    this.usuarioRepository = usuarioRepository;
+    this.productoRepository = productoRepository;
   }
 
-  async crear(nuevoPedidoJSON) {
-  // Paso 2: Reconstruir el comprador como instancia de Usuario
-  const compradorPlano = nuevoPedidoJSON.comprador;
-  const comprador = new Usuario(
-    compradorPlano.id,
-    compradorPlano.nombre,
-    compradorPlano.email,
-    compradorPlano.telefono,
-    compradorPlano.tipo,
-    new Date(compradorPlano.fechaAlta)
-  );
-
-  // Paso 3: Cargar productos desde archivo
-  const productos = await cargarProductos(); // Usa el mismo método que ya tenés
-
-  // Paso 4: Reconstruir cada ItemPedido con Producto instanciado
-  const itemsPedidos = nuevoPedidoJSON.itemsPedidos.map(item => {
-    const productoPlano = item.producto;
-    const vendedorPlano = productoPlano.vendedor;
-
-    const vendedor = new Usuario(
-      vendedorPlano.id,
-      vendedorPlano.nombre,
-      vendedorPlano.email,
-      vendedorPlano.telefono,
-      vendedorPlano.tipo,
-      new Date(vendedorPlano.fechaAlta)
+  /**
+   * Maneja la creación de un nuevo pedido.
+   * @param {object} pedidoDTO - El Data Transfer Object con la información del pedido.
+   * @returns {Promise<Pedido>} El pedido recién creado.
+   */
+  async crear(pedidoDTO) {
+    // 1. Buscar el objeto de usuario completo (comprador).
+    const comprador = await this.usuarioRepository.buscarUsuario(
+      pedidoDTO.compradorId,
     );
 
-    const producto = new Producto(
-      productoPlano.id,
-      vendedor,
-      productoPlano.titulo,
-      productoPlano.descripcion,
-      productoPlano.precioUnitario,
-      productoPlano.categorias,
-      productoPlano.moneda,
-      productoPlano.stock,
-      productoPlano.fotos,
-      productoPlano.disponible
+    // 2. Busca cada producto y crea los objetos ItemPedido.
+    const itemsPedidos = await Promise.all(
+      pedidoDTO.items.map(async (item) => {
+        const producto = await this.productoRepository.buscarProducto(
+          item.productoId,
+        );
+        return new ItemPedido(producto, item.cantidad);
+      }),
     );
 
-    return new ItemPedido(producto, item.cantidad);
-  });
+    // 3. Crea la entidad Pedido con los objetos completos.
+    const nuevoPedido = new Pedido(
+      null, // El ID se asigna en el repositorio.
+      comprador,
+      itemsPedidos,
+      pedidoDTO.moneda,
+      pedidoDTO.direccionDeEntrega,
+    );
+    
+    // 4. Persistir el nuevo pedido a través del repositorio.
+    return await this.pedidoRepository.crear(nuevoPedido);
+  }
 
-  // Paso 5: Crear instancia de Pedido
-  const nuevoPedido = new Pedido(
-    nuevoPedidoJSON.id, // puede ser undefined si lo asignás en el repo
-    comprador,
-    itemsPedidos,
-    nuevoPedidoJSON.moneda,
-    nuevoPedidoJSON.direccionDeEntrega
-  );
+  /**
+   * Maneja la cancelación de un pedido.
+   * @param {object} cancelacionDTO - El DTO con la información para la cancelación.
+   * @returns {Promise<Pedido>} El pedido actualizado al estado "CANCELADO".
+   */
+  async cancelar(cancelacionDTO) {
+    // Validar que el usuario que cancela existe.
+    const usuario = await this.usuarioRepository.buscarUsuario(
+      cancelacionDTO.usuarioId,
+    );
 
-  // Paso 6: Guardar el pedido
-  return await this.pedidoRepository.crear(nuevoPedido);
-}
+    // El repositorio se encarga de la lógica de buscar y actualizar el pedido.
+    return await this.pedidoRepository.cancelarPedido(
+      cancelacionDTO.pedidoId,
+      usuario,
+      cancelacionDTO.motivo,
+    );
+  }
 
-    async consultar(id) {
-        return await this.pedidoRepository.buscarPedido(id);
-    }
+  /**
+   * Maneja el envío de un pedido.
+   * @param {object} envioDTO - El DTO con la información para el envío.
+   * @returns {Promise<Pedido>} El pedido actualizado al estado "ENVIADO".
+   */
+  async enviar(envioDTO) {
+    // Validar que el usuario (vendedor) que envía el pedido existe.
+    const usuario = await this.usuarioRepository.buscarUsuario(
+      envioDTO.usuarioId,
+    );
 
+    // El repositorio se encarga de la lógica de negocio y actualización.
+    return await this.pedidoRepository.enviarPedido(envioDTO.pedidoId, usuario);
+  }
 
-  buscarTodos() {
+  /**
+   * Busca un pedido por su ID.
+   * @param {string} id - El ID del pedido.
+   * @returns {Promise<Pedido>} El pedido encontrado.
+   */
+  async consultar(id) {
+    return await this.pedidoRepository.buscarPedido(id);
+  }
+
+  /**
+   * Busca todos los pedidos.
+   * @returns {Promise<Pedido[]>} Una lista de todos los pedidos.
+   */
+  async buscarTodos() {
     return this.pedidoRepository.buscarTodos();
   }
-
-async cancelar(cancelacionPedidoJSON) {
-  const { pedido: idPedido, usuario: idUsuario, motivo } = cancelacionPedidoJSON;
-
-  // Validar existencia del pedido
-  const pedido = await this.pedidoRepository.buscarPedido(idPedido);
-
-  // Validar existencia del usuario
-  const usuario = await usuarioRepository.buscarUsuario(idUsuario);
-
-  // Cancelar el pedido
-  const pedidoCancelado = await this.pedidoRepository.cancelarPedido(idPedido, usuario, motivo);
-
-  return pedidoCancelado;
 }
-
-
-
-  buscarLista(idUsuario) {
-    console.log("service " + idUsuario);
-    // Validar existencia del usuario
-    usuarioRepository.buscarUsuario(idUsuario);
-    // Si existe, buscar sus pedidos
-    return this.pedidoRepository.historialUser(idUsuario);
-  }
-}
-
-const usuarioRepository = new UsuarioRepositorio();

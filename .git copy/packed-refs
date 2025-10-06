@@ -1,0 +1,14 @@
+# pack-refs with: peeled fully-peeled sorted 
+55f50e2040ee25698abe90b180f53bdfd8099488 refs/remotes/origin/Corrigiendo-Controller
+87d5e087b1be60d5bd681e7e508e213abdc31bd1 refs/remotes/origin/develop
+eb13a52a3eb22ca80c1476e9976c2a8339c4bcf5 refs/remotes/origin/feature-MongoDB
+26a1754c0686cc92f7c7e5378b6496c5834e983e refs/remotes/origin/feature-buscarPedidoUser
+adef1d6bd9c8f7f15307a69e572f3aae4bd7751f refs/remotes/origin/feature-notificaciones
+061db7016033743389ad63235f750c66f13451a3 refs/remotes/origin/feature-pedido
+46a35f073789a01c6448a1fde6f279fc9ba208b3 refs/remotes/origin/featureMongo2
+51561662873b258ac5e0de06e4b627f8d82c0870 refs/remotes/origin/fix--errores-en-service
+472ff4383fb2d7db3b7db0939aada6757003e311 refs/remotes/origin/fixes
+08fb3d613afd87527e1ae1499114224032f4bae5 refs/remotes/origin/fixes-notifications
+c3bfd3f47fb06f28c08f53e3f7075b5d8f7faf2f refs/remotes/origin/fixes_rutas
+314555c43860cfd00fb96bb7f4fdbd393846b17a refs/remotes/origin/main
+fc2680eaa7e92c88feb578fe2736174bf72c2687 refs/remotes/origin/test

@@ -99,12 +99,12 @@
     "disponible": true,
     "fechaDePublicacion": "2025-09-01",
     "vendedor": {
-      "id": "2",
-      "nombre": "Stan Marsh",
-      "email": "stan@gmail.com",
-      "telefono": "1156437890",
-      "tipo": "VENDEDOR",
-      "fechaAlta": "1995-07-22"
+      "id": "3",
+      "nombre": "Kyle Broflovski",
+      "email": "kyle@gmail.com",
+      "telefono": "1190874536",
+      "tipo": "ADMIN",
+      "fechaAlta": "2025-09-16"
     }
   }
 ]

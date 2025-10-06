@@ -1,33 +1,20 @@
 import "dotenv/config";
 import express from "express";
-import dotenv from "dotenv";
 import { Server } from "./server.js";
-import routes from "./routes/routes.js";
+import { configuredRoutes } from "./container.js"; // Importamos las rutas
 
-import { PedidoController } from "./controllers/pedidoController.js";
-import { PedidoService } from "./services/pedidoService.js";
-import { PedidoRepository } from "./models/repositories/pedidoRepository.js";
-
+// Creamos la instancia de la aplicación Express
 const app = express();
-app.use(express.json());
 
-// Configuramos el puerto con el .env
+// Configuramos el puerto desde las variables de entorno o usamos 3000 por defecto
 const port = process.env.PORT || 3000;
-dotenv.config();
 
-// Se envía al server el puerto
+// Creamos la instancia de nuestro servidor
 const server = new Server(app, port);
 
-const pedidoRepository = new PedidoRepository();
-const pedidoService = new PedidoService(pedidoRepository);
-const pedidoController = new PedidoController(pedidoService);
+// Añadimos las rutas que importamos del contenedor
+configuredRoutes.forEach((route) => server.addRoute(route));
 
-app.get("/health-check", (req, res) => {
-  res.status(200).json({ status: "ok" });
-});
-
-server.setController(PedidoController, pedidoController);
-
-routes.forEach((route) => server.addRoute(route));
+// Configuramos las rutas en Express y lanzamos el servidor
 server.configureRoutes();
 server.launch();

@@ -1,0 +1,1 @@
+En "C:\Users\brisa\Desktop\utn\Desarrollo de Software\2025-2c-backend-grupo-01\package.json" existe debajo de scrips una configuracion sobre jest que inhibe los test del frontend por el momento. Como "npm test" corre todos los tests y ahora no existen test ahi da error, de ahi la configuracion. Una vez implementados los test se eliminara ese bloque de codigo.

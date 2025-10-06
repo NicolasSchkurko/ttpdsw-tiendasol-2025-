@@ -1,0 +1,54 @@
+{
+  "compradorId": "1",
+  "items": [
+    {
+      "productoId": "1",
+      "cantidad": 1
+    },
+    {
+      "productoId": "2",
+      "cantidad": 2
+    }
+  ],
+  "moneda": "DOLAR_USA",
+  "direccionDeEntrega": {
+    "calle": "Av. Siempre Viva",
+    "altura": "742",
+    "piso": "1",
+    "departamento": "A",
+    "codigoPostal": "1234",
+    "ciudad": "Springfield",
+    "provincia": "Buenos Aires",
+    "pais": "Argentina",
+    "lat": "-34.6037",
+    "lon": "-58.3816"
+  }
+}
+
+// REQUEST 2 (para generar error de distintos vendedores)
+{
+  "compradorId": "1",
+  "items": [
+    {
+      "productoId": "4",
+      "cantidad": 1
+    },
+    {
+      "productoId": "5",
+      "cantidad": 2
+    }
+  ],
+  "moneda": "DOLAR_USA",
+  "direccionDeEntrega": {
+    "calle": "Av. Siempre Viva",
+    "altura": "742",
+    "piso": "1",
+    "departamento": "A",
+    "codigoPostal": "1234",
+    "ciudad": "Springfield",
+    "provincia": "Buenos Aires",
+    "pais": "Argentina",
+    "lat": "-34.6037",
+    "lon": "-58.3816"
+  }
+}
