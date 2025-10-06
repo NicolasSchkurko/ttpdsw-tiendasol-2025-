@@ -49,9 +49,7 @@ export class PedidoRepository {
 
     await pedidoEntity.marcarComoCancelado(usuario, motivo);
 
-    const notificacionNueva = pedidoEntity.notificaciones[0].toJSON() //mejorable
-
-    await this.NotificacionModel.create(notificacionNueva)
+    await this.subirNotificacion(pedidoEntity);
 
     await this.PedidoModel.updateOne({ id: idPedido }, { $set: pedidoEntity.toJSON() }, { strict: false });
     
@@ -63,6 +61,8 @@ export class PedidoRepository {
     const pedidoEntity = await this.buscarPedido(idPedido);
     
     await pedidoEntity.marcarComoEnviado(vendedor);
+
+    await this.subirNotificacion(pedidoEntity);
     
     await this.PedidoModel.updateOne({ id: idPedido }, { $set: pedidoEntity.toJSON() }, { strict: false });
     
@@ -118,6 +118,12 @@ export class PedidoRepository {
     const numberMaxId = parseInt(maxId.id) + 1
 
     return String(numberMaxId)
+  }
+
+  async subirNotificacion(pedido){
+    const notificacionNueva = pedido.notificaciones[0].toJSON()
+
+    await this.NotificacionModel.create(notificacionNueva)
   }
 
 }
