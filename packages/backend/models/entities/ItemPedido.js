@@ -6,25 +6,25 @@ class ItemPedido {
    */
 
   constructor(producto, cantidad) {
-    this.producto = producto
-    this.cantidad = cantidad
-    this.precioUnitario = this.producto.precioUnitario
+    this.producto = producto;
+    this.cantidad = cantidad;
+    this.precioUnitario = this.producto.precioUnitario;
 
     if (!this.haySuficienteStock()) {
-      throw new Error(`No hay suficiente stock del producto`)
+      throw new Error(`No hay suficiente stock del producto`);
     }
   }
 
   subtotal() {
-    return this.cantidad * this.precioUnitario
+    return this.cantidad * this.precioUnitario;
   }
 
   haySuficienteStock() {
-    return this.producto.tieneStock(this.cantidad)
+    return this.producto.tieneStock(this.cantidad);
   }
 
   get precioTotal() {
-    return this.subtotal()
+    return this.subtotal();
   }
 
   toJSON() {
@@ -32,9 +32,9 @@ class ItemPedido {
       producto: this.producto?.toJSON?.() ?? this.producto,
       cantidad: this.cantidad,
       precioUnitario: this.precioUnitario,
-      precioTotal: this.precioTotal
-    }
+      precioTotal: this.precioTotal,
+    };
   }
 }
 
-export { ItemPedido }
+export { ItemPedido };

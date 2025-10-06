@@ -6,11 +6,11 @@ class CambioEstadoPedido {
    * @param {Usuario} usuario
    * @param {String} motivo
    */
-  fecha
-  estado
-  pedido
-  usuario
-  motivo
+  fecha;
+  estado;
+  pedido;
+  usuario;
+  motivo;
 
   constructor(fecha, estado, pedido, usuario, motivo) {
     this.fecha = fecha;

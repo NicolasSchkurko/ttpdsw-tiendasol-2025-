@@ -16,7 +16,7 @@ export class PedidoController {
     if (resultBody.error) return next(new ErrorDeValidacion("body", resultBody.error.errors));
 
     this.pedidoService
-      .crear(resultBody.data)
+      .crear(req.body)
       .then((nuevoPedido) => {
         res.status(201).json({
           message: "Pedido creado exitosamente.",
@@ -36,7 +36,7 @@ export class PedidoController {
     const dto = { pedidoId: resultId.data, ...resultBody.data };
 
     this.pedidoService
-      .cancelar(dto)
+      .cancelar(req.params.id, req.body)
       .then((pedidoCancelado) => {
         res.status(200).json({
           message: "Pedido cancelado exitosamente.",
@@ -57,7 +57,7 @@ export class PedidoController {
     const dto = { pedidoId: resultId.data, ...resultBody.data };
 
     this.pedidoService
-      .enviar(dto)
+      .enviar(req.params.id, req.body)
       .then((pedidoEnviado) => {
         res.status(200).json({
           message: "Pedido enviado exitosamente.",
@@ -73,7 +73,7 @@ export class PedidoController {
     if (resultId.error) return next(new ErrorDeValidacion("params", resultId.error.errors));
 
     this.pedidoService
-      .consultar(resultId.data)
+      .consultar(req.params.id)
       .then((pedido) => {
         res.status(200).json(pedido);
       })

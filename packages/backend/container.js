@@ -11,6 +11,8 @@ import { ProductoService } from "./services/productoService.js";
 import { PedidoRepository } from "./models/repositories/pedidoRepository.js";
 import { UsuarioRepositorio } from "./models/repositories/usuarioRepository.js";
 import { ProductoRepository } from "./models/repositories/productoRepository.js";
+import { UsuarioService } from "./services/usuarioService.js";
+import { UsuarioController } from "./controllers/usuarioController.js";
 
 import routes from "./routes/routes.js";
 
