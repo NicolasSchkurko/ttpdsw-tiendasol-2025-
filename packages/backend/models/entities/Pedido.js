@@ -7,6 +7,7 @@ import { PedidoEnviado } from "../../errors/PedidoEnviado.js"
 import { PedidoCancelado } from "../../errors/PedidoCancelado.js"
 import { ErrorDeValidacionUser } from "../../errors/ErrorValidacionUser.js"
 import { ErrorItems } from "../../errors/ErrorItems.js"
+import { StockInsuficiente } from "../../errors/StockInsuficiente.js"
 
 class Pedido {
   // Declaracion de atributos
@@ -107,11 +108,9 @@ class Pedido {
   }
 
   validarStocks() {
-    for (const item of this.itemsPedidos) {
-      if (!item.haySuficienteStock()) {
-        throw new Error(`No hay suficiente stock del producto: ${item.producto.titulo}`)
-      }
-    }
+    if (!this.itemsPedidos.every(item => item.haySuficienteStock()))
+      throw new StockInsuficiente('Alguno de los productos no tiene stock suficiente')
+    
     return true
   }
 

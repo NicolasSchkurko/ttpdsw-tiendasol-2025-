@@ -8,6 +8,8 @@ import { PedidoEntregado } from "../errors/PedidoEntregado.js";
 import { PedidoEnviado } from "../errors/PedidoEnviado.js";
 import { ErrorDeValidacionUser } from "../errors/ErrorValidacionUser.js";
 
+import { StockInsuficiente } from "../errors/StockInsuficiente.js";
+
 import { ErrorItems } from "../errors/ErrorItems.js";
 
 export function comercioErrorHandler(err, _req, res, _next) {
@@ -28,6 +30,9 @@ export function comercioErrorHandler(err, _req, res, _next) {
     case err instanceof PedidoEnviado:
     case err instanceof ErrorDeValidacionUser:
       return res.status(409).json({ message: err.message })
+
+    case err instanceof StockInsuficiente:
+      return res.status(422).json({ message: err.message })
 
     default:
       return res
