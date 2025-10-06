@@ -4,7 +4,6 @@ import { comercioErrorHandler } from "../middlewares/resourceErrorHandler.js";
 const pathUsuario = "/usuarios";
 
 export default function usuarioRoutes(usuarioController) {
-export default function usuarioRoutes(usuarioController) {
   const router = express.Router();
 
   // GET /usuarios - Devuelve todos los usuarios

@@ -56,7 +56,7 @@ export class UsuarioController {
     }
 
     this.usuarioService
-      .buscarPedidosPorUsuario(result.data)
+      .buscarListaPedidosPorUsuario(result.data)
       .then((pedidos) => {
         res.status(200).json(pedidos);
       })

@@ -7,7 +7,7 @@ import { usuarioSchema } from "../../schemas/pedidoSchemaMongo.js";
 
 dotenv.config();
 
-export class UsuarioRepositorio {
+export class UsuarioRepository {
   constructor() {
     this.mongoose = mongoose;
     this.ur = process.env.DB_USERS_URI;

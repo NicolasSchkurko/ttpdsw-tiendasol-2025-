@@ -9,10 +9,8 @@ import { UsuarioService } from "./services/usuarioService.js";
 import { ProductoService } from "./services/productoService.js";
 
 import { PedidoRepository } from "./models/repositories/pedidoRepository.js";
-import { UsuarioRepositorio } from "./models/repositories/usuarioRepository.js";
+import { UsuarioRepository } from "./models/repositories/usuarioRepository.js";
 import { ProductoRepository } from "./models/repositories/productoRepository.js";
-import { UsuarioService } from "./services/usuarioService.js";
-import { UsuarioController } from "./controllers/usuarioController.js";
 
 import routes from "./routes/routes.js";
 
@@ -20,7 +18,7 @@ const [pedidoRoutes, usuarioRoutes, productoRoutes] = routes;
 
 // --- 1. Crear los Repositorios ---
 const pedidoRepository = new PedidoRepository();
-const usuarioRepository = new UsuarioRepositorio();
+const usuarioRepository = new UsuarioRepository();
 const productoRepository = new ProductoRepository();
 
 // --- 2. Conectar a la Base de Datos ---
