@@ -47,10 +47,10 @@ export class ProductoService {
    * @returns {Promise<Producto[]>} Una lista de todos los productos.
    */
   async buscarTodos(filtros = {}) {
-    const { nombre, categoria, descripcion, precioMin, precioMax, vendedor, pagina, limite } = filtros
+    const { titulo, categoria, descripcion, precioMin, precioMax, vendedor, pagina, limite } = filtros
     const filtroDb = {};
 
-    if (nombre) filtroDb["vendedor.nombre"] = nombre;
+    if (titulo) filtroDb["titulo"] = titulo;
     if (categoria) filtroDb.categorias = { $in: [categoria] };
     if (descripcion) filtroDb["descripcion"] = descripcion;
     if (precioMin || precioMax) {
