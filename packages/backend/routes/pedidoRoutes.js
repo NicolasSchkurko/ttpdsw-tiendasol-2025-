@@ -3,32 +3,213 @@ import { comercioErrorHandler } from "../middlewares/resourceErrorHandler.js";
 
 const pathPedido = "/pedidos";
 
+/**
+ * @swagger
+ * components:
+ *   schemas:
+ *     ItemPedido:
+ *       type: object
+ *       properties:
+ *         productoId:
+ *           type: string
+ *           description: ID del producto.
+ *           example: "1"
+ *         cantidad:
+ *           type: integer
+ *           description: Cantidad del producto solicitado.
+ *           example: 2
+ *     Pedido:
+ *       type: object
+ *       properties:
+ *         id:
+ *           type: string
+ *           description: ID autogenerado del pedido.
+ *           example: "101"
+ *         comprador:
+ *           type: object
+ *           description: Objeto del usuario comprador.
+ *         vendedor:
+ *           type: object
+ *           description: Objeto del usuario vendedor.
+ *         itemsPedidos:
+ *           type: array
+ *           items:
+ *             $ref: '#/components/schemas/ItemPedido'
+ *         total:
+ *           type: number
+ *           description: Costo total del pedido.
+ *           example: 150.75
+ *         estadoPedido:
+ *           type: string
+ *           description: Estado actual del pedido.
+ *           example: "pendiente"
+ *   parameters:
+ *     pedidoId:
+ *       in: path
+ *       name: id
+ *       required: true
+ *       schema:
+ *         type: string
+ *       description: El ID del pedido.
+ */
+
 export default function pedidoRoutes(pedidoController) {
   const router = express.Router();
 
-  // GET /pedidos - Devuelve todos los pedidos
+  /**
+   * @swagger
+   * tags:
+   *   name: Pedidos
+   *   description: API para la gestión de pedidos
+   */
+
+  /**
+   * @swagger
+   * /pedidos:
+   *   get:
+   *     summary: Devuelve una lista de pedidos con filtros opcionales
+   *     tags: [Pedidos]
+   *     parameters:
+   *       - in: query
+   *         name: usuarioId
+   *         schema:
+   *           type: string
+   *         description: Filtra los pedidos por el ID del comprador.
+   *       - in: query
+   *         name: estado
+   *         schema:
+   *           type: string
+   *         description: Filtra los pedidos por su estado (ej. pendiente, enviado).
+   *       - in: query
+   *         name: pagina
+   *         schema:
+   *           type: integer
+   *         description: Número de página para la paginación.
+   *       - in: query
+   *         name: limite
+   *         schema:
+   *           type: integer
+   *         description: Cantidad de resultados por página.
+   *     responses:
+   *       '200':
+   *         description: Lista de pedidos obtenida exitosamente.
+   *         content:
+   *           application/json:
+   *             schema:
+   *               type: array
+   *               items:
+   *                 $ref: '#/components/schemas/Pedido'
+   */
   router.get(pathPedido, pedidoController.buscarTodos.bind(pedidoController));
 
-  // GET /pedidos/:id - Devuelve un pedido segun su id
+  /**
+   * @swagger
+   * /pedidos/{id}:
+   *   get:
+   *     summary: Devuelve un pedido específico por su ID
+   *     tags: [Pedidos]
+   *     parameters:
+   *       - $ref: '#/components/parameters/pedidoId'
+   *     responses:
+   *       '200':
+   *         description: Pedido encontrado.
+   *         content:
+   *           application/json:
+   *             schema:
+   *               $ref: '#/components/schemas/Pedido'
+   *       '404':
+   *         description: No se encontró el pedido.
+   */
   router.get(
     `${pathPedido}/:id`,
     pedidoController.consultar.bind(pedidoController),
   );
 
-  // POST /pedidos/:id/cancelar - Cancela un pedido
+  /**
+   * @swagger
+   * /pedidos:
+   *   post:
+   *     summary: Crea un nuevo pedido
+   *     tags: [Pedidos]
+   *     requestBody:
+   *       required: true
+   *       content:
+   *         application/json:
+   *           schema:
+   *             type: object
+   *             properties:
+   *               compradorId:
+   *                 type: string
+   *               moneda:
+   *                 type: string
+   *               direccionDeEntrega:
+   *                 type: string
+   *               items:
+   *                 type: array
+   *                 items:
+   *                   $ref: '#/components/schemas/ItemPedido'
+   *     responses:
+   *       '201':
+   *         description: Pedido creado exitosamente.
+   */
+  router.post(pathPedido, pedidoController.crear.bind(pedidoController));
+
+  /**
+   * @swagger
+   * /pedidos/{id}/cancelar:
+   *   post:
+   *     summary: Cancela un pedido existente
+   *     tags: [Pedidos]
+   *     parameters:
+   *       - $ref: '#/components/parameters/pedidoId'
+   *     requestBody:
+   *       required: true
+   *       content:
+   *         application/json:
+   *           schema:
+   *             type: object
+   *             properties:
+   *               usuarioId:
+   *                 type: string
+   *                 description: ID del usuario que realiza la cancelación.
+   *               motivo:
+   *                 type: string
+   *                 description: Motivo de la cancelación.
+   *     responses:
+   *       '200':
+   *         description: Pedido cancelado exitosamente.
+   */
   router.post(
     `${pathPedido}/:id/cancelar`,
     pedidoController.cancelar.bind(pedidoController),
   );
 
-  // POST /pedidos/:id/enviar - envia un pedido
+  /**
+   * @swagger
+   * /pedidos/{id}/enviar:
+   *   post:
+   *     summary: Marca un pedido como enviado
+   *     tags: [Pedidos]
+   *     parameters:
+   *       - $ref: '#/components/parameters/pedidoId'
+   *     requestBody:
+   *       required: true
+   *       content:
+   *         application/json:
+   *           schema:
+   *             type: object
+   *             properties:
+   *               usuarioId:
+   *                 type: string
+   *                 description: ID del usuario (vendedor) que realiza el envío.
+   *     responses:
+   *       '200':
+   *         description: Pedido marcado como enviado exitosamente.
+   */
   router.post(
     `${pathPedido}/:id/enviar`,
     pedidoController.enviar.bind(pedidoController),
   );
-
-  // POST /pedidos - Crea un pedido
-  router.post(pathPedido, pedidoController.crear.bind(pedidoController));
 
   router.use(comercioErrorHandler);
 

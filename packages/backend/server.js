@@ -1,5 +1,7 @@
 import express from "express";
 import morgan from "morgan";
+import swaggerUi from "swagger-ui-express";
+import { swaggerSpecs } from "./swaggerConfig.js"; // Importa la configuración
 
 export class Server {
   routes = [];
@@ -10,6 +12,8 @@ export class Server {
     this.app.use(express.json());
 
     this.app.use(morgan(":method :url :status - :response-time ms"));
+
+    app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpecs));
   }
 
   addRoute(route) {
@@ -22,7 +26,10 @@ export class Server {
 
   launch() {
     this.app.listen(this.port, () => {
-      console.log(`Server running on port ${this.port}`);
+      console.log(`Servidor corriendo en http://localhost:${this.port}`);
+      console.log(
+        `Documentación de API disponible en http://localhost:${this.port}/api-docs`,
+      );
     });
   }
 }

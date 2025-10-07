@@ -3,7 +3,6 @@ import request from "supertest";
 import pedidoRoutes from "../routes/pedidoRoutes.js";
 import usuarioRoutes from "../routes/usuarioRoutes.js";
 
-
 //simula el errorHandler
 jest.mock("../middlewares/resourceErrorHandler.js", () => ({
   comercioErrorHandler: jest.fn((err, req, res, next) => {
