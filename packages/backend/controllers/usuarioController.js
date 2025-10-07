@@ -46,17 +46,4 @@ export class UsuarioController {
       .catch(next);
   }
 
-  buscarPedidosPorUsuario(req, res, next) {
-    const resultParams = idSchema.safeParse(req.params);
-    if (resultParams.error) {
-      throw new ErrorDeValidacion("params", resultParams.error.errors);
-    }
-
-    this.usuarioService
-      .buscarPedidosPorUsuario(resultParams.data.id)
-      .then((pedidos) => {
-        res.status(200).json(pedidos);
-      })
-      .catch(next);
-  }
 }

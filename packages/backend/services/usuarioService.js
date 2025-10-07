@@ -1,9 +1,8 @@
 import { Usuario } from "../models/entities/Usuario.js";
 
 export class UsuarioService {
-  constructor(usuarioRepository, pedidoRepository) {
+  constructor(usuarioRepository) {
     this.usuarioRepository = usuarioRepository;
-    this.pedidoRepository = pedidoRepository;
   }
 
   /**
@@ -39,18 +38,5 @@ export class UsuarioService {
    */
   async buscarUsuarioPorId(id) {
     return this.usuarioRepository.buscarUsuario(id);
-  }
-
-  /**
-   * Obtiene el historial de pedidos de un usuario por su ID.
-   * @param {string} id - El ID del usuario.
-   * @returns {Promise<Pedido[]>} Una lista de los pedidos del usuario.
-   */
-  async buscarPedidosPorUsuario(id) {
-    // Validar que el usuario existe (el repo ya lanza un error si no lo encuentra).
-    await this.usuarioRepository.buscarUsuario(id);
-
-    // Si existe, buscar su historial.
-    return this.pedidoRepository.historialUser(id);
   }
 }

@@ -31,12 +31,12 @@ await productoRepository.connectDB(mongoUri);
 await notificacionRepository.connectDB(mongoUri);
 
 // --- 3. Crear los Servicios ---
+const usuarioService = new UsuarioService(usuarioRepository);
+const notificacionService = new NotificacionService(notificacionRepository);
 const productoService = new ProductoService(
   productoRepository,
-  usuarioRepository,
+  usuarioService,
 );
-const usuarioService = new UsuarioService(usuarioRepository, pedidoRepository);
-const notificacionService = new NotificacionService(notificacionRepository);
 const pedidoService = new PedidoService(
   pedidoRepository,
   usuarioService,

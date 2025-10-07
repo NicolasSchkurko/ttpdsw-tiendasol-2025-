@@ -1,9 +1,9 @@
 import { Producto } from "../models/entities/Producto.js";
 
 export class ProductoService {
-  constructor(productoRepository, usuarioRepository) {
+  constructor(productoRepository, usuarioService) {
     this.productoRepository = productoRepository;
-    this.usuarioRepository = usuarioRepository;
+    this.usuarioService = usuarioService;
   }
 
   /**
@@ -13,9 +13,10 @@ export class ProductoService {
    */
   async crear(productoDto) {
     // 1. Validar que el vendedor del producto existe.
-    const vendedor = await this.usuarioRepository.buscarUsuario(
+    const vendedor = await this.usuarioService.buscarUsuario(
       productoDto.vendedorId,
     );
+
     if (vendedor.tipo !== "vendedor") {
       throw new Error(
         `El usuario con ID ${productoDto.vendedorId} no es un vendedor.`,

@@ -20,13 +20,6 @@ export default function usuarioRoutes(usuarioController) {
 
   // POST /usuarios - Crea un nuevo usuario
   router.post(pathUsuario, usuarioController.crear.bind(usuarioController));
-
-  // GET /usuarios/:id/pedidos - Devuelve el historial de pedidos de un usuario
-  router.get(
-    `${pathUsuario}/:id/pedidos`,
-    usuarioController.buscarPedidosPorUsuario.bind(usuarioController),
-  );
-
   router.use(comercioErrorHandler);
 
   return router;

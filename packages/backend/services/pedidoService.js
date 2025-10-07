@@ -89,11 +89,23 @@ export class PedidoService {
     return this.pedidoRepository.buscarPedido(id);
   }
 
-  /**
-   * Devuelve todos los pedidos.
-   * @returns {Promise<Pedido[]>} Una lista de todos los pedidos.
-   */
-  async buscarTodos() {
-    return this.pedidoRepository.buscarTodos();
+  async buscarTodos(filtros = {}) {
+    const { usuarioId, estado } = filtros;
+    const filtroDb = {};
+
+    if (usuarioId) {
+      // Validamos que el usuario exista para evitar búsquedas innecesarias.
+      await this.usuarioService.buscarUsuarioPorId(usuarioId);
+      filtroDb["comprador.id"] = usuarioId;
+    }
+
+    if (estado) {
+      filtroDb.estadoPedido = estado;
+    }
+
+    // El método del repositorio se encarga de aplicar el filtro si existe,
+    // o de devolver todo si el objeto está vacío.
+    return this.pedidoRepository.buscarTodos(filtroDb);
   }
+
 }

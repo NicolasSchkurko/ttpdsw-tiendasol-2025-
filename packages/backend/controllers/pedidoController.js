@@ -83,9 +83,9 @@ export class PedidoController {
       .catch(next);
   }
 
-  buscarTodos(_, res, next) {
+  buscarTodos(req, res, next) {
     this.pedidoService
-      .buscarTodos()
+      .buscarTodos(req.query)
       .then((pedidos) => {
         res.status(200).json(pedidos);
       })
