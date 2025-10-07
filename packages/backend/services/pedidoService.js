@@ -94,7 +94,7 @@ export class PedidoService {
     const filtroDb = {};
 
     if (usuarioId) {
-      // Validamos que el usuario exista para evitar búsquedas innecesarias.
+      // Validamos que el usuario exista
       await this.usuarioService.buscarUsuarioPorId(usuarioId);
       filtroDb["comprador.id"] = usuarioId;
     }
@@ -103,8 +103,6 @@ export class PedidoService {
       filtroDb.estadoPedido = estado;
     }
 
-    // El método del repositorio se encarga de aplicar el filtro si existe,
-    // o de devolver todo si el objeto está vacío.
     return this.pedidoRepository.buscarTodos(filtroDb);
   }
 

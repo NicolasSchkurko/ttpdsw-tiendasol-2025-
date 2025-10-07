@@ -13,7 +13,7 @@ export class ProductoService {
    */
   async crear(productoDto) {
     // 1. Validar que el vendedor del producto existe.
-    const vendedor = await this.usuarioService.buscarUsuario(
+    const vendedor = await this.usuarioService.buscarUsuarioPorId(
       productoDto.vendedorId,
     );
 
@@ -46,22 +46,21 @@ export class ProductoService {
    * @param {object} req - El objeto de la request de Express que contiene los query params.
    * @returns {Promise<Producto[]>} Una lista de todos los productos.
    */
-  async buscarTodos(req) {
-    const { nombre, categoria, descripcion, precioMin, precioMax, vendedor } =
-      req.query;
-    const filtro = {};
+  async buscarTodos(filtros = {}) {
+    const { nombre, categoria, descripcion, precioMin, precioMax, vendedor } = filtros
+    const filtroDb = {};
 
-    if (nombre) filtro["vendedor.nombre"] = nombre;
-    if (categoria) filtro.categorias = { $in: [categoria] };
-    if (descripcion) filtro["descripcion"] = descripcion;
+    if (nombre) filtroDb["vendedor.nombre"] = nombre;
+    if (categoria) filtroDb.categorias = { $in: [categoria] };
+    if (descripcion) filtroDb["descripcion"] = descripcion;
     if (precioMin || precioMax) {
-      filtro.precioUnitario = {};
-      if (precioMin) filtro.precioUnitario.$gte = Number(precioMin);
-      if (precioMax) filtro.precioUnitario.$lte = Number(precioMax);
+      filtroDb.precioUnitario = {};
+      if (precioMin) filtroDb.precioUnitario.$gte = Number(precioMin);
+      if (precioMax) filtroDb.precioUnitario.$lte = Number(precioMax);
     }
-    if (vendedor) filtro["vendedor.id"] = vendedor;
+    if (vendedor) filtroDb["vendedor.id"] = vendedor;
 
-    return await this.productoRepository.buscarTodos(filtro);
+    return await this.productoRepository.buscarTodos(filtroDb);
   }
 
   /**

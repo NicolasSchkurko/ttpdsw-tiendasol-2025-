@@ -93,10 +93,11 @@ export class PedidoRepository {
 
   /**
    * Trae todos los pedidos desde Mongo.
+   * @param {object} filtroDb - Objeto con los criterios de busqueda.
    * @returns {Promise<Pedido[]>} Una lista de todos los pedidos.
    */
-  async buscarTodos() {
-    const pedidos = await this.PedidoModel.find({}, { _id: 0 }).lean();
+  async buscarTodos(filtroDb) {
+    const pedidos = await this.PedidoModel.find(filtroDb).lean();
     return mapToPedidos(pedidos);
   }
 
