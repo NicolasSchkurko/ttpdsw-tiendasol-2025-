@@ -1,19 +1,11 @@
-import { idSchema, crearProductoSchema } from "../schemas/requestSchemas.js";
-import { ErrorDeValidacion } from "../errors/ErrorDeValidacion.js";
-
 export class ProductoController {
   constructor(productoService) {
     this.productoService = productoService;
   }
 
   crear(req, res, next) {
-    const result = crearProductoSchema.safeParse(req.body);
-    if (result.error) {
-      return next(new ErrorDeValidacion("body", result.error.errors));
-    }
-
     this.productoService
-      .crear(result.data)
+      .crear(req)
       .then((productoCreado) => {
         res.status(201).json({
           message: "Producto creado correctamente.",
@@ -33,13 +25,8 @@ export class ProductoController {
   }
 
   buscarPorId(req, res, next) {
-    const result = idSchema.safeParse(req.params.id);
-    if (result.error) {
-      return next(new ErrorDeValidacion("params", result.error.errors));
-    }
-
     this.productoService
-      .buscarProducto(result.data)
+      .buscarPorId(req)
       .then((producto) => {
         res.status(200).json(producto);
       })

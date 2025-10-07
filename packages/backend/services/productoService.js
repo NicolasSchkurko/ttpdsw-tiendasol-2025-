@@ -1,41 +1,51 @@
 import { Producto } from "../models/entities/Producto.js";
+import {
+  idParamSchema,
+  crearProductoSchema,
+} from "../schemas/requestSchemas.js";
+import { ErrorDeValidacion } from "../errors/ErrorDeValidacion.js";
 
 export class ProductoService {
   constructor(productoRepository, usuarioRepository) {
     this.productoRepository = productoRepository;
-    this.usuarioRepository = usuarioRepository; // Necesario para validar que exista el vendedor
+    this.usuarioRepository = usuarioRepository;
   }
 
   /**
-   * Maneja la creacion de un nuevo producto.
-   * @param {object} productoDTO - El DTO con la informacion del producto.
+   * Valida los datos de la request, crea un DTO y maneja la creación de un producto.
+   * @param {object} req - El objeto de la request de Express.
    * @returns {Promise<Producto>} El producto creado.
    */
-  async crear(productoDTO) {
+  async crear(req) {
+    const result = crearProductoSchema.safeParse(req.body);
+    if (result.error) {
+      throw new ErrorDeValidacion("body", result.error.errors);
+    }
+
+    const productoDto = result.data;
+
     // 1. Validar que el vendedor del producto existe.
     const vendedor = await this.usuarioRepository.buscarUsuario(
-      productoDTO.vendedorId,
+      productoDto.vendedorId,
     );
-
     if (vendedor.tipo !== "vendedor") {
       throw new Error(
-        `El usuario con ID ${productoDTO.vendedorId} no es un vendedor.`,
+        `El usuario con ID ${productoDto.vendedorId} no es un vendedor.`,
       );
     }
-    // Si el usuario no existe, buscarUsuario lanza un error que se propaga.
 
     // 2. Crear la entidad Producto con el vendedor.
     const nuevoProducto = new Producto(
       null, // El ID se asigna en el repositorio.
       vendedor,
-      productoDTO.titulo,
-      productoDTO.descripcion,
-      productoDTO.precioUnitario,
-      productoDTO.categorias,
-      productoDTO.moneda,
-      productoDTO.stock,
-      productoDTO.fotos,
-      productoDTO.disponible
+      productoDto.titulo,
+      productoDto.descripcion,
+      productoDto.precioUnitario,
+      productoDto.categorias,
+      productoDto.moneda,
+      productoDto.stock,
+      productoDto.fotos,
+      productoDto.disponible
     );
 
     // 3. Persistir el producto.
@@ -43,35 +53,40 @@ export class ProductoService {
   }
 
   /**
-   * Busca un producto por su ID.
-   * @param {string} id - El ID del producto.
-   * @returns {Promise<Producto>} El producto encontrado.
-   */
-  async buscarProducto(id) {
-    return await this.productoRepository.buscarProducto(id);
-  }
-
-  /**
-   * Busca todos los productos.
+   * Busca todos los productos, aplicando filtros si existen en la query.
+   * @param {object} req - El objeto de la request de Express.
    * @returns {Promise<Producto[]>} Una lista de todos los productos.
    */
   async buscarTodos(req) {
-    
-    const {nombre, categoria, descripcion, precioMin, precioMax, vendedor} = req.query
-    const filtro = {}
+    const { nombre, categoria, descripcion, precioMin, precioMax, vendedor } = req.query;
+    const filtro = {};
 
-    if(nombre) filtro["vendedor.nombre"] = nombre 
-    if(categoria) filtro.categorias = {$in: [categoria]} // aunquese haya una categoria de ese tipo
-    if(descripcion) filtro["descripcion"] = descripcion
+    if (nombre) filtro["vendedor.nombre"] = nombre;
+    if (categoria) filtro.categorias = { $in: [categoria] };
+    if (descripcion) filtro["descripcion"] = descripcion;
     if (precioMin || precioMax) {
-      filtro.precio = {}
-      if (precioMin) filtro.precio.$gte = Number(precioMin)
-      if (precioMax) filtro.precio.$lte = Number(precioMax)
+      filtro.precioUnitario = {};
+      if (precioMin) filtro.precioUnitario.$gte = Number(precioMin);
+      if (precioMax) filtro.precioUnitario.$lte = Number(precioMax);
     }
-    if(vendedor) filtro["vendedor.id"] = vendedor
-    console.log(filtro)
+    if (vendedor) filtro["vendedor.id"] = vendedor;
 
     return await this.productoRepository.buscarTodos(filtro);
+  }
+
+  /**
+   * Valida el ID de la request y busca un producto.
+   * @param {object} req - El objeto de la request de Express.
+   * @returns {Promise<Producto>} El producto encontrado.
+   */
+  async buscarPorId(req) {
+    const resultParams = idParamSchema.safeParse(req.params);
+    if (resultParams.error) {
+      throw new ErrorDeValidacion("params", resultParams.error.errors);
+    }
+
+    const { id } = resultParams.data;
+    return this.productoRepository.buscarProducto(id);
   }
 }
 

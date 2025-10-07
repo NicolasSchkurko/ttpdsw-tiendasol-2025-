@@ -1,43 +1,38 @@
-import { idSchema, crearUsuarioSchema } from "../schemas/requestSchemas.js";
+import { Usuario } from "../models/entities/Usuario.js";
+import {
+  idParamSchema,
+  crearUsuarioSchema,
+} from "../schemas/requestSchemas.js";
 import { ErrorDeValidacion } from "../errors/ErrorDeValidacion.js";
 
 export class UsuarioService {
   constructor(usuarioRepository, pedidoRepository) {
-    this.pedidoRepository = pedidoRepository;
     this.usuarioRepository = usuarioRepository;
+    this.pedidoRepository = pedidoRepository;
   }
 
   /**
-   * Maneja la creacion de un usuario.
-   * @param {object} usuarioDTO - El Data Transfer Object con la información del usuario.
+   * Valida los datos de la request, crea un DTO y maneja la creación de un usuario.
+   * @param {object} req - El objeto de la request de Express.
    * @returns {Promise<Usuario>} El usuario creado.
    */
-  async crear(usuarioDTO) {
-    // Creamos una instancia de la entidad Usuario a partir del DTO.
+  async crear(req) {
+    const result = crearUsuarioSchema.safeParse(req.body);
+    if (result.error) {
+      throw new ErrorDeValidacion("body", result.error.errors);
+    }
+
+    const usuarioDto = result.data;
     const nuevoUsuario = new Usuario(
       null, // El ID se asigna en el repositorio.
-      usuarioDTO.nombre,
-      usuarioDTO.email,
-      usuarioDTO.telefono,
-      usuarioDTO.tipo,
+      usuarioDto.nombre,
+      usuarioDto.email,
+      usuarioDto.telefono,
+      usuarioDto.tipo,
       new Date() // La fecha de alta es cuando se crea.
     );
 
-    // Le pasamos la entidad al repositorio para que la guarde.
     return await this.usuarioRepository.crear(nuevoUsuario);
-  }
-
-  /**
-   * Busca un usuario por su ID.
-   * @param {string} id - El ID del usuario a buscar.
-   * @returns {Promise<Usuario>} El usuario encontrado.
-   */
-  async buscarPorId(id) {
-    const result = idSchema.safeParse(id);
-    if (result.error) {
-      throw new ErrorDeValidacion("params");
-    }
-    return this.usuarioRepository.buscarUsuario(result.data);
   }
 
   /**
@@ -49,18 +44,38 @@ export class UsuarioService {
   }
 
   /**
-   * Busca el historial de pedidos para un usuario concreto.
-   * @param {string} usuarioId - El ID del usuario a consultar.
+   * Valida el ID de la request y busca un usuario.
+   * @param {object} req - El objeto de la request de Express.
+   * @returns {Promise<Usuario>} El usuario encontrado.
+   */
+  async buscarPorId(req) {
+    const resultParams = idParamSchema.safeParse(req.params);
+    if (resultParams.error) {
+      throw new ErrorDeValidacion("params", resultParams.error.errors);
+    }
+
+    const { id } = resultParams.data;
+    return this.usuarioRepository.buscarUsuario(id);
+  }
+
+  /**
+   * Valida el ID de la request y busca el historial de pedidos de un usuario.
+   * @param {object} req - El objeto de la request de Express.
    * @returns {Promise<Pedido[]>} Una lista de los pedidos del usuario.
    */
-  async buscarListaPedidosPorUsuario(usuarioId) {
-    const resultId = idSchema.safeParse(usuarioId);
-    if (resultId.error) throw new ErrorDeValidacion("params");
+  async buscarListaPedidosPorUsuario(req) {
+    const resultParams = idParamSchema.safeParse(req.params);
+    if (resultParams.error) {
+      throw new ErrorDeValidacion("params", resultParams.error.errors);
+    }
+    
+    const { id } = resultParams.data;
 
-    // 1. Validar que el usuario existe.
-    await this.buscarPorId(resultId.data);
+    // Validar que el usuario existe (el repo ya lanza un error si no lo encuentra).
+    await this.usuarioRepository.buscarUsuario(id);
 
-    // 2. Si existe, buscar su historial.
-    return this.pedidoRepository.historialUser(resultId.data);
+    // Si existe, buscar su historial.
+    return this.pedidoRepository.historialUser(id);
   }
 }
+

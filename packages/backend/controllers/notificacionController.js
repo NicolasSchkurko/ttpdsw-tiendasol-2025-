@@ -5,19 +5,20 @@ export class NotificacionController {
 
   listarPorUsuario(req, res, next) {
     this.notificacionService
-      .listarPorUsuario(req.params.idUsuario)
+      .listarPorUsuario(req)
       .then((notificaciones) => {
-        res.json(notificaciones);
+        res.status(200).json(notificaciones);
       })
       .catch(next);
   }
 
   marcarComoLeida(req, res, next) {
     this.notificacionService
-      .marcarComoLeida(req.params.id)
+      .marcarComoLeida(req)
       .then((notificacion) => {
-        res.json(notificacion);
+        res.status(200).json(notificacion);
       })
       .catch(next);
   }
 }
+
