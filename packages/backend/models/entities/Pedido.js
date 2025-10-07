@@ -11,140 +11,128 @@ import { StockInsuficiente } from "../../errors/StockInsuficiente.js"
 
 class Pedido {
   // Declaracion de atributos
-  id
-  comprador
-  itemsPedidos
-  total
-  moneda
-  direccionDeEntrega
-  estadoPedido
-  fechaCreacion
-  cambiosEstadoPedido
-  notificaciones
+  id;
+  comprador;
+  itemsPedidos;
+  total;
+  moneda;
+  direccionDeEntrega;
+  estadoPedido;
+  fechaCreacion;
+  cambiosEstadoPedido;
+  notificaciones;
 
   constructor(id, comprador, itemsPedidos, moneda, direccionDeEntrega) {
-    this.id = id
-    this.comprador = comprador
-    this.itemsPedidos = itemsPedidos
-    this.validarItems(itemsPedidos[0], itemsPedidos)
-    this.validarStocks()
-    this.total = this.calcularTotal()
-    this.moneda = moneda
-    this.direccionDeEntrega = direccionDeEntrega
-    this.estadoPedido = TipoEstadoPedido.PENDIENTE
-    this.fechaCreacion = new Date()
-    this.cambiosEstadoPedido = []
-    this.notificaciones = []
+    this.id = id;
+    this.comprador = comprador;
+    this.itemsPedidos = itemsPedidos;
+    this.esDelMismoVendedor(); // Se valida que todos los items sean del mismo vendedor
+    this.validarStocks();
+    this.total = this.calcularTotal();
+    this.moneda = moneda;
+    this.direccionDeEntrega = direccionDeEntrega;
+    this.estadoPedido = TipoEstadoPedido.PENDIENTE;
+    this.fechaCreacion = new Date();
+    this.cambiosEstadoPedido = [];
+    this.notificaciones = [];
   }
 
   agregarItemPedido(itemPedido) {
     if (!(itemPedido instanceof ItemPedido)) {
-      throw new Error("El itemPedido debe ser una instancia de ItemPedido")
+      throw new Error("El itemPedido debe ser una instancia de ItemPedido");
     }
-    this.validarItems(itemPedido, this.itemsPedidos)
-    this.itemsPedidos.push(itemPedido)
-  }
-
-  validarItems(item, items) {
-    const vendedorBaseId = item.producto.vendedor.id
-    const sonTodosDelMismoVendedor = items.every(
-      itemLista => itemLista.producto.vendedor.id === vendedorBaseId
-    )
-
-    if (!sonTodosDelMismoVendedor) {
-      throw new ErrorItems(this.id)
-    }
+    this.itemsPedidos.push(itemPedido);
+    this.esDelMismoVendedor(); // Se re-valida al agregar un nuevo item
   }
 
   calcularTotal() {
-    return this.itemsPedidos.reduce((acc, item) => acc + item.precioTotal, 0)
+    return this.itemsPedidos.reduce((acc, item) => acc + item.precioTotal, 0);
   }
 
   actualizarNuevoEstado(nuevoEstado, usuario, motivo) {
-    this.estadoPedido = nuevoEstado
+    this.estadoPedido = nuevoEstado;
 
-    const fechaActual = new Date()
+    const fechaActual = new Date();
     const historialEstado = new CambioEstadoPedido(
       fechaActual,
       nuevoEstado,
       this,
       usuario,
-      motivo
-    )
+      motivo,
+    );
 
-    this.cambiosEstadoPedido.push(historialEstado)
-    this.nuevaNotificacion(this)
+    this.cambiosEstadoPedido.push(historialEstado);
+    this.nuevaNotificacion(this);
   }
 
   nuevaNotificacion(pedido) {
-    const factory = new FactoryNotificacion()
-    const notificacion = factory.crearSegunPedido(pedido)
-    this.notificaciones.push(notificacion)
+    const factory = new FactoryNotificacion();
+    const notificacion = factory.crearSegunPedido(pedido);
+    this.notificaciones.push(notificacion);
   }
 
   marcarComoEnviado(vendedor) {
-    //todo: agregar mas validaciones. osea un pedido solo puede ser enviado si esta en estado PENDIENTE (creo).
     const respuesta = "El id del vendedor no coincide con el vendedor de el/los producto del pedido"
-
     this.verificarEstado(this.vendedor.id, vendedor.id, respuesta)
 
     this.actualizarNuevoEstado(
       TipoEstadoPedido.ENVIADO,
       vendedor,
-      "El pedido ha sido enviado"
-    )
+      "El pedido ha sido enviado",
+    );
   }
 
   marcarComoCancelado(usuario, motivo) {
-  
     const respuesta = "El id del usuario no coincide con el usuario del pedido"
-    
     this.verificarEstado(this.comprador.id, usuario.id, respuesta)
 
     this.actualizarNuevoEstado(
       TipoEstadoPedido.CANCELADO,
-      usuario, 
+      usuario,
       motivo)
   }
 
   validarStocks() {
-    if (!this.itemsPedidos.every(item => item.haySuficienteStock()))
+    if (!this.itemsPedidos.every(item => item.haySuficienteStock())) {
       throw new StockInsuficiente('Alguno de los productos no tiene stock suficiente')
-    
+    }
     return true
   }
 
   get vendedor() {
+    if (!this.itemsPedidos || this.itemsPedidos.length === 0) {
+      return null;
+    }
     return this.itemsPedidos[0].producto.vendedor
   }
 
-  esDelMismoVendedor(){
-    if(this.itemsPedidos.length  === 0){
-      throw new Error(`El pedido no contiene items`)
+  esDelMismoVendedor() {
+    if (this.itemsPedidos.length === 0) {
+      return true;
     }
 
-    const vendedorBaseId = this.vendedor.id
-    const respuesta = this.itemsPedidos.every((item) => item.producto.vendedor.id === vendedorBaseId)
-  
-    if(!respuesta){
-      throw ErrorItems(this.id)
+    const vendedorBaseId = this.vendedor.id;
+    const respuesta = this.itemsPedidos.every((item) => item.producto.vendedor.id === vendedorBaseId);
+
+    if (!respuesta) {
+      throw new ErrorItems(this.id);
     }
 
-    return respuesta
+    return respuesta;
   }
 
-  verificarEstado(id1, id2, respuesta){
-    if(id1 !== id2){
+  verificarEstado(id1, id2, respuesta) {
+    if (id1 !== id2) {
       throw new ErrorDeValidacionUser(respuesta)
     }
 
-    if (this.estadoPedido == TipoEstadoPedido.ENTREGADO) {
+    if (this.estadoPedido === TipoEstadoPedido.ENTREGADO) {
       throw new PedidoEntregado(this.id);
     }
-    if (this.estadoPedido == TipoEstadoPedido.ENVIADO) {
+    if (this.estadoPedido === TipoEstadoPedido.ENVIADO) {
       throw new PedidoEnviado(this.id);
     }
-    if (this.estadoPedido == TipoEstadoPedido.CANCELADO) {
+    if (this.estadoPedido === TipoEstadoPedido.CANCELADO) {
       throw new PedidoCancelado(this.id);
     }
   }
@@ -153,7 +141,7 @@ class Pedido {
     return {
       id: this.id,
       comprador: this.comprador.toJSON(),
-      itemsPedidos: this.itemsPedidos.map(item => item.toJSON?.() ?? item),
+      itemsPedidos: this.itemsPedidos.map((item) => item.toJSON?.() ?? item),
       total: this.total,
       moneda: this.moneda,
       direccionDeEntrega: this.direccionDeEntrega,
@@ -163,4 +151,4 @@ class Pedido {
   }
 }
 
-export { Pedido }
+export { Pedido };

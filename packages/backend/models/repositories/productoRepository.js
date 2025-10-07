@@ -1,18 +1,14 @@
 import { Producto } from "../entities/Producto.js";
 import { Usuario } from "../entities/Usuario.js";
 import { ProductoNoExiste } from "../../errors/ProductoNoExiste.js";
-
 import mongoose from "mongoose";
 import dotenv from "dotenv";
-import { productoSchema2 } from "../../schemas/pedidoSchemaMongo.js";
-
-dotenv.config();
+import { productoSchema } from "../../schemas/pedidoSchemaMongo.js";
 
 export class ProductoRepository {
   constructor() {
     this.mongoose = mongoose;
-    this.ur = process.env.DB_USERS_URI;
-    this.ProductoModel = mongoose.model('Productos', productoSchema2, 'Productos');
+    this.ProductoModel = mongoose.model('Productos', productoSchema);
   }
 
   /**
@@ -40,36 +36,37 @@ export class ProductoRepository {
    * @throws {ProductoNoExiste} Si no se encuentra el producto.
    */
   async buscarProducto(id) {
-    const productoBuscado = await this.ProductoModel.findOne({ id: String(id) }, { _id: 0 }).lean();
+    const productoBuscado = await this.ProductoModel.findOne({ id: String(id) }).lean();
 
     if (!productoBuscado) {
       throw new ProductoNoExiste(id);
     }
 
-    const respuesta = mapToProducto(productoBuscado)
-
-    return respuesta;
+    return mapToProducto(productoBuscado);
   }
 
   /**
    * Devuelve todos los productos desde Mongo.
+   * @param {object} filtro - Objeto con los criterios de busqueda.
    * @returns {Promise<Producto[]>} Un array con todos los productos.
    */
   async buscarTodos(filtro) {
-    const productos = await this.ProductoModel.find(filtro, { _id: 0 }).lean();
+    const productos = await this.ProductoModel.find(filtro).lean();
     return mapToProductos(productos);
   }
-
-  async connectDB() {
-    this.mongoose.connect(this.ur)
-      .then(() => { console.log("Conectado a MongoDB de Productos Repo"); })
-      .catch((err) => { console.error("Error de conexion en Productos Repo", err); });
+  
+  async connectDB(uri) {
+    await mongoose.connect(uri)
+      .then(() => console.log("Conectado a MongoDB desde ProductoRepository"))
+      .catch((err) => console.error("Error de conexión en ProductoRepository", err));
   }
 }
 
 // --- Funciones de Mapeo ---
 
 function mapToProducto(dataObject) {
+  if (!dataObject) return null;
+
   const vendedorPlano = dataObject.vendedor;
   const vendedor = new Usuario(
     vendedorPlano.id,
@@ -85,7 +82,7 @@ function mapToProducto(dataObject) {
     vendedor,
     dataObject.titulo,
     dataObject.descripcion,
-    dataObject.precio,
+    dataObject.precioUnitario,
     dataObject.categorias,
     dataObject.moneda,
     dataObject.stock,
@@ -97,3 +94,4 @@ function mapToProducto(dataObject) {
 function mapToProductos(dataObjects) {
   return dataObjects.map(mapToProducto);
 }
+

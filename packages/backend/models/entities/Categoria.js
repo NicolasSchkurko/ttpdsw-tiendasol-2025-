@@ -3,10 +3,10 @@ class Categoria {
     @param {String} nombre
    */
 
-  nombre
+  nombre;
   constructor(nombre) {
     this.nombre = nombre;
   }
 }
 
-export {Categoria}
+export { Categoria };
