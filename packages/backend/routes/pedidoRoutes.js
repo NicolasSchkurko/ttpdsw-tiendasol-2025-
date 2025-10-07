@@ -67,7 +67,7 @@ export default function pedidoRoutes(pedidoController) {
    * @swagger
    * /pedidos:
    *   get:
-   *     summary: Devuelve una lista de pedidos con filtros opcionales
+   *     summary: Devuelve una lista de pedidos, perimte el uso de filtros y paginación
    *     tags: [Pedidos]
    *     parameters:
    *       - in: query
@@ -158,7 +158,7 @@ export default function pedidoRoutes(pedidoController) {
    * @swagger
    * /pedidos/{id}/cancelar:
    *   post:
-   *     summary: Cancela un pedido existente
+   *     summary: Cancela un pedido
    *     tags: [Pedidos]
    *     parameters:
    *       - $ref: '#/components/parameters/pedidoId'

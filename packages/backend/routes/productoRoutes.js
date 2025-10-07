@@ -61,7 +61,7 @@ export default function productoRoutes(productoController) {
    * @swagger
    * /productos:
    *   get:
-   *     summary: Devuelve una lista de productos con filtros y paginación
+   *     summary: Devuelve una lista de productos, permite el uso de filtros y paginación
    *     tags: [Productos]
    *     parameters:
    *       - in: query
@@ -108,7 +108,7 @@ export default function productoRoutes(productoController) {
    * @swagger
    * /productos/{id}:
    *   get:
-   *     summary: Devuelve un producto específico por su ID
+   *     summary: Devuelve un producto según su ID
    *     tags: [Productos]
    *     parameters:
    *       - $ref: '#/components/parameters/productoId'

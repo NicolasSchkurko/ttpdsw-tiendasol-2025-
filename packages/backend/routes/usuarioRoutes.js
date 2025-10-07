@@ -28,7 +28,7 @@ const pathUsuario = "/usuarios";
  *           example: "1122334455"
  *         tipo:
  *           type: string
- *           description: "Tipo de usuario: 'comprador' o 'vendedor'"
+ *           description: "Tipo de usuario: 'comprador', 'vendedor' o 'admin'."
  *           example: "comprador"
  *         fechaAlta:
  *           type: string
@@ -78,7 +78,7 @@ export default function usuarioRoutes(usuarioController) {
    * @swagger
    * /usuarios/{id}:
    *   get:
-   *     summary: Devuelve un usuario específico por su ID
+   *     summary: Devuelve un usuario seleccionado por su ID
    *     tags: [Usuarios]
    *     parameters:
    *       - $ref: '#/components/parameters/usuarioId'

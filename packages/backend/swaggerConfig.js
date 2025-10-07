@@ -4,9 +4,9 @@ const options = {
   definition: {
     openapi: "3.0.0",
     info: {
-      title: "Mi API de E-commerce",
-      version: "1.0.0",
-      description: "Documentación de la API para el proyecto de e-commerce.",
+      title: "API Tienda Sol",
+      version: "1.1.0",
+      description: "Documentación de la API Tienda Sol",
     },
     servers: [
       {
