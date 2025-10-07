@@ -37,15 +37,15 @@ export class ProductoService {
     // 2. Crear la entidad Producto con el vendedor.
     const nuevoProducto = new Producto(
       null, // El ID se asigna en el repositorio.
-      vendedor._id,
-      productoDTO.titulo,
-      productoDTO.descripcion,
-      productoDTO.precioUnitario,
-      productoDTO.categorias,
-      productoDTO.moneda,
-      productoDTO.stock,
-      productoDTO.fotos,
-      productoDTO.disponible
+      vendedor,
+      productoDto.titulo,
+      productoDto.descripcion,
+      productoDto.precioUnitario,
+      productoDto.categorias,
+      productoDto.moneda,
+      productoDto.stock,
+      productoDto.fotos,
+      productoDto.disponible,
     );
 
     // 3. Persistir el producto.
@@ -86,6 +86,15 @@ export class ProductoService {
     }
 
     const { id } = resultParams.data;
+    return this.productoRepository.buscarProducto(id);
+  }
+
+  /**
+   * Busca un producto por su ID. Diseñado para ser llamado por otros servicios.
+   * @param {string} id - El ID del producto a buscar.
+   * @returns {Promise<Producto>} El producto encontrado.
+   */
+  async buscarProductoPorId(id) {
     return this.productoRepository.buscarProducto(id);
   }
 }

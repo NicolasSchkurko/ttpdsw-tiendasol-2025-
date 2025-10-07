@@ -29,7 +29,7 @@ export class UsuarioService {
       usuarioDto.email,
       usuarioDto.telefono,
       usuarioDto.tipo,
-      new Date() // La fecha de alta es cuando se crea.
+      new Date(), // La fecha de alta es cuando se crea.
     );
 
     return await this.usuarioRepository.crear(nuevoUsuario);
@@ -55,6 +55,17 @@ export class UsuarioService {
     }
 
     const { id } = resultParams.data;
+    return this.usuarioRepository.buscarUsuario(id);
+  }
+
+  /**
+   * Busca un usuario por su ID. Diseñado para ser llamado por otros servicios.
+   * @param {string} id - El ID del usuario a buscar.
+   * @returns {Promise<Usuario>} El usuario encontrado.
+   */
+  async buscarUsuarioPorId(id) {
+    // La validación con Zod no es necesaria aquí, ya que se confía en la llamada interna.
+    // El repositorio ya se encarga de lanzar un error si el usuario no existe.
     return this.usuarioRepository.buscarUsuario(id);
   }
 

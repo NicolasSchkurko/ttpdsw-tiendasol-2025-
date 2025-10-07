@@ -1,5 +1,3 @@
-// src/container.js
-import dotenv from "dotenv";
 import { PedidoController } from "./controllers/pedidoController.js";
 import { UsuarioController } from "./controllers/usuarioController.js";
 import { ProductoController } from "./controllers/productoController.js";
@@ -16,10 +14,9 @@ import { ProductoRepository } from "./models/repositories/productoRepository.js"
 import { NotificacionRepository } from "./models/repositories/notificacionRepository.js";
 
 import routes from "./routes/routes.js";
+import dotenv from "dotenv";
 
 dotenv.config();
-
-const [pedidoRoutes, usuarioRoutes, productoRoutes] = routes;
 const mongoUri = process.env.DB_USERS_URI;
 
 // --- 1. Crear los Repositorios ---
@@ -35,13 +32,13 @@ await productoRepository.connectDB(mongoUri);
 await notificacionRepository.connectDB(mongoUri);
 
 // --- 3. Crear los Servicios ---
-const notificacionService = new NotificacionService(notificacionRepository);
-const usuarioService = new UsuarioService(usuarioRepository, pedidoRepository);
 const productoService = new ProductoService(productoRepository, usuarioRepository);
+const usuarioService = new UsuarioService(usuarioRepository, pedidoRepository);
+const notificacionService = new NotificacionService(notificacionRepository);
 const pedidoService = new PedidoService(
   pedidoRepository,
   usuarioService,
-  productoService,
+  productoService, 
   notificacionService,
 );
 
@@ -52,6 +49,8 @@ const productoController = new ProductoController(productoService);
 const notificacionController = new NotificacionController(notificacionService);
 
 // --- 5. Configurar las Rutas ---
+const [pedidoRoutes, usuarioRoutes, productoRoutes] = routes;
+
 const configuredRoutes = [
   pedidoRoutes(pedidoController),
   usuarioRoutes(usuarioController),
@@ -59,3 +58,4 @@ const configuredRoutes = [
 ];
 
 export { configuredRoutes };
+
