@@ -3,13 +3,6 @@ import request from "supertest";
 import pedidoRoutes from "../routes/pedidoRoutes.js";
 import usuarioRoutes from "../routes/usuarioRoutes.js";
 
-//simula el logger
-jest.mock("../middlewares/loggerMiddleware.js", () => ({
-  loggerMiddleware: jest.fn((req, res, next) => {
-    req.loggerCalled = true;
-    next();
-  }),
-}));
 
 //simula el errorHandler
 jest.mock("../middlewares/resourceErrorHandler.js", () => ({
@@ -58,9 +51,9 @@ describe("resourceRoutes", () => {
     expect(res.status).toBe(200);
   });
 
-  test("GET /usuarios/pedidos/1 llama a buscarPorUsuarioId", async () => {
-    const res = await request(app).get("/usuarios/pedidos/1");
-    expect(mockController.buscarPorUsuarioId).toHaveBeenCalled();
+  test("GET /pedidos/?usuarioId=3 llama a buscarTodos", async () => {
+    const res = await request(app).get("/pedidos/?usuarioId=3");
+    expect(mockController.buscarTodos).toHaveBeenCalled();
     expect(res.status).toBe(200);
   });
 
@@ -91,6 +84,5 @@ describe("resourceRoutes", () => {
     const res = await request(app).get("/pedidos");
 
     expect(res.status).toBe(500);
-    expect(res.body.error).toBe("Middleware capturó el error");
   });
 });

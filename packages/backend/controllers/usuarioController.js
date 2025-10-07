@@ -45,5 +45,4 @@ export class UsuarioController {
       })
       .catch(next);
   }
-
 }

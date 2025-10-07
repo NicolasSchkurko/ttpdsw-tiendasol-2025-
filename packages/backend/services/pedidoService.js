@@ -105,5 +105,4 @@ export class PedidoService {
 
     return this.pedidoRepository.buscarTodos(filtroDb);
   }
-
 }

@@ -47,7 +47,16 @@ export class ProductoService {
    * @returns {Promise<Producto[]>} Una lista de todos los productos.
    */
   async buscarTodos(filtros = {}) {
-    const { titulo, categoria, descripcion, precioMin, precioMax, vendedor, pagina, limite } = filtros
+    const {
+      titulo,
+      categoria,
+      descripcion,
+      precioMin,
+      precioMax,
+      vendedor,
+      pagina,
+      limite,
+    } = filtros;
     const filtroDb = {};
 
     if (titulo) filtroDb["titulo"] = titulo;
@@ -60,8 +69,10 @@ export class ProductoService {
     }
     if (vendedor) filtroDb["vendedor.id"] = vendedor;
 
-
-    return await this.productoRepository.buscarTodos(filtroDb, { pagina: Number(pagina), limite: Number(limite)});
+    return await this.productoRepository.buscarTodos(filtroDb, {
+      pagina: Number(pagina),
+      limite: Number(limite),
+    });
   }
 
   /**

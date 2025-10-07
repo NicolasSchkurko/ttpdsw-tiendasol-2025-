@@ -33,10 +33,7 @@ await notificacionRepository.connectDB(mongoUri);
 // --- 3. Crear los Servicios ---
 const usuarioService = new UsuarioService(usuarioRepository);
 const notificacionService = new NotificacionService(notificacionRepository);
-const productoService = new ProductoService(
-  productoRepository,
-  usuarioService,
-);
+const productoService = new ProductoService(productoRepository, usuarioService);
 const pedidoService = new PedidoService(
   pedidoRepository,
   usuarioService,
