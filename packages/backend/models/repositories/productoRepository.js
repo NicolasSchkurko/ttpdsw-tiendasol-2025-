@@ -47,8 +47,21 @@ export class ProductoRepository {
    * @param {object} filtroDb - Objeto con los criterios de busqueda.
    * @returns {Promise<Producto[]>} Un array con todos los productos.
    */
-  async buscarTodos(filtroDb) {
-    const productos = await this.ProductoModel.find(filtroDb).lean();
+  async buscarTodos(filtroDb, opcionesPaginacion) {
+    const { pagina, limite } = opcionesPaginacion;
+    let productos;
+
+    if (!limite) {
+      productos = await this.ProductoModel.find(filtroDb).lean();
+    } else {
+      const parsedLimite = parseInt(limite, 10);
+      const parsedPagina = parseInt(pagina, 10) || 1;
+      const skip = (parsedPagina - 1) * parsedLimite;
+      productos = await this.ProductoModel.find(filtroDb)
+        .skip(skip)
+        .limit(parsedLimite)
+        .lean();
+    }
     return mapToProductos(productos);
   }
 
