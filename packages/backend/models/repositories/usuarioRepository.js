@@ -26,7 +26,7 @@ export class UsuarioRepositorio {
     const maxId = ultimoUsuario ? parseInt(ultimoUsuario.id) : 0;
     
     usuario.id = String(maxId + 1);
-    console.log("Objeto plano a guardar:", usuario.toJSON());
+
     const mongooseUser = new this.UsuarioModel(usuario.toJSON());
     const newUser = await mongooseUser.save();
     return mapToUsuario(newUser);
@@ -48,6 +48,10 @@ export class UsuarioRepositorio {
     return mapToUsuario(usuarioBuscado);
   }
 
+    async buscarUsuarioBD(idLogico) {
+  return await this.UsuarioModel.findOne({ id: idLogico });
+}
+
   /**
    * Devuelve todos los usuarios del sistema desde Mongo.
    * @returns {Promise<Usuario[]>} Un array de instancias de Usuario.
@@ -56,6 +60,7 @@ export class UsuarioRepositorio {
     const usuarios = await this.UsuarioModel.find({}, { _id: 0 }).lean();
     return mapToUsuarios(usuarios);
   }
+
 
   async connectDB() {
     this.mongoose.connect(this.ur)

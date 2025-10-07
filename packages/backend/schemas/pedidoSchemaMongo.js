@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import { boolean } from "zod";
 
 // --- Subdocumentos sin _id ---
 const usuarioSchema = new mongoose.Schema({
@@ -51,6 +52,20 @@ export const productoSchema = new mongoose.Schema({
   fotos: [String],
   disponible: Boolean
 }, { _id: false });
+
+// _id generado automáticamente
+export const productoSchema2 = new mongoose.Schema({
+  id: { type: String, required: true, unique: true },
+  vendedor: { type: mongoose.Schema.Types.ObjectId, ref: 'Users', required: true },
+  titulo: { type: String, required: true },
+  descripcion: { type: String, required: true },
+  precioUnitario: { type: Number, required: true },
+  categorias: { type: [String], required: true },
+  moneda: { type: String, required: true },
+  stock: { type: Number, required: true },
+  fotos: { type: [String], required: true },
+  disponible: { type: boolean, required: true }
+}, { versionKey: false });
 
 const itemPedidoSchema = new mongoose.Schema({
   producto: productoSchema,

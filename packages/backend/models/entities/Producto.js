@@ -2,7 +2,7 @@ class Producto {
   /**
    *
    * @param {String} id
-   * @param {Usuario} vendedor
+   * @param {import("mongoose").ObjectId} vendedor
    * @param {String} titulo 
    * @param {String} descripcion 
    * @param {Number} precioUnitario

@@ -13,9 +13,9 @@ export class ProductoService {
    */
   async crear(productoDTO) {
     // 1. Validar que el vendedor del producto existe.
-    const vendedor = await this.usuarioRepository.buscarUsuario(
-      productoDTO.vendedorId,
-    );
+    const vendedor = await this.usuarioRepository.buscarUsuarioBD(productoDTO.vendedorId);
+
+    console.log("Vendedor encontrado:", vendedor);
 
     if (vendedor.tipo !== "vendedor") {
       throw new Error(
@@ -27,7 +27,7 @@ export class ProductoService {
     // 2. Crear la entidad Producto con el vendedor.
     const nuevoProducto = new Producto(
       null, // El ID se asigna en el repositorio.
-      vendedor,
+      vendedor._id,
       productoDTO.titulo,
       productoDTO.descripcion,
       productoDTO.precioUnitario,

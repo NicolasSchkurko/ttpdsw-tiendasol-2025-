@@ -4,7 +4,7 @@ import { ProductoNoExiste } from "../../errors/ProductoNoExiste.js";
 
 import mongoose from "mongoose";
 import dotenv from "dotenv";
-import { productoSchema } from "../../schemas/pedidoSchemaMongo.js";
+import { productoSchema2 } from "../../schemas/pedidoSchemaMongo.js";
 
 dotenv.config();
 
@@ -12,7 +12,7 @@ export class ProductoRepository {
   constructor() {
     this.mongoose = mongoose;
     this.ur = process.env.DB_USERS_URI;
-    this.ProductoModel = mongoose.model('Productos', productoSchema, 'Productos');
+    this.ProductoModel = mongoose.model('Productos', productoSchema2, 'Productos');
   }
 
   /**
@@ -21,12 +21,15 @@ export class ProductoRepository {
    * @returns {Promise<Producto>} El producto creado.
    */
   async crear(producto) {
+    console.log("Objeto plano a guardar:", producto.toJSON());
+
     const ultimoProducto = await this.ProductoModel.findOne().sort({ id: -1 });
     const maxId = ultimoProducto ? parseInt(ultimoProducto.id) : 0;
     
     producto.id = String(maxId + 1);
 
-    const newProduct = await this.ProductoModel.create(producto.toJSON());
+    const mongooseProduct = new this.ProductoModel(producto.toJSON());
+    const newProduct = await mongooseProduct.save();
     return mapToProducto(newProduct);
   }
 
