@@ -7,17 +7,7 @@ import { z } from "zod";
 /**
  * Schema para validar IDs que vienen como parámetros en la URL.
  */
-export const idParamSchema = z.object({
-  id: z.string().min(1, "El ID no puede estar vacío."),
-});
-
-/**
- * Schema para validar el ID de un usuario que viene como parámetro en la URL.
- */
-export const idUsuarioParamSchema = z.object({
-    idUsuario: z.string().min(1, "El idUsuario no puede estar vacío."),
-});
-
+export const idSchema = z.string().min(1, "El ID no puede estar vacío");
 
 // =================================================================
 // --- Schemas para requests de Usuario ---
@@ -75,6 +65,7 @@ export const crearPedidoSchema = z.object({
 
 export const cancelarPedidoSchema = z.object({
   usuarioId: z.string().min(1, "El usuarioId no puede estar vacío."),
+  
   motivo: z.string().min(5, "El motivo debe tener al menos 5 caracteres.").optional(),
 });
 
