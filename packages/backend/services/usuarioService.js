@@ -1,6 +1,5 @@
 import { Usuario } from "../models/entities/Usuario.js";
 
-
 export class UsuarioService {
   constructor(usuarioRepository, pedidoRepository) {
     this.usuarioRepository = usuarioRepository;
@@ -8,8 +7,8 @@ export class UsuarioService {
   }
 
   /**
-   * Obtiene un DTO y maneja la creación de un usuario.
-   * @param {object} req - El objeto de la request de Express.
+   * Recibe un DTO y maneja la creación de un usuario.
+   * @param {object} usuarioDto - DTO con los datos para crear un usuario.
    * @returns {Promise<Usuario>} El usuario creado.
    */
   async crear(usuarioDto) {
@@ -43,12 +42,11 @@ export class UsuarioService {
   }
 
   /**
-   * Obtiene el id y busca el historial de pedidos de un usuario.
-   * @param {object} req - El objeto de la request de Express.
+   * Obtiene el historial de pedidos de un usuario por su ID.
+   * @param {string} id - El ID del usuario.
    * @returns {Promise<Pedido[]>} Una lista de los pedidos del usuario.
    */
   async buscarPedidosPorUsuario(id) {
-
     // Validar que el usuario existe (el repo ya lanza un error si no lo encuentra).
     await this.usuarioRepository.buscarUsuario(id);
 
@@ -56,4 +54,3 @@ export class UsuarioService {
     return this.pedidoRepository.historialUser(id);
   }
 }
-

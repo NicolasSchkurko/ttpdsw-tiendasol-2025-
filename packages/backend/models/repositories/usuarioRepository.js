@@ -5,7 +5,7 @@ import { usuarioSchema } from "../../schemas/pedidoSchemaMongo.js";
 
 export class UsuarioRepository {
   constructor() {
-    this.UsuarioModel = mongoose.model('Usuarios', usuarioSchema);
+    this.UsuarioModel = mongoose.model("Usuarios", usuarioSchema);
   }
 
   /**
@@ -16,7 +16,7 @@ export class UsuarioRepository {
   async crear(usuario) {
     const ultimoUsuario = await this.UsuarioModel.findOne().sort({ id: -1 });
     const maxId = ultimoUsuario ? parseInt(ultimoUsuario.id) : 0;
-    
+
     usuario.id = String(maxId + 1);
 
     const newUser = await this.UsuarioModel.create(usuario.toJSON());
@@ -31,7 +31,9 @@ export class UsuarioRepository {
    * @throws {UsuarioNoExiste} Si no se encuentra el usuario.
    */
   async buscarUsuario(id) {
-    const usuarioBuscado = await this.UsuarioModel.findOne({ id: String(id) }).lean();
+    const usuarioBuscado = await this.UsuarioModel.findOne({
+      id: String(id),
+    }).lean();
 
     if (!usuarioBuscado) {
       throw new UsuarioNoExiste(id);
@@ -40,9 +42,9 @@ export class UsuarioRepository {
     return mapToUsuario(usuarioBuscado);
   }
 
-    async buscarUsuarioBD(idLogico) {
-  return await this.UsuarioModel.findOne({ id: idLogico });
-}
+  async buscarUsuarioBD(idLogico) {
+    return await this.UsuarioModel.findOne({ id: idLogico });
+  }
 
   /**
    * Devuelve todos los usuarios del sistema desde Mongo.
@@ -54,9 +56,12 @@ export class UsuarioRepository {
   }
 
   async connectDB(uri) {
-    await mongoose.connect(uri)
+    await mongoose
+      .connect(uri)
       .then(() => console.log("Conectado a MongoDB desde UsuarioRepository"))
-      .catch((err) => console.error("Error de conexión en UsuarioRepository", err));
+      .catch((err) =>
+        console.error("Error de conexión en UsuarioRepository", err),
+      );
   }
 }
 
@@ -78,4 +83,3 @@ function mapToUsuario(dataObject) {
 function mapToUsuarios(dataObjects) {
   return dataObjects.map(mapToUsuario);
 }
-

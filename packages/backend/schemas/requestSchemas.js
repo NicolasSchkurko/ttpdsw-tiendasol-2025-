@@ -19,7 +19,10 @@ export const crearUsuarioSchema = z.object({
   nombre: z.string().min(1, "El nombre es requerido."),
   email: z.email("El formato del email no es válido."),
   telefono: z.string().min(1, "El teléfono es requerido."),
-  tipo: z.enum(["comprador", "vendedor", "admin"], "El tipo debe ser 'comprador' o 'vendedor'."),
+  tipo: z.enum(
+    ["comprador", "vendedor", "admin"],
+    "El tipo debe ser 'comprador' o 'vendedor'.",
+  ),
 });
 
 // =================================================================
@@ -44,7 +47,10 @@ export const crearProductoSchema = z.object({
 
 const itemPedidoSchema = z.object({
   productoId: z.string().min(1, "El productoId no puede estar vacío."),
-  cantidad: z.number().int().positive("La cantidad debe ser un entero positivo."),
+  cantidad: z
+    .number()
+    .int()
+    .positive("La cantidad debe ser un entero positivo."),
 });
 
 const direccionSchema = z.object({
@@ -60,18 +66,22 @@ const direccionSchema = z.object({
 
 export const crearPedidoSchema = z.object({
   compradorId: z.string().min(1, "El compradorId no puede estar vacío."),
-  items: z.array(itemPedidoSchema).min(1, "El pedido debe tener al menos un item."),
+  items: z
+    .array(itemPedidoSchema)
+    .min(1, "El pedido debe tener al menos un item."),
   moneda: z.string().default("ARS"),
   direccionDeEntrega: direccionSchema,
 });
 
 export const cancelarPedidoSchema = z.object({
   usuarioId: z.string().min(1, "El usuarioId no puede estar vacío."),
-  
-  motivo: z.string().min(5, "El motivo debe tener al menos 5 caracteres.").optional(),
+
+  motivo: z
+    .string()
+    .min(5, "El motivo debe tener al menos 5 caracteres.")
+    .optional(),
 });
 
 export const enviarPedidoSchema = z.object({
   usuarioId: z.string().min(1, "El usuarioId (vendedor) no puede estar vacío."),
 });
-

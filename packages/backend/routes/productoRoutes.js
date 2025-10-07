@@ -19,10 +19,7 @@ export default function productoRoutes(productoController) {
   );
 
   // POST /productos - Crea un nuevo producto
-  router.post(
-    pathProducto,
-    productoController.crear.bind(productoController),
-  );
+  router.post(pathProducto, productoController.crear.bind(productoController));
 
   router.use(comercioErrorHandler);
 

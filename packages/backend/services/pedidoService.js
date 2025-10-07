@@ -1,7 +1,6 @@
 import { Pedido } from "../models/entities/Pedido.js";
 import { ItemPedido } from "../models/entities/ItemPedido.js";
 
-
 export class PedidoService {
   constructor(
     pedidoRepository,
@@ -15,6 +14,11 @@ export class PedidoService {
     this.notificacionService = notificacionService;
   }
 
+  /**
+   * Crea un nuevo pedido a partir de un DTO.
+   * @param {object} pedidoDto - DTO con los datos del pedido.
+   * @returns {Promise<Pedido>} El pedido creado.
+   */
   async crear(pedidoDto) {
     const comprador = await this.usuarioService.buscarUsuarioPorId(
       pedidoDto.compradorId,
@@ -40,45 +44,56 @@ export class PedidoService {
     const pedidoCreado = await this.pedidoRepository.crear(nuevoPedido);
 
     await this.notificacionService.notificarPedidoCreado({
-        vendedor: pedidoCreado.vendedor,
-        comprador: pedidoCreado.comprador,
-        items: pedidoCreado.itemsPedidos,
-        total: pedidoCreado.total,
-        direccion: pedidoCreado.direccionDeEntrega,
-      });
+      vendedor: pedidoCreado.vendedor,
+      comprador: pedidoCreado.comprador,
+      items: pedidoCreado.itemsPedidos,
+      total: pedidoCreado.total,
+      direccion: pedidoCreado.direccionDeEntrega,
+    });
 
     return pedidoCreado;
   }
 
-  async cancelar(id,pedidoDto) {
+  /**
+   * Cancela un pedido existente.
+   * @param {string} id - El ID del pedido a cancelar.
+   * @param {object} pedidoDto - DTO con el ID del usuario y el motivo de la cancelación.
+   * @returns {Promise<Pedido>} El pedido cancelado.
+   */
+  async cancelar(id, pedidoDto) {
     const { usuarioId, motivo } = pedidoDto;
 
     const usuario = await this.usuarioService.buscarUsuarioPorId(usuarioId);
 
-    return await this.pedidoRepository.cancelarPedido(
-      pedidoId,
-      usuario,
-      motivo,
-    );
+    return await this.pedidoRepository.cancelarPedido(id, usuario, motivo);
   }
 
-  async enviar(pedidoId,usuarioId) {
-    const usuario = await this.usuarioService.buscarUsuarioPorId(
-      usuarioId,
-    );
+  /**
+   * Marca un pedido como enviado.
+   * @param {string} pedidoId - El ID del pedido.
+   * @param {string} usuarioId - El ID del usuario que realiza la acción.
+   * @returns {Promise<Pedido>} El pedido actualizado.
+   */
+  async enviar(pedidoId, usuarioId) {
+    const usuario = await this.usuarioService.buscarUsuarioPorId(usuarioId);
 
-    return await this.pedidoRepository.enviarPedido(
-      pedidoId,
-      usuario,
-    );
+    return await this.pedidoRepository.enviarPedido(pedidoId, usuario);
   }
 
+  /**
+   * Consulta un pedido por su ID.
+   * @param {string} id - El ID del pedido a consultar.
+   * @returns {Promise<Pedido>} El pedido encontrado.
+   */
   async consultar(id) {
     return this.pedidoRepository.buscarPedido(id);
   }
 
+  /**
+   * Devuelve todos los pedidos.
+   * @returns {Promise<Pedido[]>} Una lista de todos los pedidos.
+   */
   async buscarTodos() {
     return this.pedidoRepository.buscarTodos();
   }
 }
-

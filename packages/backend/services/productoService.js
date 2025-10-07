@@ -1,6 +1,5 @@
 import { Producto } from "../models/entities/Producto.js";
 
-
 export class ProductoService {
   constructor(productoRepository, usuarioRepository) {
     this.productoRepository = productoRepository;
@@ -8,8 +7,8 @@ export class ProductoService {
   }
 
   /**
-   * Valida los datos de la request, crea un DTO y maneja la creación de un producto.
-   * @param {object} req - El objeto de la request de Express.
+   * Valida los datos del DTO y maneja la creación de un producto.
+   * @param {object} productoDto - DTO con los datos para crear un producto.
    * @returns {Promise<Producto>} El producto creado.
    */
   async crear(productoDto) {
@@ -43,11 +42,12 @@ export class ProductoService {
 
   /**
    * Busca todos los productos, aplicando filtros si existen en la query.
-   * @param {object} req - El objeto de la request de Express.
+   * @param {object} req - El objeto de la request de Express que contiene los query params.
    * @returns {Promise<Producto[]>} Una lista de todos los productos.
    */
   async buscarTodos(req) {
-    const { nombre, categoria, descripcion, precioMin, precioMax, vendedor } = req.query;
+    const { nombre, categoria, descripcion, precioMin, precioMax, vendedor } =
+      req.query;
     const filtro = {};
 
     if (nombre) filtro["vendedor.nombre"] = nombre;
@@ -64,8 +64,8 @@ export class ProductoService {
   }
 
   /**
-   * Valida el ID de la request y busca un producto.
-   * @param {object} req - El objeto de la request de Express.
+   * Busca un producto por su ID.
+   * @param {string} id - El ID del producto a buscar.
    * @returns {Promise<Producto>} El producto encontrado.
    */
   async buscarPorId(id) {
@@ -81,4 +81,3 @@ export class ProductoService {
     return this.productoRepository.buscarProducto(id);
   }
 }
-

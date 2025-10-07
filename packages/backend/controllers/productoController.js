@@ -1,7 +1,4 @@
-import {
-  idSchema,
-  crearProductoSchema,
-} from "../schemas/requestSchemas.js";
+import { idSchema, crearProductoSchema } from "../schemas/requestSchemas.js";
 import { ErrorDeValidacion } from "../errors/ErrorDeValidacion.js";
 
 export class ProductoController {
@@ -49,4 +46,3 @@ export class ProductoController {
       .catch(next);
   }
 }
-

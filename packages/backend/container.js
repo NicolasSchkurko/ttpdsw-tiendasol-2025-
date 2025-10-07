@@ -31,13 +31,16 @@ await productoRepository.connectDB(mongoUri);
 await notificacionRepository.connectDB(mongoUri);
 
 // --- 3. Crear los Servicios ---
-const productoService = new ProductoService(productoRepository, usuarioRepository);
+const productoService = new ProductoService(
+  productoRepository,
+  usuarioRepository,
+);
 const usuarioService = new UsuarioService(usuarioRepository, pedidoRepository);
 const notificacionService = new NotificacionService(notificacionRepository);
 const pedidoService = new PedidoService(
   pedidoRepository,
   usuarioService,
-  productoService, 
+  productoService,
   notificacionService,
 );
 
@@ -52,8 +55,7 @@ const [pedidoRoutes, usuarioRoutes, productoRoutes] = routes;
 const configuredRoutes = [
   pedidoRoutes(pedidoController),
   usuarioRoutes(usuarioController),
-  productoRoutes(productoController)
+  productoRoutes(productoController),
 ];
 
 export { configuredRoutes };
-

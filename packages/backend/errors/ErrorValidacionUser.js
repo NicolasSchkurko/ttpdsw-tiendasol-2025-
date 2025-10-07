@@ -4,4 +4,3 @@ export class ErrorDeValidacionUser extends Error {
     this.message = razon;
   }
 }
-

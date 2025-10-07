@@ -6,7 +6,7 @@ import { productoSchema } from "../../schemas/pedidoSchemaMongo.js";
 
 export class ProductoRepository {
   constructor() {
-    this.ProductoModel = mongoose.model('Productos', productoSchema);
+    this.ProductoModel = mongoose.model("Productos", productoSchema);
   }
 
   /**
@@ -17,7 +17,7 @@ export class ProductoRepository {
   async crear(producto) {
     const ultimoProducto = await this.ProductoModel.findOne().sort({ id: -1 });
     const maxId = ultimoProducto ? parseInt(ultimoProducto.id) : 0;
-    
+
     producto.id = String(maxId + 1);
 
     const newProduct = await this.ProductoModel.create(producto.toJSON());
@@ -31,7 +31,9 @@ export class ProductoRepository {
    * @throws {ProductoNoExiste} Si no se encuentra el producto.
    */
   async buscarProducto(id) {
-    const productoBuscado = await this.ProductoModel.findOne({ id: String(id) }).lean();
+    const productoBuscado = await this.ProductoModel.findOne({
+      id: String(id),
+    }).lean();
 
     if (!productoBuscado) {
       throw new ProductoNoExiste(id);
@@ -49,11 +51,14 @@ export class ProductoRepository {
     const productos = await this.ProductoModel.find(filtro).lean();
     return mapToProductos(productos);
   }
-  
+
   async connectDB(uri) {
-    await mongoose.connect(uri)
+    await mongoose
+      .connect(uri)
       .then(() => console.log("Conectado a MongoDB desde ProductoRepository"))
-      .catch((err) => console.error("Error de conexión en ProductoRepository", err));
+      .catch((err) =>
+        console.error("Error de conexión en ProductoRepository", err),
+      );
   }
 }
 
@@ -89,4 +94,3 @@ function mapToProducto(dataObject) {
 function mapToProductos(dataObjects) {
   return dataObjects.map(mapToProducto);
 }
-

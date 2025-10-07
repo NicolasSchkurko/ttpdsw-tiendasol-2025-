@@ -3,8 +3,8 @@ class Producto {
    *
    * @param {String} id
    * @param {import("mongoose").ObjectId} vendedor
-   * @param {String} titulo 
-   * @param {String} descripcion 
+   * @param {String} titulo
+   * @param {String} descripcion
    * @param {Number} precioUnitario
    * @param {Categoria[]} categorias
    * @param {TipoMoneda} moneda

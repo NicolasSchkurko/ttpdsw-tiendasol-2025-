@@ -1,9 +1,5 @@
-import {
-  idSchema,
-  crearUsuarioSchema,
-} from "../schemas/requestSchemas.js";
+import { idSchema, crearUsuarioSchema } from "../schemas/requestSchemas.js";
 import { ErrorDeValidacion } from "../errors/ErrorDeValidacion.js";
-
 
 export class UsuarioController {
   constructor(usuarioService) {
@@ -11,7 +7,6 @@ export class UsuarioController {
   }
 
   crear(req, res, next) {
-
     const result = crearUsuarioSchema.safeParse(req.body);
     if (result.error) {
       throw new ErrorDeValidacion("body", result.error.errors);
@@ -65,4 +60,3 @@ export class UsuarioController {
       .catch(next);
   }
 }
-

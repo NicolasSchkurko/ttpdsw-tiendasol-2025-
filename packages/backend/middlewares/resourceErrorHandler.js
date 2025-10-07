@@ -29,10 +29,10 @@ export function comercioErrorHandler(err, _req, res, _next) {
     case err instanceof PedidoEntregado:
     case err instanceof PedidoEnviado:
     case err instanceof ErrorDeValidacionUser:
-      return res.status(409).json({ message: err.message })
+      return res.status(409).json({ message: err.message });
 
     case err instanceof StockInsuficiente:
-      return res.status(422).json({ message: err.message })
+      return res.status(422).json({ message: err.message });
 
     default:
       return res

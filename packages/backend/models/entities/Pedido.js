@@ -1,13 +1,13 @@
-import { TipoEstadoPedido } from "../../utils/enums.js"
-import { ItemPedido } from "./ItemPedido.js"
-import { CambioEstadoPedido } from "./CambioEstadoPedido.js"
-import { FactoryNotificacion } from "./FactoryNotificacion.js"
-import { PedidoEntregado } from "../../errors/PedidoEntregado.js"
-import { PedidoEnviado } from "../../errors/PedidoEnviado.js"
-import { PedidoCancelado } from "../../errors/PedidoCancelado.js"
-import { ErrorDeValidacionUser } from "../../errors/ErrorValidacionUser.js"
-import { ErrorItems } from "../../errors/ErrorItems.js"
-import { StockInsuficiente } from "../../errors/StockInsuficiente.js"
+import { TipoEstadoPedido } from "../../utils/enums.js";
+import { ItemPedido } from "./ItemPedido.js";
+import { CambioEstadoPedido } from "./CambioEstadoPedido.js";
+import { FactoryNotificacion } from "./FactoryNotificacion.js";
+import { PedidoEntregado } from "../../errors/PedidoEntregado.js";
+import { PedidoEnviado } from "../../errors/PedidoEnviado.js";
+import { PedidoCancelado } from "../../errors/PedidoCancelado.js";
+import { ErrorDeValidacionUser } from "../../errors/ErrorValidacionUser.js";
+import { ErrorItems } from "../../errors/ErrorItems.js";
+import { StockInsuficiente } from "../../errors/StockInsuficiente.js";
 
 class Pedido {
   // Declaracion de atributos
@@ -72,8 +72,9 @@ class Pedido {
   }
 
   marcarComoEnviado(vendedor) {
-    const respuesta = "El id del vendedor no coincide con el vendedor de el/los producto del pedido"
-    this.verificarEstado(this.vendedor.id, vendedor.id, respuesta)
+    const respuesta =
+      "El id del vendedor no coincide con el vendedor de el/los producto del pedido";
+    this.verificarEstado(this.vendedor.id, vendedor.id, respuesta);
 
     this.actualizarNuevoEstado(
       TipoEstadoPedido.ENVIADO,
@@ -83,27 +84,26 @@ class Pedido {
   }
 
   marcarComoCancelado(usuario, motivo) {
-    const respuesta = "El id del usuario no coincide con el usuario del pedido"
-    this.verificarEstado(this.comprador.id, usuario.id, respuesta)
+    const respuesta = "El id del usuario no coincide con el usuario del pedido";
+    this.verificarEstado(this.comprador.id, usuario.id, respuesta);
 
-    this.actualizarNuevoEstado(
-      TipoEstadoPedido.CANCELADO,
-      usuario,
-      motivo)
+    this.actualizarNuevoEstado(TipoEstadoPedido.CANCELADO, usuario, motivo);
   }
 
   validarStocks() {
-    if (!this.itemsPedidos.every(item => item.haySuficienteStock())) {
-      throw new StockInsuficiente('Alguno de los productos no tiene stock suficiente')
+    if (!this.itemsPedidos.every((item) => item.haySuficienteStock())) {
+      throw new StockInsuficiente(
+        "Alguno de los productos no tiene stock suficiente",
+      );
     }
-    return true
+    return true;
   }
 
   get vendedor() {
     if (!this.itemsPedidos || this.itemsPedidos.length === 0) {
       return null;
     }
-    return this.itemsPedidos[0].producto.vendedor
+    return this.itemsPedidos[0].producto.vendedor;
   }
 
   esDelMismoVendedor() {
@@ -112,7 +112,9 @@ class Pedido {
     }
 
     const vendedorBaseId = this.vendedor.id;
-    const respuesta = this.itemsPedidos.every((item) => item.producto.vendedor.id === vendedorBaseId);
+    const respuesta = this.itemsPedidos.every(
+      (item) => item.producto.vendedor.id === vendedorBaseId,
+    );
 
     if (!respuesta) {
       throw new ErrorItems(this.id);
@@ -123,7 +125,7 @@ class Pedido {
 
   verificarEstado(id1, id2, respuesta) {
     if (id1 !== id2) {
-      throw new ErrorDeValidacionUser(respuesta)
+      throw new ErrorDeValidacionUser(respuesta);
     }
 
     if (this.estadoPedido === TipoEstadoPedido.ENTREGADO) {
@@ -147,7 +149,7 @@ class Pedido {
       direccionDeEntrega: this.direccionDeEntrega,
       estadoPedido: this.estadoPedido,
       fechaCreacion: this.fechaCreacion.toISOString(),
-    }
+    };
   }
 }
 

@@ -30,10 +30,12 @@ export class PedidoController {
 
   cancelar(req, res, next) {
     const resultParams = idSchema.safeParse(req.params);
-    if (resultParams.error) throw new ErrorDeValidacion("params", resultParams.error.errors);
+    if (resultParams.error)
+      throw new ErrorDeValidacion("params", resultParams.error.errors);
 
     const resultBody = cancelarPedidoSchema.safeParse(req.body);
-    if (resultBody.error) throw new ErrorDeValidacion("body", resultBody.error.errors);
+    if (resultBody.error)
+      throw new ErrorDeValidacion("body", resultBody.error.errors);
 
     this.pedidoService
       .cancelar(resultParams.data.id, resultBody.data)
@@ -49,11 +51,12 @@ export class PedidoController {
 
   enviar(req, res, next) {
     const resultParams = idSchema.safeParse(req.params);
-    if (resultParams.error) throw new ErrorDeValidacion("params", resultParams.error.errors);
+    if (resultParams.error)
+      throw new ErrorDeValidacion("params", resultParams.error.errors);
 
     const resultBody = enviarPedidoSchema.safeParse(req.body);
-    if (resultBody.error) throw new ErrorDeValidacion("body", resultBody.error.errors);
-
+    if (resultBody.error)
+      throw new ErrorDeValidacion("body", resultBody.error.errors);
 
     this.pedidoService
       .enviar(resultParams.data.id, resultBody.data.usuarioId)
@@ -69,7 +72,8 @@ export class PedidoController {
 
   consultar(req, res, next) {
     const resultParams = idSchema.safeParse(req.params);
-    if (resultParams.error) throw new ErrorDeValidacion("params", resultParams.error.errors);
+    if (resultParams.error)
+      throw new ErrorDeValidacion("params", resultParams.error.errors);
 
     this.pedidoService
       .consultar(resultParams.data.id)
@@ -88,4 +92,3 @@ export class PedidoController {
       .catch(next);
   }
 }
-

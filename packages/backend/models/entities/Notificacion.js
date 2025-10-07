@@ -28,15 +28,15 @@ class Notificacion {
     this.fechaLeida = new Date();
   }
 
-  toJSON(){
+  toJSON() {
     return {
       id: this.id,
       usuarioDestino: this.usuarioDestino?.toJSON?.(),
       mensaje: this.mensaje,
       fechaAlta: this.fechaAlta,
       leida: this.leida,
-      fechaLeida: this.fechaLeida ? this.fechaLeida.toISOString() : null
-    }
+      fechaLeida: this.fechaLeida ? this.fechaLeida.toISOString() : null,
+    };
   }
 }
 

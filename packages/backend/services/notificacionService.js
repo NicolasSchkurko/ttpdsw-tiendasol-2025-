@@ -25,7 +25,7 @@ export class NotificacionService {
 
   /**
    * Obtiene la lista de notificaciones para un usuario concreto.
-   * @param {object} id - El objeto de la request de Express.
+   * @param {string} id - El ID del usuario.
    * @returns {Promise<Notificacion[]>} Una lista de notificaciones.
    */
   async listarPorUsuario(id) {
@@ -34,11 +34,10 @@ export class NotificacionService {
 
   /**
    * Marca una notificación específica como leída.
-   * @param {object} id - El objeto de la request de Express.
+   * @param {string} id - El ID de la notificación.
    * @returns {Promise<Notificacion>} La notificación actualizada.
    */
   async marcarComoLeida(id) {
     return this.notificacionRepository.marcarComoLeida(id);
   }
 }
-
