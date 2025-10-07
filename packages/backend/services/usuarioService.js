@@ -9,16 +9,22 @@ export class UsuarioService {
 
   /**
    * Maneja la creacion de un usuario.
-   * @param {object} usuarioDTO - El DTO con la informacion del usuario.
-   * @returns {Promise<Usuario>} El usuario recién creado.
+   * @param {object} usuarioDTO - El Data Transfer Object con la información del usuario.
+   * @returns {Promise<Usuario>} El usuario creado.
    */
   async crear(usuarioDTO) {
-    const result = crearUsuarioSchema.safeParse(usuarioDTO);
-    if (result.error) {
-      throw new ErrorDeValidacion("body");
-    }
-    // Lógica para crear usuario
-    return this.usuarioRepository.crear(result.data);
+    // Creamos una instancia de la entidad Usuario a partir del DTO.
+    const nuevoUsuario = new Usuario(
+      null, // El ID se asigna en el repositorio.
+      usuarioDTO.nombre,
+      usuarioDTO.email,
+      usuarioDTO.telefono,
+      usuarioDTO.tipo,
+      new Date() // La fecha de alta es cuando se crea.
+    );
+
+    // Le pasamos la entidad al repositorio para que la guarde.
+    return await this.usuarioRepository.crear(nuevoUsuario);
   }
 
   /**

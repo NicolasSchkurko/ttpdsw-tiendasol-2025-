@@ -153,9 +153,15 @@ class Pedido {
     if(this.itemsPedidos.length  === 0){
       throw new Error(`El pedido no contiene items`)
     }
+    if (this.estadoPedido == TipoEstadoPedido.ENVIADO) {
+      throw new PedidoEnviado(this.id);
+    }
+    if (this.estadoPedido == TipoEstadoPedido.CANCELADO) {
+      throw new PedidoCancelado(this.id);
+    }
 
-    const vendedorBaseId = this.vendedor.id
-    const respuesta = this.itemsPedidos.every((item) => item.producto.vendedor.id === vendedorBaseId)
+   vendedorBaseId = this.vendedor.id
+   respuesta = this.itemsPedidos.every((item) => item.producto.vendedor.id === vendedorBaseId)
   
     if(!respuesta){
       throw ErrorItems(this.id)

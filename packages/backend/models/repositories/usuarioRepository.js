@@ -7,11 +7,11 @@ import { usuarioSchema } from "../../schemas/pedidoSchemaMongo.js";
 
 dotenv.config();
 
-export class UsuarioRepository {
+export class UsuarioRepositorio {
   constructor() {
     this.mongoose = mongoose;
     this.ur = process.env.DB_USERS_URI;
-    this.UsuarioModel = mongoose.model('Users', usuarioSchema, 'Users');
+    this.UsuarioModel = mongoose.model('Users', usuarioSchema2, 'Users');
   }
 
   /**
@@ -20,12 +20,15 @@ export class UsuarioRepository {
    * @returns {Promise<Usuario>} El usuario guardado.
    */
   async crear(usuario) {
+    console.log("Objeto plano a guardar:", usuario.toJSON());
+
     const ultimoUsuario = await this.UsuarioModel.findOne().sort({ id: -1 });
     const maxId = ultimoUsuario ? parseInt(ultimoUsuario.id) : 0;
     
     usuario.id = String(maxId + 1);
-
-    const newUser = await this.UsuarioModel.create(usuario.toJSON());
+    console.log("Objeto plano a guardar:", usuario.toJSON());
+    const mongooseUser = new this.UsuarioModel(usuario.toJSON());
+    const newUser = await mongooseUser.save();
     return mapToUsuario(newUser);
   }
 

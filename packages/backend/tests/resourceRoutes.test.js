@@ -20,11 +20,10 @@ jest.mock("../middlewares/resourceErrorHandler.js", () => ({
 
 describe("resourceRoutes", () => {
   let app;
-  let mockPedidoController;
-  let mockUsuarioController;
+  let mockController;
 
   beforeEach(() => {
-    mockPedidoController = {
+    mockController = {
       buscarTodos: jest.fn((req, res) => res.status(200).json([])),
       consultar: jest.fn((req, res) =>
         res.status(200).json({ id: req.params.id }),
@@ -33,31 +32,35 @@ describe("resourceRoutes", () => {
         res.status(200).json({ cancelado: true }),
       ),
       crear: jest.fn((req, res) => res.status(201).json({ creado: true })),
-      enviar: jest.fn((req, res) => res.status(200).json({ enviado: true })),
-    };
-
-    mockUsuarioController = {
-      buscarPedidosPorUsuarioId: jest.fn((req, res) =>
+      buscarPorUsuarioId: jest.fn((req, res) =>
         res.status(200).json({ usuarioId: req.params.usuarioId }),
       ),
+      enviar: jest.fn((req, res) => res.status(200).json({ enviado: true })),
     };
 
     app = express();
     app.use(express.json());
-    app.use(pedidoRoutes(mockPedidoController));
-    app.use(usuarioRoutes(mockUsuarioController));
+
+    app.use(pedidoRoutes(mockController));
+    app.use(usuarioRoutes(mockController));
   });
 
-  // --- Tests para Rutas de Pedidos ---
+  //cada test verifica que la ruta llama al metodo esperado del controlador y tiene el status correspondiente
   test("GET /pedidos llama a buscarTodos", async () => {
     const res = await request(app).get("/pedidos");
-    expect(mockPedidoController.buscarTodos).toHaveBeenCalled();
+    expect(mockController.buscarTodos).toHaveBeenCalled();
     expect(res.status).toBe(200);
   });
 
   test("GET /pedidos/:id llama a consultar", async () => {
     const res = await request(app).get("/pedidos/123");
-    expect(mockPedidoController.consultar).toHaveBeenCalled();
+    expect(mockController.consultar).toHaveBeenCalled();
+    expect(res.status).toBe(200);
+  });
+
+  test("GET /usuarios/pedidos/1 llama a buscarPorUsuarioId", async () => {
+    const res = await request(app).get("/usuarios/pedidos/1");
+    expect(mockController.buscarPorUsuarioId).toHaveBeenCalled();
     expect(res.status).toBe(200);
   });
 
@@ -65,7 +68,7 @@ describe("resourceRoutes", () => {
     const res = await request(app)
       .post("/pedidos/123/cancelar")
       .send({ motivo: "Cambio de opinión" });
-    expect(mockPedidoController.cancelar).toHaveBeenCalled();
+    expect(mockController.cancelar).toHaveBeenCalled();
     expect(res.status).toBe(200);
   });
 
@@ -73,24 +76,17 @@ describe("resourceRoutes", () => {
     const res = await request(app)
       .post("/pedidos")
       .send({ comprador: {}, itemsPedidos: [] });
-    expect(mockPedidoController.crear).toHaveBeenCalled();
+    expect(mockController.crear).toHaveBeenCalled();
     expect(res.status).toBe(201);
   });
 
-  // --- Test para Rutas de Usuarios ---
-  test("GET /usuarios/pedidos/:id llama a buscarPedidosPorUsuarioId", async () => {
-    const res = await request(app).get("/usuarios/pedidos/1");
-    expect(mockUsuarioController.buscarPedidosPorUsuarioId).toHaveBeenCalled();
-    expect(res.status).toBe(200);
-  });
-
-  // --- Test para Middleware de Errores ---
+  //simula un error y verifica que el middleware lo capture y responda correctamente
   test("comercioErrorHandler captura errores", async () => {
     jest
-      .spyOn(mockPedidoController, "buscarTodos")
+      .spyOn(mockController, "buscarTodos")
       .mockImplementation((req, res, next) => {
         next(new Error("Falla"));
-      });
+      }); //esto permite cambiar la implementación del mock para este test
 
     const res = await request(app).get("/pedidos");
 

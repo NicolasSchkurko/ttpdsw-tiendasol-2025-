@@ -57,7 +57,7 @@ export class ProductoService {
    */
   async buscarTodos(req) {
     
-    const {nombre, categoria, descripcion, precioMin, precioMax} = req.query
+    const {nombre, categoria, descripcion, precioMin, precioMax, vendedor} = req.query
     const filtro = {}
 
     if(nombre) filtro["vendedor.nombre"] = nombre 
@@ -68,6 +68,7 @@ export class ProductoService {
       if (precioMin) filtro.precio.$gte = Number(precioMin)
       if (precioMax) filtro.precio.$lte = Number(precioMax)
     }
+    if(vendedor) filtro["vendedor.id"] = vendedor
     console.log(filtro)
 
     return await this.productoRepository.buscarTodos(filtro);

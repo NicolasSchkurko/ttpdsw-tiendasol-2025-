@@ -40,8 +40,10 @@ export class PedidoService {
 
     // 2. Busca cada producto y crea los objetos ItemPedido.
     const itemsPedidos = await Promise.all(
-      validatedData.items.map(async (item) => {
-        const producto = await this.productoService.buscarProducto(item.productoId);
+      pedidoDTO.items.map(async (item) => {
+        const producto = await this.productoRepository.buscarProducto(
+          item.productoId,
+        );
         return new ItemPedido(producto, item.cantidad);
       }),
     );

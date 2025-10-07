@@ -1,14 +1,15 @@
 import mongoose from "mongoose";
 
-// --- Subdocumentos sin _id ---
-const usuarioSchema = new mongoose.Schema({
-  id: String,
-  nombre: String,
-  email: String,
-  telefono: String,
-  tipo: String,
-  fechaAlta: Date
-}, { _id: false });
+// _id generado automáticamente
+export const usuarioSchema = new mongoose.Schema({
+  id: { type: String, required: true, unique: true },
+  nombre: { type: String, required: true },
+  email: { type: String, required: true },
+  telefono: { type: String, required: true },
+  tipo: { type: String, enum: ["comprador", "vendedor", "admin"], required: true },
+  fechaAlta: { type: Date, required: true }
+}, { versionKey: false });
+
 
 const vendedorSchema = new mongoose.Schema({
   id: String,
