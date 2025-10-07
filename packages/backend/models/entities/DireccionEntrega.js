@@ -11,7 +11,7 @@ class DireccionEntrega {
    * @param {String} lat
    * @param {String} lon
    */
-
+  
   constructor(
     calle,
     altura,
@@ -22,19 +22,20 @@ class DireccionEntrega {
     provincia,
     pais,
     lat,
-    lon,
+    lon
   ) {
-    this.calle = calle;
-    this.altura = altura;
-    this.piso = piso;
-    this.departamento = departamento;
-    this.codigoPostal = codigoPostal;
-    this.ciudad = ciudad;
-    this.provincia = provincia;
-    this.pais = pais;
-    this.lat = lat;
-    this.lon = lon;
+    this.calle = calle
+    this.altura = altura
+    this.piso = piso
+    this.departamento = departamento
+    this.codigoPostal = codigoPostal
+    this.ciudad = ciudad
+    this.provincia = provincia
+    this.pais = pais
+    this.lat = lat
+    this.lon = lon
   }
 }
 
-export { DireccionEntrega };
+
+export {DireccionEntrega}

@@ -1,12 +1,18 @@
 import { Producto } from "../entities/Producto.js";
 import { Usuario } from "../entities/Usuario.js";
 import { ProductoNoExiste } from "../../errors/ProductoNoExiste.js";
+
 import mongoose from "mongoose";
-import { productoSchema } from "../../schemas/pedidoSchemaMongo.js";
+import dotenv from "dotenv";
+import { productoSchema2 } from "../../schemas/pedidoSchemaMongo.js";
+
+dotenv.config();
 
 export class ProductoRepository {
   constructor() {
-    this.ProductoModel = mongoose.model('Productos', productoSchema);
+    this.mongoose = mongoose;
+    this.ur = process.env.DB_USERS_URI;
+    this.ProductoModel = mongoose.model('Productos', productoSchema2, 'Productos');
   }
 
   /**
@@ -15,12 +21,15 @@ export class ProductoRepository {
    * @returns {Promise<Producto>} El producto creado.
    */
   async crear(producto) {
+    console.log("Objeto plano a guardar:", producto.toJSON());
+
     const ultimoProducto = await this.ProductoModel.findOne().sort({ id: -1 });
     const maxId = ultimoProducto ? parseInt(ultimoProducto.id) : 0;
     
     producto.id = String(maxId + 1);
 
-    const newProduct = await this.ProductoModel.create(producto.toJSON());
+    const mongooseProduct = new this.ProductoModel(producto.toJSON());
+    const newProduct = await mongooseProduct.save();
     return mapToProducto(newProduct);
   }
 
@@ -31,37 +40,40 @@ export class ProductoRepository {
    * @throws {ProductoNoExiste} Si no se encuentra el producto.
    */
   async buscarProducto(id) {
-    const productoBuscado = await this.ProductoModel.findOne({ id: String(id) }).lean();
+    const productoBuscado = await this.ProductoModel.findOne({ id: String(id) }, { _id: 0 }).lean();
 
     if (!productoBuscado) {
       throw new ProductoNoExiste(id);
     }
 
-    return mapToProducto(productoBuscado);
+    const respuesta = mapToProducto(productoBuscado)
+
+    return respuesta;
   }
 
   /**
    * Devuelve todos los productos desde Mongo.
-   * @param {object} filtro - Objeto con los criterios de busqueda.
    * @returns {Promise<Producto[]>} Un array con todos los productos.
    */
   async buscarTodos(filtro) {
-    const productos = await this.ProductoModel.find(filtro).lean();
+    const productos = await this.ProductoModel.find(filtro, { _id: 0 }).lean();
     return mapToProductos(productos);
   }
-  
-  async connectDB(uri) {
-    await mongoose.connect(uri)
-      .then(() => console.log("Conectado a MongoDB desde ProductoRepository"))
-      .catch((err) => console.error("Error de conexión en ProductoRepository", err));
+
+  async buscarProductoBD(productoId) {
+    return await this.ProductoModel.findOne({ id: productoId });
+  }
+
+  async connectDB() {
+    this.mongoose.connect(this.ur)
+      .then(() => { console.log("Conectado a MongoDB de Productos Repo"); })
+      .catch((err) => { console.error("Error de conexion en Productos Repo", err); });
   }
 }
 
 // --- Funciones de Mapeo ---
 
 function mapToProducto(dataObject) {
-  if (!dataObject) return null;
-
   const vendedorPlano = dataObject.vendedor;
   const vendedor = new Usuario(
     vendedorPlano.id,
@@ -77,7 +89,7 @@ function mapToProducto(dataObject) {
     vendedor,
     dataObject.titulo,
     dataObject.descripcion,
-    dataObject.precioUnitario,
+    dataObject.precio,
     dataObject.categorias,
     dataObject.moneda,
     dataObject.stock,
@@ -89,4 +101,3 @@ function mapToProducto(dataObject) {
 function mapToProductos(dataObjects) {
   return dataObjects.map(mapToProducto);
 }
-

@@ -1,60 +1,50 @@
+// src/container.js
+
 import { PedidoController } from "./controllers/pedidoController.js";
 import { UsuarioController } from "./controllers/usuarioController.js";
 import { ProductoController } from "./controllers/productoController.js";
-import { NotificacionController } from "./controllers/notificacionController.js";
 
 import { PedidoService } from "./services/pedidoService.js";
 import { UsuarioService } from "./services/usuarioService.js";
 import { ProductoService } from "./services/productoService.js";
-import { NotificacionService } from "./services/notificacionService.js";
 
 import { PedidoRepository } from "./models/repositories/pedidoRepository.js";
-import { UsuarioRepository } from "./models/repositories/usuarioRepository.js";
+import { UsuarioRepositorio } from "./models/repositories/usuarioRepository.js";
 import { ProductoRepository } from "./models/repositories/productoRepository.js";
-import { NotificacionRepository } from "./models/repositories/notificacionRepository.js";
 
 import routes from "./routes/routes.js";
-import dotenv from "dotenv";
 
-dotenv.config();
-const mongoUri = process.env.DB_USERS_URI;
+const [pedidoRoutes, usuarioRoutes, productoRoutes] = routes;
 
 // --- 1. Crear los Repositorios ---
 const pedidoRepository = new PedidoRepository();
-const usuarioRepository = new UsuarioRepository();
+const usuarioRepository = new UsuarioRepositorio();
 const productoRepository = new ProductoRepository();
-const notificacionRepository = new NotificacionRepository();
 
 // --- 2. Conectar a la Base de Datos ---
-await pedidoRepository.connectDB(mongoUri);
-await usuarioRepository.connectDB(mongoUri);
-await productoRepository.connectDB(mongoUri);
-await notificacionRepository.connectDB(mongoUri);
+pedidoRepository.connectDB();
+usuarioRepository.connectDB();
+productoRepository.connectDB();
 
-// --- 3. Crear los Servicios ---
-const productoService = new ProductoService(productoRepository, usuarioRepository);
-const usuarioService = new UsuarioService(usuarioRepository, pedidoRepository);
-const notificacionService = new NotificacionService(notificacionRepository);
+// --- 2. Crear los Servicios ---
 const pedidoService = new PedidoService(
   pedidoRepository,
-  usuarioService,
-  productoService, 
-  notificacionService,
+  usuarioRepository,
+  productoRepository,
 );
+const usuarioService = new UsuarioService(usuarioRepository, pedidoRepository);
+const productoService = new ProductoService(productoRepository, usuarioRepository);
 
-// --- 4. Crear los Controladores ---
+// --- 3. Crear los Controladores ---
 const pedidoController = new PedidoController(pedidoService);
 const usuarioController = new UsuarioController(usuarioService);
 const productoController = new ProductoController(productoService);
-const notificacionController = new NotificacionController(notificacionService);
 
-// --- 5. Configurar las Rutas ---
-const [pedidoRoutes, usuarioRoutes, productoRoutes] = routes;
-
+// --- 4. Configurar las Rutas ---
 const configuredRoutes = [
   pedidoRoutes(pedidoController),
   usuarioRoutes(usuarioController),
-  productoRoutes(productoController)
+  productoRoutes(productoController),
 ];
 
 export { configuredRoutes };

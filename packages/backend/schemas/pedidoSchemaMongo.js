@@ -1,9 +1,18 @@
 import mongoose from "mongoose";
 import { boolean } from "zod";
 
-// --- Esquema principal para la colección de Usuarios ---
-// Este mantiene el ID único porque cada usuario en la colección de usuarios SÍ debe ser único.
-export const usuarioSchema = new mongoose.Schema({
+// --- Subdocumentos sin _id ---
+const usuarioSchema = new mongoose.Schema({
+  id: String,
+  nombre: String,
+  email: String,
+  telefono: String,
+  tipo: String,
+  fechaAlta: Date
+}, { _id: false });
+
+// _id generado automáticamente
+export const usuarioSchema2 = new mongoose.Schema({
   id: { type: String, required: true, unique: true },
   nombre: { type: String, required: true },
   email: { type: String, required: true },
@@ -13,9 +22,6 @@ export const usuarioSchema = new mongoose.Schema({
 }, { versionKey: false });
 
 
-// --- Esquemas para documentos EMBEBIDOS ---
-// Estos no deben tener restricciones de unicidad porque son copias de datos.
-
 const vendedorSchema = new mongoose.Schema({
   id: String,
   nombre: String,
@@ -23,31 +29,11 @@ const vendedorSchema = new mongoose.Schema({
   telefono: String,
   tipo: String,
   fechaAlta: Date
-}, );
-
-const compradorSchema = new mongoose.Schema({
-    id: { type: String, required: true }, // No es 'unique' aquí
-    nombre: { type: String, required: true },
-    email: { type: String, required: true },
-    telefono: { type: String, required: true },
-    tipo: { type: String, required: true },
-    fechaAlta: { type: Date, required: true }
-}, );
-
-// CORRECCIÓN: Creamos un esquema para el destinatario de la notificación que no impone un ID único.
-const usuarioDestinoSchema = new mongoose.Schema({
-    id: { type: String, required: true }, // No es 'unique' aquí
-    nombre: { type: String, required: true },
-    email: { type: String, required: true },
-    telefono: { type: String, required: true },
-    tipo: { type: String, required: true },
-    fechaAlta: { type: Date, required: true }
-}, );
-
+}, { _id: false });
 
 export const notificacionSchema = new mongoose.Schema({
   id: String,
-  usuarioDestino: usuarioDestinoSchema,
+  usuarioDestino: usuarioSchema,
   mensaje: String,
   fechaAlta: Date,
   leida: Boolean,
@@ -65,7 +51,7 @@ export const productoSchema = new mongoose.Schema({
   stock: Number,
   fotos: [String],
   disponible: Boolean
-}, );
+}, { _id: false });
 
 // _id generado automáticamente
 export const productoSchema2 = new mongoose.Schema({
@@ -82,11 +68,11 @@ export const productoSchema2 = new mongoose.Schema({
 }, { versionKey: false });
 
 const itemPedidoSchema = new mongoose.Schema({
-  producto: productoSchema,
+  producto: String,
   cantidad: Number,
   precioUnitario: Number,
   precioTotal: Number
-}, );
+}, { _id: false });
 
 const direccionSchema = new mongoose.Schema({
   calle: String,
@@ -99,12 +85,12 @@ const direccionSchema = new mongoose.Schema({
   pais: String,
   lat: String,
   lon: String
-}, );
+}, { _id: false });
 
-// --- Documento principal de Pedido ---
+// --- Documento principal sin __v ---
 export const pedidoSchema = new mongoose.Schema({
   id: String,
-  comprador: compradorSchema,
+  comprador: usuarioSchema,
   itemsPedidos: [itemPedidoSchema],
   total: Number,
   moneda: String,
@@ -113,3 +99,17 @@ export const pedidoSchema = new mongoose.Schema({
   fechaCreacion: Date
 }, { versionKey: false });
 
+// _id generado automáticamente
+export const pedidosSchema2 = new mongoose.Schema({
+  id: { type: String, required: true, unique: true },
+  comprador: { type: mongoose.Schema.Types.ObjectId, ref: 'Users', required: true },
+  itemsPedidos: { type: [itemPedidoSchema], required: true },
+  total: { type: Number, required: true },
+  moneda: { type: String, required: true },
+  direccionDeEntrega: { type: direccionSchema, required: true },
+  estadoPedido: { type: String, required: true },
+  fechaCreacion: { type: Date, required: true }
+}, { versionKey: false });
+
+// Exportación
+export { usuarioSchema };
