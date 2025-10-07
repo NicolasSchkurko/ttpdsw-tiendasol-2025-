@@ -1,9 +1,5 @@
 import { Usuario } from "../models/entities/Usuario.js";
-import {
-  idParamSchema,
-  crearUsuarioSchema,
-} from "../schemas/requestSchemas.js";
-import { ErrorDeValidacion } from "../errors/ErrorDeValidacion.js";
+
 
 export class UsuarioService {
   constructor(usuarioRepository, pedidoRepository) {
@@ -12,17 +8,11 @@ export class UsuarioService {
   }
 
   /**
-   * Valida los datos de la request, crea un DTO y maneja la creación de un usuario.
+   * Obtiene un DTO y maneja la creación de un usuario.
    * @param {object} req - El objeto de la request de Express.
    * @returns {Promise<Usuario>} El usuario creado.
    */
-  async crear(req) {
-    const result = crearUsuarioSchema.safeParse(req.body);
-    if (result.error) {
-      throw new ErrorDeValidacion("body", result.error.errors);
-    }
-
-    const usuarioDto = result.data;
+  async crear(usuarioDto) {
     const nuevoUsuario = new Usuario(
       null, // El ID se asigna en el repositorio.
       usuarioDto.nombre,
@@ -44,43 +34,20 @@ export class UsuarioService {
   }
 
   /**
-   * Valida el ID de la request y busca un usuario.
-   * @param {object} req - El objeto de la request de Express.
-   * @returns {Promise<Usuario>} El usuario encontrado.
-   */
-  async buscarPorId(req) {
-    const resultParams = idParamSchema.safeParse(req.params);
-    if (resultParams.error) {
-      throw new ErrorDeValidacion("params", resultParams.error.errors);
-    }
-
-    const { id } = resultParams.data;
-    return this.usuarioRepository.buscarUsuario(id);
-  }
-
-  /**
-   * Busca un usuario por su ID. Diseñado para ser llamado por otros servicios.
+   * Busca un usuario por su ID.
    * @param {string} id - El ID del usuario a buscar.
    * @returns {Promise<Usuario>} El usuario encontrado.
    */
   async buscarUsuarioPorId(id) {
-    // La validación con Zod no es necesaria aquí, ya que se confía en la llamada interna.
-    // El repositorio ya se encarga de lanzar un error si el usuario no existe.
     return this.usuarioRepository.buscarUsuario(id);
   }
 
   /**
-   * Valida el ID de la request y busca el historial de pedidos de un usuario.
+   * Obtiene el id y busca el historial de pedidos de un usuario.
    * @param {object} req - El objeto de la request de Express.
    * @returns {Promise<Pedido[]>} Una lista de los pedidos del usuario.
    */
-  async buscarListaPedidosPorUsuario(req) {
-    const resultParams = idParamSchema.safeParse(req.params);
-    if (resultParams.error) {
-      throw new ErrorDeValidacion("params", resultParams.error.errors);
-    }
-    
-    const { id } = resultParams.data;
+  async buscarPedidosPorUsuario(id) {
 
     // Validar que el usuario existe (el repo ya lanza un error si no lo encuentra).
     await this.usuarioRepository.buscarUsuario(id);

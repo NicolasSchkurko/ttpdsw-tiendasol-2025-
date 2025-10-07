@@ -7,7 +7,9 @@ import { z } from "zod";
 /**
  * Schema para validar IDs que vienen como parámetros en la URL.
  */
-export const idSchema = z.string().min(1, "El ID no puede estar vacío");
+export const idSchema = z.object({
+  id: z.string().min(1, "El ID no puede estar vacío"),
+});
 
 // =================================================================
 // --- Schemas para requests de Usuario ---

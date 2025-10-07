@@ -1,12 +1,6 @@
 import { Pedido } from "../models/entities/Pedido.js";
 import { ItemPedido } from "../models/entities/ItemPedido.js";
-import {
-  crearPedidoSchema,
-  cancelarPedidoSchema,
-  enviarPedidoSchema,
-  idParamSchema,
-} from "../schemas/requestSchemas.js";
-import { ErrorDeValidacion } from "../errors/ErrorDeValidacion.js";
+
 
 export class PedidoService {
   constructor(
@@ -21,13 +15,7 @@ export class PedidoService {
     this.notificacionService = notificacionService;
   }
 
-  async crear(req) {
-    const resultBody = crearPedidoSchema.safeParse(req.body);
-    if (resultBody.error) {
-      throw new ErrorDeValidacion("body", resultBody.error.errors);
-    }
-    const pedidoDto = resultBody.data;
-
+  async crear(pedidoDto) {
     const comprador = await this.usuarioService.buscarUsuarioPorId(
       pedidoDto.compradorId,
     );
@@ -62,15 +50,8 @@ export class PedidoService {
     return pedidoCreado;
   }
 
-  async cancelar(req) {
-    const resultParams = idParamSchema.safeParse(req.params);
-    if (resultParams.error) throw new ErrorDeValidacion("params", resultParams.error.errors);
-
-    const resultBody = cancelarPedidoSchema.safeParse(req.body);
-    if (resultBody.error) throw new ErrorDeValidacion("body", resultBody.error.errors);
-
-    const { id: pedidoId } = resultParams.data;
-    const { usuarioId, motivo } = resultBody.data;
+  async cancelar(id,pedidoDto) {
+    const { usuarioId, motivo } = pedidoDto;
 
     const usuario = await this.usuarioService.buscarUsuarioPorId(usuarioId);
 
@@ -81,16 +62,7 @@ export class PedidoService {
     );
   }
 
-  async enviar(req) {
-    const resultParams = idParamSchema.safeParse(req.params);
-    if (resultParams.error) throw new ErrorDeValidacion("params", resultParams.error.errors);
-
-    const resultBody = enviarPedidoSchema.safeParse(req.body);
-    if (resultBody.error) throw new ErrorDeValidacion("body", resultBody.error.errors);
-    
-    const { id: pedidoId } = resultParams.data;
-    const { usuarioId } = resultBody.data;
-
+  async enviar(pedidoId,usuarioId) {
     const usuario = await this.usuarioService.buscarUsuarioPorId(
       usuarioId,
     );
@@ -101,11 +73,7 @@ export class PedidoService {
     );
   }
 
-  async consultar(req) {
-    const resultParams = idParamSchema.safeParse(req.params);
-    if (resultParams.error) throw new ErrorDeValidacion("params", resultParams.error.errors);
-
-    const { id } = resultParams.data;
+  async consultar(id) {
     return this.pedidoRepository.buscarPedido(id);
   }
 

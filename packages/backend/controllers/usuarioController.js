@@ -1,11 +1,24 @@
+import {
+  idSchema,
+  crearUsuarioSchema,
+} from "../schemas/requestSchemas.js";
+import { ErrorDeValidacion } from "../errors/ErrorDeValidacion.js";
+
+
 export class UsuarioController {
   constructor(usuarioService) {
     this.usuarioService = usuarioService;
   }
 
   crear(req, res, next) {
+
+    const result = crearUsuarioSchema.safeParse(req.body);
+    if (result.error) {
+      throw new ErrorDeValidacion("body", result.error.errors);
+    }
+
     this.usuarioService
-      .crear(req)
+      .crear(result.data)
       .then((usuarioCreado) => {
         res.status(201).json({
           message: "Usuario creado correctamente.",
@@ -25,8 +38,13 @@ export class UsuarioController {
   }
 
   buscarPorId(req, res, next) {
+    const resultParams = idSchema.safeParse(req.params);
+    if (resultParams.error) {
+      throw new ErrorDeValidacion("params", resultParams.error.errors);
+    }
+
     this.usuarioService
-      .buscarPorId(req)
+      .buscarUsuarioPorId(resultParams.data.id)
       .then((usuario) => {
         res.status(200).json(usuario);
       })
@@ -34,8 +52,13 @@ export class UsuarioController {
   }
 
   buscarPedidosPorUsuario(req, res, next) {
+    const resultParams = idSchema.safeParse(req.params);
+    if (resultParams.error) {
+      throw new ErrorDeValidacion("params", resultParams.error.errors);
+    }
+
     this.usuarioService
-      .buscarPedidosPorUsuario(req)
+      .buscarPedidosPorUsuario(resultParams.data.id)
       .then((pedidos) => {
         res.status(200).json(pedidos);
       })

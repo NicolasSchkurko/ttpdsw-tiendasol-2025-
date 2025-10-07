@@ -1,8 +1,7 @@
 import mongoose from "mongoose";
 import { boolean } from "zod";
 
-// --- Esquema principal para la colección de Usuarios ---
-// Este mantiene el ID único porque cada usuario en la colección de usuarios SÍ debe ser único.
+
 export const usuarioSchema = new mongoose.Schema({
   id: { type: String, required: true, unique: true },
   nombre: { type: String, required: true },
@@ -13,8 +12,6 @@ export const usuarioSchema = new mongoose.Schema({
 }, { versionKey: false });
 
 
-// --- Esquemas para documentos EMBEBIDOS ---
-// Estos no deben tener restricciones de unicidad porque son copias de datos.
 
 const vendedorSchema = new mongoose.Schema({
   id: String,
@@ -26,7 +23,7 @@ const vendedorSchema = new mongoose.Schema({
 }, );
 
 const compradorSchema = new mongoose.Schema({
-    id: { type: String, required: true }, // No es 'unique' aquí
+    id: { type: String, required: true }, 
     nombre: { type: String, required: true },
     email: { type: String, required: true },
     telefono: { type: String, required: true },
@@ -34,9 +31,9 @@ const compradorSchema = new mongoose.Schema({
     fechaAlta: { type: Date, required: true }
 }, );
 
-// CORRECCIÓN: Creamos un esquema para el destinatario de la notificación que no impone un ID único.
+
 const usuarioDestinoSchema = new mongoose.Schema({
-    id: { type: String, required: true }, // No es 'unique' aquí
+    id: { type: String, required: true }, 
     nombre: { type: String, required: true },
     email: { type: String, required: true },
     telefono: { type: String, required: true },

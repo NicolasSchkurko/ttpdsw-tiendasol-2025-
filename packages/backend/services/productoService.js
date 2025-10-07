@@ -1,9 +1,5 @@
 import { Producto } from "../models/entities/Producto.js";
-import {
-  idParamSchema,
-  crearProductoSchema,
-} from "../schemas/requestSchemas.js";
-import { ErrorDeValidacion } from "../errors/ErrorDeValidacion.js";
+
 
 export class ProductoService {
   constructor(productoRepository, usuarioRepository) {
@@ -16,14 +12,7 @@ export class ProductoService {
    * @param {object} req - El objeto de la request de Express.
    * @returns {Promise<Producto>} El producto creado.
    */
-  async crear(req) {
-    const result = crearProductoSchema.safeParse(req.body);
-    if (result.error) {
-      throw new ErrorDeValidacion("body", result.error.errors);
-    }
-
-    const productoDto = result.data;
-
+  async crear(productoDto) {
     // 1. Validar que el vendedor del producto existe.
     const vendedor = await this.usuarioRepository.buscarUsuario(
       productoDto.vendedorId,
@@ -79,13 +68,7 @@ export class ProductoService {
    * @param {object} req - El objeto de la request de Express.
    * @returns {Promise<Producto>} El producto encontrado.
    */
-  async buscarPorId(req) {
-    const resultParams = idParamSchema.safeParse(req.params);
-    if (resultParams.error) {
-      throw new ErrorDeValidacion("params", resultParams.error.errors);
-    }
-
-    const { id } = resultParams.data;
+  async buscarPorId(id) {
     return this.productoRepository.buscarProducto(id);
   }
 

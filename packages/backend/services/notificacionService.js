@@ -1,7 +1,5 @@
 import { Notificacion } from "../models/entities/Notificacion.js";
 import { notificacionTemplates } from "../utils/notificacionTemplates.js";
-import { idParamSchema } from "../schemas/requestSchemas.js";
-import { ErrorDeValidacion } from "../errors/ErrorDeValidacion.js";
 
 export class NotificacionService {
   constructor(notificacionRepository) {
@@ -27,31 +25,19 @@ export class NotificacionService {
 
   /**
    * Obtiene la lista de notificaciones para un usuario concreto.
-   * @param {object} req - El objeto de la request de Express.
+   * @param {object} id - El objeto de la request de Express.
    * @returns {Promise<Notificacion[]>} Una lista de notificaciones.
    */
-  async listarPorUsuario(req) {
-    const result = idParamSchema.safeParse(req.params);
-    if (result.error) {
-      throw new ErrorDeValidacion("params", result.error.errors);
-    }
-    
-    const { id } = result.data;
+  async listarPorUsuario(id) {
     return this.notificacionRepository.listarPorUsuario(id);
   }
 
   /**
    * Marca una notificación específica como leída.
-   * @param {object} req - El objeto de la request de Express.
+   * @param {object} id - El objeto de la request de Express.
    * @returns {Promise<Notificacion>} La notificación actualizada.
    */
-  async marcarComoLeida(req) {
-    const result = idParamSchema.safeParse(req.params);
-    if (result.error) {
-      throw new ErrorDeValidacion("params", result.error.errors);
-    }
-    
-    const { id } = result.data;
+  async marcarComoLeida(id) {
     return this.notificacionRepository.marcarComoLeida(id);
   }
 }
