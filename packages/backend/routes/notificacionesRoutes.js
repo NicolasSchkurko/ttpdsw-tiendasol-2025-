@@ -34,7 +34,7 @@ const pathNotificacion = `/notificaciones`;
  *       description: El ID de la notificación.
  */
 
-export default function notificacionRoutes(notificacionController, pathBase) {
+export default function notificacionRoutes(notificacionController) {
   const router = express.Router();
 
 /**
@@ -59,7 +59,7 @@ export default function notificacionRoutes(notificacionController, pathBase) {
  *         description: No se encontró la notificación.
  */
   router.patch(
-    `${pathBase}${pathNotificacion}/:id/leida`,
+    `${pathNotificacion}/:id/leida`,
     notificacionController.marcarComoLeida.bind(notificacionController)
   );
 

@@ -104,7 +104,7 @@ const pathPedido = "/pedidos";
  *       description: El ID del pedido.
  */
 
-export default function pedidoRoutes(pedidoController, pathBase) {
+export default function pedidoRoutes(pedidoController) {
   const router = express.Router();
 
   /**
@@ -151,7 +151,7 @@ export default function pedidoRoutes(pedidoController, pathBase) {
    *               items:
    *                 $ref: '#/components/schemas/Pedido'
    */
-  router.get(`${pathBase}${pathPedido}`, pedidoController.buscarTodos.bind(pedidoController));
+  router.get(`${pathPedido}`, pedidoController.buscarTodos.bind(pedidoController));
 
   /**
    * @swagger
@@ -172,7 +172,7 @@ export default function pedidoRoutes(pedidoController, pathBase) {
    *         description: No se encontró el pedido.
    */
   router.get(
-    `${pathBase}${pathPedido}/:id`,
+    `${pathPedido}/:id`,
     pedidoController.consultar.bind(pedidoController),
   );
 
@@ -232,7 +232,7 @@ export default function pedidoRoutes(pedidoController, pathBase) {
    *         description: Pedido cancelado exitosamente.
    */
   router.post(
-    `${pathBase}${pathPedido}/:id/cancelar`,
+    `${pathPedido}/:id/cancelar`,
     pedidoController.cancelar.bind(pedidoController),
   );
 
@@ -259,7 +259,7 @@ export default function pedidoRoutes(pedidoController, pathBase) {
    *         description: Pedido enviado exitosamente.
    */
   router.post(
-    `${pathBase}${pathPedido}/:id/enviar`,
+    `${pathPedido}/:id/enviar`,
     pedidoController.enviar.bind(pedidoController),
   );
 

@@ -53,10 +53,10 @@ const notificacionController = new NotificacionController(notificacionService);
 const [pedidoRoutes, usuarioRoutes, productoRoutes, notificacionRoutes] = routes;
 
 const configuredRoutes = [
-  pedidoRoutes(pedidoController, apiBasePath),
-  usuarioRoutes(usuarioController, apiBasePath),
-  productoRoutes(productoController, apiBasePath),
-  notificacionRoutes(notificacionController, apiBasePath),
+  pedidoRoutes(pedidoController),
+  usuarioRoutes(usuarioController),
+  productoRoutes(productoController),
+  notificacionRoutes(notificacionController),
 ];
 
-export { configuredRoutes };
+export { configuredRoutes, apiBasePath };

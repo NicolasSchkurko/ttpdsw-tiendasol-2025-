@@ -57,7 +57,7 @@ const pathProducto = "/productos";
  *         type: string
  *       description: El ID del producto.
  */
-export default function productoRoutes(productoController, pathBase) {
+export default function productoRoutes(productoController) {
   const router = express.Router();
 
   /**
@@ -110,7 +110,7 @@ export default function productoRoutes(productoController, pathBase) {
    *                 $ref: '#/components/schemas/Producto'
    */
   router.get(
-    `${pathBase}${pathProducto}`,
+    `${pathProducto}`,
     productoController.buscarTodos.bind(productoController),
   );
 
@@ -133,7 +133,7 @@ export default function productoRoutes(productoController, pathBase) {
    *         description: No se encontró el producto.
    */
   router.get(
-    `${pathBase}${pathProducto}/:id`,
+    `${pathProducto}/:id`,
     productoController.buscarPorId.bind(productoController),
   );
 
@@ -177,7 +177,7 @@ export default function productoRoutes(productoController, pathBase) {
    *       '201':
    *         description: Producto creado exitosamente.
    */
-  router.post(`${pathBase}${pathProducto}`, 
+  router.post(`${pathProducto}`, 
     productoController.crear.bind(productoController));
 
   router.use(comercioErrorHandler);

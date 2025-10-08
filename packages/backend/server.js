@@ -48,8 +48,8 @@ export class Server {
     this.routes.push(route);
   }
 
-  configureRoutes() {
-    this.routes.forEach((route) => this.app.use(route));
+  configureRoutes(apiBasePath) {
+    this.routes.forEach((route) => this.app.use(apiBasePath,route));
   }
 
   launch() {

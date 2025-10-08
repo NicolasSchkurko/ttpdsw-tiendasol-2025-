@@ -43,7 +43,7 @@ const pathUsuario = "/usuarios";
  *         type: string
  *       description: El ID del usuario.
  */
-export default function usuarioRoutes(usuarioController, pathBase) {
+export default function usuarioRoutes(usuarioController) {
   const router = express.Router();
 
   /**
@@ -70,7 +70,7 @@ export default function usuarioRoutes(usuarioController, pathBase) {
    *                 $ref: '#/components/schemas/Usuario'
    */
   router.get(
-    `${pathBase}${pathUsuario}`,
+    `${pathUsuario}`,
     usuarioController.buscarTodos.bind(usuarioController),
   );
 
@@ -93,7 +93,7 @@ export default function usuarioRoutes(usuarioController, pathBase) {
    *         description: No se encontró el usuario.
    */
   router.get(
-    `${pathBase}${pathUsuario}/:id`,
+    `${pathUsuario}/:id`,
     usuarioController.buscarPorId.bind(usuarioController),
   );
 
@@ -122,7 +122,7 @@ export default function usuarioRoutes(usuarioController, pathBase) {
    *       '201':
    *         description: Usuario creado exitosamente.
    */
-  router.post(`${pathBase}${pathUsuario}`
+  router.post(`${pathUsuario}`
     , usuarioController.crear.bind(usuarioController));
 
   /**
@@ -152,7 +152,7 @@ export default function usuarioRoutes(usuarioController, pathBase) {
    *         description: No se encontró el usuario.
    */
   router.get(
-    `${pathBase}${pathUsuario}/:id/notificaciones`,
+    `${pathUsuario}/:id/notificaciones`,
     usuarioController.listarNotificaciones.bind(usuarioController)
   );
 

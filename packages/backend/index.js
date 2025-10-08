@@ -1,7 +1,7 @@
 import "dotenv/config";
 import express from "express";
 import { Server } from "./server.js";
-import { configuredRoutes } from "./container.js"; // Importamos las rutas
+import { configuredRoutes, apiBasePath } from "./container.js"; // Importamos las rutas
 
 // Creamos la instancia de la aplicación Express
 const app = express();
@@ -16,5 +16,5 @@ const server = new Server(app, port);
 configuredRoutes.forEach((route) => server.addRoute(route));
 
 // Configuramos las rutas en Express y lanzamos el servidor
-server.configureRoutes();
+server.configureRoutes(apiBasePath);
 server.launch();
