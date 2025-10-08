@@ -18,6 +18,7 @@ import dotenv from "dotenv";
 
 dotenv.config();
 const mongoUri = process.env.DB_USERS_URI;
+const apiBasePath = process.env.API_BASE_PATH || "/api";
 
 // --- 1. Crear los Repositorios ---
 const pedidoRepository = new PedidoRepository();
@@ -52,10 +53,10 @@ const notificacionController = new NotificacionController(notificacionService);
 const [pedidoRoutes, usuarioRoutes, productoRoutes, notificacionRoutes] = routes;
 
 const configuredRoutes = [
-  pedidoRoutes(pedidoController),
-  usuarioRoutes(usuarioController),
-  productoRoutes(productoController),
-  notificacionRoutes(notificacionController),
+  pedidoRoutes(pedidoController, apiBasePath),
+  usuarioRoutes(usuarioController, apiBasePath),
+  productoRoutes(productoController, apiBasePath),
+  notificacionRoutes(notificacionController, apiBasePath),
 ];
 
 export { configuredRoutes };

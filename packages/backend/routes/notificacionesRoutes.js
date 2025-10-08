@@ -1,7 +1,7 @@
 import express from "express";
 import { comercioErrorHandler } from "../middlewares/resourceErrorHandler.js";
 
-const pathNotificacion = "/notificaciones";
+const pathNotificacion = `/notificaciones`;
 
 /**
  * @swagger
@@ -34,7 +34,7 @@ const pathNotificacion = "/notificaciones";
  *       description: El ID de la notificación.
  */
 
-export default function notificacionRoutes(notificacionController) {
+export default function notificacionRoutes(notificacionController, pathBase) {
   const router = express.Router();
 
 /**
@@ -59,7 +59,7 @@ export default function notificacionRoutes(notificacionController) {
  *         description: No se encontró la notificación.
  */
   router.patch(
-    `${pathNotificacion}/:id/leida`,
+    `${pathBase}${pathNotificacion}/:id/leida`,
     notificacionController.marcarComoLeida.bind(notificacionController)
   );
 

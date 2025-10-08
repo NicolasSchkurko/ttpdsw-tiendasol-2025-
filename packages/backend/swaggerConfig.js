@@ -10,7 +10,7 @@ const options = {
     },
     servers: [
       {
-        url: "http://localhost:3000/api", // Cambia esto por la URL de tu servidor
+        url: "http://localhost:3000/api", // RUTA BASE DE LA API
       },
     ],
   },
@@ -19,6 +19,7 @@ const options = {
     "./routes/pedidoRoutes.js",
     "./routes/productoRoutes.js",
     "./routes/usuarioRoutes.js",
+    "./routes/notificacionesRoutes.js",
   ],
 };
 
