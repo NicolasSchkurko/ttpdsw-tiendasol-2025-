@@ -38,6 +38,16 @@ const pathProducto = "/productos";
  *           type: integer
  *           description: Cantidad de unidades disponibles.
  *           example: 15
+ *         fotos:
+ *           type: array
+ *           items:
+ *            type: string
+ *           description: Fotos ilustrativas del producto.
+ *           example: ["https://example.com/foto1.jpg", "https://example.com/foto2.jpg"]
+ *         disponible:
+ *           type: boolean
+ *           description: Disponibilidad del producto.
+ *           example: true
  *   parameters:
  *     productoId:
  *       in: path
@@ -148,14 +158,21 @@ export default function productoRoutes(productoController) {
    *                 type: string
    *               precioUnitario:
    *                 type: number
+   *               moneda:
+   *                 type: string
    *               categorias:
    *                 type: array
    *                 items:
    *                   type: string
-   *               moneda:
-   *                 type: string
    *               stock:
    *                 type: integer
+   *               fotos:
+   *                 type: array
+   *                 items:
+   *                   type: string
+   *                   format: url
+   *               disponible:
+   *                 type: boolean
    *     responses:
    *       '201':
    *         description: Producto creado exitosamente.

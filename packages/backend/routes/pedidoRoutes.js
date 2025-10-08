@@ -7,6 +7,49 @@ const pathPedido = "/pedidos";
  * @swagger
  * components:
  *   schemas:
+ *     direccionSchema:
+ *        type: object
+ *        properties:
+ *          calle:
+ *            type: string
+ *            description: Nombre de la calle.
+ *            example: "Av. Libertador"
+ *          altura:
+ *            type: string
+ *            description: Número o altura de la calle.
+ *            example: "742"
+ *          piso:
+ *            type: string
+ *            description: Piso del domicilio (opcional).
+ *            example: "1"
+ *          departamento:
+ *            type: string
+ *            description: Departamento del domicilio (opcional).
+ *            example: "A"
+ *          codigoPostal:
+ *            type: string
+ *            description: Código postal.
+ *            example: "1234"
+ *          ciudad:
+ *            type: string
+ *            description: Ciudad de entrega.
+ *            example: "Springfield"
+ *          provincia:
+ *            type: string
+ *            description: Provincia de entrega.
+ *            example: "Buenos Aires"
+ *          pais:
+ *            type: string
+ *            description: País de entrega.
+ *            example: "Argentina"
+ *          lat:
+ *            type: string
+ *            description: Latitud geográfica (opcional).
+ *            example: "-34.6037"
+ *          lon:
+ *            type: string
+ *            description: Longitud geográfica (opcional).
+ *            example: "-58.3816"
  *     ItemPedido:
  *       type: object
  *       properties:
@@ -28,9 +71,6 @@ const pathPedido = "/pedidos";
  *         comprador:
  *           type: object
  *           description: Objeto del usuario comprador.
- *         vendedor:
- *           type: object
- *           description: Objeto del usuario vendedor.
  *         itemsPedidos:
  *           type: array
  *           items:
@@ -39,10 +79,21 @@ const pathPedido = "/pedidos";
  *           type: number
  *           description: Costo total del pedido.
  *           example: 150.75
+ *         moneda:
+ *           type: string
+ *           description: Tipo de moneda usada como pago.
+ *           example: ARG
+ *         direccionDeEntrega:
+ *           type: object
+ *           $ref: '#/components/schemas/direccionSchema'
  *         estadoPedido:
  *           type: string
  *           description: Estado actual del pedido.
- *           example: "pendiente"
+ *           example: "PENDIENTE"
+ *         fechaCreacion:
+ *           type: string
+ *           description: Fecha en la que se creo el pedido, autogenerado.
+ *           example: "2025-10-08T01:50:14.211Z"
  *   parameters:
  *     pedidoId:
  *       in: path
@@ -140,14 +191,15 @@ export default function pedidoRoutes(pedidoController) {
    *             properties:
    *               compradorId:
    *                 type: string
-   *               moneda:
-   *                 type: string
-   *               direccionDeEntrega:
-   *                 type: string
    *               items:
    *                 type: array
    *                 items:
    *                   $ref: '#/components/schemas/ItemPedido'
+   *               moneda:
+   *                 type: string
+   *               direccionDeEntrega:
+   *                 $ref: '#/components/schemas/direccionSchema'
+   *               
    *     responses:
    *       '201':
    *         description: Pedido creado exitosamente.
@@ -204,7 +256,7 @@ export default function pedidoRoutes(pedidoController) {
    *                 description: ID del usuario (vendedor) que realiza el envío.
    *     responses:
    *       '200':
-   *         description: Pedido marcado como enviado exitosamente.
+   *         description: Pedido enviado exitosamente.
    */
   router.post(
     `${pathPedido}/:id/enviar`,
