@@ -119,9 +119,7 @@ export class PedidoRepository {
 
   async crearID() {
     const maxId = await this.PedidoModel.findOne().sort({ id: -1 });
-
-    const numberMaxId = parseInt(maxId.id) + 1;
-
+    const numberMaxId = maxId ? parseInt(maxId.id) + 1 : 1;
     return String(numberMaxId);
   }
 
