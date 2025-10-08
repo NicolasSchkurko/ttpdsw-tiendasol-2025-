@@ -11,27 +11,30 @@ export class NotificacionRepository {
     );
   }
 
-  async crear(notificacion) {
-    const ultimaNotif = await this.NotificacionModel.findOne().sort({ id: -1 });
-    const maxId = ultimaNotif ? parseInt(ultimaNotif.id) : 0;
-    notificacion.id = String(maxId + 1);
+crear(notificacion) {
+    return this.NotificacionModel.findOne()
+      .sort({ id: -1 })
+      .then((ultimaNotif) => {
+        const maxId = ultimaNotif ? parseInt(ultimaNotif.id) : 0;
+        notificacion.id = String(maxId + 1);
 
-    const notificacionCreada = await this.NotificacionModel.create(
-      notificacion.toJSON(),
-    );
-    return mapToNotificacion(notificacionCreada);
-  }
+        return this.NotificacionModel.create(notificacion.toJSON());
+      })
+      .then((notificacionCreada) => {
+        return mapToNotificacion(notificacionCreada);
+      });
+}
 
-  async listarPorUsuario(idUsuario) {
-    const notificaciones = await this.NotificacionModel.find({
+  listarPorUsuario(idUsuario) {
+    const notificaciones = this.NotificacionModel.find({
       "usuarioDestino.id": String(idUsuario),
     }).lean();
     return notificaciones.map(mapToNotificacion);
   }
 
-  async marcarComoLeida(id) {
+  marcarComoLeida(id) {
     const notificacionActualizada =
-      await this.NotificacionModel.findOneAndUpdate(
+       this.NotificacionModel.findOneAndUpdate(
         { id: String(id) },
         { $set: { leida: true, fechaLeida: new Date() } },
         { new: true },
@@ -40,15 +43,15 @@ export class NotificacionRepository {
     return mapToNotificacion(notificacionActualizada);
   }
 
-  async connectDB(uri) {
-    await mongoose
-      .connect(uri)
-      .then(() =>
-        console.log("Conectado a MongoDB desde NotificacionRepository"),
-      )
-      .catch((err) =>
-        console.error("Error de conexión en NotificacionRepository", err),
-      );
+  connectDB(uri) {
+      return mongoose
+        .connect(uri)
+        .then(() => {
+          console.log("Conectado a MongoDB desde NotificacionRepository");
+        })
+        .catch((err) => {
+          console.error("Error de conexión en NotificacionRepository", err);
+        });
   }
 }
 

@@ -10,7 +10,7 @@ export class UsuarioService {
    * @param {object} usuarioDto - DTO con los datos para crear un usuario.
    * @returns {Promise<Usuario>} El usuario creado.
    */
-  async crear(usuarioDto) {
+  crear(usuarioDto) {
     const nuevoUsuario = new Usuario(
       null, // El ID se asigna en el repositorio.
       usuarioDto.nombre,
@@ -20,14 +20,14 @@ export class UsuarioService {
       new Date(), // La fecha de alta es cuando se crea.
     );
 
-    return await this.usuarioRepository.crear(nuevoUsuario);
+    return this.usuarioRepository.crear(nuevoUsuario);
   }
 
   /**
    * Devuelve todos los usuarios.
    * @returns {Promise<Usuario[]>} Una lista de todos los usuarios.
    */
-  async buscarTodos() {
+  buscarTodos() {
     return this.usuarioRepository.buscarTodos();
   }
 
@@ -36,7 +36,7 @@ export class UsuarioService {
    * @param {string} id - El ID del usuario a buscar.
    * @returns {Promise<Usuario>} El usuario encontrado.
    */
-  async buscarUsuarioPorId(id) {
+  buscarUsuarioPorId(id) {
     return this.usuarioRepository.buscarUsuario(id);
   }
 }

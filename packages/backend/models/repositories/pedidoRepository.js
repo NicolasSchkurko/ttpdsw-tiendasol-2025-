@@ -14,7 +14,7 @@ export class PedidoRepository {
     this.PedidoModel = mongoose.model("Pedidos", pedidoSchema);
     this.NotificacionModel = mongoose.model(
       "Notificaciones",
-      notificacionSchema,
+      notificacionSchema
     );
   }
   /**
@@ -22,16 +22,16 @@ export class PedidoRepository {
    * @param {Pedido} pedido - El pedido a crear
    * @returns {Promise<Pedido>} El pedido creado.
    */
-  async crear(pedido) {
-    await pedido.esDelMismoVendedor();
-
-    const id = await this.crearID();
-
-    pedido.id = id;
-
-    const newPedido = await this.PedidoModel.create(pedido.toJSON());
-
-    return mapToPedido(newPedido);
+  crear(pedido) {
+    return Promise.resolve(pedido.esDelMismoVendedor())
+      .then(() => this.crearID())
+      .then((id) => {
+        pedido.id = id;
+        return this.PedidoModel.create(pedido.toJSON());
+      })
+      .then((newPedido) => {
+        return mapToPedido(newPedido);
+      });
   }
 
   /**
@@ -41,36 +41,40 @@ export class PedidoRepository {
    * @param {string} motivo - El motivo de la cancelación.
    * @returns {Promise<Pedido>} El pedido actualizado.
    */
-  async cancelarPedido(idPedido, usuario, motivo) {
-    const pedidoEntity = await this.buscarPedido(idPedido);
-
-    await pedidoEntity.marcarComoCancelado(usuario, motivo);
-
-    const notificacionNueva = pedidoEntity.notificaciones[0].toJSON(); //mejorable
-
-    await this.NotificacionModel.create(notificacionNueva);
-
-    await this.PedidoModel.updateOne(
-      { id: idPedido },
-      { $set: pedidoEntity.toJSON() },
-      { strict: false },
-    );
-
-    return pedidoEntity;
+  cancelarPedido(idPedido, usuario, motivo) {
+    return this.buscarPedido(idPedido).then((pedidoEntity) => {
+      return Promise.resolve(pedidoEntity.marcarComoCancelado(usuario, motivo))
+        .then(() => {
+          const notificacionNueva = pedidoEntity.notificaciones[0].toJSON(); //mejorable
+          return this.NotificacionModel.create(notificacionNueva);
+        })
+        .then(() => {
+          return this.PedidoModel.updateOne(
+            { id: idPedido },
+            { $set: pedidoEntity.toJSON() },
+            { strict: false }
+          );
+        })
+        .then(() => {
+          return pedidoEntity;
+        });
+    });
   }
 
-  async enviarPedido(idPedido, vendedor) {
-    const pedidoEntity = await this.buscarPedido(idPedido);
-
-    await pedidoEntity.marcarComoEnviado(vendedor);
-
-    await this.PedidoModel.updateOne(
-      { id: idPedido },
-      { $set: pedidoEntity.toJSON() },
-      { strict: false },
-    );
-
-    return pedidoEntity;
+  enviarPedido(idPedido, vendedor) {
+    return this.buscarPedido(idPedido).then((pedidoEntity) => {
+      return Promise.resolve(pedidoEntity.marcarComoEnviado(vendedor))
+        .then(() => {
+          return this.PedidoModel.updateOne(
+            { id: idPedido },
+            { $set: pedidoEntity.toJSON() },
+            { strict: false }
+          );
+        })
+        .then(() => {
+          return pedidoEntity;
+        });
+    });
   }
 
   /**
@@ -78,17 +82,15 @@ export class PedidoRepository {
    * @param {string} idPedido - El ID del pedido a buscar.
    * @returns {Promise<Pedido>} El pedido solicitado como una entidad.
    */
-  async buscarPedido(idPedido) {
-    const pedidoBuscado = await this.PedidoModel.findOne(
-      { id: String(idPedido) },
-      { _id: 0 },
-    ).lean();
-
-    if (!pedidoBuscado) {
-      throw new PedidoNoExiste(idPedido);
-    }
-
-    return mapToPedido(pedidoBuscado);
+  buscarPedido(idPedido) {
+    return this.PedidoModel.findOne({ id: String(idPedido) }, { _id: 0 })
+      .lean()
+      .then((pedidoBuscado) => {
+        if (!pedidoBuscado) {
+          throw new PedidoNoExiste(idPedido);
+        }
+        return mapToPedido(pedidoBuscado);
+      });
   }
 
   /**
@@ -96,49 +98,56 @@ export class PedidoRepository {
    * @param {object} filtroDb - Objeto con los criterios de busqueda.
    * @returns {Promise<Pedido[]>} Una lista de todos los pedidos.
    */
-  async buscarTodos(filtroDb) {
-    const pedidos = await this.PedidoModel.find(filtroDb).lean();
-    return mapToPedidos(pedidos);
+  buscarTodos(filtroDb) {
+    return this.PedidoModel.find(filtroDb)
+      .lean()
+      .then((pedidos) => {
+        return mapToPedidos(pedidos);
+      });
   }
 
   /**
    * Busca el historial de pedidos para un usuario concreto en Mongo.
-   * NOTA DE NICO: Me parece que tiene  mas sentido que este aca a que este en el usuarioService
-   * porque es el pedidoRepository el que sabe como buscar pedidos en la base de datos.
-   *
    * @param {string} idUser - El ID del usuario a consultar.
    * @returns {Promise<Pedido[]>} Una lista de los pedidos del usuario.
    */
-  async historialUser(idUser) {
-    const pedidosUser = await this.PedidoModel.find(
+  historialUser(idUser) {
+    return this.PedidoModel.find(
       { "comprador.id": String(idUser) },
-      { _id: 0 },
-    ).lean();
-    return mapToPedidos(pedidosUser);
+      { _id: 0 }
+    )
+      .lean()
+      .then((pedidosUser) => {
+        return mapToPedidos(pedidosUser);
+      });
   }
 
-  async crearID() {
-    const maxId = await this.PedidoModel.findOne().sort({ id: -1 });
-    const numberMaxId = maxId ? parseInt(maxId.id) + 1 : 1;
-    return String(numberMaxId);
+  crearID() {
+    return this.PedidoModel.findOne()
+      .sort({ id: -1 })
+      .then((maxId) => {
+        const numberMaxId = maxId ? parseInt(maxId.id) + 1 : 1;
+        return String(numberMaxId);
+      });
   }
 
-  async subirNotificacion(pedido) {
-    const ultimoNotif = await this.NotificacionModel.findOne().sort({ id: -1 });
-    const maxId = ultimoNotif ? parseInt(ultimoNotif.id) : 0;
-
-    const notificacionAsubir = pedido.notificaciones[0];
-    notificacionAsubir.id = String(maxId + 1);
-
-    await this.NotificacionModel.create(notificacionAsubir.toJSON());
+  subirNotificacion(pedido) {
+    return this.NotificacionModel.findOne()
+      .sort({ id: -1 })
+      .then((ultimoNotif) => {
+        const maxId = ultimoNotif ? parseInt(ultimoNotif.id) : 0;
+        const notificacionAsubir = pedido.notificaciones[0];
+        notificacionAsubir.id = String(maxId + 1);
+        return this.NotificacionModel.create(notificacionAsubir.toJSON());
+      });
   }
 
-  async connectDB(uri) {
-    await mongoose
+  connectDB(uri) {
+    return mongoose
       .connect(uri)
       .then(() => console.log("Conectado a MongoDB desde PedidoRepository"))
       .catch((err) =>
-        console.error("Error de conexión en PedidoRepository", err),
+        console.error("Error de conexión en PedidoRepository", err)
       );
   }
 }
@@ -150,6 +159,8 @@ function mapToPedidos(dataObjects) {
 }
 
 function mapToPedido(dataObject) {
+  if (!dataObject) return null;
+
   const compradorPlano = dataObject.comprador;
   const comprador = new Usuario(
     compradorPlano.id,
@@ -157,7 +168,7 @@ function mapToPedido(dataObject) {
     compradorPlano.email,
     compradorPlano.telefono,
     compradorPlano.tipo,
-    new Date(compradorPlano.fechaAlta),
+    new Date(compradorPlano.fechaAlta)
   );
 
   const itemsPedidos = dataObject.itemsPedidos.map((item) => {
@@ -169,7 +180,7 @@ function mapToPedido(dataObject) {
       vendedorPlano.email,
       vendedorPlano.telefono,
       vendedorPlano.tipo,
-      new Date(vendedorPlano.fechaAlta),
+      new Date(vendedorPlano.fechaAlta)
     );
     const producto = new Producto(
       productoPlano.id,
@@ -181,7 +192,7 @@ function mapToPedido(dataObject) {
       productoPlano.moneda,
       productoPlano.stock,
       productoPlano.fotos,
-      productoPlano.disponible,
+      productoPlano.disponible
     );
     return new ItemPedido(producto, item.cantidad);
   });
@@ -191,7 +202,7 @@ function mapToPedido(dataObject) {
     comprador,
     itemsPedidos,
     dataObject.moneda,
-    dataObject.direccionDeEntrega,
+    dataObject.direccionDeEntrega
   );
 
   pedido.estadoPedido = dataObject.estadoPedido;

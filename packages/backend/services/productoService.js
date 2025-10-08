@@ -11,42 +11,40 @@ export class ProductoService {
    * @param {object} productoDto - DTO con los datos para crear un producto.
    * @returns {Promise<Producto>} El producto creado.
    */
-  async crear(productoDto) {
-    // 1. Validar que el vendedor del producto existe.
-    const vendedor = await this.usuarioService.buscarUsuarioPorId(
-      productoDto.vendedorId,
-    );
+    crear(productoDto) {
+        // Validate that the seller exists
+        return this.usuarioService.buscarUsuarioPorId(productoDto.vendedorId).then((vendedor) => {
+            if (vendedor.tipo !== "vendedor") {
+                throw new Error(
+                    `El usuario con ID ${productoDto.vendedorId} no es un vendedor.`,
+                );
+            }
 
-    if (vendedor.tipo !== "vendedor") {
-      throw new Error(
-        `El usuario con ID ${productoDto.vendedorId} no es un vendedor.`,
-      );
+            // Create the Producto entity with the seller
+            const nuevoProducto = new Producto(
+                null, // The ID is assigned in the repository
+                vendedor,
+                productoDto.titulo,
+                productoDto.descripcion,
+                productoDto.precioUnitario,
+                productoDto.categorias,
+                productoDto.moneda,
+                productoDto.stock,
+                productoDto.fotos,
+                productoDto.disponible,
+            );
+
+            // Persist the product
+            return this.productoRepository.crear(nuevoProducto);
+        });
     }
-
-    // 2. Crear la entidad Producto con el vendedor.
-    const nuevoProducto = new Producto(
-      null, // El ID se asigna en el repositorio.
-      vendedor,
-      productoDto.titulo,
-      productoDto.descripcion,
-      productoDto.precioUnitario,
-      productoDto.categorias,
-      productoDto.moneda,
-      productoDto.stock,
-      productoDto.fotos,
-      productoDto.disponible,
-    );
-
-    // 3. Persistir el producto.
-    return await this.productoRepository.crear(nuevoProducto);
-  }
 
   /**
    * Busca todos los productos, aplicando filtros si existen en la query.
    * @param {object} req - El objeto de la request de Express que contiene los query params.
    * @returns {Promise<Producto[]>} Una lista de todos los productos.
    */
-  async buscarTodos(filtros = {}) {
+  buscarTodos(filtros = {}) {
     const {
       titulo,
       categoria,
@@ -69,7 +67,7 @@ export class ProductoService {
     }
     if (vendedor) filtroDb["vendedor.id"] = vendedor;
 
-    return await this.productoRepository.buscarTodos(filtroDb, {
+    return this.productoRepository.buscarTodos(filtroDb, {
       pagina: Number(pagina),
       limite: Number(limite),
     });
@@ -80,7 +78,7 @@ export class ProductoService {
    * @param {string} id - El ID del producto a buscar.
    * @returns {Promise<Producto>} El producto encontrado.
    */
-  async buscarPorId(id) {
+  buscarPorId(id) {
     return this.productoRepository.buscarProducto(id);
   }
 
@@ -89,7 +87,7 @@ export class ProductoService {
    * @param {string} id - El ID del producto a buscar.
    * @returns {Promise<Producto>} El producto encontrado.
    */
-  async buscarProductoPorId(id) {
+  buscarProductoPorId(id) {
     return this.productoRepository.buscarProducto(id);
   }
 }

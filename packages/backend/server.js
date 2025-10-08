@@ -13,7 +13,7 @@ export class Server {
 
     this.app.use(morgan(":method :url :status - :response-time ms"));
 
-    app.use(express.static('public'));
+    app.use(express.static("public"));
 
     const swaggerOptions = {
       customSiteTitle: "API de Mi Tienda",
@@ -34,10 +34,14 @@ export class Server {
           background-repeat: no-repeat;
           margin-right: 10px;
         }
-      `
+      `,
     };
 
-    app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpecs, swaggerOptions));
+    app.use(
+      "/api-docs",
+      swaggerUi.serve,
+      swaggerUi.setup(swaggerSpecs, swaggerOptions),
+    );
   }
 
   addRoute(route) {

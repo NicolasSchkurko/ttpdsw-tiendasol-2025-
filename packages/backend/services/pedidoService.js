@@ -19,39 +19,44 @@ export class PedidoService {
    * @param {object} pedidoDto - DTO con los datos del pedido.
    * @returns {Promise<Pedido>} El pedido creado.
    */
-  async crear(pedidoDto) {
-    const comprador = await this.usuarioService.buscarUsuarioPorId(
+  crear(pedidoDto) {
+    const compradorPromise = this.usuarioService.buscarUsuarioPorId(
       pedidoDto.compradorId,
     );
 
-    const itemsPedidos = await Promise.all(
-      pedidoDto.items.map(async (item) => {
-        const producto = await this.productoService.buscarProductoPorId(
-          item.productoId,
+    const itemsPedidosPromise = Promise.all(
+      pedidoDto.items.map((item) =>
+        this.productoService
+          .buscarProductoPorId(item.productoId)
+          .then((producto) => {
+            return new ItemPedido(producto, item.cantidad);
+          }),
+      ),
+    );
+
+    return Promise.all([compradorPromise, itemsPedidosPromise]).then(
+      ([comprador, itemsPedidos]) => {
+        const nuevoPedido = new Pedido(
+          null,
+          comprador,
+          itemsPedidos,
+          pedidoDto.moneda,
+          pedidoDto.direccionDeEntrega,
         );
-        return new ItemPedido(producto, item.cantidad);
-      }),
+
+        return this.pedidoRepository.crear(nuevoPedido).then((pedidoCreado) => {
+          return this.notificacionService
+            .notificarPedidoCreado({
+              vendedor: pedidoCreado.vendedor,
+              comprador: pedidoCreado.comprador,
+              items: pedidoCreado.itemsPedidos,
+              total: pedidoCreado.total,
+              direccion: pedidoCreado.direccionDeEntrega,
+            })
+            .then(() => pedidoCreado);
+        });
+      },
     );
-
-    const nuevoPedido = new Pedido(
-      null,
-      comprador,
-      itemsPedidos,
-      pedidoDto.moneda,
-      pedidoDto.direccionDeEntrega,
-    );
-
-    const pedidoCreado = await this.pedidoRepository.crear(nuevoPedido);
-
-    await this.notificacionService.notificarPedidoCreado({
-      vendedor: pedidoCreado.vendedor,
-      comprador: pedidoCreado.comprador,
-      items: pedidoCreado.itemsPedidos,
-      total: pedidoCreado.total,
-      direccion: pedidoCreado.direccionDeEntrega,
-    });
-
-    return pedidoCreado;
   }
 
   /**
@@ -60,24 +65,27 @@ export class PedidoService {
    * @param {object} pedidoDto - DTO con el ID del usuario y el motivo de la cancelación.
    * @returns {Promise<Pedido>} El pedido cancelado.
    */
-  async cancelar(id, pedidoDto) {
+  cancelar(id, pedidoDto) {
     const { usuarioId, motivo } = pedidoDto;
 
-    const usuario = await this.usuarioService.buscarUsuarioPorId(usuarioId);
+    const usuarioPromise = this.usuarioService.buscarUsuarioPorId(usuarioId);
 
-    return await this.pedidoRepository.cancelarPedido(id, usuario, motivo);
+    return usuarioPromise.then((usuario) => {
+      return this.pedidoRepository.cancelarPedido(id, usuario, motivo);
+    });
   }
-
   /**
    * Marca un pedido como enviado.
    * @param {string} pedidoId - El ID del pedido.
    * @param {string} usuarioId - El ID del usuario que realiza la acción.
    * @returns {Promise<Pedido>} El pedido actualizado.
    */
-  async enviar(pedidoId, usuarioId) {
-    const usuario = await this.usuarioService.buscarUsuarioPorId(usuarioId);
+  enviar(pedidoId, usuarioId) {
+    const usuarioPromise = this.usuarioService.buscarUsuarioPorId(usuarioId);
 
-    return await this.pedidoRepository.enviarPedido(pedidoId, usuario);
+    return usuarioPromise.then((usuario) => {
+      return this.pedidoRepository.enviarPedido(pedidoId, usuario);
+    });
   }
 
   /**
@@ -85,24 +93,31 @@ export class PedidoService {
    * @param {string} id - El ID del pedido a consultar.
    * @returns {Promise<Pedido>} El pedido encontrado.
    */
-  async consultar(id) {
+  consultar(id) {
     return this.pedidoRepository.buscarPedido(id);
   }
 
-  async buscarTodos(filtros = {}) {
+  buscarTodos(filtros = {}) {
     const { usuarioId, estado } = filtros;
     const filtroDb = {};
 
+    let usuarioPromise = Promise.resolve();
+
     if (usuarioId) {
-      // Validamos que el usuario exista
-      await this.usuarioService.buscarUsuarioPorId(usuarioId);
-      filtroDb["comprador.id"] = usuarioId;
+      // Validate that the user exists
+      usuarioPromise = this.usuarioService
+        .buscarUsuarioPorId(usuarioId)
+        .then(() => {
+          filtroDb["comprador.id"] = usuarioId;
+        });
     }
 
-    if (estado) {
-      filtroDb.estadoPedido = estado;
-    }
+    return usuarioPromise.then(() => {
+      if (estado) {
+        filtroDb.estadoPedido = estado;
+      }
 
-    return this.pedidoRepository.buscarTodos(filtroDb);
+      return this.pedidoRepository.buscarTodos(filtroDb);
+    });
   }
 }

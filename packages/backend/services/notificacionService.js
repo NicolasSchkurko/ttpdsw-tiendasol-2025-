@@ -11,24 +11,30 @@ export class NotificacionService {
    * @param {object} dto - DTO con la información del pedido.
    * @returns {Promise<Notificacion>} La notificación creada.
    */
-  async notificarPedidoCreado(dto) {
+notificarPedidoCreado(dto) {
     const { vendedor, comprador, items, total, direccion } = dto;
+
+    // Generate the notification message
     const mensaje = notificacionTemplates.pedidoCreado(
-      comprador.nombre,
-      items.map((p) => p.producto.titulo),
-      total,
-      direccion,
+        comprador.nombre,
+        items.map((p) => p.producto.titulo),
+        total,
+        direccion,
     );
+
+    // Create a new notification instance
     const notificacion = new Notificacion(null, vendedor, mensaje);
+
+    // Return the promise for creating the notification
     return this.notificacionRepository.crear(notificacion);
-  }
+}
 
   /**
    * Obtiene la lista de notificaciones para un usuario concreto.
    * @param {string} id - El ID del usuario.
    * @returns {Promise<Notificacion[]>} Una lista de notificaciones.
    */
-  async listarPorUsuario(id) {
+  listarPorUsuario(id) {
     return this.notificacionRepository.listarPorUsuario(id);
   }
 
@@ -37,7 +43,7 @@ export class NotificacionService {
    * @param {string} id - El ID de la notificación.
    * @returns {Promise<Notificacion>} La notificación actualizada.
    */
-  async marcarComoLeida(id) {
+  marcarComoLeida(id) {
     return this.notificacionRepository.marcarComoLeida(id);
   }
 }

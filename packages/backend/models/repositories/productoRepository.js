@@ -14,14 +14,17 @@ export class ProductoRepository {
    * @param {Producto} producto - El producto a crear.
    * @returns {Promise<Producto>} El producto creado.
    */
-  async crear(producto) {
-    const ultimoProducto = await this.ProductoModel.findOne().sort({ id: -1 });
-    const maxId = ultimoProducto ? parseInt(ultimoProducto.id) : 0;
-
-    producto.id = String(maxId + 1);
-
-    const newProduct = await this.ProductoModel.create(producto.toJSON());
-    return mapToProducto(newProduct);
+  crear(producto) {
+    return this.ProductoModel.findOne()
+      .sort({ id: -1 })
+      .then((ultimoProducto) => {
+        const maxId = ultimoProducto ? parseInt(ultimoProducto.id) : 0;
+        producto.id = String(maxId + 1);
+        return this.ProductoModel.create(producto.toJSON());
+      })
+      .then((newProduct) => {
+        return mapToProducto(newProduct);
+      });
   }
 
   /**
@@ -30,47 +33,47 @@ export class ProductoRepository {
    * @returns {Promise<Producto>} El producto encontrado.
    * @throws {ProductoNoExiste} Si no se encuentra el producto.
    */
-  async buscarProducto(id) {
-    const productoBuscado = await this.ProductoModel.findOne({
-      id: String(id),
-    }).lean();
-
-    if (!productoBuscado) {
-      throw new ProductoNoExiste(id);
-    }
-
-    return mapToProducto(productoBuscado);
+  buscarProducto(id) {
+    return this.ProductoModel.findOne({ id: String(id) })
+      .lean()
+      .then((productoBuscado) => {
+        if (!productoBuscado) {
+          throw new ProductoNoExiste(id);
+        }
+        return mapToProducto(productoBuscado);
+      });
   }
 
   /**
    * Devuelve todos los productos desde Mongo.
    * @param {object} filtroDb - Objeto con los criterios de busqueda.
+   * @param {object} opcionesPaginacion - Opciones para la paginación.
    * @returns {Promise<Producto[]>} Un array con todos los productos.
    */
-  async buscarTodos(filtroDb, opcionesPaginacion) {
+  buscarTodos(filtroDb, opcionesPaginacion) {
     const { pagina, limite } = opcionesPaginacion;
-    let productos;
+    let query;
 
     if (!limite) {
-      productos = await this.ProductoModel.find(filtroDb).lean();
+      query = this.ProductoModel.find(filtroDb);
     } else {
       const parsedLimite = parseInt(limite, 10);
       const parsedPagina = parseInt(pagina, 10) || 1;
       const skip = (parsedPagina - 1) * parsedLimite;
-      productos = await this.ProductoModel.find(filtroDb)
-        .skip(skip)
-        .limit(parsedLimite)
-        .lean();
+      query = this.ProductoModel.find(filtroDb).skip(skip).limit(parsedLimite);
     }
-    return mapToProductos(productos);
+
+    return query.lean().then((productos) => {
+      return mapToProductos(productos);
+    });
   }
 
-  async connectDB(uri) {
-    await mongoose
+  connectDB(uri) {
+    return mongoose
       .connect(uri)
       .then(() => console.log("Conectado a MongoDB desde ProductoRepository"))
       .catch((err) =>
-        console.error("Error de conexión en ProductoRepository", err),
+        console.error("Error de conexión en ProductoRepository", err)
       );
   }
 }
@@ -87,7 +90,7 @@ function mapToProducto(dataObject) {
     vendedorPlano.email,
     vendedorPlano.telefono,
     vendedorPlano.tipo,
-    new Date(vendedorPlano.fechaAlta),
+    new Date(vendedorPlano.fechaAlta)
   );
 
   return new Producto(
@@ -100,7 +103,7 @@ function mapToProducto(dataObject) {
     dataObject.moneda,
     dataObject.stock,
     dataObject.fotos,
-    dataObject.disponible,
+    dataObject.disponible
   );
 }
 

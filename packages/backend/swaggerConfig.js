@@ -15,7 +15,11 @@ const options = {
     ],
   },
   // La ruta a los archivos que contienen la documentación de la API (tus controllers o routers)
-  apis: ["./routes/pedidoRoutes.js", "./routes/productoRoutes.js", "./routes/usuarioRoutes.js"],
+  apis: [
+    "./routes/pedidoRoutes.js",
+    "./routes/productoRoutes.js",
+    "./routes/usuarioRoutes.js",
+  ],
 };
 
 export const swaggerSpecs = swaggerJsdoc(options);

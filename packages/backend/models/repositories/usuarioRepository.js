@@ -13,15 +13,18 @@ export class UsuarioRepository {
    * @param {Usuario} usuario - La instancia de Usuario a guardar.
    * @returns {Promise<object>} El usuario guardado como un objeto plano.
    */
-  async crear(usuario) {
-    const ultimoUsuario = await this.UsuarioModel.findOne().sort({ id: -1 });
-    const maxId = ultimoUsuario ? parseInt(ultimoUsuario.id) : 0;
-
-    usuario.id = String(maxId + 1);
-
-    const newUser = await this.UsuarioModel.create(usuario.toJSON());
-    // Devolvemos un objeto plano (POJO) para evitar errores de serialización.
-    return newUser.toJSON();
+  crear(usuario) {
+    return this.UsuarioModel.findOne()
+      .sort({ id: -1 })
+      .then((ultimoUsuario) => {
+        const maxId = ultimoUsuario ? parseInt(ultimoUsuario.id) : 0;
+        usuario.id = String(maxId + 1);
+        return this.UsuarioModel.create(usuario.toJSON());
+      })
+      .then((newUser) => {
+        // Devolvemos un objeto plano (POJO) para evitar errores de serialización.
+        return newUser.toJSON();
+      });
   }
 
   /**
@@ -30,37 +33,39 @@ export class UsuarioRepository {
    * @returns {Promise<Usuario>} El usuario encontrado.
    * @throws {UsuarioNoExiste} Si no se encuentra el usuario.
    */
-  async buscarUsuario(id) {
-    const usuarioBuscado = await this.UsuarioModel.findOne({
-      id: String(id),
-    }).lean();
-
-    if (!usuarioBuscado) {
-      throw new UsuarioNoExiste(id);
-    }
-
-    return mapToUsuario(usuarioBuscado);
+  buscarUsuario(id) {
+    return this.UsuarioModel.findOne({ id: String(id) })
+      .lean()
+      .then((usuarioBuscado) => {
+        if (!usuarioBuscado) {
+          throw new UsuarioNoExiste(id);
+        }
+        return mapToUsuario(usuarioBuscado);
+      });
   }
 
-  async buscarUsuarioBD(idLogico) {
-    return await this.UsuarioModel.findOne({ id: idLogico });
+  buscarUsuarioBD(idLogico) {
+    return this.UsuarioModel.findOne({ id: idLogico });
   }
 
   /**
    * Devuelve todos los usuarios del sistema desde Mongo.
    * @returns {Promise<Usuario[]>} Un array de instancias de Usuario.
    */
-  async buscarTodos() {
-    const usuarios = await this.UsuarioModel.find().lean();
-    return mapToUsuarios(usuarios);
+  buscarTodos() {
+    return this.UsuarioModel.find()
+      .lean()
+      .then((usuarios) => {
+        return mapToUsuarios(usuarios);
+      });
   }
 
-  async connectDB(uri) {
-    await mongoose
+  connectDB(uri) {
+    return mongoose
       .connect(uri)
       .then(() => console.log("Conectado a MongoDB desde UsuarioRepository"))
       .catch((err) =>
-        console.error("Error de conexión en UsuarioRepository", err),
+        console.error("Error de conexión en UsuarioRepository", err)
       );
   }
 }
@@ -76,7 +81,7 @@ function mapToUsuario(dataObject) {
     email,
     telefono,
     tipo,
-    new Date(fechaAlta),
+    new Date(fechaAlta)
   );
 }
 
