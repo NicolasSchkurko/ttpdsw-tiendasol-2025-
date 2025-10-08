@@ -2,6 +2,7 @@ import { Usuario } from "../entities/Usuario.js";
 import { UsuarioNoExiste } from "../../errors/UsuarioNoExiste.js";
 import mongoose from "mongoose";
 import { usuarioSchema } from "../../schemas/pedidoSchemaMongo.js";
+import { DatosYaExistentes } from "../../errors/DatosYaExistentes.js";
 
 export class UsuarioRepository {
   constructor() {
@@ -58,6 +59,13 @@ export class UsuarioRepository {
       .then((usuarios) => {
         return mapToUsuarios(usuarios);
       });
+  }
+
+  chequeoRegistro(mail, telefono){
+    const usuarioBuscado = this.UsuarioModel.findOne({$or : [{email: mail},{telefono: telefono}]}).lean();
+    if(usuarioBuscado){
+      throw new DatosYaExistentes();
+    }
   }
 
   connectDB(uri) {

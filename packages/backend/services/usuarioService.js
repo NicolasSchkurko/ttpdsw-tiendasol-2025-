@@ -12,6 +12,8 @@ export class UsuarioService {
    * @returns {Promise<Usuario>} El usuario creado.
    */
   crear(usuarioDto) {
+    this.usuarioRepository.chequeoRegistro(usuarioDto.email, usuarioDto.telefono)
+
     const nuevoUsuario = new Usuario(
       null, // El ID se asigna en el repositorio.
       usuarioDto.nombre,
