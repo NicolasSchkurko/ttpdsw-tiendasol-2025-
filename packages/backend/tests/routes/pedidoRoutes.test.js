@@ -16,16 +16,30 @@ describe("pedidoRoutes", () => {
     mockController = {
       buscarTodos: jest.fn((req, res) => res.status(200).json([{ id: "1" }])),
       consultar: jest.fn((req, res) =>
-        res.status(200).json({ id: req.params.id })
+        res.status(200).json({ id: req.params.id }),
       ),
       crear: jest.fn((req, res) =>
-        res.status(201).json({ message: "Pedido creado exitosamente.", pedidoId: "101" })
+        res
+          .status(201)
+          .json({ message: "Pedido creado exitosamente.", pedidoId: "101" }),
       ),
       cancelar: jest.fn((req, res) =>
-        res.status(200).json({ message: "Pedido cancelado exitosamente.", pedidoId: "123", nuevoEstado: "CANCELADO" })
+        res
+          .status(200)
+          .json({
+            message: "Pedido cancelado exitosamente.",
+            pedidoId: "123",
+            nuevoEstado: "CANCELADO",
+          }),
       ),
       enviar: jest.fn((req, res) =>
-        res.status(200).json({ message: "Pedido enviado exitosamente.", pedidoId: "123", nuevoEstado: "ENVIADO" })
+        res
+          .status(200)
+          .json({
+            message: "Pedido enviado exitosamente.",
+            pedidoId: "123",
+            nuevoEstado: "ENVIADO",
+          }),
       ),
     };
 

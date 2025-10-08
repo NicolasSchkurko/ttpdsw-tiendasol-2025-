@@ -122,8 +122,10 @@ export default function usuarioRoutes(usuarioController) {
    *       '201':
    *         description: Usuario creado exitosamente.
    */
-  router.post(`${pathUsuario}`
-    , usuarioController.crear.bind(usuarioController));
+  router.post(
+    `${pathUsuario}`,
+    usuarioController.crear.bind(usuarioController),
+  );
 
   /**
    * @swagger
@@ -153,7 +155,7 @@ export default function usuarioRoutes(usuarioController) {
    */
   router.get(
     `${pathUsuario}/:id/notificaciones`,
-    usuarioController.listarNotificaciones.bind(usuarioController)
+    usuarioController.listarNotificaciones.bind(usuarioController),
   );
 
   router.use(comercioErrorHandler);

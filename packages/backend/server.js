@@ -49,7 +49,7 @@ export class Server {
   }
 
   configureRoutes(apiBasePath) {
-    this.routes.forEach((route) => this.app.use(apiBasePath,route));
+    this.routes.forEach((route) => this.app.use(apiBasePath, route));
   }
 
   launch() {

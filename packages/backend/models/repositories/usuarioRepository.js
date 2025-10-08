@@ -65,7 +65,7 @@ export class UsuarioRepository {
       .connect(uri)
       .then(() => console.log("Conectado a MongoDB desde UsuarioRepository"))
       .catch((err) =>
-        console.error("Error de conexión en UsuarioRepository", err)
+        console.error("Error de conexión en UsuarioRepository", err),
       );
   }
 }
@@ -81,7 +81,7 @@ function mapToUsuario(dataObject) {
     email,
     telefono,
     tipo,
-    new Date(fechaAlta)
+    new Date(fechaAlta),
   );
 }
 

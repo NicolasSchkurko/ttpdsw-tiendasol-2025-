@@ -151,7 +151,10 @@ export default function pedidoRoutes(pedidoController) {
    *               items:
    *                 $ref: '#/components/schemas/Pedido'
    */
-  router.get(`${pathPedido}`, pedidoController.buscarTodos.bind(pedidoController));
+  router.get(
+    `${pathPedido}`,
+    pedidoController.buscarTodos.bind(pedidoController),
+  );
 
   /**
    * @swagger
@@ -199,7 +202,7 @@ export default function pedidoRoutes(pedidoController) {
    *                 type: string
    *               direccionDeEntrega:
    *                 $ref: '#/components/schemas/direccionSchema'
-   *               
+   *
    *     responses:
    *       '201':
    *         description: Pedido creado exitosamente.

@@ -51,14 +51,16 @@ describe("PedidoRepository", () => {
       direccionDeEntrega: {},
       estadoPedido: "PENDIENTE",
       fechaCreacion: new Date().toISOString(),
-});
-
+    });
 
     const result = await repo.crear(pedidoMock);
 
     expect(pedidoMock.esDelMismoVendedor).toHaveBeenCalled();
     expect(pedidoMock.id).toBe("101");
-    expect(PedidoModelMock.create).toHaveBeenCalledWith({ id: "101", total: 100 });
+    expect(PedidoModelMock.create).toHaveBeenCalledWith({
+      id: "101",
+      total: 100,
+    });
     expect(result).toBeDefined();
   });
 
@@ -86,7 +88,10 @@ describe("PedidoRepository", () => {
 
     const result = await repo.buscarPedido("1");
 
-    expect(PedidoModelMock.findOne).toHaveBeenCalledWith({ id: "1" }, { _id: 0 });
+    expect(PedidoModelMock.findOne).toHaveBeenCalledWith(
+      { id: "1" },
+      { _id: 0 },
+    );
     expect(result.id).toBe("1");
   });
 
@@ -123,7 +128,9 @@ describe("PedidoRepository", () => {
 
     const result = await repo.buscarTodos({ estadoPedido: "PENDIENTE" });
 
-    expect(PedidoModelMock.find).toHaveBeenCalledWith({ estadoPedido: "PENDIENTE" });
+    expect(PedidoModelMock.find).toHaveBeenCalledWith({
+      estadoPedido: "PENDIENTE",
+    });
     expect(result).toHaveLength(1);
     expect(result[0].id).toBe("1");
   });

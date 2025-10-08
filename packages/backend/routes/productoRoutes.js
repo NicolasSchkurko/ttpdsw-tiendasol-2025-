@@ -177,8 +177,10 @@ export default function productoRoutes(productoController) {
    *       '201':
    *         description: Producto creado exitosamente.
    */
-  router.post(`${pathProducto}`, 
-    productoController.crear.bind(productoController));
+  router.post(
+    `${pathProducto}`,
+    productoController.crear.bind(productoController),
+  );
 
   router.use(comercioErrorHandler);
 

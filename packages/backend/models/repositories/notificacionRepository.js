@@ -7,7 +7,7 @@ export class NotificacionRepository {
   constructor() {
     this.NotificacionModel = mongoose.model(
       "Notificaciones",
-      notificacionSchema
+      notificacionSchema,
     );
   }
 
@@ -35,7 +35,7 @@ export class NotificacionRepository {
     return this.NotificacionModel.findOneAndUpdate(
       { id: String(id) },
       { $set: { leida: true, fechaLeida: new Date() } },
-      { new: true }
+      { new: true },
     )
       .lean()
       .then((notificacionActualizada) => {
@@ -71,13 +71,13 @@ function mapToNotificacion(dataObject) {
     usuarioDestinoPlano.email,
     usuarioDestinoPlano.telefono,
     usuarioDestinoPlano.tipo,
-    new Date(usuarioDestinoPlano.fechaAlta)
+    new Date(usuarioDestinoPlano.fechaAlta),
   );
 
   const notificacion = new Notificacion(
     String(dataObject.id),
     usuarioDestino,
-    dataObject.mensaje
+    dataObject.mensaje,
   );
 
   notificacion.leida = dataObject.leida;

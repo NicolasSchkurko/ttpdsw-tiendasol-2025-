@@ -12,21 +12,21 @@ export class NotificacionService {
    * @returns {Promise<Notificacion>} La notificación creada.
    */
   notificarPedidoCreado(dto) {
-      const { vendedor, comprador, items, total, direccion } = dto;
+    const { vendedor, comprador, items, total, direccion } = dto;
 
-      // Generate the notification message
-      const mensaje = notificacionTemplates.pedidoCreado(
-          comprador.nombre,
-          items.map((p) => p.producto.titulo),
-          total,
-          direccion,
-      );
+    // Generate the notification message
+    const mensaje = notificacionTemplates.pedidoCreado(
+      comprador.nombre,
+      items.map((p) => p.producto.titulo),
+      total,
+      direccion,
+    );
 
-      // Create a new notification instance
-      const notificacion = new Notificacion(null, vendedor, mensaje);
+    // Create a new notification instance
+    const notificacion = new Notificacion(null, vendedor, mensaje);
 
-      // Return the promise for creating the notification
-      return this.notificacionRepository.crear(notificacion);
+    // Return the promise for creating the notification
+    return this.notificacionRepository.crear(notificacion);
   }
 
   /**
@@ -35,16 +35,16 @@ export class NotificacionService {
    * @returns {Promise<Notificacion[]>} Una lista de notificaciones.
    */
   listarPorUsuario(id, filtros = {}) {
-    const {estado} = filtros;
+    const { estado } = filtros;
 
     const filtroDb = {};
 
     filtroDb["usuarioDestino.id"] = String(id);
 
-    if (estado === "leida")  {  
+    if (estado === "leida") {
       filtroDb["leida"] = true;
     }
-    if (estado === "no-leida")  {
+    if (estado === "no-leida") {
       filtroDb["leida"] = false;
     }
 

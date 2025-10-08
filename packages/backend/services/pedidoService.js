@@ -26,11 +26,9 @@ export class PedidoService {
 
     const itemsPedidosPromise = Promise.all(
       pedidoDto.items.map((item) =>
-        this.productoService
-          .buscarPorId(item.productoId)
-          .then((producto) => {
-            return new ItemPedido(producto, item.cantidad);
-          }),
+        this.productoService.buscarPorId(item.productoId).then((producto) => {
+          return new ItemPedido(producto, item.cantidad);
+        }),
       ),
     );
 
@@ -98,7 +96,7 @@ export class PedidoService {
   }
 
   buscarTodos(filtros = {}) {
-    const { usuarioId, estado, pagina,  limite, } = filtros;
+    const { usuarioId, estado, pagina, limite } = filtros;
     const filtroDb = {};
 
     let usuarioPromise = Promise.resolve();
@@ -118,9 +116,9 @@ export class PedidoService {
       }
 
       return this.pedidoRepository.buscarTodos(filtroDb, {
-      pagina: Number(pagina),
-      limite: Number(limite),
-    });
+        pagina: Number(pagina),
+        limite: Number(limite),
+      });
     });
   }
 }

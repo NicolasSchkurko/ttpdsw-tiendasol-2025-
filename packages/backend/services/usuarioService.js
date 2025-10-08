@@ -18,7 +18,7 @@ export class UsuarioService {
       usuarioDto.email,
       usuarioDto.telefono,
       usuarioDto.tipo,
-      new Date() // La fecha de alta es cuando se crea.
+      new Date(), // La fecha de alta es cuando se crea.
     );
 
     return this.usuarioRepository.crear(nuevoUsuario);

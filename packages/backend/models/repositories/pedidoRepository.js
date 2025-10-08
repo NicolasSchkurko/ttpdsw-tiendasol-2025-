@@ -14,7 +14,7 @@ export class PedidoRepository {
     this.PedidoModel = mongoose.model("Pedidos", pedidoSchema);
     this.NotificacionModel = mongoose.model(
       "Notificaciones",
-      notificacionSchema
+      notificacionSchema,
     );
   }
   /**
@@ -52,7 +52,7 @@ export class PedidoRepository {
           return this.PedidoModel.updateOne(
             { id: idPedido },
             { $set: pedidoEntity.toJSON() },
-            { strict: false }
+            { strict: false },
           );
         })
         .then(() => {
@@ -68,7 +68,7 @@ export class PedidoRepository {
           return this.PedidoModel.updateOne(
             { id: idPedido },
             { $set: pedidoEntity.toJSON() },
-            { strict: false }
+            { strict: false },
           );
         })
         .then(() => {
@@ -98,34 +98,31 @@ export class PedidoRepository {
    * @param {object} filtroDb - Objeto con los criterios de busqueda.
    * @returns {Promise<Pedido[]>} Una lista de todos los pedidos.
    */
-  buscarTodos(filtroDb,opcionesPaginacion ) {
-    const { pagina, limite } = opcionesPaginacion;
+  buscarTodos(filtroDb, opcionesPaginacion = {}) {
+    const { pagina = 1, limite } = opcionesPaginacion; // Valores predeterminados
     let query;
 
     if (!limite) {
+      // Si no se proporciona un límite, devuelve todos los resultados
       query = this.PedidoModel.find(filtroDb);
     } else {
       const parsedLimite = parseInt(limite, 10);
-      const parsedPagina = parseInt(pagina, 10) || 1;
+      const parsedPagina = parseInt(pagina, 10);
       const skip = (parsedPagina - 1) * parsedLimite;
       query = this.PedidoModel.find(filtroDb).skip(skip).limit(parsedLimite);
     }
 
     return query.lean().then((pedidos) => {
-        return mapToPedidos(pedidos);
-      });
+      return mapToPedidos(pedidos);
+    });
   }
-
   /**
    * Busca el historial de pedidos para un usuario concreto en Mongo.
    * @param {string} idUser - El ID del usuario a consultar.
    * @returns {Promise<Pedido[]>} Una lista de los pedidos del usuario.
    */
   historialUser(idUser) {
-    return this.PedidoModel.find(
-      { "comprador.id": String(idUser) },
-      { _id: 0 }
-    )
+    return this.PedidoModel.find({ "comprador.id": String(idUser) }, { _id: 0 })
       .lean()
       .then((pedidosUser) => {
         return mapToPedidos(pedidosUser);
@@ -157,7 +154,7 @@ export class PedidoRepository {
       .connect(uri)
       .then(() => console.log("Conectado a MongoDB desde PedidoRepository"))
       .catch((err) =>
-        console.error("Error de conexión en PedidoRepository", err)
+        console.error("Error de conexión en PedidoRepository", err),
       );
   }
 }
@@ -178,7 +175,7 @@ function mapToPedido(dataObject) {
     compradorPlano.email,
     compradorPlano.telefono,
     compradorPlano.tipo,
-    new Date(compradorPlano.fechaAlta)
+    new Date(compradorPlano.fechaAlta),
   );
 
   const itemsPedidos = dataObject.itemsPedidos.map((item) => {
@@ -190,7 +187,7 @@ function mapToPedido(dataObject) {
       vendedorPlano.email,
       vendedorPlano.telefono,
       vendedorPlano.tipo,
-      new Date(vendedorPlano.fechaAlta)
+      new Date(vendedorPlano.fechaAlta),
     );
     const producto = new Producto(
       productoPlano.id,
@@ -202,7 +199,7 @@ function mapToPedido(dataObject) {
       productoPlano.moneda,
       productoPlano.stock,
       productoPlano.fotos,
-      productoPlano.disponible
+      productoPlano.disponible,
     );
     return new ItemPedido(producto, item.cantidad);
   });
@@ -212,7 +209,7 @@ function mapToPedido(dataObject) {
     comprador,
     itemsPedidos,
     dataObject.moneda,
-    dataObject.direccionDeEntrega
+    dataObject.direccionDeEntrega,
   );
 
   pedido.estadoPedido = dataObject.estadoPedido;

@@ -50,15 +50,16 @@ export class ProductoRepository {
    * @param {object} opcionesPaginacion - Opciones para la paginación.
    * @returns {Promise<Producto[]>} Un array con todos los productos.
    */
-  buscarTodos(filtroDb, opcionesPaginacion) {
-    const { pagina, limite } = opcionesPaginacion;
+  buscarTodos(filtroDb, opcionesPaginacion = {}) {
+    const { pagina = 1, limite } = opcionesPaginacion; // Valores predeterminados
     let query;
 
     if (!limite) {
+      // Si no se proporciona un límite, devuelve todos los resultados
       query = this.ProductoModel.find(filtroDb);
     } else {
       const parsedLimite = parseInt(limite, 10);
-      const parsedPagina = parseInt(pagina, 10) || 1;
+      const parsedPagina = parseInt(pagina, 10);
       const skip = (parsedPagina - 1) * parsedLimite;
       query = this.ProductoModel.find(filtroDb).skip(skip).limit(parsedLimite);
     }
@@ -73,7 +74,7 @@ export class ProductoRepository {
       .connect(uri)
       .then(() => console.log("Conectado a MongoDB desde ProductoRepository"))
       .catch((err) =>
-        console.error("Error de conexión en ProductoRepository", err)
+        console.error("Error de conexión en ProductoRepository", err),
       );
   }
 }
@@ -90,7 +91,7 @@ function mapToProducto(dataObject) {
     vendedorPlano.email,
     vendedorPlano.telefono,
     vendedorPlano.tipo,
-    new Date(vendedorPlano.fechaAlta)
+    new Date(vendedorPlano.fechaAlta),
   );
 
   return new Producto(
@@ -103,7 +104,7 @@ function mapToProducto(dataObject) {
     dataObject.moneda,
     dataObject.stock,
     dataObject.fotos,
-    dataObject.disponible
+    dataObject.disponible,
   );
 }
 

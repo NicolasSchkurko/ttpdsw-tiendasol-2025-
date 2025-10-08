@@ -11,33 +11,35 @@ export class ProductoService {
    * @param {object} productoDto - DTO con los datos para crear un producto.
    * @returns {Promise<Producto>} El producto creado.
    */
-    crear(productoDto) {
-        // Validate that the seller exists
-        return this.usuarioService.buscarUsuarioPorId(productoDto.vendedorId).then((vendedor) => {
-            if (vendedor.tipo !== "vendedor") {
-                throw new Error(
-                    `El usuario con ID ${productoDto.vendedorId} no es un vendedor.`,
-                );
-            }
+  crear(productoDto) {
+    // Validate that the seller exists
+    return this.usuarioService
+      .buscarUsuarioPorId(productoDto.vendedorId)
+      .then((vendedor) => {
+        if (vendedor.tipo !== "vendedor") {
+          throw new Error(
+            `El usuario con ID ${productoDto.vendedorId} no es un vendedor.`,
+          );
+        }
 
-            // Create the Producto entity with the seller
-            const nuevoProducto = new Producto(
-                null, // The ID is assigned in the repository
-                vendedor,
-                productoDto.titulo,
-                productoDto.descripcion,
-                productoDto.precioUnitario,
-                productoDto.categorias,
-                productoDto.moneda,
-                productoDto.stock,
-                productoDto.fotos,
-                productoDto.disponible,
-            );
+        // Create the Producto entity with the seller
+        const nuevoProducto = new Producto(
+          null, // The ID is assigned in the repository
+          vendedor,
+          productoDto.titulo,
+          productoDto.descripcion,
+          productoDto.precioUnitario,
+          productoDto.categorias,
+          productoDto.moneda,
+          productoDto.stock,
+          productoDto.fotos,
+          productoDto.disponible,
+        );
 
-            // Persist the product
-            return this.productoRepository.crear(nuevoProducto);
-        });
-    }
+        // Persist the product
+        return this.productoRepository.crear(nuevoProducto);
+      });
+  }
 
   /**
    * Busca todos los productos, aplicando filtros si existen en la query.

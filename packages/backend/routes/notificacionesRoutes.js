@@ -37,30 +37,30 @@ const pathNotificacion = `/notificaciones`;
 export default function notificacionRoutes(notificacionController) {
   const router = express.Router();
 
-/**
- * @swagger
- * tags:
- *   - name: Notificaciones
- *     description: API para la gestión de notificaciones
- */
+  /**
+   * @swagger
+   * tags:
+   *   - name: Notificaciones
+   *     description: API para la gestión de notificaciones
+   */
 
-/**
- * @swagger
- * /notificaciones/{id}/leida:
- *   patch:
- *     summary: Marca una notificación como leída
- *     tags: [Notificaciones]
- *     parameters:
- *       - $ref: '#/components/parameters/notificacionId'
- *     responses:
- *       '200':
- *         description: Notificación marcada como leída.
- *       '404':
- *         description: No se encontró la notificación.
- */
+  /**
+   * @swagger
+   * /notificaciones/{id}/leida:
+   *   patch:
+   *     summary: Marca una notificación como leída
+   *     tags: [Notificaciones]
+   *     parameters:
+   *       - $ref: '#/components/parameters/notificacionId'
+   *     responses:
+   *       '200':
+   *         description: Notificación marcada como leída.
+   *       '404':
+   *         description: No se encontró la notificación.
+   */
   router.patch(
     `${pathNotificacion}/:id/leida`,
-    notificacionController.marcarComoLeida.bind(notificacionController)
+    notificacionController.marcarComoLeida.bind(notificacionController),
   );
 
   router.use(comercioErrorHandler);
