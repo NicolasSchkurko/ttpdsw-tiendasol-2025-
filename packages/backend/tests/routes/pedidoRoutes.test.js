@@ -2,11 +2,8 @@ import express from "express";
 import request from "supertest";
 import pedidoRoutes from "../../routes/pedidoRoutes.js";
 
-jest.mock("../../middlewares/resourceErrorHandler.js", () => ({
-  comercioErrorHandler: jest.fn((err, req, res, next) => {
-    res.status(500).json({ error: "Middleware capturó el error" });
-  }),
-}));
+//Para no imprimir los console logs durante las pruebas
+jest.spyOn(console, "error").mockImplementation(() => {});
 
 describe("pedidoRoutes", () => {
   let app;
@@ -18,12 +15,12 @@ describe("pedidoRoutes", () => {
       consultar: jest.fn((req, res) =>
         res.status(200).json({ id: req.params.id }),
       ),
-      crear: jest.fn((req, res) =>
+      crear: jest.fn((_req, res) =>
         res
           .status(201)
           .json({ message: "Pedido creado exitosamente.", pedidoId: "101" }),
       ),
-      cancelar: jest.fn((req, res) =>
+      cancelar: jest.fn((_req, res) =>
         res
           .status(200)
           .json({
@@ -32,7 +29,7 @@ describe("pedidoRoutes", () => {
             nuevoEstado: "CANCELADO",
           }),
       ),
-      enviar: jest.fn((req, res) =>
+      enviar: jest.fn((_req, res) =>
         res
           .status(200)
           .json({
@@ -98,5 +95,40 @@ describe("pedidoRoutes", () => {
     expect(mockController.enviar).toHaveBeenCalled();
     expect(res.status).toBe(200);
     expect(res.body.nuevoEstado).toBe("ENVIADO");
+  });
+
+  test("comercioErrorHandler captura errores en POST /pedidos", async () => {
+  
+    const errorController = {
+      buscarTodos: jest.fn(),
+      consultar: jest.fn(),
+      crear: jest.fn((_req, _res, next) => {
+        next(new Error("Error simulado"));
+      }),
+      cancelar: jest.fn(),
+      enviar: jest.fn(),
+    };
+
+    const errorApp = express();
+    errorApp.use(express.json());
+    errorApp.use(pedidoRoutes(errorController));
+
+    const res = await request(errorApp)
+      .post("/pedidos")
+      .send({
+        compradorId: "2",
+        items: [{ productoId: "1", cantidad: 1 }],
+        moneda: "ARG",
+        direccionDeEntrega: {
+          calle: "Av. Siempre Viva",
+          altura: "742",
+          ciudad: "Springfield",
+          provincia: "Buenos Aires",
+          pais: "Argentina",
+        },
+      });
+
+    expect(res.status).toBe(500);
+    expect(res.body.message).toBe("Ups. Algo sucedió en el servidor.");
   });
 });
