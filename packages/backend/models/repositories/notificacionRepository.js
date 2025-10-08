@@ -7,11 +7,11 @@ export class NotificacionRepository {
   constructor() {
     this.NotificacionModel = mongoose.model(
       "Notificaciones",
-      notificacionSchema,
+      notificacionSchema
     );
   }
 
-crear(notificacion) {
+  crear(notificacion) {
     return this.NotificacionModel.findOne()
       .sort({ id: -1 })
       .then((ultimaNotif) => {
@@ -23,35 +23,39 @@ crear(notificacion) {
       .then((notificacionCreada) => {
         return mapToNotificacion(notificacionCreada);
       });
-}
+  }
 
-  listarPorUsuario(idUsuario) {
-    const notificaciones = this.NotificacionModel.find({
-      "usuarioDestino.id": String(idUsuario),
-    }).lean();
-    return notificaciones.map(mapToNotificacion);
+  listaDeNotificacones(filtroDb = {}) {
+    return this.NotificacionModel.find(filtroDb)
+      .lean()
+      .then((notificaciones) => notificaciones.map(mapToNotificacion));
   }
 
   marcarComoLeida(id) {
-    const notificacionActualizada =
-       this.NotificacionModel.findOneAndUpdate(
-        { id: String(id) },
-        { $set: { leida: true, fechaLeida: new Date() } },
-        { new: true },
-      ).lean();
-
-    return mapToNotificacion(notificacionActualizada);
+    return this.NotificacionModel.findOneAndUpdate(
+      { id: String(id) },
+      { $set: { leida: true, fechaLeida: new Date() } },
+      { new: true }
+    )
+      .lean()
+      .then((notificacionActualizada) => {
+        if (!notificacionActualizada) {
+          // Opcional: manejar el caso en que la notificación no se encuentra
+          throw new Error(`Notificación con ID ${id} no encontrada.`);
+        }
+        return mapToNotificacion(notificacionActualizada);
+      });
   }
 
   connectDB(uri) {
-      return mongoose
-        .connect(uri)
-        .then(() => {
-          console.log("Conectado a MongoDB desde NotificacionRepository");
-        })
-        .catch((err) => {
-          console.error("Error de conexión en NotificacionRepository", err);
-        });
+    return mongoose
+      .connect(uri)
+      .then(() => {
+        console.log("Conectado a MongoDB desde NotificacionRepository");
+      })
+      .catch((err) => {
+        console.error("Error de conexión en NotificacionRepository", err);
+      });
   }
 }
 
@@ -67,13 +71,13 @@ function mapToNotificacion(dataObject) {
     usuarioDestinoPlano.email,
     usuarioDestinoPlano.telefono,
     usuarioDestinoPlano.tipo,
-    new Date(usuarioDestinoPlano.fechaAlta),
+    new Date(usuarioDestinoPlano.fechaAlta)
   );
 
   const notificacion = new Notificacion(
     String(dataObject.id),
     usuarioDestino,
-    dataObject.mensaje,
+    dataObject.mensaje
   );
 
   notificacion.leida = dataObject.leida;

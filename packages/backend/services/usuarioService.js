@@ -1,8 +1,9 @@
 import { Usuario } from "../models/entities/Usuario.js";
 
 export class UsuarioService {
-  constructor(usuarioRepository) {
+  constructor(usuarioRepository, notificacionService) {
     this.usuarioRepository = usuarioRepository;
+    this.notificacionService = notificacionService;
   }
 
   /**
@@ -17,7 +18,7 @@ export class UsuarioService {
       usuarioDto.email,
       usuarioDto.telefono,
       usuarioDto.tipo,
-      new Date(), // La fecha de alta es cuando se crea.
+      new Date() // La fecha de alta es cuando se crea.
     );
 
     return this.usuarioRepository.crear(nuevoUsuario);
@@ -38,5 +39,19 @@ export class UsuarioService {
    */
   buscarUsuarioPorId(id) {
     return this.usuarioRepository.buscarUsuario(id);
+  }
+
+  /**
+   * Busca las notificaciones de un usuario, validando que el usuario exista primero.
+   * @param {string} idUsuario - El ID del usuario.
+   * @param {object} filtros - Query params para filtrar notificaciones.
+   * @returns {Promise<Notificacion[]>} Una lista de notificaciones.
+   */
+  listarNotificacionesDeUsuario(idUsuario, filtros) {
+    // Primero me aseguro que el usuario exista
+    return this.buscarUsuarioPorId(idUsuario).then(() => {
+      // Si el usuario existe, busco sus notificaciones
+      return this.notificacionService.listarPorUsuario(idUsuario, filtros);
+    });
   }
 }

@@ -125,5 +125,36 @@ export default function usuarioRoutes(usuarioController) {
   router.post(pathUsuario, usuarioController.crear.bind(usuarioController));
   router.use(comercioErrorHandler);
 
+  /**
+   * @swagger
+   * /usuarios/{id}/notificaciones:
+   *   get:
+   *     summary: Devuelve las notificaciones de un usuario específico
+   *     tags: [Usuarios]
+   *     parameters:
+   *       - $ref: '#/components/parameters/usuarioId'
+   *       - in: query
+   *         name: estado
+   *         schema:
+   *           type: string
+   *           enum: [leida, no-leida]
+   *         description: Filtra las notificaciones por estado.
+   *     responses:
+   *       '200':
+   *         description: Notificaciones obtenidas correctamente.
+   *         content:
+   *           application/json:
+   *             schema:
+   *               type: array
+   *               items:
+   *                 $ref: '#/components/schemas/Notificacion'
+   *       '404':
+   *         description: No se encontró el usuario.
+   */
+  router.get(
+    `${pathUsuario}/:id/notificaciones`,
+    usuarioController.listarNotificaciones.bind(usuarioController)
+  );
+
   return router;
 }

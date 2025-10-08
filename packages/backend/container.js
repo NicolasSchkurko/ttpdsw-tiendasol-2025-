@@ -1,6 +1,7 @@
 import { PedidoController } from "./controllers/pedidoController.js";
 import { UsuarioController } from "./controllers/usuarioController.js";
 import { ProductoController } from "./controllers/productoController.js";
+import { NotificacionController } from "./controllers/notificacionesController.js";
 
 import { PedidoService } from "./services/pedidoService.js";
 import { UsuarioService } from "./services/usuarioService.js";
@@ -31,8 +32,8 @@ await productoRepository.connectDB(mongoUri);
 await notificacionRepository.connectDB(mongoUri);
 
 // --- 3. Crear los Servicios ---
-const usuarioService = new UsuarioService(usuarioRepository);
 const notificacionService = new NotificacionService(notificacionRepository);
+const usuarioService = new UsuarioService(usuarioRepository, notificacionService);
 const productoService = new ProductoService(productoRepository, usuarioService);
 const pedidoService = new PedidoService(
   pedidoRepository,
@@ -45,14 +46,16 @@ const pedidoService = new PedidoService(
 const pedidoController = new PedidoController(pedidoService);
 const usuarioController = new UsuarioController(usuarioService);
 const productoController = new ProductoController(productoService);
+const notificacionController = new NotificacionController(notificacionService);
 
 // --- 5. Configurar las Rutas ---
-const [pedidoRoutes, usuarioRoutes, productoRoutes] = routes;
+const [pedidoRoutes, usuarioRoutes, productoRoutes, notificacionRoutes] = routes;
 
 const configuredRoutes = [
   pedidoRoutes(pedidoController),
   usuarioRoutes(usuarioController),
   productoRoutes(productoController),
+  notificacionRoutes(notificacionController),
 ];
 
 export { configuredRoutes };

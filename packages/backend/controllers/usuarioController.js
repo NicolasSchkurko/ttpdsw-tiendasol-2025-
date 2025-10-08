@@ -45,4 +45,20 @@ export class UsuarioController {
       })
       .catch(next);
   }
+
+  listarNotificaciones(req, res, next) {
+    const resultParams = idSchema.safeParse(req.params);
+    if (resultParams.error) {
+      throw new ErrorDeValidacion("params", resultParams.error.errors);
+    }
+
+    const filtros = req.query; // Ej: /usuarios/1/notificaciones?estado=no-leida
+
+    this.usuarioService
+      .listarNotificacionesDeUsuario(resultParams.data.id, filtros)
+      .then((notificaciones) => {
+        res.status(200).json(notificaciones);
+      })
+      .catch(next);
+  }
 }
