@@ -1,0 +1,188 @@
+import express from "express";
+import { comercioErrorHandler } from "../middlewares/resourceErrorHandler.js";
+
+const pathProducto = "/productos";
+
+/**
+ * @swagger
+ * components:
+ *   schemas:
+ *     Producto:
+ *       type: object
+ *       properties:
+ *         id:
+ *           type: string
+ *           description: El ID autogenerado del producto.
+ *           example: "25"
+ *         vendedor:
+ *           type: object
+ *           description: Objeto del usuario vendedor que publicó el producto.
+ *         titulo:
+ *           type: string
+ *           description: Título del producto.
+ *           example: "Laptop Gamer"
+ *         descripcion:
+ *           type: string
+ *           description: Descripción detallada del producto.
+ *           example: "Laptop con procesador i7 y 16GB de RAM"
+ *         precioUnitario:
+ *           type: number
+ *           description: Precio del producto.
+ *           example: 1200.50
+ *         categorias:
+ *           type: array
+ *           items:
+ *             type: string
+ *           example: ["electronica", "computacion"]
+ *         stock:
+ *           type: integer
+ *           description: Cantidad de unidades disponibles.
+ *           example: 15
+ *         fotos:
+ *           type: array
+ *           items:
+ *            type: string
+ *           description: Fotos ilustrativas del producto.
+ *           example: ["https://example.com/foto1.jpg", "https://example.com/foto2.jpg"]
+ *         disponible:
+ *           type: boolean
+ *           description: Disponibilidad del producto.
+ *           example: true
+ *   parameters:
+ *     productoId:
+ *       in: path
+ *       name: id
+ *       required: true
+ *       schema:
+ *         type: string
+ *       description: El ID del producto.
+ */
+export default function productoRoutes(productoController) {
+  const router = express.Router();
+
+  /**
+   * @swagger
+   * tags:
+   *   name: Productos
+   *   description: API para la gestión de productos
+   */
+
+  /**
+   * @swagger
+   * /productos:
+   *   get:
+   *     summary: Devuelve una lista de productos, permite el uso de filtros y paginación
+   *     tags: [Productos]
+   *     parameters:
+   *       - in: query
+   *         name: categoria
+   *         schema:
+   *           type: string
+   *         description: Filtra los productos por una categoría específica.
+   *       - in: query
+   *         name: precioMin
+   *         schema:
+   *           type: number
+   *         description: Filtra productos con un precio mínimo.
+   *       - in: query
+   *         name: precioMax
+   *         schema:
+   *           type: number
+   *         description: Filtra productos con un precio máximo.
+   *       - in: query
+   *         name: pagina
+   *         schema:
+   *           type: integer
+   *         description: Número de página para la paginación.
+   *       - in: query
+   *         name: limite
+   *         schema:
+   *           type: integer
+   *         description: Cantidad de resultados por página.
+   *     responses:
+   *       '200':
+   *         description: Lista de productos obtenida exitosamente.
+   *         content:
+   *           application/json:
+   *             schema:
+   *               type: array
+   *               items:
+   *                 $ref: '#/components/schemas/Producto'
+   */
+  router.get(
+    `${pathProducto}`,
+    productoController.buscarTodos.bind(productoController),
+  );
+
+  /**
+   * @swagger
+   * /productos/{id}:
+   *   get:
+   *     summary: Devuelve un producto según su ID
+   *     tags: [Productos]
+   *     parameters:
+   *       - $ref: '#/components/parameters/productoId'
+   *     responses:
+   *       '200':
+   *         description: Producto encontrado.
+   *         content:
+   *           application/json:
+   *             schema:
+   *               $ref: '#/components/schemas/Producto'
+   *       '404':
+   *         description: No se encontró el producto.
+   */
+  router.get(
+    `${pathProducto}/:id`,
+    productoController.buscarPorId.bind(productoController),
+  );
+
+  /**
+   * @swagger
+   * /productos:
+   *   post:
+   *     summary: Crea un nuevo producto
+   *     tags: [Productos]
+   *     requestBody:
+   *       required: true
+   *       content:
+   *         application/json:
+   *           schema:
+   *             type: object
+   *             properties:
+   *               vendedorId:
+   *                 type: string
+   *               titulo:
+   *                 type: string
+   *               descripcion:
+   *                 type: string
+   *               precioUnitario:
+   *                 type: number
+   *               moneda:
+   *                 type: string
+   *               categorias:
+   *                 type: array
+   *                 items:
+   *                   type: string
+   *               stock:
+   *                 type: integer
+   *               fotos:
+   *                 type: array
+   *                 items:
+   *                   type: string
+   *                   format: url
+   *               disponible:
+   *                 type: boolean
+   *     responses:
+   *       '201':
+   *         description: Producto creado exitosamente.
+   */
+  router.post(
+    `${pathProducto}`,
+    productoController.crear.bind(productoController),
+  );
+
+  router.use(comercioErrorHandler);
+
+  return router;
+}
