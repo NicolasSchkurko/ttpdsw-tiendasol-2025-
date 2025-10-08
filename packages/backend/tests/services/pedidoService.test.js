@@ -40,7 +40,7 @@ describe("PedidoService", () => {
     jest.clearAllMocks();
   });
 
-  test("crear: debería crear un pedido correctamente", async () => {
+  test("crear: crea un pedido correctamente", async () => {
     const mockVendedor = {
       id: "1",
       tipo: "vendedor",
@@ -122,7 +122,7 @@ describe("PedidoService", () => {
     await expect(pedidoService.crear(pedidoDto)).rejects.toThrow("No hay suficiente stock del producto");
   });
 
-  test("buscarTodos: debería aplicar filtros correctamente", async () => {
+  test("buscarTodos: aplica filtros correctamente", async () => {
     usuarioService.buscarUsuarioPorId.mockResolvedValue({ id: "1" });
     pedidoRepository.buscarTodos.mockResolvedValue([{ id: "123" }]);
 
