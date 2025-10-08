@@ -27,7 +27,13 @@ export class PedidoService {
     const itemsPedidosPromise = Promise.all(
       pedidoDto.items.map((item) =>
         this.productoService.buscarPorId(item.productoId).then((producto) => {
-          return new ItemPedido(producto, item.cantidad);
+          // Reducir el stock del producto
+          producto.reducirStock(item.cantidad);
+
+          // Persistir los cambios en la base de datos
+          return this.productoService
+            .actualizar(producto.id, producto.toJSON())
+            .then(() => new ItemPedido(producto, item.cantidad));
         }),
       ),
     );

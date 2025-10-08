@@ -69,6 +69,27 @@ export class ProductoRepository {
     });
   }
 
+  /**
+ * Actualiza un producto existente en la base de datos.
+ * @param {string} productoId - El ID del producto a actualizar.
+ * @param {object} productoData - Los datos actualizados del producto.
+ * @returns {Promise<Producto>} El producto actualizado.
+ */
+  actualizarProducto(productoId, productoData) {
+    return this.ProductoModel.findOneAndUpdate(
+        { id: String(productoId) },
+        { $set: productoData },
+        { new: true } // Devuelve el documento actualizado
+    )
+    .lean()
+    .then((productoActualizado) => {
+        if (!productoActualizado) {
+            throw new ProductoNoExiste(productoId);
+        }
+        return mapToProducto(productoActualizado);
+    });
+}
+
   connectDB(uri) {
     return mongoose
       .connect(uri)

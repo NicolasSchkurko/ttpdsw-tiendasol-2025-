@@ -83,4 +83,24 @@ export class ProductoService {
   buscarPorId(id) {
     return this.productoRepository.buscarProducto(id);
   }
+
+  /**
+ * Actualiza un producto existente en la base de datos.
+ * @param {string} productoId - El ID del producto a actualizar.
+ * @param {object} productoData - Los datos actualizados del producto.
+ * @returns {Promise<Producto>} El producto actualizado.
+ */
+  actualizar(productoId, productoData) {
+    return this.productoRepository.buscarProducto(productoId).then((producto) => {
+        if (!producto) {
+            throw new Error(`El producto con ID ${productoId} no existe.`);
+        }
+
+        // Actualizar los campos del producto
+        Object.assign(producto, productoData);
+
+        // Persistir los cambios en la base de datos
+        return this.productoRepository.actualizarProducto(productoId, producto.toJSON());
+    });
+}
 }
