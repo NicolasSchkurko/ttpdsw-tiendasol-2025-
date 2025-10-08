@@ -81,13 +81,4 @@ export class ProductoService {
   buscarPorId(id) {
     return this.productoRepository.buscarProducto(id);
   }
-
-  /**
-   * Busca un producto por su ID. Diseñado para ser llamado por otros servicios.
-   * @param {string} id - El ID del producto a buscar.
-   * @returns {Promise<Producto>} El producto encontrado.
-   */
-  buscarProductoPorId(id) {
-    return this.productoRepository.buscarProducto(id);
-  }
 }

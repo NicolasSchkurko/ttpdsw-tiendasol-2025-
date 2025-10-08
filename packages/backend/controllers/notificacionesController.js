@@ -8,7 +8,6 @@ export class NotificacionController {
 
   /**
    * Maneja la solicitud para marcar una notificación como leída.
-   * Se espera una petición PATCH a /notificaciones/:id
    */
   marcarComoLeida(req, res, next) {
     const resultParams = idSchema.safeParse(req.params);

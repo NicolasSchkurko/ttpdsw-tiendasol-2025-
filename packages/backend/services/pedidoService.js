@@ -27,7 +27,7 @@ export class PedidoService {
     const itemsPedidosPromise = Promise.all(
       pedidoDto.items.map((item) =>
         this.productoService
-          .buscarProductoPorId(item.productoId)
+          .buscarPorId(item.productoId)
           .then((producto) => {
             return new ItemPedido(producto, item.cantidad);
           }),
@@ -98,13 +98,13 @@ export class PedidoService {
   }
 
   buscarTodos(filtros = {}) {
-    const { usuarioId, estado } = filtros;
+    const { usuarioId, estado, pagina,  limite, } = filtros;
     const filtroDb = {};
 
     let usuarioPromise = Promise.resolve();
 
+    // Permite filtrar por id de usuario (comprador)
     if (usuarioId) {
-      // Validate that the user exists
       usuarioPromise = this.usuarioService
         .buscarUsuarioPorId(usuarioId)
         .then(() => {
@@ -117,7 +117,10 @@ export class PedidoService {
         filtroDb.estadoPedido = estado;
       }
 
-      return this.pedidoRepository.buscarTodos(filtroDb);
+      return this.pedidoRepository.buscarTodos(filtroDb, {
+      pagina: Number(pagina),
+      limite: Number(limite),
+    });
     });
   }
 }

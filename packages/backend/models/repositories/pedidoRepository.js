@@ -98,10 +98,20 @@ export class PedidoRepository {
    * @param {object} filtroDb - Objeto con los criterios de busqueda.
    * @returns {Promise<Pedido[]>} Una lista de todos los pedidos.
    */
-  buscarTodos(filtroDb) {
-    return this.PedidoModel.find(filtroDb)
-      .lean()
-      .then((pedidos) => {
+  buscarTodos(filtroDb,opcionesPaginacion ) {
+    const { pagina, limite } = opcionesPaginacion;
+    let query;
+
+    if (!limite) {
+      query = this.PedidoModel.find(filtroDb);
+    } else {
+      const parsedLimite = parseInt(limite, 10);
+      const parsedPagina = parseInt(pagina, 10) || 1;
+      const skip = (parsedPagina - 1) * parsedLimite;
+      query = this.PedidoModel.find(filtroDb).skip(skip).limit(parsedLimite);
+    }
+
+    return query.lean().then((pedidos) => {
         return mapToPedidos(pedidos);
       });
   }
