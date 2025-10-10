@@ -61,8 +61,11 @@ export class UsuarioRepository {
       });
   }
 
-  chequeoRegistro(mail, telefono){
-    const usuarioBuscado = this.UsuarioModel.findOne({$or : [{email: mail},{telefono: telefono}]}).lean();
+  async chequeoRegistro(mail, telefono){
+    console.log(mail," ", telefono)
+    const usuarioBuscado =  await this.existeMailOTelefono(mail, telefono)
+
+    console.log(usuarioBuscado)
     if(usuarioBuscado){
       throw new DatosYaExistentes();
     }
@@ -75,6 +78,13 @@ export class UsuarioRepository {
       .catch((err) =>
         console.error("Error de conexión en UsuarioRepository", err),
       );
+  }
+
+  async existeMailOTelefono(mail, telefono){
+    const usuarioBuscado = await this.UsuarioModel.findOne({
+    $or: [{ email: mail }, { telefono: telefono }],
+    }).lean();
+    return usuarioBuscado
   }
 }
 
