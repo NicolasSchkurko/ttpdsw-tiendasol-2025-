@@ -61,14 +61,13 @@ export class UsuarioRepository {
       });
   }
 
-  async chequeoRegistro(mail, telefono){
-    console.log(mail," ", telefono)
-    const usuarioBuscado =  await this.existeMailOTelefono(mail, telefono)
-
-    console.log(usuarioBuscado)
-    if(usuarioBuscado){
-      throw new DatosYaExistentes();
-    }
+  chequeoRegistro(mail, telefono){
+    return this.existeMailOTelefono(mail, telefono)
+    .then((usuario) => {
+      if(usuario){
+        throw new DatosYaExistentes()
+      }
+    })
   }
 
   connectDB(uri) {
@@ -80,8 +79,8 @@ export class UsuarioRepository {
       );
   }
 
-  async existeMailOTelefono(mail, telefono){
-    const usuarioBuscado = await this.UsuarioModel.findOne({
+  existeMailOTelefono(mail, telefono){
+    const usuarioBuscado = this.UsuarioModel.findOne({
     $or: [{ email: mail }, { telefono: telefono }],
     }).lean();
     return usuarioBuscado
