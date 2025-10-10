@@ -117,7 +117,7 @@ class Pedido {
     );
 
     if (!respuesta) {
-      throw new ErrorItems(this.id);
+      throw new ErrorItems();
     }
 
     return respuesta;
