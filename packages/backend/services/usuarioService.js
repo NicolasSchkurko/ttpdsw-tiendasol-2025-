@@ -12,18 +12,19 @@ export class UsuarioService {
    * @returns {Promise<Usuario>} El usuario creado.
    */
   crear(usuarioDto) {
-    this.usuarioRepository.chequeoRegistro(usuarioDto.email, usuarioDto.telefono)
-
-    const nuevoUsuario = new Usuario(
+    return this.usuarioRepository.chequeoRegistro(usuarioDto.email, usuarioDto.telefono)
+    .then(()=>{
+      const nuevoUsuario = new Usuario(
       null, // El ID se asigna en el repositorio.
       usuarioDto.nombre,
       usuarioDto.email,
       usuarioDto.telefono,
       usuarioDto.tipo,
       new Date(), // La fecha de alta es cuando se crea.
-    );
-
-    return this.usuarioRepository.crear(nuevoUsuario);
+      );
+      return this.usuarioRepository.crear(nuevoUsuario)
+    })
+  
   }
 
   /**
