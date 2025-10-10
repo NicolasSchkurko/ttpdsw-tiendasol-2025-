@@ -1,4 +1,5 @@
 import { Producto } from "../models/entities/Producto.js";
+import { NoEsVendedor } from "../errors/NoEsVendedor.js";
 
 export class ProductoService {
   constructor(productoRepository, usuarioService) {
@@ -17,9 +18,9 @@ export class ProductoService {
       .buscarUsuarioPorId(productoDto.vendedorId)
       .then((vendedor) => {
         if (vendedor.tipo !== "vendedor") {
-          throw new Error(
-            `El usuario con ID ${productoDto.vendedorId} no es un vendedor.`,
-          );
+          console.log(productoDto.vendedorId)
+
+          throw new NoEsVendedor(productoDto.vendedorId)
         }
 
         // Create the Producto entity with the seller
