@@ -44,6 +44,15 @@ class StatePendiente extends State{
         pedido.cambiarState(StateEnviado.instancia)
     }
 
+    marcarComoCancelado(pedido, motivo){
+        pedido.actualizarNuevoEstado(
+            TipoEstadoPedido.CANCELADO,
+            pedido.usuario, 
+            motivo);
+
+        pedido.cambiarState(StateCancelado.instancia)
+    }
+
 }
 
 class StateEnviado extends State{
