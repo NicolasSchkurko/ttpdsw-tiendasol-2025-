@@ -70,15 +70,12 @@ export class PedidoService {
    * @returns {Promise<Pedido>} El pedido cancelado.
    */
   cancelar(pedidoId, pedidoDto) {
-    console.log(pedidoId)
-    console.log(pedidoDto)
-
     const { usuarioId, motivo } = pedidoDto;
 
     const usuarioPromise = this.usuarioService.buscarUsuarioPorId(usuarioId);
 
     return usuarioPromise.then((usuario) => {
-      return this.pedidoRepository.cancelarPedido(pedidoId, usuario, motivo).then((pedidoCancelado) => {return this.notificacionService.notificarPedidoCancelado(pedidoCancelado)});
+      return this.pedidoRepository.cancelarPedido(pedidoId, usuario, motivo).then((pedidoCancelado) => {return this.notificacionService.notificarPedidoCancelado(pedidoCancelado).then(() => {return pedidoCancelado})});
     });
   }
   /**
@@ -91,7 +88,7 @@ export class PedidoService {
     const usuarioPromise = this.usuarioService.buscarUsuarioPorId(usuarioId);
 
     return usuarioPromise.then((usuario) => {
-      return this.pedidoRepository.enviarPedido(pedidoId, usuario).then((pedidoEnviado) => { return this.notificacionService.notificarPedidoEnviado(pedidoEnviado) });
+      return this.pedidoRepository.enviarPedido(pedidoId, usuario).then((pedidoEnviado) => { return this.notificacionService.notificarPedidoEnviado(pedidoEnviado).then(() => {return pedidoEnviado})});
     });
   }
 
