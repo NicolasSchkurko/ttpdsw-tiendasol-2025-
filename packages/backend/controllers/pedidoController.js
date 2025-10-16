@@ -51,10 +51,12 @@ export class PedidoController {
 
   enviar(req, res, next) {
     const resultParams = idSchema.safeParse(req.params);
+
     if (resultParams.error)
       throw new ErrorDeValidacion("params", resultParams.error.errors);
 
     const resultBody = enviarPedidoSchema.safeParse(req.body);
+    
     if (resultBody.error)
       throw new ErrorDeValidacion("body", resultBody.error.errors);
 
