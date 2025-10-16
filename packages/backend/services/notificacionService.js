@@ -34,9 +34,7 @@ export class NotificacionService {
 
     const notificacion = new Notificacion(null , pedido.comprador, mensaje)
 
-    this.notificacionRepository.crear(notificacion)
-  
-    return pedido
+    return this.notificacionRepository.crear(notificacion)
   }
 
   notificarPedidoEnviado(pedido){
@@ -44,9 +42,7 @@ export class NotificacionService {
 
     const notificacion = new Notificacion(null, pedido.comprador, mensaje)
 
-    this.notificacionRepository.crear(notificacion)
-  
-    return pedido
+    return this.notificacionRepository.crear(notificacion)
   }
 
   /**
