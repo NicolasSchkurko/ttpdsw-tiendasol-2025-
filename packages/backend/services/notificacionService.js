@@ -29,6 +29,26 @@ export class NotificacionService {
     return this.notificacionRepository.crear(notificacion);
   }
 
+  notificarPedidoCancelado(pedido){
+    const mensaje = notificacionTemplates.pedidoCancelado(pedido.comprador.nombre, pedido.id)
+
+    const notificacion = new Notificacion(null , pedido.comprador, mensaje)
+
+    this.notificacionRepository.crear(notificacion)
+  
+    return pedido
+  }
+
+  notificarPedidoEnviado(pedido){
+    const mensaje = notificacionTemplates.pedidoEnviado(pedido.id)
+
+    const notificacion = new Notificacion(null, pedido.comprador, mensaje)
+
+    this.notificacionRepository.crear(notificacion)
+  
+    return pedido
+  }
+
   /**
    * Obtiene la lista de notificaciones para un usuario concreto.
    * @param {string} id - El ID del usuario.
