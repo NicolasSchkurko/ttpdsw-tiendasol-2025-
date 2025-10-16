@@ -1,6 +1,6 @@
-import PedidoEntregado from "../errors/PedidoEntregado.js"
-import PedidoEnviado from "../errors/PedidoEnviado.js"
-import PedidoCancelado from "../errors/PedidoCancelado.js"
+import {PedidoEntregado} from "../errors/PedidoEntregado.js"
+import {PedidoEnviado} from "../errors/PedidoEnviado.js"
+import {PedidoCancelado} from "../errors/PedidoCancelado.js"
 import { TipoEstadoPedido } from "./enums.js"
 
 //NOTA Eze: pense aplicar State junto a un Singleton por temas de memoria y de no hacer constantemente new State
