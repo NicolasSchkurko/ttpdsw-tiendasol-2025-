@@ -210,10 +210,10 @@ function mapToPedido(dataObject) {
     itemsPedidos,
     dataObject.moneda,
     dataObject.direccionDeEntrega,
+    dataObject.estadoPedido
   );
-
-  pedido.estadoPedido = dataObject.estadoPedido;
+  
   pedido.fechaCreacion = new Date(dataObject.fechaCreacion);
-
+  
   return pedido;
 }

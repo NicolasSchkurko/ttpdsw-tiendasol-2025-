@@ -8,7 +8,7 @@ import { PedidoCancelado } from "../../errors/PedidoCancelado.js";
 import { ErrorDeValidacionUser } from "../../errors/ErrorValidacionUser.js";
 import { ErrorItems } from "../../errors/ErrorItems.js";
 import { StockInsuficiente } from "../../errors/StockInsuficiente.js";
-import { StatePendiente } from "../../utils/statePedido.js";
+import { StateCancelado, StateConfirmado, StateEnPreparacion, StateEntregado, StateEnviado, StatePendiente } from "../../utils/statePedido.js";
 class Pedido {
   // Declaracion de atributos
   id;
@@ -23,7 +23,7 @@ class Pedido {
   notificaciones;
   statePedido
 
-  constructor(id, comprador, itemsPedidos, moneda, direccionDeEntrega) {
+  constructor(id, comprador, itemsPedidos, moneda, direccionDeEntrega, estadoPedido = TipoEstadoPedido.PENDIENTE) {
     this.id = id;
     this.comprador = comprador;
     this.itemsPedidos = itemsPedidos;
@@ -32,11 +32,34 @@ class Pedido {
     this.total = this.calcularTotal();
     this.moneda = moneda;
     this.direccionDeEntrega = direccionDeEntrega;
-    this.estadoPedido = TipoEstadoPedido.PENDIENTE;
+    this.estadoPedido = estadoPedido;
+    this.settearEstado()
     this.fechaCreacion = new Date();
     this.cambiosEstadoPedido = [];
     this.notificaciones = [];
-    this.statePedido = StatePendiente.instancia
+  }
+
+  settearEstado(){
+    
+    switch(this.estadoPedido){
+      case TipoEstadoPedido.ENVIADO:
+        this.statePedido = StateEnviado.instancia
+        break
+      case TipoEstadoPedido.CANCELADO:
+        this.statePedido = StateCancelado.instancia
+        break
+      case TipoEstadoPedido.PENDIENTE:
+        this.statePedido = StatePendiente.instancia
+        break
+      case TipoEstadoPedido.ENTREGADO:
+        this.statePedido = StateEntregado.instancia
+        break
+      case TipoEstadoPedido.EN_PREPARACION:
+        this.statePedido = StateEnPreparacion.instancia
+        break
+      case TipoEstadoPedido.CONFIRMADO:
+        this.statePedido = StateConfirmado.instancia
+    }
   }
 
   cambiarState(state){
@@ -78,6 +101,7 @@ class Pedido {
   }
 
   marcarComoEnviado(vendedor) {
+    console.log("ESTADO ACTUAL:", this.statePedido)
     this.statePedido.marcarComoEnviado(this, vendedor)
     /*
     const respuesta =
@@ -90,9 +114,11 @@ class Pedido {
       "El pedido ha sido enviado",
     );
     */
-    }
+    console.log(this.statePedido)  
+  }
 
   marcarComoCancelado(usuario, motivo) {
+    console.log("ESTADO ACTUAL:", this.statePedido)
     this.statePedido.marcarComoCancelado(this, motivo)
     /*
     const respuesta = "El id del usuario no coincide con el usuario del pedido";
