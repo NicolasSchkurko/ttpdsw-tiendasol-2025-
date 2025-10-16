@@ -40,7 +40,7 @@ class Pedido {
   }
 
   settearEstado(){
-    
+
     switch(this.estadoPedido){
       case TipoEstadoPedido.ENVIADO:
         this.statePedido = StateEnviado.instancia
@@ -103,29 +103,11 @@ class Pedido {
   marcarComoEnviado(vendedor) {
     console.log("ESTADO ACTUAL:", this.statePedido)
     this.statePedido.marcarComoEnviado(this, vendedor)
-    /*
-    const respuesta =
-      "El id del vendedor no coincide con el vendedor de el/los producto del pedido";
-    this.verificarEstado(this.vendedor.id, vendedor.id, respuesta);
-
-    this.actualizarNuevoEstado(
-      TipoEstadoPedido.ENVIADO,
-      vendedor,
-      "El pedido ha sido enviado",
-    );
-    */
-    console.log(this.statePedido)  
   }
 
   marcarComoCancelado(usuario, motivo) {
     console.log("ESTADO ACTUAL:", this.statePedido)
     this.statePedido.marcarComoCancelado(this, motivo)
-    /*
-    const respuesta = "El id del usuario no coincide con el usuario del pedido";
-    this.verificarEstado(this.comprador.id, usuario.id, respuesta);
-
-    this.actualizarNuevoEstado(TipoEstadoPedido.CANCELADO, usuario, motivo);
-    */
     }
 
   validarStocks() {
