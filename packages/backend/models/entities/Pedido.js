@@ -9,7 +9,6 @@ import { ErrorDeValidacionUser } from "../../errors/ErrorValidacionUser.js";
 import { ErrorItems } from "../../errors/ErrorItems.js";
 import { StockInsuficiente } from "../../errors/StockInsuficiente.js";
 import { StatePendiente } from "../../utils/statePedido.js";
-
 class Pedido {
   // Declaracion de atributos
   id;
@@ -37,7 +36,7 @@ class Pedido {
     this.fechaCreacion = new Date();
     this.cambiosEstadoPedido = [];
     this.notificaciones = [];
-    this.statePedido = StatePendiente.instance
+    this.statePedido = StatePendiente.instancia
   }
 
   cambiarState(state){
@@ -79,6 +78,8 @@ class Pedido {
   }
 
   marcarComoEnviado(vendedor) {
+    this.statePedido.marcarComoEnviado(this, vendedor)
+    /*
     const respuesta =
       "El id del vendedor no coincide con el vendedor de el/los producto del pedido";
     this.verificarEstado(this.vendedor.id, vendedor.id, respuesta);
@@ -88,14 +89,18 @@ class Pedido {
       vendedor,
       "El pedido ha sido enviado",
     );
-  }
+    */
+    }
 
   marcarComoCancelado(usuario, motivo) {
+    this.statePedido.marcarComoCancelado(this, motivo)
+    /*
     const respuesta = "El id del usuario no coincide con el usuario del pedido";
     this.verificarEstado(this.comprador.id, usuario.id, respuesta);
 
     this.actualizarNuevoEstado(TipoEstadoPedido.CANCELADO, usuario, motivo);
-  }
+    */
+    }
 
   validarStocks() {
     if (!this.itemsPedidos.every((item) => item.haySuficienteStock())) {
