@@ -88,7 +88,7 @@ class Pedido {
     );
 
     this.cambiosEstadoPedido.push(historialEstado);
-    this.nuevaNotificacion(this);
+    //this.nuevaNotificacion(this); NOTA EZE: en teoria, notificacion service y repo se encargan de la creacion de notificacioes, ya no el propio pedido
   }
 
   nuevaNotificacion(pedido) {
@@ -99,7 +99,7 @@ class Pedido {
 
   marcarComoEnviado(vendedor) {
     if(vendedor.id !== this.vendedor.id){
-      throw new ErrorDeValidacionUser("No lo cancela el mismo vendedor.")
+      throw new ErrorDeValidacionUser("No lo ENVIA el mismo vendedor.")
     }
 
     this.statePedido.marcarComoEnviado(this, vendedor)
@@ -107,7 +107,7 @@ class Pedido {
 
   marcarComoCancelado(usuario, motivo) {
     if(usuario.id !== this.comprador.id){
-      throw new ErrorDeValidacionUser("No lo cancela el mismo comprador")
+      throw new ErrorDeValidacionUser("No lo CANCELA el mismo comprador")
     }
 
     this.statePedido.marcarComoCancelado(this, motivo)
