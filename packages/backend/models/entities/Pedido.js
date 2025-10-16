@@ -8,6 +8,7 @@ import { PedidoCancelado } from "../../errors/PedidoCancelado.js";
 import { ErrorDeValidacionUser } from "../../errors/ErrorValidacionUser.js";
 import { ErrorItems } from "../../errors/ErrorItems.js";
 import { StockInsuficiente } from "../../errors/StockInsuficiente.js";
+import { StatePendiente } from "../../utils/statePedido.js";
 
 class Pedido {
   // Declaracion de atributos
@@ -21,6 +22,7 @@ class Pedido {
   fechaCreacion;
   cambiosEstadoPedido;
   notificaciones;
+  statePedido
 
   constructor(id, comprador, itemsPedidos, moneda, direccionDeEntrega) {
     this.id = id;
@@ -35,6 +37,11 @@ class Pedido {
     this.fechaCreacion = new Date();
     this.cambiosEstadoPedido = [];
     this.notificaciones = [];
+    this.statePedido = StatePendiente.instance
+  }
+
+  cambiarState(state){
+    this.statePedido = state
   }
 
   agregarItemPedido(itemPedido) {
