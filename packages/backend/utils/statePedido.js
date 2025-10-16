@@ -44,20 +44,10 @@ class StatePendiente extends State{
         pedido.cambiarState(StateEnviado.instancia)
     }
 
-    
 }
 
 class StateEnviado extends State{
     static instancia = new StateEnviado()
-
-    marcarComoCancelado(pedido, motivo){
-        pedido.actualizarNuevoEstado(
-            TipoEstadoPedido.CANCELADO,
-            pedido.usuario, 
-            motivo);
-        
-        pedido.cambiarState(StateCancelado.instancia)
-    }
 }
 
 class StateEnPreparacion extends State{
@@ -68,7 +58,6 @@ class StateEnPreparacion extends State{
         TipoEstadoPedido.ENVIADO,
         vendedor,
         "El pedido ha sido enviado");
-
         pedido.cambiarState(StateEnviado.instancia)
     }
 
@@ -85,6 +74,14 @@ class StateEnPreparacion extends State{
 class StateConfirmado extends State{
     static instancia = new StateConfirmado()
 
+    marcarComoEnPreparacion(pedido){
+        pedido.actualizarNuevoEstado(
+            TipoEstadoPedido.CANCELADO,
+            pedido.usuario, 
+            "El pedido es En Preparacion");
+        pedido.cambiarState(StateEnPreparacion.instancia)
+    }
+
     marcarComoCancelado(pedido, motivo){
         pedido.actualizarNuevoEstado(
             TipoEstadoPedido.CANCELADO,
@@ -96,19 +93,10 @@ class StateConfirmado extends State{
 
 class StateEntregado extends State{
     static instancia = new StateEntregado()
-
-    marcarComoCancelado(pedido, motivo){
-        pedido.actualizarNuevoEstado(
-            TipoEstadoPedido.CANCELADO,
-            pedido.usuario, 
-            motivo);
-        pedido.cambiarState(StateCancelado.instancia)
-    }
 }
 
 class StateCancelado extends State{
     static instancia = new StateCancelado()
-    
 }
 
 export {StateEnPreparacion, StateConfirmado, StateCancelado, StateEntregado, StateEnviado, StatePendiente}
