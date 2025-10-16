@@ -45,10 +45,6 @@ export class PedidoRepository {
     return this.buscarPedido(idPedido).then((pedidoEntity) => {
       return Promise.resolve(pedidoEntity.marcarComoCancelado(usuario, motivo))
         .then(() => {
-          const notificacionNueva = pedidoEntity.notificaciones[0].toJSON(); //mejorable
-          return this.NotificacionModel.create(notificacionNueva);
-        })
-        .then(() => {
           return this.PedidoModel.updateOne(
             { id: idPedido },
             { $set: pedidoEntity.toJSON() },
