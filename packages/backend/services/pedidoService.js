@@ -69,13 +69,16 @@ export class PedidoService {
    * @param {object} pedidoDto - DTO con el ID del usuario y el motivo de la cancelación.
    * @returns {Promise<Pedido>} El pedido cancelado.
    */
-  cancelar(id, pedidoDto) {
+  cancelar(pedidoId, pedidoDto) {
+    console.log(pedidoId)
+    console.log(pedidoDto)
+
     const { usuarioId, motivo } = pedidoDto;
 
     const usuarioPromise = this.usuarioService.buscarUsuarioPorId(usuarioId);
 
     return usuarioPromise.then((usuario) => {
-      return this.pedidoRepository.cancelarPedido(id, usuario, motivo);
+      return this.pedidoRepository.cancelarPedido(pedidoId, usuario, motivo).then((pedidoCancelado) => {return this.notificacionService.notificarPedidoCancelado(pedidoCancelado)});
     });
   }
   /**
@@ -88,7 +91,7 @@ export class PedidoService {
     const usuarioPromise = this.usuarioService.buscarUsuarioPorId(usuarioId);
 
     return usuarioPromise.then((usuario) => {
-      return this.pedidoRepository.enviarPedido(pedidoId, usuario);
+      return this.pedidoRepository.enviarPedido(pedidoId, usuario).then((pedidoEnviado) => { return this.notificacionService.notificarPedidoEnviado(pedidoEnviado) });
     });
   }
 
