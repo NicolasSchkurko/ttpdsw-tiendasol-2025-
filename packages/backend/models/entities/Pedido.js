@@ -2,9 +2,6 @@ import { TipoEstadoPedido } from "../../utils/enums.js";
 import { ItemPedido } from "./ItemPedido.js";
 import { CambioEstadoPedido } from "./CambioEstadoPedido.js";
 import { FactoryNotificacion } from "./FactoryNotificacion.js";
-import { PedidoEntregado } from "../../errors/PedidoEntregado.js";
-import { PedidoEnviado } from "../../errors/PedidoEnviado.js";
-import { PedidoCancelado } from "../../errors/PedidoCancelado.js";
 import { ErrorDeValidacionUser } from "../../errors/ErrorValidacionUser.js";
 import { ErrorItems } from "../../errors/ErrorItems.js";
 import { StockInsuficiente } from "../../errors/StockInsuficiente.js";
@@ -101,12 +98,18 @@ class Pedido {
   }
 
   marcarComoEnviado(vendedor) {
-    console.log("ESTADO ACTUAL:", this.statePedido)
+    if(vendedor.id !== this.vendedor.id){
+      throw new ErrorDeValidacionUser("No lo cancela el mismo vendedor.")
+    }
+
     this.statePedido.marcarComoEnviado(this, vendedor)
   }
 
   marcarComoCancelado(usuario, motivo) {
-    console.log("ESTADO ACTUAL:", this.statePedido)
+    if(usuario.id !== this.comprador.id){
+      throw new ErrorDeValidacionUser("No lo cancela el mismo comprador")
+    }
+
     this.statePedido.marcarComoCancelado(this, motivo)
     }
 
@@ -141,22 +144,6 @@ class Pedido {
     }
 
     return respuesta;
-  }
-
-  verificarEstado(id1, id2, respuesta) {
-    if (id1 !== id2) {
-      throw new ErrorDeValidacionUser(respuesta);
-    }
-
-    if (this.estadoPedido === TipoEstadoPedido.ENTREGADO) {
-      throw new PedidoEntregado(this.id);
-    }
-    if (this.estadoPedido === TipoEstadoPedido.ENVIADO) {
-      throw new PedidoEnviado(this.id);
-    }
-    if (this.estadoPedido === TipoEstadoPedido.CANCELADO) {
-      throw new PedidoCancelado(this.id);
-    }
   }
 
   toJSON() {
