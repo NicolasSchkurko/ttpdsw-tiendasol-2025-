@@ -4,18 +4,11 @@ import { Producto } from "../entities/Producto.js";
 import { ItemPedido } from "../entities/ItemPedido.js";
 import { PedidoNoExiste } from "../../errors/PedidoNoExiste.js";
 import mongoose from "mongoose";
-import {
-  pedidoSchema,
-  notificacionSchema,
-} from "../../schemas/pedidoSchemaMongo.js";
+import { pedidoSchema } from "../../schemas/pedidoSchemaMongo.js";
 
 export class PedidoRepository {
   constructor() {
     this.PedidoModel = mongoose.model("Pedidos", pedidoSchema);
-    this.NotificacionModel = mongoose.model(
-      "Notificaciones",
-      notificacionSchema,
-    );
   }
   /**
    * Crea un pedido en Mongo.
@@ -131,17 +124,6 @@ export class PedidoRepository {
       .then((maxId) => {
         const numberMaxId = maxId ? parseInt(maxId.id) + 1 : 1;
         return String(numberMaxId);
-      });
-  }
-
-  subirNotificacion(pedido) {
-    return this.NotificacionModel.findOne()
-      .sort({ id: -1 })
-      .then((ultimoNotif) => {
-        const maxId = ultimoNotif ? parseInt(ultimoNotif.id) : 0;
-        const notificacionAsubir = pedido.notificaciones[0];
-        notificacionAsubir.id = String(maxId + 1);
-        return this.NotificacionModel.create(notificacionAsubir.toJSON());
       });
   }
 
