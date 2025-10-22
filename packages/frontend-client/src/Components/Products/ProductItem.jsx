@@ -1,8 +1,16 @@
 import './ProductItem.css'
+import { useNavigate } from 'react-router-dom'
 
 const ProductItem = ({item}) => {
+
+    const navigate = useNavigate()
+
+    const handleClick = () =>{
+        navigate(`/productos/${item.id}`)
+    }
+
     return(
-        <div key={item.id} className="product-container">
+        <div key={item.id} className="product-container" onClick={handleClick}>
             <div className='product-card'>
                 <img src={item.img} alt="Alexa" className='product-image'></img>
                 <div className='product-info'>

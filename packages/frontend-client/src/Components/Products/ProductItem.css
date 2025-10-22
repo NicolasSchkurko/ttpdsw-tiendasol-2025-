@@ -1,4 +1,5 @@
 .product-container{
+    cursor: pointer;
     width: 20cm;
     padding: 0.5cm;
     box-sizing: content-box;
