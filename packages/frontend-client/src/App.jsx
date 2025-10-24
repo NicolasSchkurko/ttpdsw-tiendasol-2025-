@@ -5,8 +5,20 @@ import ProductPage from './Components/ProductPage/ProductPage';
 import LoginPage from './Login/LoginPage.jsx/LoginPage';
 import LoginPresentation from './Login/LogingPresetation/LoginPresetation';
 import LoginRegister from './Login/LoginRegister/LoginRegister';
+import { useState } from 'react';
+import Checkout from './Checkout/Checkout';
 
 function App() {
+  const [carrito, setCarrito] = useState([]);
+  
+  const actualizarCarrito = (producto) =>{
+    setCarrito([...carrito, producto])
+  }
+  
+  const limpiarCarrito = () => {
+    setCarrito([]);
+  };
+
   return (
     <BrowserRouter>
     <Routes>
@@ -15,7 +27,8 @@ function App() {
         <Route path='login' element={<LoginPresentation/>}/>
         <Route path='login/register' element={<LoginRegister/>}/>
         <Route path='productos' element={<Home/>} />
-        <Route path='productos/:id' element={<ProductPage/>} />
+        <Route path='productos/:id' element={<ProductPage carrito={carrito} actualizarCarrito={actualizarCarrito}/>} />
+        <Route path='checkout' element={<Checkout carrito={carrito} limpiarCarrito={limpiarCarrito}/>}/>
       </Route>
     </Routes>
     </BrowserRouter>
