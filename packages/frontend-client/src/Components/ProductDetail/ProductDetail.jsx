@@ -1,10 +1,15 @@
 import "./ProductDetail.css"
 import { useParams } from "react-router-dom"
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import productos from "../../Mockdata/Productos";
 
-export default function ProductDetail(){
-    const [cantidad, setCantidad] = useState(0);
+const productoACarrito = (product, cantidad) => ({...product, cantidad})
+
+export default function ProductDetail({carrito, actualizarCarrito}){
+    const navegete = useNavigate()
+
+    const [cantidad, setCantidad] = useState(1);
 
     const {id} = useParams();
     
@@ -21,6 +26,15 @@ export default function ProductDetail(){
             setCantidad(cantidad - 1);
         }
     }
+
+    const agregarACarrito = () => {
+        actualizarCarrito(productoACarrito(producto, cantidad))
+        navegete('/checkout')
+    }
+
+    useEffect(() => {
+        setCantidad(0)
+    }, [id, carrito]) 
 
     if (!producto) return <h2>Producto no encontrado</h2>;
 
@@ -39,12 +53,15 @@ export default function ProductDetail(){
                         <p><strong>Stock disponible:</strong> {producto.stock}</p>
                         <p><strong>Vendedor:</strong> {producto.vendedor}</p>
 
-                        <div className="product-detail-quantity">
-                            <button onClick={disminuirCantidad}>-</button>
-                            <span className="cantidad-valor">{cantidad}</span>
-                            <button onClick={aumentarCantidad}>+</button>
-
-                            <button><strong> Agregar al carrito </strong></button>
+                        <div className="product-detail-quantity-container">
+                            <div className="product-detail-quantity">
+                                <button onClick={disminuirCantidad}>-</button>
+                                <span className="cantidad-valor">{cantidad}</span>
+                                <button onClick={aumentarCantidad}>+</button>
+                            </div>  
+                            <div className="add-to-cart">
+                                <button onClick={agregarACarrito}><strong>Agregar al carrito</strong></button>
+                            </div>
                         </div>
                     </div>
                 </div>
