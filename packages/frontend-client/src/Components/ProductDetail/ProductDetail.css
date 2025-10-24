@@ -40,6 +40,8 @@
 
 .product-detail-data{
     padding-bottom: 0.5cm;
+    padding-left: 1cm;
+    padding-right: 1cm;
     margin-left: 1cm;
     margin-right: 1cm;
     display: flex;
@@ -47,6 +49,35 @@
     gap: 0.5rem;
     font-size: 1rem;
     color: #333;
+}
+
+.product-detail-quantity {
+    margin-top: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.product-detail-quantity button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 0.4rem 0.8rem;
+    font-size: 1rem;
+    border-radius: 0.3rem;
+    cursor: pointer;
+}
+
+.quantity-border{
+    border: solid grey;
+    border-radius: 0.5rem;
+}
+
+.cantidad-valor{
+    font-size: 18px;
+    font-weight: bold;
+    min-width: 30px;
+    text-align: center;
 }
 
 @media (max-width: 800px){
@@ -87,5 +118,4 @@
         font-size: 0.9rem;
         margin: 0 auto;
     }
-
 }
