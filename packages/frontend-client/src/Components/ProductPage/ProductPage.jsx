@@ -2,7 +2,7 @@ import ProductDetail from "../ProductDetail/ProductDetail";
 import './ProductPage.css'
 import { useNavigate } from "react-router";
 
-export default function ProductPage(){
+export default function ProductPage({carrito, actualizarCarrito}){
     const navigate = useNavigate();
 
     const handleClick = () =>{
@@ -11,7 +11,7 @@ export default function ProductPage(){
 
     return(
         <div className="product-page-container">
-            <ProductDetail></ProductDetail>
+            <ProductDetail carrito={carrito} actualizarCarrito={actualizarCarrito}></ProductDetail>
             <botton className="back-botton" onClick={handleClick}>
                 Volver
             </botton>
