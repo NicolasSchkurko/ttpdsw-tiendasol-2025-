@@ -116,7 +116,7 @@
         border-left: none;
         border-top: 1px solid gray;
         width: 100%;
-        text-align: center;
+        text-align: left;
         padding: 1rem;
     }
 
@@ -135,6 +135,7 @@
     }
 
     .product-detail-quantity-container {
+        margin-top: 1.5rem;
         flex-direction: column;
         align-items: center;
         gap: 1rem;
