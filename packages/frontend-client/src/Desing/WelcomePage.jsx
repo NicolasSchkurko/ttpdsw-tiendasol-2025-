@@ -1,14 +1,15 @@
 import Footer from "../Components/Footers/Footer"
 import { Outlet } from "react-router"
 import Header from "../Components/Headers/Header"
+import './WelcomePage.css'
 
 const WelcomePage = () => {
     return (
         <>  
             <Header username="USUARIO" ></Header>
-            
-            <Outlet /> 
-
+            <div className="espaciado">
+                <Outlet /> 
+            </div>
             <Footer></Footer>
         </>
     )
