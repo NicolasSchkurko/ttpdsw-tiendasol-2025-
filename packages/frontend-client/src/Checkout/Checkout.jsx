@@ -1,6 +1,11 @@
 import './Checkout.css'
 
-export default function Checkout({carrito, limpiarCarrito}){
+export default function Checkout({carrito, limpiarCarrito, actualizarCarrito}){
+
+    const eliminarProducto = (idProducto) => {
+        const nuevoCarrito = carrito.filter(p => p.id !== idProducto);
+        actualizarCarrito(nuevoCarrito);
+    }
 
     return(
         <div className="checkout-container">
@@ -12,6 +17,7 @@ export default function Checkout({carrito, limpiarCarrito}){
                         <th>Precio</th>
                         <th>Cantidad</th>
                         <th>Subtotal</th>
+                        <th>Accion</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -21,16 +27,19 @@ export default function Checkout({carrito, limpiarCarrito}){
                             <td>${p.precio}</td>
                             <td>{p.cantidad}</td>
                             <td>${p.precio * p.cantidad}</td>
+                            <td>
+                                <button className="generic-button delete" onClick={() => eliminarProducto(p.id)}> Eliminar </button>
+                            </td>
                         </tr>
                     ))}
                 </tbody>
             </table>
             
             <div className="checkout-buttons">
-                <button onClick={limpiarCarrito} className="generic-buttton delate">
+                <button onClick={limpiarCarrito} className="generic-button delete">
                     Vaciar carrito
                 </button>
-                <button className="generic-buttton clear">
+                <button className="generic-button clear">
                     Confirmar pedido
                 </button>
             </div>
