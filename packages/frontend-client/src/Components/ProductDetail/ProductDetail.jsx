@@ -28,6 +28,13 @@ export default function ProductDetail({carrito, actualizarCarrito}){
     }
 
     const agregarACarrito = () => {
+        const productoYaEnCarrito = carrito.some(item => item.id === producto.id);
+
+        if (productoYaEnCarrito) {
+            alert("Este producto ya está en el carrito"); // alerta que aparece en pantalla, podria mejorarse
+            return;
+        }
+
         if(cantidad !==0){
             actualizarCarrito(productoACarrito(producto, cantidad))
             navegete('/checkout')
@@ -43,7 +50,7 @@ export default function ProductDetail({carrito, actualizarCarrito}){
     return(
         <div className="product-detail-container">
             <div className="product-detail-box">
-                <img src={producto.img} alt="ALGO" className="product-detail-image"></img>
+                <img src={producto.img} alt="Producto" className="product-detail-image"></img>
                 <div className="product-detail-info">
                     <h2 className="product-detail-name">{producto.name}</h2>
                     <div className="product-detail-data">
