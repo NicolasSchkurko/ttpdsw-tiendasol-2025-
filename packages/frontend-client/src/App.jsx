@@ -11,6 +11,10 @@ import Checkout from './Checkout/Checkout';
 function App() {
   const [carrito, setCarrito] = useState([]);
   
+  const actualizarNuevoCarrito = (nuevoCarrito) =>{
+    setCarrito(nuevoCarrito)
+  }
+
   const actualizarCarrito = (producto) =>{
     setCarrito([...carrito, producto])
   }
@@ -28,7 +32,7 @@ function App() {
         <Route path='login/register' element={<LoginRegister/>}/>
         <Route path='productos' element={<Home/>} />
         <Route path='productos/:id' element={<ProductPage carrito={carrito} actualizarCarrito={actualizarCarrito}/>} />
-        <Route path='checkout' element={<Checkout carrito={carrito} limpiarCarrito={limpiarCarrito}/>}/>
+        <Route path='checkout' element={<Checkout carrito={carrito} limpiarCarrito={limpiarCarrito} actualizarCarrito={actualizarNuevoCarrito}/>}/>
       </Route>
     </Routes>
     </BrowserRouter>
