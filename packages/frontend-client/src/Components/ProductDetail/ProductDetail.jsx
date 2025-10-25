@@ -28,8 +28,10 @@ export default function ProductDetail({carrito, actualizarCarrito}){
     }
 
     const agregarACarrito = () => {
-        actualizarCarrito(productoACarrito(producto, cantidad))
-        navegete('/checkout')
+        if(cantidad !==0){
+            actualizarCarrito(productoACarrito(producto, cantidad))
+            navegete('/checkout')
+        }
     }
 
     useEffect(() => {
