@@ -7,6 +7,7 @@ import LoginPresentation from './Login/LogingPresetation/LoginPresetation';
 import LoginRegister from './Login/LoginRegister/LoginRegister';
 import { useState } from 'react';
 import Checkout from './Checkout/Checkout';
+import { UserProvider } from './Context/UserContext';
 
 function App() {
   const [carrito, setCarrito] = useState([]);
@@ -24,18 +25,20 @@ function App() {
   };
 
   return (
-    <BrowserRouter>
-    <Routes>
-      <Route path='/' element={<WelcomePage />}>
-        <Route index element={<LoginPage/>}/>
-        <Route path='login' element={<LoginPresentation/>}/>
-        <Route path='login/register' element={<LoginRegister/>}/>
-        <Route path='productos' element={<Home/>} />
-        <Route path='productos/:id' element={<ProductPage carrito={carrito} actualizarCarrito={actualizarCarrito}/>} />
-        <Route path='checkout' element={<Checkout carrito={carrito} limpiarCarrito={limpiarCarrito} actualizarCarrito={actualizarNuevoCarrito}/>}/>
-      </Route>
-    </Routes>
-    </BrowserRouter>
+    <UserProvider>
+      <BrowserRouter>
+      <Routes>
+        <Route path='/' element={<WelcomePage />}>
+          <Route index element={<LoginPage/>}/>
+          <Route path='login' element={<LoginPresentation/>}/>
+          <Route path='login/register' element={<LoginRegister/>}/>
+          <Route path='productos' element={<Home/>} />
+          <Route path='productos/:id' element={<ProductPage carrito={carrito} actualizarCarrito={actualizarCarrito}/>} />
+          <Route path='checkout' element={<Checkout carrito={carrito} limpiarCarrito={limpiarCarrito} actualizarCarrito={actualizarNuevoCarrito}/>}/>
+        </Route>
+      </Routes>
+      </BrowserRouter>
+    </UserProvider>
   );
 }
 
