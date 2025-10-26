@@ -2,16 +2,39 @@ import "./ProductDetail.css"
 import { useParams } from "react-router-dom"
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import productos from "../../Mockdata/Productos";
+import Loading from "../Loading/Loading";
+import getProductsSlowly from "../../Service/ProductosService";
 
 const productoACarrito = (product, cantidad) => ({...product, cantidad})
 
 export default function ProductDetail({carrito, actualizarCarrito}){
     const navegete = useNavigate()
 
-    const [cantidad, setCantidad] = useState(1);
-
     const {id} = useParams();
+
+    useEffect(() => {
+        cargarProductos()
+        setCantidad(0)
+    }, [id, carrito]) 
+
+    const [cantidad, setCantidad] = useState(1);
+    
+    const [productos, setProductos] = useState([])
+
+    const [loading, setLoading] = useState(true)
+
+    const cargarProductos = async () => {
+        const products = await getProductsSlowly()
+        setProductos(products)
+        setLoading(false)
+    }
+
+    if(loading){
+        return(
+            <Loading></Loading>
+        )
+    }
+
     
     const producto = productos.find(p => p.id === parseInt(id));
 
@@ -40,10 +63,6 @@ export default function ProductDetail({carrito, actualizarCarrito}){
             navegete('/checkout')
         }
     }
-
-    useEffect(() => {
-        setCantidad(0)
-    }, [id, carrito]) 
 
     if (!producto) return <h2>Producto no encontrado</h2>;
 
