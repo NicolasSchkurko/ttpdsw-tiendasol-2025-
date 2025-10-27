@@ -69,3 +69,10 @@
     width: 100%;
   }
 }
+
+.entrega-section {
+  margin-top: 2rem;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}

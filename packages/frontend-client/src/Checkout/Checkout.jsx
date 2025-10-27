@@ -1,10 +1,21 @@
 import './Checkout.css'
+import { useState } from 'react';
+import Entrega from '../Entrega/Entrega';
 
 export default function Checkout({carrito, limpiarCarrito, actualizarCarrito}){
+    const [mostrarEntrega, setMostrarEntrega] = useState(false);
 
     const eliminarProducto = (idProducto) => {
         const nuevoCarrito = carrito.filter(p => p.id !== idProducto);
         actualizarCarrito(nuevoCarrito);
+    }
+
+    const handleConfirmar = () => {
+        if (carrito.length === 0) {
+            alert('Tu carrito está vacío.')
+            return
+        }
+        setMostrarEntrega(true)
     }
 
     return(
@@ -39,11 +50,17 @@ export default function Checkout({carrito, limpiarCarrito, actualizarCarrito}){
                 <button onClick={limpiarCarrito} className="generic-button delete">
                     Vaciar carrito
                 </button>
-                <button className="generic-button clear">
+                <button onClick={handleConfirmar} className="generic-button clear">
                     Confirmar pedido
                 </button>
             </div>
             
+            {mostrarEntrega && (
+                <div className="entrega-section">
+                    <Entrega />
+                </div>
+            )}
+
         </div>
     )
 }
