@@ -1,3 +1,6 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lora:ital,wght@0,400..700;1,400..700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lora:ital,wght@0,400..700;1,400..700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap');
+
 .product-detail-container{
     width: 30cm;
     padding: 1cm;
@@ -27,7 +30,7 @@
 .product-detail-name{
     padding: 0.5cm;
     font-size: 0.85cm;
-    font-family: sans-serif;
+    font-family: "Inter";
     text-align: center;
 }
 
@@ -47,6 +50,7 @@
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
+    font-family: "Ubuntu";
     font-size: 1rem;
     color: #333;
 }
