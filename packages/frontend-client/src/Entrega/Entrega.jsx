@@ -1,5 +1,8 @@
 import { useState } from 'react'
 import './Entrega.css'
+import { useNavigate } from 'react-router-dom'
+import './Entrega.css'
+import { useUser } from '../Context/UserContext'
 
 export default function Entrega() {
     const [formData, setFormData] = useState({
@@ -13,6 +16,9 @@ export default function Entrega() {
         pais: '',
     })
 
+    const { usuario } = useUser()
+    const navigate = useNavigate()
+
     const handleChange = (e) => {
         const { name, value } = e.target
         setFormData({ ...formData, [name]: value })
@@ -20,7 +26,13 @@ export default function Entrega() {
 
     const handleSubmit = (e) => {
         e.preventDefault()
-        console.log('Datos de entrega:', formData)
+        
+        if (!usuario) {
+            alert('Debés iniciar sesión para completar la entrega.')
+            navigate('/login')
+            return
+        }
+        
         alert('Datos de entrega guardados correctamente.')
     }
 
