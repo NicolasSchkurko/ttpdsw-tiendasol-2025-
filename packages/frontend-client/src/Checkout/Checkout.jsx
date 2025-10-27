@@ -10,6 +10,11 @@ export default function Checkout({carrito, limpiarCarrito, actualizarCarrito}){
         actualizarCarrito(nuevoCarrito);
     }
 
+    const handleLimpiarCarrito = () => {
+        limpiarCarrito();
+        setMostrarEntrega(false);
+    }
+
     const handleConfirmar = () => {
         if (carrito.length === 0) {
             alert('Tu carrito está vacío.')
@@ -47,7 +52,7 @@ export default function Checkout({carrito, limpiarCarrito, actualizarCarrito}){
             </table>
             
             <div className="checkout-buttons">
-                <button onClick={limpiarCarrito} className="generic-button delete">
+                <button onClick={handleLimpiarCarrito} className="generic-button delete">
                     Vaciar carrito
                 </button>
                 <button onClick={handleConfirmar} className="generic-button clear">
