@@ -11,6 +11,9 @@ export default function Checkout({carrito, limpiarCarrito, actualizarCarrito}){
     const eliminarProducto = (idProducto) => {
         const nuevoCarrito = carrito.filter(p => p.id !== idProducto);
         actualizarCarrito(nuevoCarrito);
+        if (nuevoCarrito.length === 0) {
+            setMostrarEntrega(false);
+        }
     }
 
     const handleLimpiarCarrito = () => {
