@@ -79,7 +79,6 @@ export default function ProductDetail({carrito, actualizarCarrito}){
                         </p>
                         <p><strong>Precio:</strong> ${producto.precio}</p>
                         <p><strong>Stock disponible:</strong> {producto.stock}</p>
-                        <p><strong>Vendedor:</strong> {producto.vendedor}</p>
 
                         <div className="product-detail-quantity-container">
                             <div className="product-detail-quantity">
