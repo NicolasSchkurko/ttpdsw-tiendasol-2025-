@@ -12,7 +12,7 @@ const ProductItem = ({item}) => {
     return(
         <div key={item.id} className="product-container" onClick={handleClick}>
             <div className='product-card'>
-                <img src={item.img} alt="Alexa" className='product-image'></img>
+                <img src={item.img} alt="Producto" className='product-image'></img>
                 <div className='product-info'>
                     <h3 className="product-name">{item.name}</h3>
                     <div className="product-details">
