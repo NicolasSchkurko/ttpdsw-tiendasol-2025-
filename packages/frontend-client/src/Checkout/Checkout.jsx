@@ -1,9 +1,12 @@
 import './Checkout.css'
 import { useState } from 'react';
 import Entrega from '../Entrega/Entrega';
+import { useUser } from '../Context/UserContext';
 
 export default function Checkout({carrito, limpiarCarrito, actualizarCarrito}){
     const [mostrarEntrega, setMostrarEntrega] = useState(false);
+
+    const {usuario} = useUser();
 
     const eliminarProducto = (idProducto) => {
         const nuevoCarrito = carrito.filter(p => p.id !== idProducto);
@@ -25,7 +28,7 @@ export default function Checkout({carrito, limpiarCarrito, actualizarCarrito}){
 
     return(
         <div className="checkout-container">
-            <h1>Mi Carrito</h1>
+            <h1>Tu carrito de compras{usuario ? `, ${usuario.nombre}` : ''}</h1>
             <table className='checkout-table'>
                 <thead>
                     <tr>
