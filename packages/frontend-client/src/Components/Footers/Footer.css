@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lora:ital,wght@0,400..700;1,400..700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
 .footer-model{
     width: 100%;
     text-align: left;
@@ -12,6 +14,7 @@
 }
 
 .footer-info{
+    font-family: "Inter";
     color: rgb(228, 218, 218);
     font-size: 0.9rem;
     margin-bottom: 1.5rem;
