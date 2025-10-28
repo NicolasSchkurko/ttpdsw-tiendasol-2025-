@@ -1,6 +1,7 @@
 import './LoginPage.css'
 import { useNavigate } from 'react-router'
 import { useUser } from '../../Context/UserContext'
+import { TipoUsuario } from '../../utils/enums'
 
 export default function LoginPage()
 {
@@ -13,7 +14,7 @@ export default function LoginPage()
     }
 
     const handleClickProd = () =>{
-        login({nombre: 'Invitado', rol: 'guest'}) 
+        login({nombre: 'Invitado', rol: TipoUsuario.INVITADO}) 
         navigate(`/productos`)
     }
 

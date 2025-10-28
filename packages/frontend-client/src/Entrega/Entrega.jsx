@@ -3,6 +3,7 @@ import './Entrega.css'
 import { useNavigate } from 'react-router-dom'
 import './Entrega.css'
 import { crearPedido } from '../Service/ProductosService'
+import { TipoUsuario } from '../utils/enums'
 
 export default function Entrega({carrito, usuario, limpiarCarrito}) {
     const [formData, setFormData] = useState({
@@ -25,11 +26,15 @@ export default function Entrega({carrito, usuario, limpiarCarrito}) {
 
     const handleSubmit = (e) => {
         e.preventDefault()
-        
-        if (!usuario || usuario.rol === 'guest') {
-            alert('Debés iniciar sesión para completar la entrega.')
-            navigate('/login')
-            return
+
+        switch(usuario?.rol) {
+            case TipoUsuario.INVITADO:
+            case undefined:
+                alert('Debés iniciar sesión para completar la entrega.')
+                navigate('/login')
+                return
+            default:
+                break
         }
 
         /* ====Creacion del JSON==== */

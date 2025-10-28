@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import { useUser } from '../../Context/UserContext'
 import usuarios from '../../Mockdata/Usuarios.jsx'
+import { TipoUsuario } from '../../utils/enums'
 
 export default function LoginPresentation(){
     const navigate = useNavigate()
@@ -34,7 +35,7 @@ export default function LoginPresentation(){
             return
         }
         
-        login({id: usuarioEncontrado.id, nombre: username })
+        login({id: usuarioEncontrado.id, nombre: username, rol: TipoUsuario.COMPRADOR})
         navigate('/productos')
     }
 
