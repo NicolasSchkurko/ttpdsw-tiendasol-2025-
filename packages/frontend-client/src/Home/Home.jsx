@@ -1,7 +1,7 @@
 import './Home.css'
 import ProductCarousel from "../Components/ProductCarousel/ProductCarousel"
 import { useEffect, useState } from "react"
-import getProductsSlowly from "../Service/ProductosService"
+import { getProductsSlowly } from "../Service/ProductosService"
 import Loading from '../Components/Loading/Loading'
 
 const Home = () => { 

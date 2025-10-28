@@ -2,6 +2,7 @@ import { useState } from 'react'
 import './Entrega.css'
 import { useNavigate } from 'react-router-dom'
 import './Entrega.css'
+import { crearPedido } from '../Service/ProductosService'
 
 export default function Entrega({carrito, usuario}) {
     const [formData, setFormData] = useState({
@@ -36,7 +37,7 @@ export default function Entrega({carrito, usuario}) {
         const pedido = {
             compradorId: usuario.id || 'sin_id',
             items: carrito.map((p) => ({
-                productoId: p.id,
+                productoId: String(p.id),
                 cantidad: p.cantidad,
             })),
             moneda: 'ARS',
@@ -52,8 +53,13 @@ export default function Entrega({carrito, usuario}) {
         link.download = 'pedido.json'
         link.click()
         URL.revokeObjectURL(url)
-        
-        alert('Datos de entrega guardados correctamente.')
+
+        try {
+            const respuesta = crearPedido(pedido)
+            alert('Datos de entrega guardados correctamente.')
+        } catch (error) {
+            alert('Hubo un error al guardar el pedido: ' + error)
+        }
     }
 
     return (

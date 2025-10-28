@@ -3,7 +3,7 @@ import { useParams } from "react-router-dom"
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Loading from "../Loading/Loading";
-import getProductsSlowly from "../../Service/ProductosService";
+import {getProductsSlowly} from "../../Service/ProductosService";
 
 const productoACarrito = (product, cantidad) => ({...product, cantidad})
 
@@ -36,7 +36,7 @@ export default function ProductDetail({carrito, actualizarCarrito}){
     }
 
     
-    const producto = productos.find(p => p.id === parseInt(id));
+    const producto = productos.find(p => parseInt(p.id) === parseInt(id));
 
     const aumentarCantidad = () => {
         if (cantidad < producto.stock) {
