@@ -34,7 +34,7 @@ export default function LoginPresentation(){
             return
         }
         
-        login({ nombre: username })
+        login({id: usuarioEncontrado.id, nombre: username })
         navigate('/productos')
     }
 
