@@ -89,6 +89,56 @@ const productos = [
         descripcion: "Consola de nueva generación con potencia de 12 teraflops y soporte para 4K real.",
         stock: 9,
         vendedor: "GameWorld"
+    },
+    {
+        id: 10,
+        name: "iPad 10.9” 64GB Wi-Fi - Apple",
+        categoria: "Tecnologia",
+        img: "/images/Ipad1.png",
+        precio: 8800,
+        descripcion: "Tableta con pantalla Liquid Retina, chip A14 Bionic y compatibilidad con Apple Pencil.",
+        stock: 14,
+        vendedor: "TechStore MX"
+    },
+    {
+        id: 11,
+        name: "Laptop Asus VivoBook 15.6” FHD",
+        categoria: "Tecnologia",
+        img: "/images/LaptopAsus1.jpg",
+        precio: 12400,
+        descripcion: "Laptop liviana con procesador Intel Core i5, 8GB RAM y SSD de 512GB.",
+        stock: 11,
+        vendedor: "SmartHome Pro"
+    },
+    {
+        id: 12,
+        name: "Cargador Original Apple 20W USB-C",
+        categoria: "Accesorios",
+        img: "/images/cargadorApple1.png",
+        precio: 699,
+        descripcion: "Cargador rápido original Apple con puerto USB-C para iPhone y iPad.",
+        stock: 35,
+        vendedor: "Mobile Center"
+    },
+    {
+        id: 13,
+        name: "Cargador Samsung Super Fast 25W",
+        categoria: "Accesorios",
+        img: "/images/CargadorSamsung1.png",
+        precio: 650,
+        descripcion: "Cargador rápido con tecnología Super Fast Charging compatible con Galaxy y otros dispositivos USB-C.",
+        stock: 40,
+        vendedor: "Mobile Center"
+    },
+    {
+        id: 14,
+        name: "Protector de Pantalla Apple iPhone 14",
+        categoria: "Accesorios",
+        img: "/images/ProtectorApple1.png",
+        precio: 299,
+        descripcion: "Protector de vidrio templado resistente a rayones y huellas para iPhone 14.",
+        stock: 50,
+        vendedor: "TechStore MX"
     }
 ];
 
