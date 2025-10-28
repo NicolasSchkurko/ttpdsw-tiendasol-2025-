@@ -68,7 +68,7 @@ export default function Checkout({carrito, limpiarCarrito, actualizarCarrito}){
             
             {mostrarEntrega && (
                 <div className="entrega-section">
-                    <Entrega carrito={carrito} usuario={usuario}/>
+                    <Entrega carrito={carrito} usuario={usuario} limpiarCarrito={limpiarCarrito}/>
                 </div>
             )}
 

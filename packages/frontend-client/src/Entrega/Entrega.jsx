@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import './Entrega.css'
 import { crearPedido } from '../Service/ProductosService'
 
-export default function Entrega({carrito, usuario}) {
+export default function Entrega({carrito, usuario, limpiarCarrito}) {
     const [formData, setFormData] = useState({
         calle: '',
         altura: '',
@@ -26,7 +26,7 @@ export default function Entrega({carrito, usuario}) {
     const handleSubmit = (e) => {
         e.preventDefault()
         
-        if (!usuario) {
+        if (!usuario || usuario.rol === 'guest') {
             alert('Debés iniciar sesión para completar la entrega.')
             navigate('/login')
             return
@@ -55,7 +55,11 @@ export default function Entrega({carrito, usuario}) {
         URL.revokeObjectURL(url)
 
         
-        crearPedido(pedido).then((respuesta) => {alert(respuesta)})
+        crearPedido(pedido).then((respuesta) => {
+            alert(respuesta)
+            limpiarCarrito()
+            navigate('/productos')
+        })
         
     }
 
