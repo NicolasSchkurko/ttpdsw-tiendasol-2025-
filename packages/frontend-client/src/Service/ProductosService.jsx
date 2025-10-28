@@ -1,7 +1,17 @@
+import axios from "axios";
 import productos from "../Mockdata/Productos";
 
 const getProductsSlowly = () => new Promise((resolve) => {
     setTimeout(()=>{resolve(productos)}, 1000)
 })
 
-export default getProductsSlowly
+const crearPedido = async (pedidoJson) => {
+    try{
+        const respuesta = await axios.post('http://localhost:3000/api/pedidos', pedidoJson, {headers:{'Cacche-Control':'no-cache'}})
+        return respuesta.data
+    }catch(error){
+        return error.message
+    }    
+}
+
+export {getProductsSlowly, crearPedido}
