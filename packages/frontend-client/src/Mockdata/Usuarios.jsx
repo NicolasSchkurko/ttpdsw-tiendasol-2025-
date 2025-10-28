@@ -1,5 +1,6 @@
 const usuarios = [
   {
+    id: 1,
     nombre: "Juan Pérez",
     email: "juan.perez@example.com",
     telefono: "1122334455",
@@ -7,6 +8,7 @@ const usuarios = [
     contrasena: "J2025v3nd"
   },
   {
+    id: 2,
     nombre: "María González",
     email: "maria.gonzalez@example.com",
     telefono: "1144456677",
@@ -14,6 +16,7 @@ const usuarios = [
     contrasena: "Mg!Venta88"
   },
   {
+    id: 3,
     nombre: "Carlos Ramírez",
     email: "carlos.ramirez@example.com",
     telefono: "1166677788",

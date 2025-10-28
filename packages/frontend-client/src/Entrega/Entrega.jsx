@@ -30,6 +30,28 @@ export default function Entrega({carrito, usuario}) {
             navigate('/login')
             return
         }
+
+        /* ====Creacion del JSON==== */
+
+        const pedido = {
+            compradorId: usuario.id || 'sin_id',
+            items: carrito.map((p) => ({
+                productoId: p.id,
+                cantidad: p.cantidad,
+            })),
+            moneda: 'ARS',
+            direccionDeEntrega: formData   
+        }
+
+        const pedidoJSON = JSON.stringify(pedido, null, 2)
+
+        const blob = new Blob([pedidoJSON], { type: 'application/json' })
+        const url = URL.createObjectURL(blob)
+        const link = document.createElement('a')
+        link.href = url
+        link.download = 'pedido.json'
+        link.click()
+        URL.revokeObjectURL(url)
         
         alert('Datos de entrega guardados correctamente.')
     }
