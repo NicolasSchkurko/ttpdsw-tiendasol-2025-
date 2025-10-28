@@ -2,6 +2,7 @@ import express from "express";
 import morgan from "morgan";
 import { setupHealthCheck } from "./setup/healthCheckSetup.js";
 import { setupSwagger } from "./setup/swaggerSetup.js";
+import cors from "cors";
 
 export class Server {
   routes = [];
@@ -12,6 +13,11 @@ export class Server {
     this.app.use(express.json());
 
     this.app.use(morgan(":method :url :status - :response-time ms"));
+    this.app.use(cors({
+      origin: "http://localhost:4000",
+      methods: ["GET", "POST", "PUT", "DELETE"],
+      credentials: true
+    }));
 
     app.use(express.static("public"));
 
