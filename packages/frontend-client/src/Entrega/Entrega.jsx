@@ -2,9 +2,8 @@ import { useState } from 'react'
 import './Entrega.css'
 import { useNavigate } from 'react-router-dom'
 import './Entrega.css'
-import { useUser } from '../Context/UserContext'
 
-export default function Entrega() {
+export default function Entrega({carrito, usuario}) {
     const [formData, setFormData] = useState({
         calle: '',
         altura: '',
@@ -16,7 +15,6 @@ export default function Entrega() {
         pais: '',
     })
 
-    const { usuario } = useUser()
     const navigate = useNavigate()
 
     const handleChange = (e) => {
