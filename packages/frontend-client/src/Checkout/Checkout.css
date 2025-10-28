@@ -4,7 +4,7 @@
     margin-top: 3cm;
     margin-bottom: 3cm;
     padding: 2rem;
-    background-color: #fff;
+    background-color: rgb(255, 255, 255);
     box-shadow: 0 2px 6px rgba(0,0,0,0.15);
     border-radius: 0.5rem;
 }
@@ -16,7 +16,7 @@
 }
 
 .checkout-table th, .checkout-table td {
-  border: 1px solid #ccc;
+  border: 1px solid rgb(204, 204, 204);
   padding: 0.5rem;
   text-align: center;
 }
