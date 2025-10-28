@@ -2,7 +2,7 @@ import './LoginPresentation.css'
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import { useUser } from '../../Context/UserContext'
-import usuarios from '../../Mockdata/Usuarios'
+import usuarios from '../../Mockdata/Usuarios.jsx'
 
 export default function LoginPresentation(){
     const navigate = useNavigate()
