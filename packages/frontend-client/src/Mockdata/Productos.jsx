@@ -1,7 +1,7 @@
 
 const productos = [
     {
-        id: 1,
+        id: "1",
         name: "Echo Dot Alexa 5ta Generación / Negro",
         categoria: "Tecnologia",
         img: "/images/image.png",
@@ -11,7 +11,7 @@ const productos = [
         vendedor: "TechStore MX"
     },
     {
-        id: 2,
+        id: "2",
         name: "Alexa 2.0",
         categoria: "Tecnologia",
         img: "/images/alexa.jpeg",
@@ -21,7 +21,7 @@ const productos = [
         vendedor: "SmartHome Pro"
     },
     {
-        id: 3,
+        id: "3",
         name: "Auriculares Samsung Galaxy Buds Core Black - SAMSUNG",
         categoria: "Tecnologia",
         img: "/images/AuricularBluetoothSamsung1.jpg",
@@ -31,7 +31,7 @@ const productos = [
         vendedor: "Mobile Center"
     },
     {
-        id: 4,
+        id: "4",
         name: "Mando PS5 DualSense Inalámbrico",
         categoria: "Tecnologia",
         img: "/images/MandoPS51.jpg",
@@ -41,7 +41,7 @@ const productos = [
         vendedor: "GameWorld"
     },
     {
-        id: 5,
+        id: "5",
         name: "Mando Xbox Wireless Controller",
         categoria: "Tecnologia",
         img: "/images/MandoXbox1.jpeg",
@@ -51,7 +51,7 @@ const productos = [
         vendedor: "GameWorld"
     },
     {
-        id: 6,
+        id: "6",
         name: "Nintendo Switch 32GB Neon Blue & Red",
         categoria: "Tecnologia",
         img: "/images/NSwitch1.jpg",
@@ -61,7 +61,7 @@ const productos = [
         vendedor: "PlayZone"
     },
     {
-        id: 7,
+        id: "7",
         name: "Consola PlayStation 5 1TB",
         categoria: "Tecnologia",
         img: "/images/PS51.jpg",
@@ -71,7 +71,7 @@ const productos = [
         vendedor: "PlayZone"
     },
     {
-        id: 8,
+        id: "8",
         name: "Samsung Galaxy S22 128GB Phantom Black",
         categoria: "Tecnologia",
         img: "/images/SamsungGalaxyS221.jpeg",
@@ -81,7 +81,7 @@ const productos = [
         vendedor: "Mobile Center"
     },
     {
-        id: 9,
+        id: "9",
         name: "Consola Xbox Series X 1TB",
         categoria: "Tecnologia",
         img: "/images/XBoxSeriesX1.jpg",
@@ -91,7 +91,7 @@ const productos = [
         vendedor: "GameWorld"
     },
     {
-        id: 10,
+        id: "10",
         name: "iPad 10.9” 64GB Wi-Fi - Apple",
         categoria: "Tecnologia",
         img: "/images/Ipad1.png",
@@ -101,7 +101,7 @@ const productos = [
         vendedor: "TechStore MX"
     },
     {
-        id: 11,
+        id: "11",
         name: "Laptop Asus VivoBook 15.6” FHD",
         categoria: "Tecnologia",
         img: "/images/LaptopAsus1.jpg",
@@ -111,7 +111,7 @@ const productos = [
         vendedor: "SmartHome Pro"
     },
     {
-        id: 12,
+        id: "12",
         name: "Cargador Original Apple 20W USB-C",
         categoria: "Accesorios",
         img: "/images/cargadorApple1.png",
@@ -121,7 +121,7 @@ const productos = [
         vendedor: "Mobile Center"
     },
     {
-        id: 13,
+        id: "13",
         name: "Cargador Samsung Super Fast 25W",
         categoria: "Accesorios",
         img: "/images/CargadorSamsung1.png",
@@ -131,7 +131,7 @@ const productos = [
         vendedor: "Mobile Center"
     },
     {
-        id: 14,
+        id: "14",
         name: "Protector de Pantalla Apple iPhone 14",
         categoria: "Accesorios",
         img: "/images/ProtectorApple1.png",
