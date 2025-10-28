@@ -11,9 +11,9 @@ export default function LoginPresentation(){
     const [username, setUsername] = useState('')
     const [password, setPassword] = useState('')
 
-    const handleClickRegister = () =>{
+    /*const handleClickRegister = () =>{
         navigate(`register`)
-    }
+    }*/
     
     const handleLogin = (e) => {
         e.preventDefault()
@@ -72,8 +72,9 @@ export default function LoginPresentation(){
                         Entrar
                     </button>
                     </form>
-                <p className='login-user-create' onClick={handleClickRegister}><strong>¿Crear usuario?</strong></p>
             </div>
         </div>
     )
 }
+
+//<p className='login-user-create' onClick={handleClickRegister}><strong>¿Crear usuario?</strong></p> pensar como hacer para que redirija a Register + Backend
