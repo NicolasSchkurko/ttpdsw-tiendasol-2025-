@@ -8,9 +8,9 @@ const getProductsSlowly = () => new Promise((resolve) => {
 const crearPedido = async (pedidoJson) => {
     try{
         const respuesta = await axios.post('http://localhost:3000/api/pedidos', pedidoJson, {headers:{'Cacche-Control':'no-cache'}})
-        return respuesta.data
+        return 'Datos de entrega guardados correctamente.'
     }catch(error){
-        return error.message
+        return 'Hubo un error al guardar el pedido: ' + error.message
     }    
 }
 

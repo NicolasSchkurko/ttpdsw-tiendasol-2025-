@@ -54,12 +54,9 @@ export default function Entrega({carrito, usuario}) {
         link.click()
         URL.revokeObjectURL(url)
 
-        try {
-            const respuesta = crearPedido(pedido)
-            alert('Datos de entrega guardados correctamente.')
-        } catch (error) {
-            alert('Hubo un error al guardar el pedido: ' + error)
-        }
+        
+        crearPedido(pedido).then((respuesta) => {alert(respuesta)})
+        
     }
 
     return (
