@@ -43,7 +43,7 @@ const Home = () => {
 
     return (
         <div className="home-container">
-            <h2 className="carousel-title">¡Nuestras sugerencias especiales!</h2>
+            <h1 className="carousel-title">¡Nuestras sugerencias especiales!</h1>
 
             <ProductCarousel productos={visibleProducts} />
 
