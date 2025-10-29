@@ -1,31 +1,31 @@
-.carousel-container{
+.carousel-container {
     max-width: 24cm;
     margin: 0 auto;
     padding: 0.4cm;
+    box-sizing: border-box;
 }
 
-.carousel-title{
+.carousel-title {
     font-size: 1cm;
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
     text-align: center;
 }
 
-.carousel-wrapper{
+.carousel-wrapper {
     align-items: center;
-    position: relative;
 }
 
 .carousel-viewport {
-  display: flex;
-  justify-content: center;   /* centra horizontalmente */
-  align-items: center;       /* centra verticalmente */
-  flex-wrap: wrap;              /* altura del carrusel */
-  overflow: hidden;
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: 1fr;
+    justify-content: center;
 }
 
-.carousel-track {
-  display: flex;
-  transition: transform 0.5s ease-in-out;
-  width: 100%;
-  flex-wrap: nowrap;
+/* En desktop (pantallas de más de 900px):
+*/
+@media (min-width: 900px) {
+    .carousel-viewport {
+        grid-template-columns: repeat(4, 1fr);
+    }
 }

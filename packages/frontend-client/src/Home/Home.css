@@ -1,5 +1,6 @@
 .home-container{
     padding: 0.5cm;
+    box-sizing: border-box;
 }
 
 .home-container h1{
@@ -53,3 +54,4 @@
     text-align: center;
     margin-top: 1cm;
 }
+
