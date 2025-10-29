@@ -1,0 +1,38 @@
+.search-bar {
+    display: flex;
+    align-items: center;
+    background-color: white;
+    border-radius: 2rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    padding: 0.5rem 1rem;
+    width: 100%;
+    max-width: 400px;
+    border: 1px solid #ddd; /* Un borde sutil */
+    transition: box-shadow 0.2s ease-in-out;
+}
+
+.search-bar:focus-within {
+    /* Efecto de foco cuando se escribe en el input */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.search-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    padding: 0.5rem;
+    background-color: transparent; /* Hereda el fondo */
+}
+
+/* Estilo de ejemplo si añades un botón */
+/*
+.search-button {
+    border: none;
+    background: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding-left: 0.5rem;
+    color: #555;
+}
+*/

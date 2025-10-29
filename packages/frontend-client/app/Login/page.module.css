@@ -1,0 +1,129 @@
+/* La fuente @import fue movida a globals.css */
+
+.login-title {
+    font-family: "Inter", sans-serif; /* Fallback añadido */
+    font-size: 1.65rem;
+    color: #333;
+}
+
+.login-user-create {
+    font-family: "Inter", sans-serif; /* Fallback añadido */
+    font-size: 0.9rem; /* Un poco más pequeño */
+    color: gray;
+    cursor: pointer;
+    margin-top: 1rem; /* Espacio después del formulario */
+    transition: color 0.2s ease;
+}
+
+.login-user-create:hover {
+    color: #007bff;
+}
+
+.login-pres-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh; /* Ajustado para que no ocupe toda la pantalla y respete el layout */
+    /* background-color: rgb(236, 236, 236); */ /* El fondo ya lo da globals.css */
+    padding: 2rem 0; /* Espacio vertical */
+}
+
+.login-pres-card {
+    background-color: white;
+    padding: 2rem 3rem;
+    border-radius: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Sombra más suave */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 400px; /* Ancho máximo */
+    box-sizing: border-box;
+}
+
+/* Esta clase no parece usarse en el JSX, la comento */
+/*
+.login-pres-searchs {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    margin-top: 1rem;
+    align-items: center;
+}
+*/
+
+/*====PARTE DEL FORM===*/
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem; /* Más espacio entre campos */
+    width: 100%;
+    align-items: center;
+    margin-top: 1.5rem; /* Espacio después del título */
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.form-group label {
+    margin-bottom: 0.3rem;
+    font-family: "Inter", sans-serif; /* Fallback añadido */
+    font-weight: 500;
+    color: #555;
+    font-size: 0.9rem;
+}
+
+.form-group input {
+    padding: 0.7rem 0.9rem; /* Un poco más de padding */
+    border-radius: 0.8rem;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    width: 100%;
+    box-sizing: border-box; /* Asegura que el padding no desborde */
+    transition: all 0.2s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 4px rgba(0,123,255,0.3);
+}
+
+.button {
+    margin-top: 0.5rem;
+    padding: 0.8rem; /* Más padding vertical */
+    width: 100%;
+    /* max-width: 200px; */ /* Dejamos que ocupe el 100% */
+    background-color: #007bff;
+    color: #fff;
+    font-weight: 600;
+    font-size: 1rem;
+    border: none;
+    border-radius: 0.8rem;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.button:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+}
+
+.login-error {
+    color: #e74c3c; /* Rojo para errores */
+    background-color: #fdd; /* Fondo rosa claro */
+    border: 1px solid #e74c3c;
+    border-radius: 0.5rem;
+    padding: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    text-align: center;
+    width: 100%;
+    box-sizing: border-box;
+}
+

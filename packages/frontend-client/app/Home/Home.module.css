@@ -1,0 +1,63 @@
+.carouselTitle {
+    font-size: 1cm;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    text-align: center;
+    color: #333; /* Color añadido para mejor legibilidad */
+}
+
+.homeContainer {
+    padding: 0.5cm;
+    max-width: 1200px; /* Ancho máximo para pantallas grandes */
+    margin: 0 auto; /* Centrar el contenedor */
+}
+
+.verMasContainer {
+    position: relative;
+    display: flex;
+    justify-content: space-between; /* Maneja ambos botones */
+    width: 100%;
+    padding: 0 1.5cm; /* Padding en lugar de márgenes en los botones */
+    box-sizing: border-box; /* Asegura que el padding no desborde */
+    margin-top: 1.5rem; /* Espacio sobre los botones */
+}
+
+.btnVer {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 0.7rem 1.5rem;
+    font-size: 1rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-family: "Ubuntu", sans-serif;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btnVer:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px); /* Pequeño efecto al pasar el mouse */
+}
+
+.btnVer:active {
+    transform: translateY(0);
+}
+
+/* Estas clases ya no son necesarias si usamos space-between en el contenedor */
+/*
+.btnVer.izquierda {
+    margin-right: auto;
+    margin-left: 1.5cm;
+}
+
+.btnVer.derecha {
+    margin-left: auto;
+    margin-right: 1.5cm;
+}
+*/
+
+.pageIndicator {
+    text-align: center;
+    margin-top: 1cm;
+    font-size: 0.9rem;
+    color: #555;
+}

@@ -1,0 +1,98 @@
+/* Las fuentes @import fueron movidas a globals.css */
+
+.product-container {
+    cursor: pointer;
+    width: 20cm;
+    padding: 0.5cm;
+    box-sizing: content-box;
+    flex-shrink: 0; 
+    text-decoration: none; /* Quitamos subrayado del link */
+    color: inherit; /* Heredamos color del texto */
+}
+
+/* Esta es la clase para el tag <a> que Next/Link usa con legacyBehavior */
+.product-card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block; /* Hacemos que ocupe el espacio */
+}
+
+.product-card {
+    display: flex;
+    border-radius: 1rem;
+    background-color: rgb(255, 255, 255);
+    box-shadow: 0 2px 6px rgb(0, 0, 0, 0.15);
+    overflow: hidden; /*si lo de adrentr a ella sobrepasa el espacio, lo oculta*/
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+/* Añadimos un efecto hover sutil */
+.product-container:hover .product-card {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+.product-image {
+    width: 6cm;
+    height: 6cm;
+    /* object-fit: cover; -> Esto ahora se controla en el componente <Image> */
+}
+
+.product-info {
+    flex: 1;
+    border-left: 1px solid gray;  
+    padding-left: 0.5cm;
+    padding-right: 0.5cm;
+    padding-bottom:0.6cm;
+    padding-top: 0.1cm;
+}
+
+.product-name {
+    font-size: 0.7cm;
+    font-weight: 420;
+    font-family: "Inter", sans-serif;
+    text-align: left;
+}
+
+.product-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.3cm;
+}
+
+.product-price {
+    font-size: 0.65cm;
+    font-weight: 500;
+    font-family: "Ubuntu", sans-serif;
+}
+
+@media(max-width:800px) {
+    .product-container {
+        width: 90%; /* Usamos porcentaje para mejor fluidez */
+    }
+
+    .product-card {
+        flex-direction: column;
+        align-items: center; 
+    }
+
+    .product-image {
+        background-color: white;
+        width: 100%; /* Hacemos que la imagen ocupe el ancho */
+        height: auto; /* Altura automática para next/image */
+    }
+
+    .product-info {
+        border-left: none;
+        border-top: 1px solid gray;
+        width: 100%;
+        text-align: center;
+        box-sizing: border-box;
+    }
+
+    .product-name {
+        font-size: 0.55cm; 
+    }
+}
+

@@ -1,0 +1,48 @@
+/* [project]/packages/frontend-client/app/layout.module.css [app-client] (css) */
+.layout-module__1dodUa__App {
+  text-align: center;
+}
+
+.layout-module__1dodUa__App-logo {
+  pointer-events: none;
+  height: 40vmin;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .layout-module__1dodUa__App-logo {
+    animation: 20s linear infinite layout-module__1dodUa__App-logo-spin;
+  }
+}
+
+.layout-module__1dodUa__App-header {
+  color: #fff;
+  background-color: #282c34;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-size: calc(10px + 2vmin);
+  display: flex;
+}
+
+.layout-module__1dodUa__App-link {
+  color: #61dafb;
+}
+
+@keyframes layout-module__1dodUa__App-logo-spin {
+  from {
+    transform: rotate(0);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.layout-module__1dodUa__espaciado {
+  min-height: 20cm;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+/*# sourceMappingURL=packages_frontend-client_app_layout_module_css_bad6b30c._.single.css.map*/

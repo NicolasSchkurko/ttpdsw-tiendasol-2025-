@@ -1,0 +1,1 @@
+packages/frontend-client/app/Components/Footers/Footer.css

@@ -1,0 +1,30 @@
+.loading-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 18cm;
+  color: #333;
+  font-size: 2rem;
+}
+
+.loading-spinner {
+  border: 6px solid #eee;
+  border-top: 6px solid #007bff;
+  border-radius: 50%;
+  width: 2rem;
+  height: 2rem;
+  animation: spin 1s linear infinite;
+  margin-bottom: 2rem;
+}
+
+/* 'spin' es un @keyframe, no una clase.
+  ¡No es necesario cambiarlo! 
+  Next.js es lo suficientemente inteligente como para manejar 
+  los keyframes definidos dentro de un CSS Module.
+*/
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
