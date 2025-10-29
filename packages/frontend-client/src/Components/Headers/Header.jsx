@@ -2,10 +2,26 @@ import "./Header.css";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import SearchBar from "../SearchBar/SearchBar";
 import { useUser } from '../../Context/UserContext';
+import { useState, useRef, useEffect } from "react";
 
 // 1. RECIBIMOS LAS NUEVAS PROPS
-const Header = ({ username, inputValue, onInputChange, onSearchSubmit, onClearSearch}) => {
-    const { usuario } = useUser();
+const Header = ({inputValue, onInputChange, onSearchSubmit, onClearSearch}) => {
+    const { usuario, logout } = useUser();
+    const [menuAbierto, setMenuAbierto] = useState(false);
+    const menuRef = useRef();
+
+    useEffect(() => {
+        const handleClickOutside = (event) => {
+            if (menuRef.current && !menuRef.current.contains(event.target)) {
+                setMenuAbierto(false);
+            }
+        };
+        document.addEventListener("mousedown", handleClickOutside);
+        return () => {
+            document.removeEventListener("mousedown", handleClickOutside);
+        };
+    }, [menuAbierto]);
+
     const navigate = useNavigate();
     const location = useLocation();
 
@@ -18,9 +34,12 @@ const Header = ({ username, inputValue, onInputChange, onSearchSubmit, onClearSe
         }
     }
 
+    const toggleMenu = () => {
+        setMenuAbierto(prev => !prev);
+    };
+
     return (
         <header className="header-web">
-            
             {/* 1. Logo */}
             <Link to="/" className="logo-link" onClick={onClearSearch}>
                 <img src="/images/sol.png" alt="Logo Tienda Sol" className="checkout-icon" />
@@ -33,8 +52,19 @@ const Header = ({ username, inputValue, onInputChange, onSearchSubmit, onClearSe
                 </Link>
                 {/*User Icon*/}
                 {usuario && (
-                    <div className="user-icon">
-                        <img src="/images/jojo.png" alt="Usuario" />
+                    <div className="user-menu-container">
+                        <div className="user-icon" onClick={toggleMenu}>
+                            <img src="/images/jojo.png" alt="Usuario" />
+                        </div>
+                        {menuAbierto && (
+                            <div className="user-dropdown" ref={menuRef}>
+                                <button onClick={() => navigate("/configuracion")}>Configuración</button>
+                                <button onClick={() => { 
+                                    logout(); 
+                                    setMenuAbierto(false); 
+                                    navigate("/"); }}>Cerrar sesión</button>
+                            </div>
+                        )}
                     </div>
                 )}
             </div>

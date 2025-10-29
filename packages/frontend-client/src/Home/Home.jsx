@@ -8,6 +8,7 @@ import Filter from '../Components/Filters/Filter';
 
 
 const Home = ({ appliedFilter}) => { 
+    
 
     // Renombramos 'products' a 'allProducts' para más claridad
     const [allProducts, setAllProducts] = useState([])
@@ -41,7 +42,7 @@ const Home = ({ appliedFilter}) => {
     // Si el filtro (appliedFilter) cambia, volvemos a la página 1
     useEffect(() => {
         setPage(0);
-    }, [appliedFilter]);
+    }, [appliedFilter, filtros]);
 
 
     if (loading) {
