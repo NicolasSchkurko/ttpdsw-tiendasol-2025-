@@ -66,43 +66,47 @@ const Home = ({ appliedFilter}) => {
 
     return (
         <div className="home-container">
+            {/* El filtro ahora es una sidebar */}
             <Filter productos={allProducts} onFilterChange={setFiltros} />
 
-            {/* Título dinámico */}
-            <h1 className="carousel-title">
-                {appliedFilter ? `Resultados para "${appliedFilter}"` : "¡Nuestras sugerencias especiales!"}
-            </h1>
+            {/* Contenido principal envuelto en <main> */}
+            <main className="main-content">
+                {/* Título dinámico */}
+                <h1 className="carousel-title">
+                    {appliedFilter ? `Resultados para "${appliedFilter}"` : "¡Nuestras sugerencias especiales!"}
+                </h1>
 
-            <ProductCarousel productos={visibleProducts} />
+                <ProductCarousel productos={visibleProducts} />
 
-            {/* Mensaje si no hay resultados */}
-            {filteredProducts.length === 0 && !loading && (
-                <p className="no-products-message">
-                    No se encontraron productos para tu búsqueda.
-                </p>
-            )}
-
-            {/* Ocultamos la paginación si no hay resultados */}
-            {filteredProducts.length > 0 && (
-                <>
-                    <div className="ver-mas-container">
-                        {page > 0 && (
-                            <button className="btn-ver izquierda" onClick={handlePrev}>
-                                ← Anterior
-                            </button>
-                        )}
-                        {endIndex < filteredProducts.length && (
-                            <button className="btn-ver derecha" onClick={handleNext}>
-                                Siguiente →
-                            </button>
-                        )}
-                    </div>
-
-                    <p className="page-indicator">
-                        Página {page + 1} de {Math.ceil(filteredProducts.length / itemsPerPage)}
+                {/* Mensaje si no hay resultados */}
+                {filteredProducts.length === 0 && !loading && (
+                    <p className="no-products-message">
+                        No se encontraron productos para tu búsqueda.
                     </p>
-                </>
-            )}
+                )}
+
+                {/* Ocultamos la paginación si no hay resultados */}
+                {filteredProducts.length > 0 && (
+                    <>
+                        <div className="ver-mas-container">
+                            {page > 0 && (
+                                <button className="btn-ver izquierda" onClick={handlePrev}>
+                                    ← Anterior
+                                </button>
+                            )}
+                            {endIndex < filteredProducts.length && (
+                                <button className="btn-ver derecha" onClick={handleNext}>
+                                    Siguiente →
+                                </button>
+                            )}
+                        </div>
+
+                        <p className="page-indicator">
+                            Página {page + 1} de {Math.ceil(filteredProducts.length / itemsPerPage)}
+                        </p>
+                    </>
+                )}
+            </main>
         </div>
     )
 }
