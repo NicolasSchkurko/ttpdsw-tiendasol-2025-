@@ -11,7 +11,7 @@ const Home = ({ appliedFilter, inputValue, onInputChange, onSearchSubmit }) => {
     const [allProducts, setAllProducts] = useState([])
     const [page, setPage] = useState(0)
     const [loading, setLoading] = useState(true)
-    const itemsPerPage = 4  //Constante por si queremos modificarla a conveniencia
+    const itemsPerPage = 8  //Constante por si queremos modificarla a conveniencia
 
     useEffect(() => {
         const cargarProductos = async () => {

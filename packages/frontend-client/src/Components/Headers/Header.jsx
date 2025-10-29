@@ -6,7 +6,6 @@ import { useUser } from '../../Context/UserContext';
 // 1. RECIBIMOS LAS NUEVAS PROPS
 const Header = ({ username, inputValue, onInputChange, onSearchSubmit, onClearSearch}) => {
     const { usuario } = useUser();
-
     const navigate = useNavigate();
     const location = useLocation();
 
@@ -21,29 +20,30 @@ const Header = ({ username, inputValue, onInputChange, onSearchSubmit, onClearSe
 
     return (
         <header className="header-web">
-            {/* Fila superior: logo | botones | carrito */}
-            <div className="header-top">
-                <Link to="/" className="logo-link" onClick={onClearSearch}>
-                    <img src="/images/sol.png" alt="Logo Tienda Sol" className="checkout-icon" />
-                </Link>
+            
+            {/* 1. Logo */}
+            <Link to="/" className="logo-link" onClick={onClearSearch}>
+                <img src="/images/sol.png" alt="Logo Tienda Sol" className="checkout-icon" />
+            </Link>
 
-                {!usuario && (
-                    <div className="login-group">
-                        <Link to="/login/register">
-                            <button className="login-link">Registrarse</button>
-                        </Link>
-                        <Link to="/login">
-                            <button className="login-link">Iniciar Sesión</button>
-                        </Link>
-                    </div>
-                )}
+            {/* 2. Botones de Login */}
+            {!usuario && (
+                <div className="login-group">
+                    <Link to="/login/register">
+                        <button className="login-link">Registrarse</button>
+                    </Link>
+                    <Link to="/login">
+                        <button className="login-link">Iniciar Sesión</button>
+                    </Link>
+                </div>
+            )}
 
-                <Link to="/checkout" className="cart-link">
-                    <img src="/images/carrito.png" alt="Carrito" className="checkout-icon" />
-                </Link>
-            </div>
-
-            {/* Fila inferior: SearchBar */}
+            {/* 3. Carrito */}
+            <Link to="/checkout" className="cart-link">
+                <img src="/images/carrito.png" alt="Carrito" className="checkout-icon" />
+            </Link>
+            
+            {/* 4. Búsqueda */}
             <div className="header-search-group">
                 <SearchBar
                     placeHolder="Buscar productos..."
@@ -58,6 +58,7 @@ const Header = ({ username, inputValue, onInputChange, onSearchSubmit, onClearSe
                     Buscar
                 </button>
             </div>
+
         </header>
     );
 };
