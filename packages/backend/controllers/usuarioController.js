@@ -24,19 +24,16 @@ export class UsuarioController {
   }
 
   buscarTodos(req, res, next) {
-  const { limit = 10, offset = 0 } = req.query;
-  this.usuarioService
-    .buscarTodos({ limit: Number(limit), offset: Number(offset) })
-    .then(({ items, total }) => {
-      res.status(200).json({
-        total,
-        limit: Number(limit),
-        offset: Number(offset),
-        items
-      });
-    })
-    .catch(next);
-}
+    // 1. Pasa todos los query params (filtros, paginación, sorting) al servicio
+    this.usuarioService
+      .buscarTodos(req.query)
+      .then((resultado) => {
+        // 2. El servicio ahora devuelve el objeto de respuesta completo
+        res.status(200).json(resultado);
+      })
+      .catch(next);
+  }
+
   buscarPorId(req, res, next) {
     const resultParams = idSchema.safeParse(req.params);
     if (resultParams.error) {
@@ -52,23 +49,16 @@ export class UsuarioController {
   }
 
   listarNotificaciones(req, res, next) {
-  const resultParams = idSchema.safeParse(req.params);
-  if (resultParams.error) {
-    throw new ErrorDeValidacion("params", resultParams.error.errors);
+    const resultParams = idSchema.safeParse(req.params);
+    if (resultParams.error) {
+      throw new ErrorDeValidacion("params", resultParams.error.errors);
+    }
+
+    this.usuarioService
+      .listarNotificacionesDeUsuario(resultParams.data.id, req.query)
+      .then((resultado) => {
+        res.status(200).json(resultado);
+      })
+      .catch(next);
   }
-
-  const { limit = 10, offset = 0, ...filtros } = req.query;
-
-  this.usuarioService
-    .listarNotificacionesDeUsuario(resultParams.data.id, { ...filtros, limit: Number(limit), offset: Number(offset) })
-    .then(({ items, total }) => {
-      res.status(200).json({
-        total,
-        limit: Number(limit),
-        offset: Number(offset),
-        items
-      });
-    })
-    .catch(next);
-}
 }

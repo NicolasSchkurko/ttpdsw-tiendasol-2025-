@@ -102,10 +102,25 @@ export class PedidoService {
   }
 
   buscarTodos(filtros = {}) {
-    const { usuarioId, estado, pagina, limite } = filtros;
+    // 1. Extraemos los nuevos parámetros de paginación y ordenamiento con valores default
+    const {
+      usuarioId,
+      estado,
+      pagina = 1, // Default página 1
+      limite = 10, // Default 10 por página
+      sortBy = "fechaCreacion", // Default ordenar por fecha
+      sortOrder = "desc", // Default descendente
+    } = filtros;
+
     const filtroDb = {};
 
     let usuarioPromise = Promise.resolve();
+
+    // 2. Parseamos los valores de paginación
+    const parsedPagina = Number(pagina) || 1;
+    const parsedLimite = Number(limite) || 10;
+    // 3. Calculamos el 'offset'
+    const offset = (parsedPagina - 1) * parsedLimite;
 
     // Permite filtrar por id de usuario (comprador)
     if (usuarioId) {
@@ -121,10 +136,31 @@ export class PedidoService {
         filtroDb.estadoPedido = estado;
       }
 
-      return this.pedidoRepository.buscarTodos(filtroDb, {
-        pagina: Number(pagina),
-        limite: Number(limite),
-      });
+      // 4. Preparamos todas las opciones para el repositorio
+      const opcionesRepo = {
+        limite: parsedLimite,
+        offset,
+        sortBy,
+        sortOrder,
+      };
+
+      // 5. El repositorio ahora devolverá un objeto con { pedidos, total }
+      return this.pedidoRepository
+        .buscarTodos(filtroDb, opcionesRepo)
+        .then(({ pedidos, total }) => {
+          // 6. Estructuramos la respuesta final con todos los metadatos de paginación
+          return {
+            pedidos,
+            paginacion: {
+              total,
+              pagina: parsedPagina,
+              limite: parsedLimite,
+              offset,
+              totalPaginas: Math.ceil(total / parsedLimite),
+            },
+          };
+        });
     });
   }
 }
+

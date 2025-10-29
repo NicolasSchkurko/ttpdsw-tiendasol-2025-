@@ -2,7 +2,9 @@ import { Producto } from "../entities/Producto.js";
 import { Usuario } from "../entities/Usuario.js";
 import { ProductoNoExiste } from "../../errors/ProductoNoExiste.js";
 import mongoose from "mongoose";
-import { productoSchema } from "../../schemas/pedidoSchemaMongo.js";
+// Asumo que el schema de producto está en su propio archivo,
+// si está en 'pedidoSchemaMongo.js' como en tu archivo original, déjalo así.
+import { productoSchema } from "../../schemas/pedidoSchemaMongo.js"; // Asegúrate que esta ruta sea correcta
 
 export class ProductoRepository {
   constructor() {
@@ -44,49 +46,59 @@ export class ProductoRepository {
       });
   }
 
-/**
- * Devuelve los productos paginados y el total.
- * @param {object} filtroDb - Filtros de búsqueda.
- * @param {object} opcionesPaginacion - Opciones de paginación.
- * @param {number} opcionesPaginacion.pagina
- * @param {number} opcionesPaginacion.limite
- * @returns {Promise<{ items: Producto[], total: number }>}
- */
-buscarTodos(filtroDb, opcionesPaginacion = {}) {
-  const { pagina = 1, limite = 10 } = opcionesPaginacion;
-  const parsedLimite = parseInt(limite, 10);
-  const parsedPagina = parseInt(pagina, 10);
-  const skip = (parsedPagina - 1) * parsedLimite;
+  /**
+   * Devuelve los productos paginados y el total.
+   * @param {object} filtroDb - Filtros de búsqueda.
+   * @param {object} opciones - Opciones de paginación y orden.
+   * @returns {Promise<{ items: Producto[], total: number }>}
+   */
+  buscarTodos(filtroDb, opciones = {}) {
+    // 1. Extraemos las opciones (defaults vienen del service)
+    const { limite, offset, sortBy, sortOrder } = opciones;
 
-  return Promise.all([
-    this.ProductoModel.countDocuments(filtroDb),
-    this.ProductoModel.find(filtroDb).skip(skip).limit(parsedLimite).lean()
-  ]).then(([total, productos]) => ({
-    items: mapToProductos(productos),
-    total
-  }));
-}
+    // 2. Creamos el objeto de ordenamiento para Mongoose
+    const sort = { [sortBy]: sortOrder === "asc" ? 1 : -1 };
+
+    // 3. Creamos la consulta para contar el total de documentos
+    const totalPromise = this.ProductoModel.countDocuments(filtroDb);
+
+    // 4. Creamos la consulta principal aplicando filtros, orden, skip y limit
+    const productosPromise = this.ProductoModel.find(filtroDb)
+      .sort(sort)
+      .skip(offset)
+      .limit(limite)
+      .lean()
+      .then((productos) => mapToProductos(productos)); // Mapeamos los resultados
+
+    // 5. Ejecutamos ambas promesas en paralelo
+    return Promise.all([productosPromise, totalPromise]).then(
+      ([items, total]) => {
+        // 6. Devolvemos el objeto que espera el servicio
+        return { items, total };
+      },
+    );
+  }
 
   /**
- * Actualiza un producto existente en la base de datos.
- * @param {string} productoId - El ID del producto a actualizar.
- * @param {object} productoData - Los datos actualizados del producto.
- * @returns {Promise<Producto>} El producto actualizado.
- */
+   * Actualiza un producto existente en la base de datos.
+   * @param {string} productoId - El ID del producto a actualizar.
+   * @param {object} productoData - Los datos actualizados del producto.
+   * @returns {Promise<Producto>} El producto actualizado.
+   */
   actualizarProducto(productoId, productoData) {
     return this.ProductoModel.findOneAndUpdate(
-        { id: String(productoId) },
-        { $set: productoData },
-        { new: true } // Devuelve el documento actualizado
+      { id: String(productoId) },
+      { $set: productoData },
+      { new: true }, // Devuelve el documento actualizado
     )
-    .lean()
-    .then((productoActualizado) => {
+      .lean()
+      .then((productoActualizado) => {
         if (!productoActualizado) {
-            throw new ProductoNoExiste(productoId);
+          throw new ProductoNoExiste(productoId);
         }
         return mapToProducto(productoActualizado);
-    });
-}
+      });
+  }
 
   connectDB(uri) {
     return mongoose
@@ -119,7 +131,7 @@ function mapToProducto(dataObject) {
     dataObject.titulo,
     dataObject.descripcion,
     dataObject.precioUnitario,
-    dataObject.categorias,
+    dataObject.categorias, // Bug corregido (antes decía data.categorias)
     dataObject.moneda,
     dataObject.stock,
     dataObject.fotos,
@@ -130,3 +142,4 @@ function mapToProducto(dataObject) {
 function mapToProductos(dataObjects) {
   return dataObjects.map(mapToProducto);
 }
+

@@ -50,34 +50,43 @@ export class UsuarioRepository {
   }
 
   /**
- * Devuelve los usuarios paginados y el total.
- * @param {object} params - Parámetros de paginado.
- * @param {number} params.limit - Cantidad máxima de usuarios.
- * @param {number} params.offset - Desde qué usuario empezar.
- * @returns {Promise<{ items: Usuario[], total: number }>}
- */
-buscarTodos({ limit, offset }) {
-  return Promise.all([
-    this.UsuarioModel.countDocuments(), // total de usuarios
-    this.UsuarioModel.find()
-      .skip(offset)
-      .limit(limit)
-      .lean()
-  ]).then(([total, usuarios]) => {
-    return {
-      items: mapToUsuarios(usuarios),
-      total
-    };
-  });
-}
+   * Devuelve los usuarios paginados y el total.
+   * @param {object} opciones - Parámetros de paginado y orden.
+   * @returns {Promise<{ items: Usuario[], total: number }>}
+   */
+  buscarTodos(opciones = {}) {
+    // 1. Extraemos las opciones (defaults vienen del service)
+    const { limite, offset, sortBy, sortOrder } = opciones;
 
-  chequeoRegistro(mail, telefono){
-    return this.existeMailOTelefono(mail, telefono)
-    .then((usuario) => {
-      if(usuario){
-        throw new DatosYaExistentes()
+    // 2. Creamos el objeto de ordenamiento para Mongoose
+    const sort = { [sortBy]: sortOrder === "asc" ? 1 : -1 };
+
+    // 3. Creamos la consulta para contar el total de documentos
+    const totalPromise = this.UsuarioModel.countDocuments(); // No hay filtros aquí
+
+    // 4. Creamos la consulta principal aplicando orden, skip y limit
+    const usuariosPromise = this.UsuarioModel.find() // Sin filtros
+      .sort(sort)
+      .skip(offset)
+      .limit(limite)
+      .lean()
+      .then((usuarios) => mapToUsuarios(usuarios)); // Mapeamos
+
+    // 5. Ejecutamos ambas promesas en paralelo
+    return Promise.all([usuariosPromise, totalPromise]).then(
+      ([items, total]) => {
+        // 6. Devolvemos el objeto que espera el servicio
+        return { items, total };
+      },
+    );
+  }
+
+  chequeoRegistro(mail, telefono) {
+    return this.existeMailOTelefono(mail, telefono).then((usuario) => {
+      if (usuario) {
+        throw new DatosYaExistentes();
       }
-    })
+    });
   }
 
   connectDB(uri) {
@@ -89,11 +98,11 @@ buscarTodos({ limit, offset }) {
       );
   }
 
-  existeMailOTelefono(mail, telefono){
+  existeMailOTelefono(mail, telefono) {
     const usuarioBuscado = this.UsuarioModel.findOne({
-    $or: [{ email: mail }, { telefono: telefono }],
+      $or: [{ email: mail }, { telefono: telefono }],
     }).lean();
-    return usuarioBuscado
+    return usuarioBuscado;
   }
 }
 

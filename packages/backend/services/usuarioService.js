@@ -12,31 +12,65 @@ export class UsuarioService {
    * @returns {Promise<Usuario>} El usuario creado.
    */
   crear(usuarioDto) {
-    return this.usuarioRepository.chequeoRegistro(usuarioDto.email, usuarioDto.telefono)
-    .then(()=>{
-      const nuevoUsuario = new Usuario(
-      null, // El ID se asigna en el repositorio.
-      usuarioDto.nombre,
-      usuarioDto.email,
-      usuarioDto.telefono,
-      usuarioDto.tipo,
-      new Date(), // La fecha de alta es cuando se crea.
-      );
-      return this.usuarioRepository.crear(nuevoUsuario)
-    })
-  
+    return this.usuarioRepository
+      .chequeoRegistro(usuarioDto.email, usuarioDto.telefono)
+      .then(() => {
+        const nuevoUsuario = new Usuario(
+          null, // El ID se asigna en el repositorio.
+          usuarioDto.nombre,
+          usuarioDto.email,
+          usuarioDto.telefono,
+          usuarioDto.tipo,
+          new Date(), // La fecha de alta es cuando se crea.
+        );
+        return this.usuarioRepository.crear(nuevoUsuario);
+      });
   }
 
-/**
- * Devuelve los usuarios paginados.
- * @param {object} params - Parámetros de paginado.
- * @param {number} params.limit - Cantidad máxima de usuarios.
- * @param {number} params.offset - Desde qué usuario empezar.
- * @returns {Promise<{ items: Usuario[], total: number }>} Un objeto con la lista de usuarios y el total.
- */
-  async buscarTodos({ limit, offset }) {
-    return await this.usuarioRepository.buscarTodos({ limit, offset });
-}
+  /**
+   * Devuelve los usuarios paginados.
+   * @param {object} params - Parámetros de paginado y orden.
+   * @returns {Promise<{ items: Usuario[], paginacion: object }>} Un objeto con la lista de usuarios y la paginación.
+   */
+  async buscarTodos(params = {}) {
+    // 1. Extraemos params y establecemos defaults (incluyendo sorting)
+    const {
+      pagina = 1,
+      limite = 10,
+      sortBy = "nombre", // Default ordenar por nombre
+      sortOrder = "asc",
+    } = params;
+
+    // 2. Parseamos valores y calculamos offset
+    const parsedPagina = Number(pagina) || 1;
+    const parsedLimite = Number(limite) || 10;
+    const offset = (parsedPagina - 1) * parsedLimite;
+
+    // 3. Preparamos opciones para el repositorio
+    const opcionesRepo = {
+      limite: parsedLimite,
+      offset,
+      sortBy,
+      sortOrder,
+    };
+
+    // 4. El repo devuelve { items, total }
+    return await this.usuarioRepository
+      .buscarTodos(opcionesRepo)
+      .then(({ items, total }) => {
+        // 5. Estructuramos la respuesta final
+        return {
+          items,
+          paginacion: {
+            total,
+            pagina: parsedPagina,
+            limite: parsedLimite,
+            offset,
+            totalPaginas: Math.ceil(total / parsedLimite),
+          },
+        };
+      });
+  }
 
   /**
    * Busca un usuario por su ID.
@@ -48,14 +82,16 @@ export class UsuarioService {
   }
 
   /**
- * Busca las notificaciones de un usuario, validando que el usuario exista primero.
- * @param {string} idUsuario - El ID del usuario.
- * @param {object} filtros - Query params para filtrar y paginar notificaciones.
- * @returns {Promise<{ items: Notificacion[], total: number }>}
- */
-listarNotificacionesDeUsuario(idUsuario, filtros) {
-  return this.buscarUsuarioPorId(idUsuario).then(() => {
-    return this.notificacionService.listarPorUsuario(idUsuario, filtros);
-  });
-}
+   * Busca las notificaciones de un usuario, validando que el usuario exista primero.
+   * @param {string} idUsuario - El ID del usuario.
+   * @param {object} filtros - Query params para filtrar y paginar notificaciones.
+   * @returns {Promise<{ items: Notificacion[], paginacion: object }>}
+   */
+  listarNotificacionesDeUsuario(idUsuario, filtros) {
+    // Validamos que el usuario exista primero
+    return this.buscarUsuarioPorId(idUsuario).then(() => {
+      // Pasamos los filtros directamente al servicio de notificaciones.
+      return this.notificacionService.listarPorUsuario(idUsuario, filtros);
+    });
+  }
 }
