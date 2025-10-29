@@ -4,12 +4,8 @@ import { useEffect, useState } from "react"
 // Asumo que tu mock de productos está en este servicio
 import { getProductsSlowly } from "../Service/ProductosService" 
 import Loading from '../Components/Loading/Loading'
-// 1. Importamos el hook para recibir el filtro
-import { useOutletContext } from 'react-router-dom'
 
-const Home = () => { 
-    // 2. Recibimos el 'appliedFilter' (el término buscado con "Enter")
-    const { appliedFilter } = useOutletContext();
+const Home = ({ appliedFilter, inputValue, onInputChange, onSearchSubmit }) => { 
 
     // Renombramos 'products' a 'allProducts' para más claridad
     const [allProducts, setAllProducts] = useState([])
@@ -17,15 +13,14 @@ const Home = () => {
     const [loading, setLoading] = useState(true)
     const itemsPerPage = 4  //Constante por si queremos modificarla a conveniencia
 
-    const cargarProductos = async () => {
-        const products = await getProductsSlowly() 
-        setAllProducts(products)
-        setLoading(false)
-    }
-
     useEffect(() => {
-        cargarProductos()
-    }, [])
+        const cargarProductos = async () => {
+            const products = await getProductsSlowly();
+            setAllProducts(products);
+            setLoading(false);
+        };
+        cargarProductos();
+    }, []);
 
     // 3. LÓGICA DE FILTRADO
     // Filtramos la lista COMPLETA usando el 'appliedFilter'

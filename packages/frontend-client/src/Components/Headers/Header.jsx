@@ -4,7 +4,7 @@ import SearchBar from "../SearchBar/SearchBar";
 import { useUser } from '../../Context/UserContext';
 
 // 1. RECIBIMOS LAS NUEVAS PROPS
-const Header = ({ username, inputValue, onInputChange, onSearchSubmit }) => {
+const Header = ({ username, inputValue, onInputChange, onSearchSubmit, onClearSearch}) => {
     const { usuario } = useUser();
 
     const navigate = useNavigate();
@@ -14,8 +14,8 @@ const Header = ({ username, inputValue, onInputChange, onSearchSubmit }) => {
         e.preventDefault(); 
         onSearchSubmit(); 
 
-        if (location.pathname !== "/productos") {
-            navigate("/productos");
+        if (location.pathname !== "/") {
+            navigate("/");
         }
     }
 
@@ -23,7 +23,7 @@ const Header = ({ username, inputValue, onInputChange, onSearchSubmit }) => {
         <header className="header-web">
             {/* Fila superior: logo | botones | carrito */}
             <div className="header-top">
-                <Link to="/productos" className="logo-link">
+                <Link to="/" className="logo-link" onClick={onClearSearch}>
                     <img src="/images/sol.png" alt="Logo Tienda Sol" className="checkout-icon" />
                 </Link>
 

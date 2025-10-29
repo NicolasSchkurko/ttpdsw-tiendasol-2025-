@@ -1,5 +1,4 @@
 import { BrowserRouter, Routes, Route} from 'react-router-dom';
-import WelcomePage from './Desing/WelcomePage';
 import Home from './Home/Home';
 import ProductPage from './Components/ProductPage/ProductPage';
 import LoginPage from './Login/LoginPage.jsx/LoginPage';
@@ -8,6 +7,8 @@ import LoginRegister from './Login/LoginRegister/LoginRegister';
 import { useState } from 'react';
 import Checkout from './Checkout/Checkout';
 import { UserProvider } from './Context/UserContext';
+import Header from './Components/Headers/Header';
+import Footer from './Components/Footers/Footer';
 
 function App() {
   const [usuario, setUsuario] = useState(null);
@@ -29,6 +30,11 @@ function App() {
     setAppliedFilter(inputValue);
   };
 
+  const handleClearSearch = () => {
+    setInputValue('');
+    setAppliedFilter('');
+  };
+
   // ... (lógica del carrito sin cambios)
   const actualizarNuevoCarrito = (nuevoCarrito) =>{
     setCarrito(nuevoCarrito)
@@ -43,30 +49,43 @@ function App() {
   return (
     <UserProvider>
       <BrowserRouter>
+      <Header
+          inputValue={inputValue}
+          onInputChange={handleInputChange}
+          onSearchSubmit={handleSearchSubmit}
+          onClearSearch={handleClearSearch}
+        />
       <Routes>
-        {/* 3. PASAMOS LAS PROPS NUEVAS A WELCOMEPAGE */}
-        <Route 
-          path='/' 
-          element={
-            <WelcomePage 
-              inputValue={inputValue}
-              onInputChange={handleInputChange}
-              onSearchSubmit={handleSearchSubmit}
-              appliedFilter={appliedFilter} // Pasamos el filtro aplicado
-              usuario={usuario}
-            />
-          }
-        >
-          <Route index element={<LoginPage/>}/>
-          <Route path='login' element={<LoginPresentation/>}/>
-          <Route path='login/register' element={<LoginRegister/>}/>
-          
-          <Route path='productos' element={<Home/>} />
-          
-          <Route path='productos/:id' element={<ProductPage carrito={carrito} actualizarCarrito={actualizarCarrito}/>} />
-          <Route path='checkout' element={<Checkout carrito={carrito} limpiarCarrito={limpiarCarrito} actualizarCarrito={actualizarNuevoCarrito}/>}/>
-        </Route>
+        <Route
+    path="/"
+    element={
+      <Home
+        inputValue={inputValue}
+        onInputChange={handleInputChange}
+        onSearchSubmit={handleSearchSubmit}
+        appliedFilter={appliedFilter}
+      />
+    }
+  />
+  <Route path="/login" element={<LoginPresentation />} />
+  <Route path="/login/register" element={<LoginRegister />} />
+  <Route path="/bienvenida" element={<LoginPage />} />
+  <Route
+    path="/productos/:id"
+    element={<ProductPage carrito={carrito} actualizarCarrito={actualizarCarrito} />}
+  />
+  <Route
+    path="/checkout"
+    element={
+      <Checkout
+        carrito={carrito}
+        limpiarCarrito={limpiarCarrito}
+        actualizarCarrito={actualizarNuevoCarrito}
+      />
+    }
+  />
       </Routes>
+      <Footer />
       </BrowserRouter>
     </UserProvider>
   );
