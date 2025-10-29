@@ -83,27 +83,39 @@ export class PedidoRepository {
   }
 
   /**
-   * Trae todos los pedidos desde Mongo.
+   * Trae todos los pedidos desde Mongo con paginación y ordenamiento.
    * @param {object} filtroDb - Objeto con los criterios de busqueda.
-   * @returns {Promise<Pedido[]>} Una lista de todos los pedidos.
+   * @param {object} opciones - Opciones de paginación y orden.
+   * @returns {Promise<{pedidos: Pedido[], total: number}>} Una lista de pedidos y el conteo total.
    */
-  buscarTodos(filtroDb, opcionesPaginacion = {}) {
-    const { pagina = 1, limite } = opcionesPaginacion; // Valores predeterminados
-    let query;
+  buscarTodos(filtroDb, opciones = {}) {
+    // 1. Extraemos las opciones (los defaults ya vienen del service)
+    const { limite, offset, sortBy, sortOrder } = opciones;
 
-    if (!limite) {
-      // Si no se proporciona un límite, devuelve todos los resultados
-      query = this.PedidoModel.find(filtroDb);
-    } else {
-      const parsedLimite = parseInt(limite, 10);
-      const parsedPagina = parseInt(pagina, 10);
-      const skip = (parsedPagina - 1) * parsedLimite;
-      query = this.PedidoModel.find(filtroDb).skip(skip).limit(parsedLimite);
-    }
+    // 2. Creamos el objeto de ordenamiento para Mongoose
+    // (ej: { fechaCreacion: -1 } para 'desc')
+    const sort = { [sortBy]: sortOrder === "asc" ? 1 : -1 };
 
-    return query.lean().then((pedidos) => {
+    // 3. Creamos la consulta principal aplicando filtros, orden, skip y limit
+    const query = this.PedidoModel.find(filtroDb)
+      .sort(sort)
+      .skip(offset)
+      .limit(limite);
+
+    // 4. Creamos la consulta para contar el total de documentos (solo con filtro)
+    const totalPromise = this.PedidoModel.countDocuments(filtroDb);
+
+    // 5. Ejecutamos la consulta principal y la mapeamos
+    const pedidosPromise = query.lean().then((pedidos) => {
       return mapToPedidos(pedidos);
     });
+
+    // 6. Ejecutamos ambas promesas en paralelo y devolvemos el objeto esperado
+    return Promise.all([pedidosPromise, totalPromise]).then(
+      ([pedidos, total]) => {
+        return { pedidos, total };
+      },
+    );
   }
   /**
    * Busca el historial de pedidos para un usuario concreto en Mongo.
@@ -195,3 +207,4 @@ function mapToPedido(dataObject) {
   
   return pedido;
 }
+

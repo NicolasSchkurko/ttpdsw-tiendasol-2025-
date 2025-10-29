@@ -1,4 +1,4 @@
-import { idSchema } from "../schemas/requestSchemas.js";
+import { idSchema } from "../utils/requestSetter.js";
 import { ErrorDeValidacion } from "../errors/ErrorDeValidacion.js";
 
 export class NotificacionController {

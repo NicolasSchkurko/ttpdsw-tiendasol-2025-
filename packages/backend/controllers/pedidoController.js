@@ -3,7 +3,7 @@ import {
   cancelarPedidoSchema,
   enviarPedidoSchema,
   idSchema,
-} from "../schemas/requestSchemas.js";
+} from "../utils/requestSetter.js";
 import { ErrorDeValidacion } from "../errors/ErrorDeValidacion.js";
 
 export class PedidoController {
@@ -56,7 +56,7 @@ export class PedidoController {
       throw new ErrorDeValidacion("params", resultParams.error.errors);
 
     const resultBody = enviarPedidoSchema.safeParse(req.body);
-    
+
     if (resultBody.error)
       throw new ErrorDeValidacion("body", resultBody.error.errors);
 
@@ -86,11 +86,14 @@ export class PedidoController {
   }
 
   buscarTodos(req, res, next) {
+    // 1. Pasa todos los query params (filtros, paginación, sorting) al servicio
     this.pedidoService
       .buscarTodos(req.query)
-      .then((pedidos) => {
-        res.status(200).json(pedidos);
+      .then((resultado) => {
+        // 2. El servicio ahora devuelve el objeto de respuesta completo
+        res.status(200).json(resultado);
       })
       .catch(next);
   }
 }
+
