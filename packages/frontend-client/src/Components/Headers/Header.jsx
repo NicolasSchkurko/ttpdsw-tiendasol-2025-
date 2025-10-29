@@ -1,10 +1,12 @@
 import "./Header.css";
 import { Link, useNavigate, useLocation } from "react-router-dom";
-import SearchBar from "../SearchBar/SearchBar"; // Ajusta la ruta
+import SearchBar from "../SearchBar/SearchBar";
+import { useUser } from '../../Context/UserContext';
 
 // 1. RECIBIMOS LAS NUEVAS PROPS
 const Header = ({ username, inputValue, onInputChange, onSearchSubmit }) => {
-    
+    const { usuario } = useUser();
+
     const navigate = useNavigate();
     const location = useLocation();
 
@@ -41,6 +43,16 @@ const Header = ({ username, inputValue, onInputChange, onSearchSubmit }) => {
             <Link to="/checkout" className="cart-link">
                 <img src="/images/carrito.png" alt="Carrito" className="checkout-icon" />
             </Link>
+            {!usuario && (
+                <div className="login-group">    
+                    <Link to="/login/register">
+                        <button className="login-link">Registrarse</button>
+                    </Link>
+                    <Link to="/login">
+                        <button className="login-link">Iniciar Sesión</button>
+                    </Link>
+                </div>
+            )}
         </header>
     );
 };

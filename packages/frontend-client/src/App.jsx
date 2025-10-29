@@ -10,6 +10,8 @@ import Checkout from './Checkout/Checkout';
 import { UserProvider } from './Context/UserContext';
 
 function App() {
+  const [usuario, setUsuario] = useState(null);
+
   const [carrito, setCarrito] = useState([]);
   
   // 1. ESTADOS DE BÚSQUEDA SEPARADOS
@@ -51,6 +53,7 @@ function App() {
               onInputChange={handleInputChange}
               onSearchSubmit={handleSearchSubmit}
               appliedFilter={appliedFilter} // Pasamos el filtro aplicado
+              usuario={usuario}
             />
           }
         >
