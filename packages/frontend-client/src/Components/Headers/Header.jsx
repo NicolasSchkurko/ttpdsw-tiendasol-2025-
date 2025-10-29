@@ -8,16 +8,10 @@ const Header = ({ username, inputValue, onInputChange, onSearchSubmit }) => {
     const navigate = useNavigate();
     const location = useLocation();
 
-    // 2. ESTA FUNCIÓN AHORA MANEJA EL "ENTER"
     const handleLocalSubmit = (e) => {
-        // 3. ¡ESTA ES LA LÍNEA CLAVE QUE FALTA!
-        //    Previene que la página se recargue.
         e.preventDefault(); 
-
-        // 4. Llama a la función de App.jsx para fijar el filtro
         onSearchSubmit(); 
 
-        // 5. Si no estamos en /productos, navegamos allí
         if (location.pathname !== "/productos") {
             navigate("/productos");
         }
@@ -26,21 +20,26 @@ const Header = ({ username, inputValue, onInputChange, onSearchSubmit }) => {
     return (
         <header className="header-web">
             <Link to="/productos" className="logo-link">
-                {/* ... (logo) ... */}
+                <img src="/images/sol.png" alt="Carrito" className="checkout-icon" />
             </Link>
 
-            <div className="header-search-container">
-                {/* 6. CONECTAMOS LAS NUEVAS PROPS AL SEARCHBAR */}
+            <div className="header-search-group">
                 <SearchBar
                     placeHolder="Buscar productos..."
                     value={inputValue || ''}
-                    onChange={onInputChange} // 'onChange' actualiza el input
-                    onSubmit={handleLocalSubmit} // 'onSubmit' ejecuta la búsqueda
+                    onChange={onInputChange}
+                    onSubmit={handleLocalSubmit}
                 />
+                <button
+                    className="search-button"
+                    onClick={handleLocalSubmit}
+                >
+                Buscar
+                </button>
             </div>
 
             <Link to="/checkout" className="cart-link">
-                {/* ... (carrito) ... */}
+                <img src="/images/carrito.png" alt="Carrito" className="checkout-icon" />
             </Link>
         </header>
     );

@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router'
 import { useUser } from '../../Context/UserContext'
 import usuarios from '../../Mockdata/Usuarios.jsx'
 import { TipoUsuario } from '../../utils/enums'
+import { Link } from "react-router-dom";
 
 export default function LoginPresentation(){
     const navigate = useNavigate()
@@ -68,6 +69,10 @@ export default function LoginPresentation(){
                         placeholder="Ingresá tu contraseña"
                         />
                     </div>
+
+                    <Link to="/login/register" className="text-button">
+                        ¿Aun no te has registrado? ¡Hazlo ahora!
+                    </Link>
 
                     <button type="submit" className="button">
                         Entrar

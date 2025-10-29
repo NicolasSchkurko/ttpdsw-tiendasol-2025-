@@ -12,21 +12,27 @@
 /* Estilo que reemplaza al 'h1' para centrar 
   el SearchBar en el espacio disponible.
 */
-.header-search-container {
-    flex: 1;
-    display: flex;
-    justify-content: center;
-    /* Añadimos padding lateral para que el searchbar no choque
-       con los íconos de logo y carrito en pantallas más pequeñas */
-    padding: 0 4rem; 
+.header-search-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 15cm;
 }
 
-/* Este estilo ya no es necesario o puede eliminarse */
-.header-web h1 {
-    flex: 1;
-    font-size: 1.5rem;
-    margin: 0;
-    text-align: center;
+.search-button {
+  background-color: #007bff;
+  color: white;
+  font-weight: 600;
+  border: none;
+  border-radius: 1rem;
+  padding: 0 1rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  height: 2.3rem;
+  font-family: "Inter", sans-serif;
 }
 
 .logo-link {
@@ -44,4 +50,25 @@
     width: 50px;
     height: 50px;
     cursor: pointer;
+}
+
+.checkout-button-link {
+  position: absolute;
+  right: 1rem;
+  top: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.checkout-icon {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  transition: transform 0.2s ease;
+}
+
+.checkout-icon:hover {
+  transform: scale(1.1);
 }
