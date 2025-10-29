@@ -1,15 +1,14 @@
 .home-container {
-    /* Convertimos el home en un layout flex */
     display: flex;
-    gap: 2rem; /* Espacio entre la sidebar y el contenido */
+    gap: 2rem;
     padding: 1rem;
     box-sizing: border-box;
 }
 
-/* Nuevo: Estilo para el contenedor del contenido principal */
+
 .main-content {
-    flex: 1; /* Ocupa todo el espacio restante */
-    min-width: 0; /* Previene que el contenido se desborde */
+    flex: 1; 
+    min-width: 0;
 }
 
 
@@ -25,7 +24,6 @@
     text-align: center;
     color: white;
     font-style: italic;
-    /* Quitamos el margen superior para que se alinee mejor */
     margin-top: 0; 
 }
 
@@ -66,4 +64,11 @@
 .page-indicator {
     text-align: center;
     margin-top: 1cm;
+}
+
+/* --- AÑADIDO PARA RESPONSIVE --- */
+@media (max-width: 800px) {
+  .home-container {
+    flex-direction: column;
+  }
 }

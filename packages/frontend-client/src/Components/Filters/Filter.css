@@ -7,7 +7,6 @@
   background-color: #f8f9fa; 
   box-shadow: 0 4px 12px rgba(0,0,0,0.05);
   height: fit-content;
-  
   position: sticky;
   top: 2rem; 
 }
@@ -70,7 +69,7 @@
 }
 
 .btn-limpiar {
-  background-color: #6c757d; /* Color secundario (gris) */
+  background-color: #6c757d;
   color: white;
 }
 .btn-limpiar:hover {
@@ -96,7 +95,34 @@
   overflow: visible;
 }
 
+/* Barra gris de fondo */
+.range-slider::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 6px;
+  width: 100%;
+  background: #ddd;
+  border-radius: 4px;
+  z-index: 1; /* Nivel 1 */
+}
 
+/* Barra azul de rango */
+.range-slider::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 6px;
+  background: #007bff;
+  border-radius: 4px;
+  z-index: 2; /* Nivel 2 */
+  left: clamp(0%, calc(var(--min) / 10000 * 100%), 100%);
+  right: calc(100% - (var(--max) / 10000 * 100%));
+}
+
+/* Input base (se aplica a precioMin) */
 .range-slider input[type="range"] {
   position: absolute;
   top: 50%;
@@ -106,12 +132,13 @@
   background: none;
   pointer-events: none; 
   -webkit-appearance: none;
-  z-index: 3; 
+  z-index: 3; /* Nivel 3 (para precioMin) */
   margin: 0;
   padding: 0;
 }
 
 
+/* Tracks transparentes */
 .range-slider input[type="range"]::-webkit-slider-runnable-track {
   background: transparent;
   border: none;
@@ -133,7 +160,7 @@
   border: none;
   box-shadow: 0 0 5px rgba(0,123,255,0.5); 
   position: relative;
-  z-index: 6;
+  z-index: 5; /* Nivel 5 (encima de todo) */
 }
 
 /* --- PARA FIREFOX --- */
@@ -147,40 +174,31 @@
   border: none;
   box-shadow: 0 0 5px rgba(0,123,255,0.5);
   position: relative;
-  z-index: 6;
+  z-index: 5; /* Nivel 5 (encima de todo) */
 }
 
-
-.range-slider::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  height: 6px;
-  width: 100%;
-  background: #ddd;
-  border-radius: 4px;
-  z-index: 1;
-}
-
-.range-slider::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  height: 6px;
-  background: #007bff;
-  border-radius: 4px;
-  z-index: 2;
-  left: clamp(0%, calc(var(--min) / 10000 * 100%), 100%);
-  right: calc(100% - (var(--max) / 10000 * 100%));
-}
-
-.range-slider input[type="range"]:first-of-type {
-    z-index: 4;
-}
-
+/* Input 'max' (el último) se pone encima de 'min' */
 .range-slider input[type="range"]:last-of-type {
-    z-index: 5;
+  z-index: 4; /* Nivel 4 (para precioMax) */
 }
 
+
+/* --- AÑADIDO PARA RESPONSIVE --- */
+@media (max-width: 800px) {
+  .filters-sidebar {
+    /* Desactiva el 'sticky' para que no se quede pegado */
+    position: static;
+    /* Resetea la base flexible y le da ancho completo */
+    flex-basis: auto;
+    width: 100%;
+    /* Resetea el 'top' del sticky */
+    top: auto; 
+  }
+}
+
+/* Opcional: Para pantallas muy pequeñas, apila los botones */
+@media (max-width: 400px) {
+  .filter-buttons {
+    flex-direction: column;
+  }
+}

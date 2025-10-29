@@ -1,7 +1,6 @@
 import './Home.css'
 import ProductCarousel from "../Components/ProductCarousel/ProductCarousel"
 import { useEffect, useState, useMemo } from "react";
-// Asumo que tu mock de productos está en este servicio
 import { getProductsSlowly } from "../Service/ProductosService" 
 import Loading from '../Components/Loading/Loading'
 import Filter from '../Components/Filters/Filter';
@@ -9,7 +8,6 @@ import Filter from '../Components/Filters/Filter';
 
 const Home = ({ appliedFilter}) => { 
     
-
     const [allProducts, setAllProducts] = useState([])
     const [page, setPage] = useState(0)
     const [loading, setLoading] = useState(true)
@@ -26,7 +24,6 @@ const Home = ({ appliedFilter}) => {
 
     // FILTRADO
     const [filtros, setFiltros] = useState({});
-    // Filtramos la lista usando el 'appliedFilter'
     const filteredProducts = useMemo(() => {
         return allProducts.filter(product => {
             const cumpleTexto = !appliedFilter || product.name.toLowerCase().includes(appliedFilter.toLowerCase());
@@ -60,7 +57,7 @@ const Home = ({ appliedFilter}) => {
 
     const handlePrev = () => {
         if (page > 0) {
-            setPage(prev => prev - 1)
+            setPage(prev => prev + 1)
         }
     }
 
@@ -69,7 +66,7 @@ const Home = ({ appliedFilter}) => {
             {/* El filtro ahora es una sidebar */}
             <Filter productos={allProducts} onFilterChange={setFiltros} />
 
-            {/* Contenido principal envuelto en <main> */}
+            {/* ¡¡CAMBIO CRÍTICO!! Envolvemos el resto en <main> */}
             <main className="main-content">
                 {/* Título dinámico */}
                 <h1 className="carousel-title">
