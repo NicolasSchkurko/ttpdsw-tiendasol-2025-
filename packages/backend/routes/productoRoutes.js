@@ -41,13 +41,45 @@ const pathProducto = "/productos";
  *         fotos:
  *           type: array
  *           items:
- *            type: string
+ *             type: string
  *           description: Fotos ilustrativas del producto.
  *           example: ["https://example.com/foto1.jpg", "https://example.com/foto2.jpg"]
  *         disponible:
  *           type: boolean
  *           description: Disponibilidad del producto.
  *           example: true
+ *     Paginacion:
+ *       type: object
+ *       properties:
+ *         total:
+ *           type: integer
+ *           description: Cantidad total de items.
+ *           example: 100
+ *         pagina:
+ *           type: integer
+ *           description: Página actual.
+ *           example: 1
+ *         limite:
+ *           type: integer
+ *           description: Límite de items por página.
+ *           example: 10
+ *         offset:
+ *           type: integer
+ *           description: Cantidad de items omitidos.
+ *           example: 0
+ *         totalPaginas:
+ *           type: integer
+ *           description: Cantidad total de páginas.
+ *           example: 10
+ *     RespuestaProductosPaginados:
+ *       type: object
+ *       properties:
+ *         items:
+ *           type: array
+ *           items:
+ *             $ref: '#/components/schemas/Producto'
+ *         paginacion:
+ *           $ref: '#/components/schemas/Paginacion'
  *   parameters:
  *     productoId:
  *       in: path
@@ -93,21 +125,34 @@ export default function productoRoutes(productoController) {
    *         name: pagina
    *         schema:
    *           type: integer
+   *           default: 1
    *         description: Número de página para la paginación.
    *       - in: query
    *         name: limite
    *         schema:
    *           type: integer
+   *           default: 10
    *         description: Cantidad de resultados por página.
+   *       - in: query
+   *         name: sortBy
+   *         schema:
+   *           type: string
+   *           default: "titulo"
+   *         description: Campo por el cual ordenar.
+   *       - in: query
+   *         name: sortOrder
+   *         schema:
+   *           type: string
+   *           default: "asc"
+   *           enum: [asc, desc]
+   *         description: Orden (ascendente o descendente).
    *     responses:
    *       '200':
    *         description: Lista de productos obtenida exitosamente.
    *         content:
    *           application/json:
    *             schema:
-   *               type: array
-   *               items:
-   *                 $ref: '#/components/schemas/Producto'
+   *               $ref: '#/components/schemas/RespuestaProductosPaginados'
    */
   router.get(
     `${pathProducto}`,
@@ -161,7 +206,7 @@ export default function productoRoutes(productoController) {
    *               moneda:
    *                 type: string
    *               categorias:
-   *                 type: array
+ *                 type: array
    *                 items:
    *                   type: string
    *               stock:

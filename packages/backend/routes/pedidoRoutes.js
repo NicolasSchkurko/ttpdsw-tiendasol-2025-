@@ -8,48 +8,48 @@ const pathPedido = "/pedidos";
  * components:
  *   schemas:
  *     direccionSchema:
- *        type: object
- *        properties:
- *          calle:
- *            type: string
- *            description: Nombre de la calle.
- *            example: "Av. Libertador"
- *          altura:
- *            type: string
- *            description: Número o altura de la calle.
- *            example: "742"
- *          piso:
- *            type: string
- *            description: Piso del domicilio (opcional).
- *            example: "1"
- *          departamento:
- *            type: string
- *            description: Departamento del domicilio (opcional).
- *            example: "A"
- *          codigoPostal:
- *            type: string
- *            description: Código postal.
- *            example: "1234"
- *          ciudad:
- *            type: string
- *            description: Ciudad de entrega.
- *            example: "Springfield"
- *          provincia:
- *            type: string
- *            description: Provincia de entrega.
- *            example: "Buenos Aires"
- *          pais:
- *            type: string
- *            description: País de entrega.
- *            example: "Argentina"
- *          lat:
- *            type: string
- *            description: Latitud geográfica (opcional).
- *            example: "-34.6037"
- *          lon:
- *            type: string
- *            description: Longitud geográfica (opcional).
- *            example: "-58.3816"
+ *       type: object
+ *       properties:
+ *         calle:
+ *           type: string
+ *           description: Nombre de la calle.
+ *           example: "Av. Libertador"
+ *         altura:
+ *           type: string
+ *           description: Número o altura de la calle.
+ *           example: "742"
+ *         piso:
+ *           type: string
+ *           description: Piso del domicilio (opcional).
+ *           example: "1"
+ *         departamento:
+ *           type: string
+ *           description: Departamento del domicilio (opcional).
+ *           example: "A"
+ *         codigoPostal:
+ *           type: string
+ *           description: Código postal.
+ *           example: "1234"
+ *         ciudad:
+ *           type: string
+ *           description: Ciudad de entrega.
+ *           example: "Springfield"
+ *         provincia:
+ *           type: string
+ *           description: Provincia de entrega.
+ *           example: "Buenos Aires"
+ *         pais:
+ *           type: string
+ *           description: País de entrega.
+ *           example: "Argentina"
+ *         lat:
+ *           type: string
+ *           description: Latitud geográfica (opcional).
+ *           example: "-34.6037"
+ *         lon:
+ *           type: string
+ *           description: Longitud geográfica (opcional).
+ *           example: "-58.3816"
  *     ItemPedido:
  *       type: object
  *       properties:
@@ -94,6 +94,38 @@ const pathPedido = "/pedidos";
  *           type: string
  *           description: Fecha en la que se creo el pedido, autogenerado.
  *           example: "2025-10-08T01:50:14.211Z"
+ *     Paginacion:
+ *       type: object
+ *       properties:
+ *         total:
+ *           type: integer
+ *           description: Cantidad total de items.
+ *           example: 100
+ *         pagina:
+ *           type: integer
+ *           description: Página actual.
+ *           example: 1
+ *         limite:
+ *           type: integer
+ *           description: Límite de items por página.
+ *           example: 10
+ *         offset:
+ *           type: integer
+ *           description: Cantidad de items omitidos.
+ *           example: 0
+ *         totalPaginas:
+ *           type: integer
+ *           description: Cantidad total de páginas.
+ *           example: 10
+ *     RespuestaPedidosPaginados:
+ *       type: object
+ *       properties:
+ *         items:
+ *           type: array
+ *           items:
+ *             $ref: '#/components/schemas/Pedido'
+ *         paginacion:
+ *           $ref: '#/components/schemas/Paginacion'
  *   parameters:
  *     pedidoId:
  *       in: path
@@ -135,21 +167,34 @@ export default function pedidoRoutes(pedidoController) {
    *         name: pagina
    *         schema:
    *           type: integer
+   *           default: 1
    *         description: Número de página para la paginación.
    *       - in: query
    *         name: limite
    *         schema:
    *           type: integer
+   *           default: 10
    *         description: Cantidad de resultados por página.
+   *       - in: query
+   *         name: sortBy
+   *         schema:
+   *           type: string
+   *           default: "fechaCreacion"
+   *         description: Campo por el cual ordenar.
+   *       - in: query
+   *         name: sortOrder
+   *         schema:
+   *           type: string
+   *           default: "desc"
+   *           enum: [asc, desc]
+   *         description: Orden (ascendente o descendente).
    *     responses:
    *       '200':
    *         description: Lista de pedidos obtenida exitosamente.
    *         content:
    *           application/json:
    *             schema:
-   *               type: array
-   *               items:
-   *                 $ref: '#/components/schemas/Pedido'
+   *               $ref: '#/components/schemas/RespuestaPedidosPaginados'
    */
   router.get(
     `${pathPedido}`,
@@ -202,7 +247,6 @@ export default function pedidoRoutes(pedidoController) {
    *                 type: string
    *               direccionDeEntrega:
    *                 $ref: '#/components/schemas/direccionSchema'
-   *
    *     responses:
    *       '201':
    *         description: Pedido creado exitosamente.

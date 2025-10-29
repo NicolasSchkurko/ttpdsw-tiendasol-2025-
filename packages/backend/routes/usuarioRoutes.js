@@ -34,6 +34,63 @@ const pathUsuario = "/usuarios";
  *           type: string
  *           format: date-time
  *           description: Fecha de alta del usuario.
+ *     Notificacion:
+ *       type: object
+ *       properties:
+ *         id:
+ *           type: string
+ *           example: "notif_123"
+ *         mensaje:
+ *           type: string
+ *           example: "Tu pedido ha sido enviado."
+ *         estado:
+ *           type: string
+ *           enum: [leida, no-leida]
+ *           example: "no-leida"
+ *         fechaCreacion:
+ *           type: string
+ *           format: date-time
+ *     Paginacion:
+ *       type: object
+ *       properties:
+ *         total:
+ *           type: integer
+ *           description: Cantidad total de items.
+ *           example: 100
+ *         pagina:
+ *           type: integer
+ *           description: Página actual.
+ *           example: 1
+ *         limite:
+ *           type: integer
+ *           description: Límite de items por página.
+ *           example: 10
+ *         offset:
+ *           type: integer
+ *           description: Cantidad de items omitidos.
+ *           example: 0
+ *         totalPaginas:
+ *           type: integer
+ *           description: Cantidad total de páginas.
+ *           example: 10
+ *     RespuestaUsuariosPaginados:
+ *       type: object
+ *       properties:
+ *         items:
+ *           type: array
+ *           items:
+ *             $ref: '#/components/schemas/Usuario'
+ *         paginacion:
+ *           $ref: '#/components/schemas/Paginacion'
+ *     RespuestaNotificacionesPaginadas:
+ *       type: object
+ *       properties:
+ *         items:
+ *           type: array
+ *           items:
+ *             $ref: '#/components/schemas/Notificacion'
+ *         paginacion:
+ *           $ref: '#/components/schemas/Paginacion'
  *   parameters:
  *     usuarioId:
  *       in: path
@@ -59,15 +116,39 @@ export default function usuarioRoutes(usuarioController) {
    *   get:
    *     summary: Devuelve una lista de todos los usuarios
    *     tags: [Usuarios]
+   *     parameters:
+   *       - in: query
+   *         name: pagina
+   *         schema:
+   *           type: integer
+   *           default: 1
+   *         description: Número de página para la paginación.
+   *       - in: query
+   *         name: limite
+   *         schema:
+   *           type: integer
+   *           default: 10
+   *         description: Cantidad de resultados por página.
+   *       - in: query
+   *         name: sortBy
+   *         schema:
+   *           type: string
+   *           default: "fechaAlta"
+   *         description: Campo por el cual ordenar.
+   *       - in: query
+   *         name: sortOrder
+   *         schema:
+   *           type: string
+   *           default: "desc"
+   *           enum: [asc, desc]
+   *         description: Orden (ascendente o descendente).
    *     responses:
    *       '200':
    *         description: Lista de usuarios obtenida exitosamente.
    *         content:
    *           application/json:
    *             schema:
-   *               type: array
-   *               items:
-   *                 $ref: '#/components/schemas/Usuario'
+   *               $ref: '#/components/schemas/RespuestaUsuariosPaginados'
    */
   router.get(
     `${pathUsuario}`,
@@ -141,15 +222,38 @@ export default function usuarioRoutes(usuarioController) {
    *           type: string
    *           enum: [leida, no-leida]
    *         description: Filtra las notificaciones por estado.
+   *       - in: query
+   *         name: pagina
+   *         schema:
+   *           type: integer
+   *           default: 1
+   *         description: Número de página para la paginación.
+   *       - in: query
+   *         name: limite
+   *         schema:
+   *           type: integer
+   *           default: 10
+   *         description: Cantidad de resultados por página.
+   *       - in: query
+   *         name: sortBy
+   *         schema:
+   *           type: string
+   *           default: "fechaCreacion"
+   *         description: Campo por el cual ordenar.
+   *       - in: query
+   *         name: sortOrder
+   *         schema:
+   *           type: string
+   *           default: "desc"
+   *           enum: [asc, desc]
+   *         description: Orden (ascendente o descendente).
    *     responses:
    *       '200':
    *         description: Notificaciones obtenidas correctamente.
    *         content:
    *           application/json:
    *             schema:
-   *               type: array
-   *               items:
-   *                 $ref: '#/components/schemas/Notificacion'
+   *               $ref: '#/components/schemas/RespuestaNotificacionesPaginadas'
    *       '404':
    *         description: No se encontró el usuario.
    */

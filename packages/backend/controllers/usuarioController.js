@@ -1,4 +1,4 @@
-import { idSchema, crearUsuarioSchema } from "../schemas/requestSchemas.js";
+import { idSchema, crearUsuarioSchema } from "../utils/requestSetter.js";
 import { ErrorDeValidacion } from "../errors/ErrorDeValidacion.js";
 
 export class UsuarioController {

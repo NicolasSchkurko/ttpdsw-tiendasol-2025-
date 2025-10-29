@@ -1,4 +1,4 @@
-import { idSchema, crearProductoSchema } from "../schemas/requestSchemas.js";
+import { idSchema, crearProductoSchema } from "../utils/requestSetter.js";
 import { ErrorDeValidacion } from "../errors/ErrorDeValidacion.js";
 
 export class ProductoController {
@@ -23,20 +23,17 @@ export class ProductoController {
       .catch(next);
   }
 
-buscarTodos(req, res, next) {
-  const { pagina = 1, limite = 10, ...filtros } = req.query;
-  this.productoService
-    .buscarTodos({ ...filtros, pagina, limite })
-    .then(({ items, total }) => {
-      res.status(200).json({
-        total,
-        limit: Number(limite),
-        offset: (Number(pagina) - 1) * Number(limite),
-        items
-      });
-    })
-    .catch(next);
-}
+  buscarTodos(req, res, next) {
+    // 1. Pasa todos los query params (filtros, paginación, sorting) al servicio
+    this.productoService
+      .buscarTodos(req.query)
+      .then((resultado) => {
+        // 2. El servicio ahora devuelve el objeto de respuesta completo
+        res.status(200).json(resultado);
+      })
+      .catch(next);
+  }
+
   buscarPorId(req, res, next) {
     const resultParams = idSchema.safeParse(req.params);
     if (resultParams.error) {
@@ -51,3 +48,4 @@ buscarTodos(req, res, next) {
       .catch(next);
   }
 }
+
