@@ -31,6 +31,26 @@ export class NotificacionRepository {
       .then((notificaciones) => notificaciones.map(mapToNotificacion));
   }
 
+  /**
+ * Devuelve las notificaciones paginadas y el total.
+ * @param {object} filtroDb - Filtros de búsqueda.
+ * @param {object} paginacion - Opciones de paginación.
+ * @param {number} paginacion.limit
+ * @param {number} paginacion.offset
+ * @returns {Promise<{ items: Notificacion[], total: number }>}
+ */
+listaDeNotificaconesPaginadas(filtroDb = {}, paginacion = {}) {
+  const { limit = 10, offset = 0 } = paginacion;
+
+  return Promise.all([
+    this.NotificacionModel.countDocuments(filtroDb),
+    this.NotificacionModel.find(filtroDb).skip(offset).limit(limit).lean()
+  ]).then(([total, notificaciones]) => ({
+    items: notificaciones.map(mapToNotificacion),
+    total
+  }));
+}
+
   marcarComoLeida(id) {
     return this.NotificacionModel.findOneAndUpdate(
       { id: String(id) },

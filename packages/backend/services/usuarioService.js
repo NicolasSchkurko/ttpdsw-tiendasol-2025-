@@ -27,13 +27,16 @@ export class UsuarioService {
   
   }
 
-  /**
-   * Devuelve todos los usuarios.
-   * @returns {Promise<Usuario[]>} Una lista de todos los usuarios.
-   */
-  buscarTodos() {
-    return this.usuarioRepository.buscarTodos();
-  }
+/**
+ * Devuelve los usuarios paginados.
+ * @param {object} params - Parámetros de paginado.
+ * @param {number} params.limit - Cantidad máxima de usuarios.
+ * @param {number} params.offset - Desde qué usuario empezar.
+ * @returns {Promise<{ items: Usuario[], total: number }>} Un objeto con la lista de usuarios y el total.
+ */
+  async buscarTodos({ limit, offset }) {
+    return await this.usuarioRepository.buscarTodos({ limit, offset });
+}
 
   /**
    * Busca un usuario por su ID.
@@ -45,16 +48,14 @@ export class UsuarioService {
   }
 
   /**
-   * Busca las notificaciones de un usuario, validando que el usuario exista primero.
-   * @param {string} idUsuario - El ID del usuario.
-   * @param {object} filtros - Query params para filtrar notificaciones.
-   * @returns {Promise<Notificacion[]>} Una lista de notificaciones.
-   */
-  listarNotificacionesDeUsuario(idUsuario, filtros) {
-    // Primero me aseguro que el usuario exista
-    return this.buscarUsuarioPorId(idUsuario).then(() => {
-      // Si el usuario existe, busco sus notificaciones
-      return this.notificacionService.listarPorUsuario(idUsuario, filtros);
-    });
-  }
+ * Busca las notificaciones de un usuario, validando que el usuario exista primero.
+ * @param {string} idUsuario - El ID del usuario.
+ * @param {object} filtros - Query params para filtrar y paginar notificaciones.
+ * @returns {Promise<{ items: Notificacion[], total: number }>}
+ */
+listarNotificacionesDeUsuario(idUsuario, filtros) {
+  return this.buscarUsuarioPorId(idUsuario).then(() => {
+    return this.notificacionService.listarPorUsuario(idUsuario, filtros);
+  });
+}
 }

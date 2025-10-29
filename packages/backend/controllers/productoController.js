@@ -23,15 +23,20 @@ export class ProductoController {
       .catch(next);
   }
 
-  buscarTodos(req, res, next) {
-    this.productoService
-      .buscarTodos(req.query)
-      .then((productos) => {
-        res.status(200).json(productos);
-      })
-      .catch(next);
-  }
-
+buscarTodos(req, res, next) {
+  const { pagina = 1, limite = 10, ...filtros } = req.query;
+  this.productoService
+    .buscarTodos({ ...filtros, pagina, limite })
+    .then(({ items, total }) => {
+      res.status(200).json({
+        total,
+        limit: Number(limite),
+        offset: (Number(pagina) - 1) * Number(limite),
+        items
+      });
+    })
+    .catch(next);
+}
   buscarPorId(req, res, next) {
     const resultParams = idSchema.safeParse(req.params);
     if (resultParams.error) {

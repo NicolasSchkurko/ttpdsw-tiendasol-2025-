@@ -46,26 +46,22 @@ export class NotificacionService {
   }
 
   /**
-   * Obtiene la lista de notificaciones para un usuario concreto.
-   * @param {string} id - El ID del usuario.
-   * @returns {Promise<Notificacion[]>} Una lista de notificaciones.
-   */
-  listarPorUsuario(id, filtros = {}) {
-    const { estado } = filtros;
+ * Obtiene la lista paginada de notificaciones para un usuario concreto.
+ * @param {string} id - El ID del usuario.
+ * @param {object} filtros - Filtros y paginación.
+ * @returns {Promise<{ items: Notificacion[], total: number }>}
+ */
+listarPorUsuario(id, filtros = {}) {
+  const { estado, limit = 10, offset = 0 } = filtros;
+  const filtroDb = {};
 
-    const filtroDb = {};
+  filtroDb["usuarioDestino.id"] = String(id);
 
-    filtroDb["usuarioDestino.id"] = String(id);
+  if (estado === "leida") filtroDb["leida"] = true;
+  if (estado === "no-leida") filtroDb["leida"] = false;
 
-    if (estado === "leida") {
-      filtroDb["leida"] = true;
-    }
-    if (estado === "no-leida") {
-      filtroDb["leida"] = false;
-    }
-
-    return this.notificacionRepository.listaDeNotificacones(filtroDb);
-  }
+  return this.notificacionRepository.listaDeNotificaconesPaginadas(filtroDb, { limit: Number(limit), offset: Number(offset) });
+}
 
   /**
    * Marca una notificación específica como leída.

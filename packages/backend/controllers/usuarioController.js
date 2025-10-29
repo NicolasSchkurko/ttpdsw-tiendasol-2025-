@@ -23,15 +23,20 @@ export class UsuarioController {
       .catch(next);
   }
 
-  buscarTodos(_, res, next) {
-    this.usuarioService
-      .buscarTodos()
-      .then((usuarios) => {
-        res.status(200).json(usuarios);
-      })
-      .catch(next);
-  }
-
+  buscarTodos(req, res, next) {
+  const { limit = 10, offset = 0 } = req.query;
+  this.usuarioService
+    .buscarTodos({ limit: Number(limit), offset: Number(offset) })
+    .then(({ items, total }) => {
+      res.status(200).json({
+        total,
+        limit: Number(limit),
+        offset: Number(offset),
+        items
+      });
+    })
+    .catch(next);
+}
   buscarPorId(req, res, next) {
     const resultParams = idSchema.safeParse(req.params);
     if (resultParams.error) {
@@ -47,18 +52,23 @@ export class UsuarioController {
   }
 
   listarNotificaciones(req, res, next) {
-    const resultParams = idSchema.safeParse(req.params);
-    if (resultParams.error) {
-      throw new ErrorDeValidacion("params", resultParams.error.errors);
-    }
-
-    const filtros = req.query; // Ej: /usuarios/1/notificaciones?estado=no-leida
-
-    this.usuarioService
-      .listarNotificacionesDeUsuario(resultParams.data.id, filtros)
-      .then((notificaciones) => {
-        res.status(200).json(notificaciones);
-      })
-      .catch(next);
+  const resultParams = idSchema.safeParse(req.params);
+  if (resultParams.error) {
+    throw new ErrorDeValidacion("params", resultParams.error.errors);
   }
+
+  const { limit = 10, offset = 0, ...filtros } = req.query;
+
+  this.usuarioService
+    .listarNotificacionesDeUsuario(resultParams.data.id, { ...filtros, limit: Number(limit), offset: Number(offset) })
+    .then(({ items, total }) => {
+      res.status(200).json({
+        total,
+        limit: Number(limit),
+        offset: Number(offset),
+        items
+      });
+    })
+    .catch(next);
+}
 }

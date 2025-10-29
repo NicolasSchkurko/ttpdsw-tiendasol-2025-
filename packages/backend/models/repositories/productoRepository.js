@@ -44,30 +44,28 @@ export class ProductoRepository {
       });
   }
 
-  /**
-   * Devuelve todos los productos desde Mongo.
-   * @param {object} filtroDb - Objeto con los criterios de busqueda.
-   * @param {object} opcionesPaginacion - Opciones para la paginación.
-   * @returns {Promise<Producto[]>} Un array con todos los productos.
-   */
-  buscarTodos(filtroDb, opcionesPaginacion = {}) {
-    const { pagina = 1, limite } = opcionesPaginacion; // Valores predeterminados
-    let query;
+/**
+ * Devuelve los productos paginados y el total.
+ * @param {object} filtroDb - Filtros de búsqueda.
+ * @param {object} opcionesPaginacion - Opciones de paginación.
+ * @param {number} opcionesPaginacion.pagina
+ * @param {number} opcionesPaginacion.limite
+ * @returns {Promise<{ items: Producto[], total: number }>}
+ */
+buscarTodos(filtroDb, opcionesPaginacion = {}) {
+  const { pagina = 1, limite = 10 } = opcionesPaginacion;
+  const parsedLimite = parseInt(limite, 10);
+  const parsedPagina = parseInt(pagina, 10);
+  const skip = (parsedPagina - 1) * parsedLimite;
 
-    if (!limite) {
-      // Si no se proporciona un límite, devuelve todos los resultados
-      query = this.ProductoModel.find(filtroDb);
-    } else {
-      const parsedLimite = parseInt(limite, 10);
-      const parsedPagina = parseInt(pagina, 10);
-      const skip = (parsedPagina - 1) * parsedLimite;
-      query = this.ProductoModel.find(filtroDb).skip(skip).limit(parsedLimite);
-    }
-
-    return query.lean().then((productos) => {
-      return mapToProductos(productos);
-    });
-  }
+  return Promise.all([
+    this.ProductoModel.countDocuments(filtroDb),
+    this.ProductoModel.find(filtroDb).skip(skip).limit(parsedLimite).lean()
+  ]).then(([total, productos]) => ({
+    items: mapToProductos(productos),
+    total
+  }));
+}
 
   /**
  * Actualiza un producto existente en la base de datos.

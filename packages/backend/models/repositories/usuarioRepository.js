@@ -50,16 +50,26 @@ export class UsuarioRepository {
   }
 
   /**
-   * Devuelve todos los usuarios del sistema desde Mongo.
-   * @returns {Promise<Usuario[]>} Un array de instancias de Usuario.
-   */
-  buscarTodos() {
-    return this.UsuarioModel.find()
+ * Devuelve los usuarios paginados y el total.
+ * @param {object} params - Parámetros de paginado.
+ * @param {number} params.limit - Cantidad máxima de usuarios.
+ * @param {number} params.offset - Desde qué usuario empezar.
+ * @returns {Promise<{ items: Usuario[], total: number }>}
+ */
+buscarTodos({ limit, offset }) {
+  return Promise.all([
+    this.UsuarioModel.countDocuments(), // total de usuarios
+    this.UsuarioModel.find()
+      .skip(offset)
+      .limit(limit)
       .lean()
-      .then((usuarios) => {
-        return mapToUsuarios(usuarios);
-      });
-  }
+  ]).then(([total, usuarios]) => {
+    return {
+      items: mapToUsuarios(usuarios),
+      total
+    };
+  });
+}
 
   chequeoRegistro(mail, telefono){
     return this.existeMailOTelefono(mail, telefono)

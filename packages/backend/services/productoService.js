@@ -41,39 +41,39 @@ export class ProductoService {
       });
   }
 
-  /**
-   * Busca todos los productos, aplicando filtros si existen en la query.
-   * @param {object} req - El objeto de la request de Express que contiene los query params.
-   * @returns {Promise<Producto[]>} Una lista de todos los productos.
-   */
-  buscarTodos(filtros = {}) {
-    const {
-      titulo,
-      categoria,
-      descripcion,
-      precioMin,
-      precioMax,
-      vendedor,
-      pagina,
-      limite,
-    } = filtros;
-    const filtroDb = {};
+ /**
+ * Devuelve los productos paginados y el total.
+ * @param {object} filtros - Filtros y paginación desde el controlador.
+ * @returns {Promise<{ items: Producto[], total: number }>}
+ */
+async buscarTodos(filtros = {}) {
+  const {
+    titulo,
+    categoria,
+    descripcion,
+    precioMin,
+    precioMax,
+    vendedor,
+    pagina,
+    limite,
+  } = filtros;
+  const filtroDb = {};
 
-    if (titulo) filtroDb["titulo"] = titulo;
-    if (categoria) filtroDb.categorias = { $in: [categoria] };
-    if (descripcion) filtroDb["descripcion"] = descripcion;
-    if (precioMin || precioMax) {
-      filtroDb.precioUnitario = {};
-      if (precioMin) filtroDb.precioUnitario.$gte = Number(precioMin);
-      if (precioMax) filtroDb.precioUnitario.$lte = Number(precioMax);
-    }
-    if (vendedor) filtroDb["vendedor.id"] = vendedor;
-
-    return this.productoRepository.buscarTodos(filtroDb, {
-      pagina: Number(pagina),
-      limite: Number(limite),
-    });
+  if (titulo) filtroDb["titulo"] = titulo;
+  if (categoria) filtroDb.categorias = { $in: [categoria] };
+  if (descripcion) filtroDb["descripcion"] = descripcion;
+  if (precioMin || precioMax) {
+    filtroDb.precioUnitario = {};
+    if (precioMin) filtroDb.precioUnitario.$gte = Number(precioMin);
+    if (precioMax) filtroDb.precioUnitario.$lte = Number(precioMax);
   }
+  if (vendedor) filtroDb["vendedor.id"] = vendedor;
+
+  return await this.productoRepository.buscarTodos(filtroDb, {
+    pagina: Number(pagina) || 1,
+    limite: Number(limite) || 10,
+  });
+}
 
   /**
    * Busca un producto por su ID.
