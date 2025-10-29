@@ -1,11 +1,18 @@
-.carousel-title{
-    font-size: 1cm;
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    text-align: center;
-}
-
 .home-container{
     padding: 0.5cm;
+}
+
+.home-container h1{
+    font-size: 3.25rem;
+}
+
+.carousel-title{
+    font-size: 4rem;
+    text-shadow:  0 3px 9px rgba(0,0,0,0.6);;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    text-align: center;
+    color: white;
+    font-style: italic;
 }
 
 .ver-mas-container{
@@ -15,11 +22,12 @@
 }
 
 .btn-ver {
-    background-color: #007bff;
+    background-color: #858AA2;
     color: white;
     border: none;
-    padding: 0.7rem 1.5rem;
-    font-size: 1rem;
+    padding: 1rem 1.8rem;
+    font-size: 1.3rem;
+    font-weight: 600;
     border-radius: 0.5rem;
     cursor: pointer;
     font-family: "Ubuntu", sans-serif;
