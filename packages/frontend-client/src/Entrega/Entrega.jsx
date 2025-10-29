@@ -63,7 +63,7 @@ export default function Entrega({carrito, usuario, limpiarCarrito}) {
         crearPedido(pedido).then((respuesta) => {
             alert(respuesta)
             limpiarCarrito()
-            navigate('/productos')
+            navigate('/')
         })
         
     }
