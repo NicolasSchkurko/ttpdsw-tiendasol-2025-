@@ -1,18 +1,31 @@
-.search-bar{
+/* Importamos la fuente que usas en otros componentes */
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+.search-bar {
     display: flex;
     align-items: center;
     background-color: white;
-    border-radius: 2rem;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    /* Ajustamos el border-radius para coincidir con ProductItem.css */
+    border-radius: 1rem; 
+    /* Ajustamos la sombra para coincidir con ProductItem.css y ProductDetail.css */
+    box-shadow: 0 2px 6px rgb(0, 0, 0, 0.15); 
     padding: 0.5rem 1rem;
     width: 100%;
-    max-width: 400px;
+    /* Ajustamos el max-width para ser coherente con tus otras unidades en cm */
+    max-width: 15cm; 
+    /* Añadimos un margen inferior para separarlo de la lista, como en ProductPage.css */
+    margin: 0 auto 2rem auto; 
 }
 
-.search-input{
+.search-input {
     flex: 1;
     border: none;
     outline: none;
-    font-size: 1rem;
+    /* Usamos un tamaño de fuente coherente con ProductDetail.css */
+    font-size: 1rem; 
     padding: 0.5rem;
+    /* Importante para que se vea el fondo blanco del .search-bar */
+    background-color: transparent; 
+    /* Añadimos la fuente principal de tu proyecto */
+    font-family: "Inter", sans-serif; 
 }

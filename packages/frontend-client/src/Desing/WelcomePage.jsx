@@ -3,16 +3,25 @@ import { Outlet } from "react-router"
 import Header from "../Components/Headers/Header"
 import './WelcomePage.css'
 
-const WelcomePage = () => {
+// 1. ACEPTAMOS TODAS LAS PROPS NUEVAS
+const WelcomePage = ({ inputValue, onInputChange, onSearchSubmit, appliedFilter }) => {
     return (
         <>  
-            <Header username="USUARIO" ></Header>
+            {/* 2. PASAMOS LAS PROPS DE INPUT/SUBMIT AL HEADER */}
+            <Header 
+                username="USUARIO" 
+                inputValue={inputValue} 
+                onInputChange={onInputChange}
+                onSearchSubmit={onSearchSubmit}
+            />
+
             <div className="espaciado">
-                <Outlet /> 
+                {/* 3. PASAMOS EL FILTRO APLICADO AL OUTLET (PARA HOME) */}
+                <Outlet context={{ appliedFilter }} /> 
             </div>
             <Footer></Footer>
         </>
     )
 }
-// OUTLET indica renderizar todo aquella etiqueta en medio de Header y Footer
+
 export default WelcomePage
