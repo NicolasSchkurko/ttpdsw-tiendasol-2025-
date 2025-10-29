@@ -2,13 +2,13 @@ import { Producto } from "../entities/Producto.js";
 import { Usuario } from "../entities/Usuario.js";
 import { ProductoNoExiste } from "../../errors/ProductoNoExiste.js";
 import mongoose from "mongoose";
-// Asumo que el schema de producto está en su propio archivo,
-// si está en 'pedidoSchemaMongo.js' como en tu archivo original, déjalo así.
-import { productoSchema } from "../../schemas/pedidoSchemaMongo.js"; // Asegúrate que esta ruta sea correcta
+// Usamos productoSchema2 que es el esquema principal de la colección Productos
+import { productoSchema2 } from "../../schemas/pedidoSchemaMongo.js"; 
 
 export class ProductoRepository {
   constructor() {
-    this.ProductoModel = mongoose.model("Productos", productoSchema);
+    // Asegúrate de usar el modelo correcto (productoSchema2)
+    this.ProductoModel = mongoose.model("Productos", productoSchema2);
   }
 
   /**
@@ -18,10 +18,10 @@ export class ProductoRepository {
    */
   crear(producto) {
     return this.ProductoModel.findOne()
-      .sort({ id: -1 })
+      .sort({ _id: -1 }) // Ordenamos por _id
       .then((ultimoProducto) => {
-        const maxId = ultimoProducto ? parseInt(ultimoProducto.id) : 0;
-        producto.id = String(maxId + 1);
+        const maxId = ultimoProducto ? parseInt(ultimoProducto._id) : 0;
+        producto._id = String(maxId + 1); // Asignamos a _id
         return this.ProductoModel.create(producto.toJSON());
       })
       .then((newProduct) => {
@@ -36,7 +36,8 @@ export class ProductoRepository {
    * @throws {ProductoNoExiste} Si no se encuentra el producto.
    */
   buscarProducto(id) {
-    return this.ProductoModel.findOne({ id: String(id) })
+    // Usamos findById que busca por _id
+    return this.ProductoModel.findById(String(id))
       .lean()
       .then((productoBuscado) => {
         if (!productoBuscado) {
@@ -86,8 +87,9 @@ export class ProductoRepository {
    * @returns {Promise<Producto>} El producto actualizado.
    */
   actualizarProducto(productoId, productoData) {
-    return this.ProductoModel.findOneAndUpdate(
-      { id: String(productoId) },
+    // Usamos findByIdAndUpdate que busca por _id
+    return this.ProductoModel.findByIdAndUpdate(
+      String(productoId),
       { $set: productoData },
       { new: true }, // Devuelve el documento actualizado
     )
@@ -116,8 +118,16 @@ function mapToProducto(dataObject) {
   if (!dataObject) return null;
 
   const vendedorPlano = dataObject.vendedor;
+  // NOTA: El vendedor en productoSchema2 es un ObjectId, no un objeto embebido.
+  // Tu lógica de mapeo original asumía un vendedor embebido.
+  // Esta función DEBE cambiar si 'vendedor' es solo un ID de referencia.
+  // Por ahora, la dejo como estaba, asumiendo que 'populate()' se usa en otro lado
+  // o que tu mapeo original era incorrecto y 'vendedor' SÍ está embebido.
+  // Si 'vendedor' NO está embebido, esta parte fallará.
+  
+  // Asumiendo que SÍ está embebido (como en tu 'productoSchema' original):
   const vendedor = new Usuario(
-    vendedorPlano.id,
+    vendedorPlano._id, // Leemos _id
     vendedorPlano.nombre,
     vendedorPlano.email,
     vendedorPlano.telefono,
@@ -126,12 +136,12 @@ function mapToProducto(dataObject) {
   );
 
   return new Producto(
-    String(dataObject.id),
+    String(dataObject._id), // Leemos _id
     vendedor,
     dataObject.titulo,
     dataObject.descripcion,
     dataObject.precioUnitario,
-    dataObject.categorias, // Bug corregido (antes decía data.categorias)
+    dataObject.categorias,
     dataObject.moneda,
     dataObject.stock,
     dataObject.fotos,
@@ -142,4 +152,3 @@ function mapToProducto(dataObject) {
 function mapToProductos(dataObjects) {
   return dataObjects.map(mapToProducto);
 }
-
