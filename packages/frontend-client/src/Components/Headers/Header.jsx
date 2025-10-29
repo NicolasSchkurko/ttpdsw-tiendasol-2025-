@@ -21,10 +21,29 @@ const Header = ({ username, inputValue, onInputChange, onSearchSubmit }) => {
 
     return (
         <header className="header-web">
-            <Link to="/productos" className="logo-link">
-                <img src="/images/sol.png" alt="Carrito" className="checkout-icon" />
-            </Link>
+            {/* Fila superior: logo | botones | carrito */}
+            <div className="header-top">
+                <Link to="/productos" className="logo-link">
+                    <img src="/images/sol.png" alt="Logo Tienda Sol" className="checkout-icon" />
+                </Link>
 
+                {!usuario && (
+                    <div className="login-group">
+                        <Link to="/login/register">
+                            <button className="login-link">Registrarse</button>
+                        </Link>
+                        <Link to="/login">
+                            <button className="login-link">Iniciar Sesión</button>
+                        </Link>
+                    </div>
+                )}
+
+                <Link to="/checkout" className="cart-link">
+                    <img src="/images/carrito.png" alt="Carrito" className="checkout-icon" />
+                </Link>
+            </div>
+
+            {/* Fila inferior: SearchBar */}
             <div className="header-search-group">
                 <SearchBar
                     placeHolder="Buscar productos..."
@@ -36,23 +55,9 @@ const Header = ({ username, inputValue, onInputChange, onSearchSubmit }) => {
                     className="search-button"
                     onClick={handleLocalSubmit}
                 >
-                Buscar
+                    Buscar
                 </button>
             </div>
-
-            <Link to="/checkout" className="cart-link">
-                <img src="/images/carrito.png" alt="Carrito" className="checkout-icon" />
-            </Link>
-            {!usuario && (
-                <div className="login-group">    
-                    <Link to="/login/register">
-                        <button className="login-link">Registrarse</button>
-                    </Link>
-                    <Link to="/login">
-                        <button className="login-link">Iniciar Sesión</button>
-                    </Link>
-                </div>
-            )}
         </header>
     );
 };

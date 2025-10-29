@@ -1,53 +1,48 @@
 .header-web {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    color: rgb(255, 255, 255);
-    background-color: #252D4D;
-    box-shadow: 0 10px 9px rgba(0, 0, 0, 0.3);
-    padding: 1rem;
+  background-color: #252D4D;
+  color: white;
+  box-shadow: 0 10px 9px rgba(0, 0, 0, 0.3);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
 }
 
-/* Estilo que reemplaza al 'h1' para centrar 
-  el SearchBar en el espacio disponible.
-*/
-.header-search-group {
+/* === Fila superior === */
+.header-top {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  justify-content: space-between;
   width: 100%;
-  max-width: 15cm;
+  max-width: 98rem;
 }
 
-.search-button {
-  background-color: #007bff;
-  color: white;
-  font-weight: 600;
-  border: none;
-  border-radius: 1rem;
-  padding: 0 1rem;
-  font-size: 1rem;
-  cursor: pointer;
-  transition: background 0.2s ease;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-  height: 2.3rem;
-  font-family: "Inter", sans-serif;
+.logo-link img {
+   width: 3.5rem;
+  height: 3.5rem;
+  object-fit: contain;
+  transition: transform 0.2s ease;
 }
 
-.search-button {
-  background-color: #007bff;
-  color: white;
-  font-weight: 600;
-  border: none;
-  border-radius: 1rem;
-  padding: 0 1rem;
-  font-size: 1rem;
-  cursor: pointer;
-  transition: background 0.2s ease;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-  height: 2.3rem;
-  font-family: "Inter", sans-serif;
+.logo-link img:hover {
+  transform: scale(1.1);
+}
+
+.cart-link img {
+  width: 3.25rem;
+  height: 3.25rem;
+  transition: transform 0.2s ease;
+}
+
+.cart-link img:hover {
+  transform: scale(1.1);
+}
+
+.login-group {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
 }
 
 .login-link {
@@ -56,123 +51,40 @@
   font-weight: 600;
   border: none;
   border-radius: 1rem;
-  padding: 0 1rem;
+  padding: 0.6rem 1rem;
   font-size: 1rem;
-  height: 2.3rem;
   cursor: pointer;
   font-family: "Inter", sans-serif;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
   transition: background-color 0.2s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
 
-.login-group{
-  position: absolute;
-  right: 1rem;
-  top: 1rem;
+.login-link:hover {
+  background-color: #0056b3;
+}
+
+.header-search-group {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  width: 100%;
+  max-width: 800px;
 }
 
-.logo-link {
-    position: absolute;
-    left: 1rem;
-}
-
-.cart-link {
-    position: absolute;
-    right: 18rem;
-}
-
-.logo,
-.cart {
-    width: 50px;
-    height: 50px;
-    cursor: pointer;
-}
-
-.checkout-button-link {
-  position: absolute;
-  right: 1rem;
-  top: 1rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.search-button {
+  background-color: #007bff;
+  color: white;
+  font-weight: 600;
+  border: none;
+  border-radius: 1rem;
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
   cursor: pointer;
+  transition: background 0.2s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  font-family: "Inter", sans-serif;
 }
 
-.checkout-icon {
-  width: 40px;
-  height: 40px;
-  object-fit: contain;
-  transition: transform 0.2s ease;
-}
-
-.checkout-icon:hover {
-  transform: scale(1.1);
-}
-
-@media (max-width: 1250px) {
-  .header-web {
-    flex-direction: column;
-    align-items: stretch;
-    padding: 1rem 0.5rem;
-  }
-
-  .header-search-group {
-    order: 3;
-    max-width: 100%;
-    margin-top: 1rem;
-  }
-
-  .logo-link {
-    position: static;
-    margin-bottom: 0.5rem;
-    display: flex;
-    justify-content: center;
-  }
-
-  .cart-link {
-    position: static;
-    order: 2;
-    display: flex;
-    justify-content: center;
-    margin-top: 0.5rem;
-  }
-
-  .login-group {
-    position: static;
-    order: 1;
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-
-  .search-button,
-  .login-link {
-    font-size: 0.9rem;
-    padding: 0.6rem 1rem;
-  }
-
-  .checkout-icon {
-    width: 35px;
-    height: 35px;
-  }
-}
-
-@media (max-width: 500px) {
-  .search-bar {
-    flex-direction: column;
-    height: auto;
-  }
-
-  .search-input {
-    font-size: 0.9rem;
-  }
-
-  .search-button {
-    width: 100%;
-    margin-top: 0.4rem;
-  }
+.search-button:hover {
+  background-color: #0056b3;
 }
