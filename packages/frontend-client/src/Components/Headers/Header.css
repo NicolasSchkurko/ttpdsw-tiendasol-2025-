@@ -111,3 +111,68 @@
 .checkout-icon:hover {
   transform: scale(1.1);
 }
+
+@media (max-width: 1250px) {
+  .header-web {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1rem 0.5rem;
+  }
+
+  .header-search-group {
+    order: 3;
+    max-width: 100%;
+    margin-top: 1rem;
+  }
+
+  .logo-link {
+    position: static;
+    margin-bottom: 0.5rem;
+    display: flex;
+    justify-content: center;
+  }
+
+  .cart-link {
+    position: static;
+    order: 2;
+    display: flex;
+    justify-content: center;
+    margin-top: 0.5rem;
+  }
+
+  .login-group {
+    position: static;
+    order: 1;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .search-button,
+  .login-link {
+    font-size: 0.9rem;
+    padding: 0.6rem 1rem;
+  }
+
+  .checkout-icon {
+    width: 35px;
+    height: 35px;
+  }
+}
+
+@media (max-width: 500px) {
+  .search-bar {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .search-input {
+    font-size: 0.9rem;
+  }
+
+  .search-button {
+    width: 100%;
+    margin-top: 0.4rem;
+  }
+}
