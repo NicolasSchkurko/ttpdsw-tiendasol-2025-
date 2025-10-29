@@ -11,10 +11,10 @@ export class NotificacionService {
    * @param {object} dto - DTO con la información del pedido.
    * @returns {Promise<Notificacion>} La notificación creada.
    */
-  notificarPedidoCreado(dto) {
-    const { vendedor, comprador, items, total, direccion } = dto;
+  notificarPedidoCreado(pedido) {
+    const { vendedor, comprador, items, total, direccion } = pedido;
 
-    // Generate the notification message
+    // genero el mensaje de la notificación
     const mensaje = notificacionTemplates.pedidoCreado(
       comprador.nombre,
       items.map((p) => p.producto.titulo),
@@ -22,17 +22,17 @@ export class NotificacionService {
       direccion,
     );
 
-    // Create a new notification instance
+    // Creo una nueva instancia de notificación
     const notificacion = new Notificacion(null, vendedor, mensaje);
 
-    // Return the promise for creating the notification
+    // Return la promesa para crear la notificación
     return this.notificacionRepository.crear(notificacion);
   }
 
   notificarPedidoCancelado(pedido){
-    const mensaje = notificacionTemplates.pedidoCancelado(pedido.comprador.nombre, pedido.id)
+    const mensaje = notificacionTemplates.pedidoCancelado(pedido.comprador, pedido.id)
 
-    const notificacion = new Notificacion(null , pedido.comprador, mensaje)
+    const notificacion = new Notificacion(null ,pedido.vendedor, mensaje)
 
     return this.notificacionRepository.crear(notificacion)
   }
