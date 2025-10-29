@@ -6,7 +6,7 @@ export default function ProductPage({carrito, actualizarCarrito}){
     const navigate = useNavigate();
 
     const handleClick = () =>{
-        navigate(`/productos`)
+        navigate(`/`)
     }
 
     return(
