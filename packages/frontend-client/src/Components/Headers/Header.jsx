@@ -26,6 +26,19 @@ const Header = ({ username, inputValue, onInputChange, onSearchSubmit, onClearSe
                 <img src="/images/sol.png" alt="Logo Tienda Sol" className="checkout-icon" />
             </Link>
 
+            <div className="user-actions">
+                {/* 3. Carrito */}
+                <Link to="/checkout" className="cart-link">
+                    <img src="/images/carrito.png" alt="Carrito" className="checkout-icon" />
+                </Link>
+                {/*User Icon*/}
+                {usuario && (
+                    <div className="user-icon">
+                        <img src="/images/jojo.png" alt="Usuario" />
+                    </div>
+                )}
+            </div>
+
             {/* 2. Botones de Login */}
             {!usuario && (
                 <div className="login-group">
@@ -37,11 +50,6 @@ const Header = ({ username, inputValue, onInputChange, onSearchSubmit, onClearSe
                     </Link>
                 </div>
             )}
-
-            {/* 3. Carrito */}
-            <Link to="/checkout" className="cart-link">
-                <img src="/images/carrito.png" alt="Carrito" className="checkout-icon" />
-            </Link>
             
             {/* 4. Búsqueda */}
             <div className="header-search-group">
