@@ -1,14 +1,14 @@
 import React, { useState, useMemo } from 'react'; // Importamos useMemo
-import './Filters.css';
+import './Filter.css';
 
 /**
  * Componente de barra lateral para filtros.
  * @param {function} onFilterChange - Función para notificar al componente padre de los cambios.
  * @param {Array} productos - La lista de *todos* los productos para extraer categorías.
  */
-function Filters({ onFilterChange, productos = [] }) { // Añadimos productos como prop
-  const [precioMin, setPrecioMin] = useState('');
-  const [precioMax, setPrecioMax] = useState('');
+function Filter({ onFilterChange, productos = [] }) { // Añadimos productos como prop
+  const [precioMin, setPrecioMin] = useState(0);
+  const [precioMax, setPrecioMax] = useState(10000);
   const [categoria, setCategoria] = useState('');
 
   // 1. Extraemos dinámicamente las categorías de los productos
@@ -35,8 +35,8 @@ function Filters({ onFilterChange, productos = [] }) { // Añadimos productos co
 
   // Limpia los filtros y notifica al padre
   const handleClearFilters = () => {
-    setPrecioMin('');
-    setPrecioMax('');
+    setPrecioMin(0);
+    setPrecioMax(10000);
     setCategoria('');
     onFilterChange({}); // Envía un objeto vacío para limpiar
   };
@@ -66,22 +66,37 @@ function Filters({ onFilterChange, productos = [] }) { // Añadimos productos co
         {/* Filtro por Precio */}
         <div className="filter-group">
           <label>Precio</label>
-          <div className="price-inputs">
+          <div className="price-header">
+            <span>Min: ${precioMin}</span>
+            <span>Max: ${precioMax}</span>
+          </div>
+          <div className="range-slider"
+              style={{
+              '--min': precioMin,
+              '--max': precioMax
+              }}>
             <input
-              type="number"
-              placeholder="Min"
+              type="range"
+              min="0"
+              max="10000"
+              step="100"
               value={precioMin}
-              onChange={(e) => setPrecioMin(e.target.value)}
-              min="0"
+              onChange={(e) => {
+                const value = Math.min(Number(e.target.value), precioMax - 100);
+                setPrecioMin(value);
+              }}
             />
-            <span>-</span>
             <input
-              type="number"
-              placeholder="Max"
-              value={precioMax}
-              onChange={(e) => setPrecioMax(e.target.value)}
+              type="range"
               min="0"
-            />
+              max="10000"
+              step="100"
+              value={precioMax}
+              onChange={(e) => {
+                const value = Math.max(Number(e.target.value), precioMin + 100);
+                  setPrecioMax(value);
+                }}
+              />
           </div>
         </div>
 
@@ -95,5 +110,5 @@ function Filters({ onFilterChange, productos = [] }) { // Añadimos productos co
   );
 }
 
-export default Filters;
+export default Filter;
 

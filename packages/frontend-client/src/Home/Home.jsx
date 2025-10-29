@@ -1,11 +1,13 @@
 import './Home.css'
 import ProductCarousel from "../Components/ProductCarousel/ProductCarousel"
-import { useEffect, useState } from "react"
+import { useEffect, useState, useMemo } from "react";
 // Asumo que tu mock de productos está en este servicio
 import { getProductsSlowly } from "../Service/ProductosService" 
 import Loading from '../Components/Loading/Loading'
+import Filter from '../Components/Filters/Filter';
 
-const Home = ({ appliedFilter, inputValue, onInputChange, onSearchSubmit }) => { 
+
+const Home = ({ appliedFilter}) => { 
 
     // Renombramos 'products' a 'allProducts' para más claridad
     const [allProducts, setAllProducts] = useState([])
@@ -23,12 +25,17 @@ const Home = ({ appliedFilter, inputValue, onInputChange, onSearchSubmit }) => {
     }, []);
 
     // 3. LÓGICA DE FILTRADO
+    const [filtros, setFiltros] = useState({});
     // Filtramos la lista COMPLETA usando el 'appliedFilter'
-    const filteredProducts = allProducts.filter(product =>
-        product.name.toLowerCase().includes(
-            (appliedFilter || '').toLowerCase()
-        )
-    );
+    const filteredProducts = useMemo(() => {
+        return allProducts.filter(product => {
+            const cumpleTexto = !appliedFilter || product.name.toLowerCase().includes(appliedFilter.toLowerCase());
+            const cumpleCategoria = !filtros.categoria || product.categoria === filtros.categoria;
+            const cumpleMin = !filtros.precioMin || product.precio >= filtros.precioMin;
+            const cumpleMax = !filtros.precioMax || product.precio <= filtros.precioMax;
+            return cumpleTexto && cumpleCategoria && cumpleMin && cumpleMax;
+        });
+    }, [allProducts, appliedFilter, filtros]);
 
     // 4. EFECTO PARA RESETEAR LA PÁGINA
     // Si el filtro (appliedFilter) cambia, volvemos a la página 1
@@ -60,6 +67,8 @@ const Home = ({ appliedFilter, inputValue, onInputChange, onSearchSubmit }) => {
 
     return (
         <div className="home-container">
+            <Filter productos={allProducts} onFilterChange={setFiltros} />
+
             {/* 6. Título dinámico */}
             <h1 className="carousel-title">
                 {appliedFilter ? `Resultados para "${appliedFilter}"` : "¡Nuestras sugerencias especiales!"}
