@@ -12,9 +12,9 @@ export default function ProductPage({carrito, actualizarCarrito}){
     return(
         <div className="product-page-container">
             <ProductDetail carrito={carrito} actualizarCarrito={actualizarCarrito}></ProductDetail>
-            <botton className="back-botton" onClick={handleClick}>
+            <button className="back-botton" onClick={handleClick}>
                 Volver
-            </botton>
+            </button>
         </div>
     )
 }
