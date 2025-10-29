@@ -1,9 +1,10 @@
 import mongoose from "mongoose";
 import { boolean } from "zod";
 
+// --- Esquema de Usuario ---
 export const usuarioSchema = new mongoose.Schema(
   {
-    id: { type: String, required: true, unique: true },
+    _id: { type: String }, // Usamos _id como nuestro ID principal
     nombre: { type: String, required: true },
     email: { type: String, required: true },
     telefono: { type: String, required: true },
@@ -14,50 +15,54 @@ export const usuarioSchema = new mongoose.Schema(
     },
     fechaAlta: { type: Date, required: true },
   },
-  { versionKey: false },
+  { versionKey: false, _id: false }, // _id: false le dice a Mongoose que no genere su propio _id
 );
 
+// --- Esquemas Embebidos ---
+
 const vendedorSchema = new mongoose.Schema({
-  id: String,
+  _id: String, // Usamos _id
   nombre: String,
   email: String,
   telefono: String,
   tipo: String,
   fechaAlta: Date,
-});
+}, { _id: false }); // No queremos _id en subdocumentos
 
 const compradorSchema = new mongoose.Schema({
-  id: { type: String, required: true },
+  _id: { type: String, required: true }, // Usamos _id
   nombre: { type: String, required: true },
   email: { type: String, required: true },
   telefono: { type: String, required: true },
   tipo: { type: String, required: true },
   fechaAlta: { type: Date, required: true },
-});
+}, { _id: false }); // No queremos _id en subdocumentos
 
 const usuarioDestinoSchema = new mongoose.Schema({
-  id: { type: String, required: true },
+  _id: { type: String, required: true }, // Usamos _id
   nombre: { type: String, required: true },
   email: { type: String, required: true },
   telefono: { type: String, required: true },
   tipo: { type: String, required: true },
   fechaAlta: { type: Date, required: true },
-});
+}, { _id: false }); // No queremos _id en subdocumentos
 
+// --- Esquema de Notificación ---
 export const notificacionSchema = new mongoose.Schema(
   {
-    id: String,
+    _id: { type: String }, // Usamos _id
     usuarioDestino: usuarioDestinoSchema,
     mensaje: String,
     fechaAlta: Date,
     leida: Boolean,
     fechaLeida: Date,
   },
-  { versionKey: false },
+  { versionKey: false, _id: false }, // _id: false
 );
 
+// --- Esquema de Producto (Embebido en ItemPedido) ---
 export const productoSchema = new mongoose.Schema({
-  id: String,
+  _id: String, // Usamos _id
   vendedor: vendedorSchema,
   titulo: String,
   descripcion: String,
@@ -67,14 +72,15 @@ export const productoSchema = new mongoose.Schema({
   stock: Number,
   fotos: [String],
   disponible: Boolean,
-});
+}, { _id: false }); // No queremos _id en subdocumentos
 
-// _id generado automáticamente
+// --- Esquema de Producto 2 (Como colección principal) ---
+// (Este es el que usa productoRepository.js)
 export const productoSchema2 = new mongoose.Schema(
   {
-    id: { type: String, required: true, unique: true },
+    _id: { type: String }, // Usamos _id
     vendedor: {
-      type: mongoose.Schema.Types.ObjectId,
+      type: mongoose.Schema.Types.ObjectId, // Mantenemos la referencia de Mongo aquí
       ref: "Users",
       required: true,
     },
@@ -87,15 +93,16 @@ export const productoSchema2 = new mongoose.Schema(
     fotos: { type: [String], required: true },
     disponible: { type: boolean, required: true },
   },
-  { versionKey: false },
+  { versionKey: false, _id: false }, // _id: false
 );
 
+// --- Esquema de ItemPedido (Embebido en Pedido) ---
 const itemPedidoSchema = new mongoose.Schema({
-  producto: productoSchema,
+  producto: productoSchema, // Usa el esquema de producto embebido
   cantidad: Number,
   precioUnitario: Number,
   precioTotal: Number,
-});
+}, { _id: false }); // No queremos _id en subdocumentos
 
 const direccionSchema = new mongoose.Schema({
   calle: String,
@@ -108,12 +115,12 @@ const direccionSchema = new mongoose.Schema({
   pais: String,
   lat: String,
   lon: String,
-});
+}, { _id: false }); // No queremos _id en subdocumentos
 
 // --- Documento principal de Pedido ---
 export const pedidoSchema = new mongoose.Schema(
   {
-    id: String,
+    _id: { type: String }, // Usamos _id
     comprador: compradorSchema,
     itemsPedidos: [itemPedidoSchema],
     total: Number,
@@ -122,5 +129,6 @@ export const pedidoSchema = new mongoose.Schema(
     estadoPedido: String,
     fechaCreacion: Date,
   },
-  { versionKey: false },
+  { versionKey: false, _id: false }, // _id: false
 );
+

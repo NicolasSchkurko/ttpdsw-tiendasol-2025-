@@ -16,10 +16,10 @@ export class UsuarioRepository {
    */
   crear(usuario) {
     return this.UsuarioModel.findOne()
-      .sort({ id: -1 })
+      .sort({ _id: -1 }) // Ordenamos por _id
       .then((ultimoUsuario) => {
-        const maxId = ultimoUsuario ? parseInt(ultimoUsuario.id) : 0;
-        usuario.id = String(maxId + 1);
+        const maxId = ultimoUsuario ? parseInt(ultimoUsuario._id) : 0;
+        usuario._id = String(maxId + 1); // Asignamos a _id
         return this.UsuarioModel.create(usuario.toJSON());
       })
       .then((newUser) => {
@@ -35,7 +35,8 @@ export class UsuarioRepository {
    * @throws {UsuarioNoExiste} Si no se encuentra el usuario.
    */
   buscarUsuario(id) {
-    return this.UsuarioModel.findOne({ id: String(id) })
+    // Usamos findById que busca por _id
+    return this.UsuarioModel.findById(String(id))
       .lean()
       .then((usuarioBuscado) => {
         if (!usuarioBuscado) {
@@ -46,7 +47,8 @@ export class UsuarioRepository {
   }
 
   buscarUsuarioBD(idLogico) {
-    return this.UsuarioModel.findOne({ id: idLogico });
+    // Usamos findById que busca por _id
+    return this.UsuarioModel.findById(idLogico);
   }
 
   /**
@@ -110,9 +112,10 @@ export class UsuarioRepository {
 
 function mapToUsuario(dataObject) {
   if (!dataObject) return null;
-  const { id, nombre, email, telefono, tipo, fechaAlta } = dataObject;
+  // Leemos _id en lugar de id
+  const { _id, nombre, email, telefono, tipo, fechaAlta } = dataObject;
   return new Usuario(
-    String(id),
+    String(_id),
     nombre,
     email,
     telefono,
