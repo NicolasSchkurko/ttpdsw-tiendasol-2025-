@@ -1,0 +1,143 @@
+.filters-sidebar {
+  margin: 1rem auto;
+  padding: 1rem;
+  max-width: 700px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-sizing: border-box;
+  overflow: hidden;
+  background-color: #fefefe;
+}
+
+.filters-title {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.filter-group select {
+  padding: 0.5rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background-color: #f4f4f400;
+  font-size: 1rem;
+  color: #2b2b2b;
+  outline: none;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.05);
+  transition: background-color 0.3s ease;
+}
+
+.filter-group select:hover {
+  background-color: #eaeaea;
+}
+
+.price-inputs {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.btn-aplicar,
+.btn-limpiar {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-aplicar {
+  background-color: #007bff;
+  color: white;
+}
+
+.btn-limpiar {
+  background-color: #f44336;
+  color: white;
+}
+
+.price-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.95rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.range-slider {
+  position: relative;
+  width: 100%;
+  height: 1rem;
+  max-width: 40rem;
+  margin-top: 0.5rem;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+.range-slider input[type="range"] {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 100%;
+  height: 6px;
+  background: none;
+  pointer-events: none;
+  -webkit-appearance: none;
+  z-index: 3;
+  margin: 0;
+  padding: 0;
+}
+
+.range-slider input[type="range"]::-webkit-slider-thumb {
+  pointer-events: auto;
+  -webkit-appearance: none;
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  background: #007bff;
+  cursor: pointer;
+  border: none;
+  margin-left: 0;
+  margin-top: 0;
+  transform: translateY(0);
+  position: relative;
+  z-index: 6;
+}
+
+.range-slider::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 6px;
+  width: 100%;
+  background: #ddd;
+  border-radius: 4px;
+  z-index: 1;
+}
+
+.range-slider::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 6px;
+  background: #007bff;
+  border-radius: 4px;
+  z-index: 2;
+  left: clamp(0%, calc(var(--min) * 100% / 10000), 100%);
+  right: calc(100% - (var(--max) * 100% / 10000));
+}

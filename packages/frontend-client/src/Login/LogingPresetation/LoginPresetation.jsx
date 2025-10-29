@@ -37,7 +37,7 @@ export default function LoginPresentation(){
         }
         
         login({id: usuarioEncontrado.id, nombre: username, rol: TipoUsuario.COMPRADOR})
-        navigate('/productos')
+        navigate('/')
     }
 
     /*nota eze: la parte de los <label> e <input> podriamos abstraerlo de alguna forma, cre*/
