@@ -71,4 +71,15 @@
   .home-container {
     flex-direction: column;
   }
+
+  .filters-sidebar {
+    width: 90%;       /* reduce ancho */
+    max-width: 320px; /* limita ancho máximo */
+    margin: 1rem auto; /* centra horizontalmente */
+    padding: 1rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    position: relative; /* o fixed si querés que quede arriba al hacer scroll */
+    top: auto;          /* solo si estaba sticky */
+  }
 }

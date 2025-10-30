@@ -64,8 +64,9 @@ const Home = ({ appliedFilter}) => {
     return (
         <div className="home-container">
             {/* El filtro ahora es una sidebar */}
+            <div>
             <Filter productos={allProducts} onFilterChange={setFiltros} />
-
+            </div>
             {/* ¡¡CAMBIO CRÍTICO!! Envolvemos el resto en <main> */}
             <main className="main-content">
                 {/* Título dinámico */}
