@@ -9,6 +9,7 @@ import Checkout from './Checkout/Checkout';
 import { UserProvider } from './Context/UserContext';
 import Header from './Components/Headers/Header';
 import Footer from './Components/Footers/Footer';
+import 'bootstrap/dist/css/bootstrap.min.css';
 
 function App() {
   const [usuario, setUsuario] = useState(null);
