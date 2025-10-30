@@ -57,7 +57,7 @@ const Home = ({ appliedFilter}) => {
 
     const handlePrev = () => {
         if (page > 0) {
-            setPage(prev => prev + 1)
+            setPage(prev => prev - 1)
         }
     }
 
