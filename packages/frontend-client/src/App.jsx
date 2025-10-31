@@ -15,8 +15,6 @@ import { CarritoProvider } from './Context/CarritoContext';
 import 'bootstrap/dist/css/bootstrap.min.css';
 
 function App() {
-  const [carrito, setCarrito] = useState([]);
-  
   // 1. ESTADOS DE BÚSQUEDA SEPARADOS
   const [inputValue, setInputValue] = useState(''); // Lo que está en la caja de texto
   const [appliedFilter, setAppliedFilter] = useState(''); // Lo que se buscó con "Enter"
@@ -35,14 +33,6 @@ function App() {
   const handleClearSearch = () => {
     setInputValue('');
     setAppliedFilter('');
-  };
-
-  // ... (lógica del carrito sin cambios)
-  const actualizarNuevoCarrito = (nuevoCarrito) =>{
-    setCarrito(nuevoCarrito)
-  }
-  const limpiarCarrito = () => {
-    setCarrito([]);
   };
 
   return (
@@ -77,11 +67,7 @@ function App() {
   <Route
     path="/checkout"
     element={
-      <Checkout
-        carrito={carrito}
-        limpiarCarrito={limpiarCarrito}
-        actualizarNuevoCarrito={actualizarNuevoCarrito}
-      />
+      <Checkout/>
     }
   />
       </Routes>
