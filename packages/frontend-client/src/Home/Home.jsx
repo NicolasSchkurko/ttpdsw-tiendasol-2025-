@@ -65,7 +65,7 @@ const Home = ({ appliedFilter}) => {
         <div className="home-container">
             {/* El filtro ahora es una sidebar */}
             <div>
-            <Filter productos={allProducts} onFilterChange={setFiltros} />
+                <Filter productos={allProducts} onFilterChange={setFiltros} />
             </div>
             {/* ¡¡CAMBIO CRÍTICO!! Envolvemos el resto en <main> */}
             <main className="main-content">
@@ -74,7 +74,7 @@ const Home = ({ appliedFilter}) => {
                     {appliedFilter ? `Resultados para "${appliedFilter}"` : "¡Nuestras sugerencias especiales!"}
                 </h1>
 
-                <div>
+                <div carousel-wrapper>
                     <ContentCarousel />
                 </div>
 
