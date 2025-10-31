@@ -50,9 +50,6 @@ function App() {
             path="/"
             element={
               <Home
-                inputValue={inputValue}
-                onInputChange={handleInputChange}
-                onSearchSubmit={handleSearchSubmit}
                 appliedFilter={appliedFilter}
               />
             }
