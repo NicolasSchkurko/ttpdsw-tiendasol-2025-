@@ -39,39 +39,31 @@ function App() {
     <UserProvider>
       <CarritoProvider>
       <BrowserRouter>
-      <Header
-          inputValue={inputValue}
-          onInputChange={handleInputChange}
-          onSearchSubmit={handleSearchSubmit}
-          onClearSearch={handleClearSearch}
+        <Header
+            inputValue={inputValue}
+            onInputChange={handleInputChange}
+            onSearchSubmit={handleSearchSubmit}
+            onClearSearch={handleClearSearch}
         />
-      <Routes>
-        <Route
-    path="/"
-    element={
-      <Home
-        inputValue={inputValue}
-        onInputChange={handleInputChange}
-        onSearchSubmit={handleSearchSubmit}
-        appliedFilter={appliedFilter}
-      />
-    }
-  />
-  <Route path="/login" element={<LoginPresentation />} />
-  <Route path="/login/register" element={<LoginRegister />} />
-  <Route path="/bienvenida" element={<LoginPage />} />
-  <Route
-    path="/productos/:id"
-    element={<ProductPage/>}
-  />
-  <Route
-    path="/checkout"
-    element={
-      <Checkout/>
-    }
-  />
-      </Routes>
-      <Footer />
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <Home
+                inputValue={inputValue}
+                onInputChange={handleInputChange}
+                onSearchSubmit={handleSearchSubmit}
+                appliedFilter={appliedFilter}
+              />
+            }
+          />
+          <Route path="/login" element={<LoginPresentation />} />
+          <Route path="/login/register" element={<LoginRegister />} />
+          <Route path="/bienvenida" element={<LoginPage />} />
+          <Route path="/productos/:id" element={<ProductPage/>}/>
+          <Route path="/checkout" element={<Checkout/>}/>
+        </Routes>
+        <Footer />
       </BrowserRouter>
       </CarritoProvider>
     </UserProvider>
