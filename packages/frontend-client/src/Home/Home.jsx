@@ -4,7 +4,7 @@ import { useEffect, useState, useMemo } from "react";
 import { getProductsSlowly } from "../Service/ProductosService" 
 import Loading from '../Components/Loading/Loading'
 import Filter from '../Components/Filters/Filter';
-
+import ContentCarousel from '../Carousel/ContentCarousel/ContentCarousel';
 
 const Home = ({ appliedFilter}) => { 
     
@@ -73,6 +73,10 @@ const Home = ({ appliedFilter}) => {
                 <h1 className="carousel-title">
                     {appliedFilter ? `Resultados para "${appliedFilter}"` : "¡Nuestras sugerencias especiales!"}
                 </h1>
+
+                <div>
+                    <ContentCarousel />
+                </div>
 
                 <ProductCarousel productos={visibleProducts} />
 

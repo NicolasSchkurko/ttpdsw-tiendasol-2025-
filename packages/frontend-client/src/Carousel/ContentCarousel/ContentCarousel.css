@@ -1,0 +1,14 @@
+.carousel-image-container {
+  width: 100%;         /* Ocupa todo el ancho del carrusel */
+  height: 400px;       /* 🔧 Ajustá el alto que quieras */
+  background-color: black; /* Fondo visible si la imagen no cubre todo */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carousel-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;  /* Mantiene proporciones sin recortar */
+}
