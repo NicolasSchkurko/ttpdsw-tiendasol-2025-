@@ -9,11 +9,12 @@ import Checkout from './Checkout/Checkout';
 import { UserProvider } from './Context/UserContext';
 import Header from './Components/Headers/Header';
 import Footer from './Components/Footers/Footer';
+
+import { CarritoProvider } from './Context/CarritoContext';
+
 import 'bootstrap/dist/css/bootstrap.min.css';
 
 function App() {
-  const [usuario, setUsuario] = useState(null);
-
   const [carrito, setCarrito] = useState([]);
   
   // 1. ESTADOS DE BÚSQUEDA SEPARADOS
@@ -40,15 +41,13 @@ function App() {
   const actualizarNuevoCarrito = (nuevoCarrito) =>{
     setCarrito(nuevoCarrito)
   }
-  const actualizarCarrito = (producto) =>{
-    setCarrito([...carrito, producto])
-  }
   const limpiarCarrito = () => {
     setCarrito([]);
   };
 
   return (
     <UserProvider>
+      <CarritoProvider>
       <BrowserRouter>
       <Header
           inputValue={inputValue}
@@ -73,7 +72,7 @@ function App() {
   <Route path="/bienvenida" element={<LoginPage />} />
   <Route
     path="/productos/:id"
-    element={<ProductPage carrito={carrito} actualizarCarrito={actualizarCarrito} />}
+    element={<ProductPage/>}
   />
   <Route
     path="/checkout"
@@ -81,13 +80,14 @@ function App() {
       <Checkout
         carrito={carrito}
         limpiarCarrito={limpiarCarrito}
-        actualizarCarrito={actualizarNuevoCarrito}
+        actualizarNuevoCarrito={actualizarNuevoCarrito}
       />
     }
   />
       </Routes>
       <Footer />
       </BrowserRouter>
+      </CarritoProvider>
     </UserProvider>
   );
 }
