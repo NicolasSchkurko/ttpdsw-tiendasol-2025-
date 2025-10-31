@@ -2,15 +2,18 @@ import './Checkout.css'
 import { useState } from 'react';
 import Entrega from '../Entrega/Entrega';
 import { useUser } from '../Context/UserContext';
+import { useCarrito } from '../Context/CarritoContext';
 
-export default function Checkout({carrito, limpiarCarrito, actualizarCarrito}){
+export default function Checkout(){
     const [mostrarEntrega, setMostrarEntrega] = useState(false);
+
+    const {carrito, actualizarNuevoCarrito, limpiarCarrito} = useCarrito();
 
     const {usuario} = useUser();
 
     const eliminarProducto = (idProducto) => {
         const nuevoCarrito = carrito.filter(p => p.id !== idProducto);
-        actualizarCarrito(nuevoCarrito);
+        actualizarNuevoCarrito(nuevoCarrito);
         if (nuevoCarrito.length === 0) {
             setMostrarEntrega(false);
         }
