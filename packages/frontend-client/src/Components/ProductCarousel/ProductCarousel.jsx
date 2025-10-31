@@ -7,7 +7,7 @@ export default function ProductCarousel({productos}) {
         <div className="carousel-container">
             <div className="carousel-wrapper">
                 <div className="carousel-viewport">
-                    {productos.map((producto) => (<ProductItem  item={producto} key={producto.id}/>))}
+                    {productos.map((producto) => (<ProductCard item={producto} key={producto.id}/>))}
                 </div>
             </div>
         </div>

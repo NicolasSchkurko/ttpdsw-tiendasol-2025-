@@ -20,6 +20,7 @@
     gap: 1.5rem;
     grid-template-columns: 1fr;
     justify-content: center;
+    justify-items: center;   /* ✅ centra los cards dentro de su celda */   
 }
 
 /* En desktop (pantallas de más de 900px):
@@ -27,5 +28,6 @@
 @media (min-width: 900px) {
     .carousel-viewport {
         grid-template-columns: repeat(4, 1fr);
+        justify-items: stretch;
     }
 }
