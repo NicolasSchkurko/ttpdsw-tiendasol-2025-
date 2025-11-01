@@ -6,21 +6,31 @@ function ContentCarousel() {
     <Carousel>
       <Carousel.Item>
         <div className="carousel-image-container">
-          <img src="/images/sol.png" alt="Sol" className="carousel-image" />
+          <img src="/images/EntregaPaquete.jpg" alt="Entrega de Paquete" className="carousel-image" />
         </div>
         <Carousel.Caption>
-          <h3>Primera imagen</h3>
-          <p>Nulla vitae elit libero, a pharetra augue mollis interdum.</p>
+          <h3>Compra desde tu Dispositivo</h3>
+          <p>Accede a nuestra tienda desde tu celular o tablet y disfruta de la mejor experiencia de compra.</p>
         </Carousel.Caption>
       </Carousel.Item>
 
       <Carousel.Item>
         <div className="carousel-image-container">
-          <img src="/images/carrito.png" alt="Carrito" className="carousel-image" />
+          <img src="/images/CompraCelular.jpg" alt="Compra desde el celular" className="carousel-image" />
         </div>
         <Carousel.Caption>
-          <h3>Segunda imagen</h3>
-          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+          <h3>Compra desde tu Dispositivo</h3>
+          <p>Accede a nuestra tienda desde tu celular o tablet y disfruta de la mejor experiencia de compra.</p>
+        </Carousel.Caption>
+      </Carousel.Item>
+
+      <Carousel.Item>
+        <div className="carousel-image-container">
+          <img src="/images/CompraDigital.jpg" alt="Compra de forma Digital" className="carousel-image" />
+        </div>
+        <Carousel.Caption>
+          <h3>Pagos y Compras Digitales</h3>
+          <p>Paga de forma segura y rápida con métodos digitales confiables, sin complicaciones.</p>
         </Carousel.Caption>
       </Carousel.Item>
     </Carousel>
