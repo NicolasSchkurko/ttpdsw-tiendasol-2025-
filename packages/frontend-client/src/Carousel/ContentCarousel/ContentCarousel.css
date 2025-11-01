@@ -12,3 +12,29 @@
   height: 100%;
   object-fit: contain;  /* Mantiene proporciones sin recortar */
 }
+
+/* 📱 Ajuste para pantallas pequeñas */
+@media (max-width: 768px) {
+  .carousel-image-container {
+    height: 220px; /* más bajo en móvil */
+  }
+
+  .carousel-image {
+    object-fit: contain; /* mantiene proporciones */
+  }
+
+  .carousel-caption h3 {
+    font-size: 1rem; /* texto más chico */
+  }
+
+  .carousel-caption p {
+    font-size: 0.8rem;
+  }
+}
+
+/* 🧭 Ajuste para pantallas intermedias (tablets) */
+@media (max-width: 1024px) and (min-width: 769px) {
+  .carousel-image-container {
+    height: 320px;
+  }
+}

@@ -20,14 +20,33 @@
     gap: 1.5rem;
     grid-template-columns: 1fr;
     justify-content: center;
-    justify-items: center;   /* ✅ centra los cards dentro de su celda */   
+    justify-items: center;  
 }
 
-/* En desktop (pantallas de más de 900px):
-*/
+@media (max-width: 399px) {
+  .carousel-viewport {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 📱 Móviles típicos (400px–767px, ej: 375x667, 414x896, etc.) → 2 por fila */
+@media (min-width: 375px) and (max-width: 767px) {
+  .carousel-viewport {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+}
+
+/* 3 cards por fila en tablets (≥768px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .carousel-viewport {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* 💻 Tablets / escritorio (≥900px): 4 por fila */
 @media (min-width: 900px) {
-    .carousel-viewport {
-        grid-template-columns: repeat(4, 1fr);
-        justify-items: stretch;
-    }
+  .carousel-viewport {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
