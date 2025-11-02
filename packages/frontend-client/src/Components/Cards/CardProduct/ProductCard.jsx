@@ -10,11 +10,10 @@ function ProductCard({ item }) {
   };
 
   return (
-    <Card className="product-card">
+    <Card className="product-card" onClick={handleClick}>
       <Card.Img
         variant="top"
         src={item.img}
-        onClick={handleClick}
         className="product-image"
       />
       <Card.Body className="product-body">
