@@ -59,3 +59,32 @@
 .entrega-button:hover {
   background-color: #0056b3;
 }
+
+/* === Adaptación para pantallas móviles === */
+@media (max-width: 600px) {
+  .entrega-form {
+    width: 90%;
+    padding: 1.2rem;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .entrega-title {
+    font-size: 1.3rem;
+    text-align: center;
+  }
+
+  .entrega-group input {
+    font-size: 0.95rem;
+    padding: 0.5rem 0.7rem;
+  }
+
+  .entrega-button {
+    font-size: 1rem;
+    padding: 0.6rem;
+  }
+
+  .entrega-container {
+    padding: 1rem;
+    justify-content: flex-start;
+  }
+}
