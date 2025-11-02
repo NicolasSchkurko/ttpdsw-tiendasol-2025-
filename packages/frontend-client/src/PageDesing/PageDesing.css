@@ -1,3 +1,11 @@
-.page-desing{
-    min-height: 20cm;
+.page-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* ocupa toda la altura de la ventana */
+}
+
+/* El contenido principal crece para empujar el footer hacia abajo */
+.page-design {
+  flex: 1; /* toma todo el espacio disponible entre header y footer */
+  padding: 2rem 0; /* opcional: agrega aire */
 }
