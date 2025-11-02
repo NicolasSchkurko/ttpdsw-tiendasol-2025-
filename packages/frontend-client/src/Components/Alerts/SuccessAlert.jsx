@@ -1,5 +1,5 @@
 import Alert from 'react-bootstrap/Alert'
-import Buttom from 'react-bootstrap/Button'
+import Button from 'react-bootstrap/Button'
 import { useState } from 'react'
  
 export default function AlertError({tipoMensaje}){
