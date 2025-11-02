@@ -4,8 +4,10 @@ import { useNavigate } from 'react-router-dom'
 import './Entrega.css'
 import { crearPedido } from '../Service/ProductosService'
 import { TipoUsuario } from '../utils/enums'
+import AlertError from '../Components/Alerts/ErrorAlert'
 
 export default function Entrega({carrito, usuario, limpiarCarrito}) {
+    const [mensajeError, setMensajeError] = useState('')
     const [formData, setFormData] = useState({
         calle: '',
         altura: '',
@@ -30,8 +32,7 @@ export default function Entrega({carrito, usuario, limpiarCarrito}) {
         switch(usuario?.rol) {
             case TipoUsuario.INVITADO:
             case undefined:
-                alert('Debés iniciar sesión para completar la entrega.')
-                navigate('/login')
+                setMensajeError('Debes iniciar sesion para poder completar la entrega.')
                 return
             default:
                 break
@@ -71,6 +72,7 @@ export default function Entrega({carrito, usuario, limpiarCarrito}) {
     return (
         <div className="entrega-container">
         <h2 className="entrega-title">Datos de Entrega</h2>
+
         <form className="entrega-form" onSubmit={handleSubmit}>
             <div className="entrega-group">
             <label htmlFor="calle">Calle:</label>
@@ -111,6 +113,8 @@ export default function Entrega({carrito, usuario, limpiarCarrito}) {
             <label htmlFor="pais">País:</label>
             <input type="text" id="pais" name="pais" value={formData.pais} onChange={handleChange} required />
             </div>
+
+            {mensajeError && <AlertError tipoError={mensajeError}/>}
 
             <button type="submit" className="entrega-button">Guardar</button>
         </form>
