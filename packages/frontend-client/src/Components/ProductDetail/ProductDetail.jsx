@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom"; // Corregido el import
 import Loading from "../Loading/Loading";
 import { useCarrito } from "../../Context/CarritoContext";
 import { getProductById } from "../../Service/ProductosService";
+import ErrorLoading from "../ErrorLoading/ErrorLoading";
 
 const productoACarrito = (product, cantidad) => ({...product, cantidad})
 
@@ -76,7 +77,12 @@ export default function ProductDetail(){
         }
     }
 
-    if (!producto) return <h2>Producto no encontrado</h2>;
+    if (!producto) 
+    return (
+        <div class="product-detail-container">
+            <ErrorLoading errorMessage={"Ups... Parece que el producto buscado no existe."}/>
+        </div>
+    )
 
     return(
         <div className="product-detail-container">
