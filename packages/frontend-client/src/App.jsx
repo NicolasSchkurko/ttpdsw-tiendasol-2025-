@@ -7,8 +7,7 @@ import LoginRegister from './Login/LoginRegister/LoginRegister';
 import { useState } from 'react';
 import Checkout from './Checkout/Checkout';
 import { UserProvider } from './Context/UserContext';
-import Header from './Components/Headers/Header';
-import Footer from './Components/Footers/Footer';
+import PageDesing from './PageDesing/PageDesing';
 
 import { CarritoProvider } from './Context/CarritoContext';
 
@@ -39,15 +38,15 @@ function App() {
     <UserProvider>
       <CarritoProvider>
       <BrowserRouter>
-        <Header
-            inputValue={inputValue}
+        <Routes>
+          <Route path="/" element={
+            <PageDesing inputValue={inputValue}
             onInputChange={handleInputChange}
             onSearchSubmit={handleSearchSubmit}
-            onClearSearch={handleClearSearch}
-        />
-        <Routes>
+            onClearSearch={handleClearSearch}>
+          </PageDesing>}>
           <Route
-            path="/"
+            index
             element={
               <Home
                 appliedFilter={appliedFilter}
@@ -59,8 +58,8 @@ function App() {
           <Route path="/bienvenida" element={<LoginPage />} />
           <Route path="/productos/:id" element={<ProductPage/>}/>
           <Route path="/checkout" element={<Checkout/>}/>
+          </Route>
         </Routes>
-        <Footer />
       </BrowserRouter>
       </CarritoProvider>
     </UserProvider>
