@@ -3,7 +3,6 @@ import { useParams } from "react-router-dom"
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom"; // Corregido el import
 import Loading from "../Loading/Loading";
-import {getProductsSlowly} from "../../Service/ProductosService";
 import { useCarrito } from "../../Context/CarritoContext";
 import { getProductById } from "../../Service/ProductosService";
 
