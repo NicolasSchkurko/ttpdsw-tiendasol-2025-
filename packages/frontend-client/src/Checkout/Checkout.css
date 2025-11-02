@@ -11,6 +11,14 @@
   word-wrap: break-word;
 }
 
+.checkout-total-row{
+  background-color: #f0f4ff;
+  border-top: 2px solid #ccc;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 0.8rem;
+}
+
 .quantity-control {
   display: flex;
   align-items: center;

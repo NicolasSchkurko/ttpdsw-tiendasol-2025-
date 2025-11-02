@@ -55,7 +55,7 @@ export default function Checkout(){
     const aumentarCantidad = (idProducto) => {
         const nuevoCarrito = carrito.map(p => {
             if (p.id === idProducto) {
-            const producto = getProductoPorId(p.id);
+                const producto = getProductoPorId(p.id);
             if (!producto) return p;
 
             if (p.cantidad < producto.stock) {
@@ -83,6 +83,10 @@ export default function Checkout(){
         });
         actualizarNuevoCarrito(nuevoCarrito);
     };
+
+    const contarTotalAPagar = () => {
+        return carrito.reduce((total, p) => total + p.precio * p.cantidad, 0)
+    }
 
     if(loading){
         return(
@@ -141,6 +145,16 @@ export default function Checkout(){
                         </tr>
                     ))}
                 </tbody>
+                <tfoot>
+                    <tr className="checkout-total-row">
+                        <td colSpan="3" style={{ textAlign: 'left', fontWeight: 'bold' }}>
+                        Total:
+                        </td>
+                        <td colSpan="2" style={{ textAlign: 'center', fontWeight: 'bold' }}>
+                        ${contarTotalAPagar()}
+                        </td>
+                    </tr>
+                </tfoot>
             </table>
             
             <div className="checkout-buttons">
