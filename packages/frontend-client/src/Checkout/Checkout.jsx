@@ -3,13 +3,33 @@ import { useState } from 'react';
 import Entrega from '../Entrega/Entrega';
 import { useUser } from '../Context/UserContext';
 import { useCarrito } from '../Context/CarritoContext';
+import { useEffect } from 'react';
+import { getProductsSlowly } from '../Service/ProductosService';
+import Loading from '../Components/Loading/Loading';
 
 export default function Checkout(){
+    const [loading, setLoading] = useState(true)
+
+    const [productos, setProductos] = useState([]);
+
     const [mostrarEntrega, setMostrarEntrega] = useState(false);
 
     const {carrito, actualizarNuevoCarrito, limpiarCarrito} = useCarrito();
 
     const {usuario} = useUser();
+
+    useEffect(() => {
+        const cargarProductos = async () => {
+        const prods = await getProductsSlowly();
+        setProductos(prods);
+        setLoading(false)
+        };
+        cargarProductos();
+    }, []);
+
+    const getProductoPorId = (id) => {
+        return productos.find(p => parseInt(p.id) === parseInt(id));
+    }
 
     const eliminarProducto = (idProducto) => {
         const nuevoCarrito = carrito.filter(p => p.id !== idProducto);
@@ -32,6 +52,45 @@ export default function Checkout(){
         setMostrarEntrega(true)
     }
 
+    const aumentarCantidad = (idProducto) => {
+        const nuevoCarrito = carrito.map(p => {
+            if (p.id === idProducto) {
+            const producto = getProductoPorId(p.id);
+            if (!producto) return p;
+
+            if (p.cantidad < producto.stock) {
+                return { ...p, cantidad: p.cantidad + 1 };
+            } else {
+                alert(`No hay más stock disponible de ${p.name}`);
+            }
+            }
+            return p;
+        });
+
+        actualizarNuevoCarrito(nuevoCarrito);
+    };
+
+    const disminuirCantidad = (idProducto) => {
+        const nuevoCarrito = carrito.map((p) => {
+            if (p.id === idProducto) {
+                if (p.cantidad > 1) {
+                    return { ...p, cantidad: p.cantidad - 1 };
+                } else {
+                    eliminarProducto(idProducto);
+                }
+            }
+            return p;
+        });
+        actualizarNuevoCarrito(nuevoCarrito);
+    };
+
+    if(loading){
+        return(
+            <Loading></Loading>
+        )
+    }
+
+
     return(
         <div className="checkout-container" lang="es">
             <h1>Tu carrito de compras{usuario ? `, ${usuario.nombre}` : ''}</h1>
@@ -50,12 +109,30 @@ export default function Checkout(){
                         <tr key={p.id}>
                             <td>{p.name}</td>
                             <td>${p.precio}</td>
-                            <td>{p.cantidad}</td>
+                            <td>
+                                <div className="quantity-control">
+                                    <button
+                                    aria-label={`Disminuir cantidad de ${p.name}`}
+                                    className="quantity-button"
+                                    onClick={() => disminuirCantidad(p.id)}
+                                    >
+                                    -
+                                    </button>
+                                    <span className="quantity-value">{p.cantidad}</span>
+                                    <button
+                                    aria-label={`Aumentar cantidad de ${p.name}`}
+                                    className="quantity-button"
+                                    onClick={() => aumentarCantidad(p.id)}
+                                    >
+                                    +
+                                    </button>
+                                </div>
+                            </td>
                             <td>${p.precio * p.cantidad}</td>
                             <td>
                                 <button
                                     aria-label={`Eliminar ${p.name} del carrito`} 
-                                    className="generic-button delete" 
+                                    className="delete-small" 
                                     onClick={() => eliminarProducto(p.id)}
                                 > 
                                 -
