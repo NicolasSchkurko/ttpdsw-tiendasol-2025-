@@ -1,76 +1,207 @@
+/* --- Hyphenation automático --- */
+/* Para que coloque el '-' cuando se rompa una palabra */
+.checkout-container,
+.entrega-container,
+.checkout-table td,
+.checkout-table th,
+.entrega-group label,
+.entrega-group input {
+  hyphens: auto;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+
 .checkout-container {
-    max-width: 60rem;
-    margin: 2rem auto;
-    padding: 2rem;
-    background-color: rgb(255, 255, 255);
-    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-    border-radius: 0.5rem;
+  max-width: 60rem;
+  margin: 2rem auto;
+  padding: 2rem;
+  background-color: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  border-radius: 0.5rem;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  font-size: 0.95rem; 
 }
 
 .checkout-table {
   width: 100%;
   border-collapse: collapse;
   margin-bottom: 1rem;
+  table-layout: fixed;
+  word-wrap: break-word;
 }
 
-.checkout-table th, .checkout-table td {
-  border: 1px solid rgb(204, 204, 204);
+.checkout-table th,
+.checkout-table td {
+  border: 1px solid #ccc;
   padding: 0.5rem;
   text-align: center;
+  font-size: 0.9rem; 
 }
 
-.checkout-buttons{
-    justify-content: center;
-    display: flex;
-    gap: 1rem;
+.checkout-table th {
+  background-color: #f3f3f3;
+  font-size: 0.95rem;
 }
 
-.generic-button{
-    border-radius: 0.5rem;
-    padding: 1rem 2rem;
-    border: none;
-    color: white;
-    cursor: pointer;
+.checkout-buttons {
+  justify-content: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
 }
 
-.generic-button.clear{
-    background-color: cornflowerblue;
+.generic-button {
+  border-radius: 0.5rem;
+  padding: 0.8rem 1.5rem;
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease;
 }
 
-.generic-button.delete{
-    background-color: red;
+.generic-button.clear {
+  background-color: cornflowerblue;
 }
 
-.generic-button.delete{
-    background-color: rgb(255, 0, 0, 0.75);
+.generic-button.clear:hover {
+  background-color: royalblue;
 }
 
-@media (max-width: 600px) {
-  .checkout-container {
-    padding: 1rem;
-    margin-top: 7.5rem;
-    margin-bottom: 7.5rem;
-  }
-
-  .checkout-table {
-    display: block;
-    overflow-x: auto; /*NOTA: permite ver el resto de la informacion si no estra, es como una especie de navegador en horizontal*/
-    white-space: nowrap;
-  }
-
-  .checkout-buttons {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .generic-button {
-    width: 100%;
-  }
+.generic-button.delete {
+  background-color: rgba(255, 0, 0, 0.75);
 }
+
+.generic-button.delete:hover {
+  background-color: red;
+}
+
 
 .entrega-section {
   margin-top: 2rem;
   width: 100%;
   display: flex;
   justify-content: center;
+}
+
+.entrega-container {
+  width: 100%;
+  max-width: 30rem;
+  background-color: #fafafa;
+  border: 1px solid #ddd;
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  font-size: 0.9rem;
+}
+
+.entrega-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.entrega-group label {
+  margin-bottom: 0.2rem;
+  font-weight: 600;
+  font-size: 0.85rem; 
+}
+
+.entrega-group input {
+  padding: 0.5rem;
+  border-radius: 0.4rem;
+  border: 1px solid #ccc;
+  font-size: 0.9rem; 
+}
+
+.entrega-button {
+  margin-top: 1rem;
+  background-color: seagreen;
+  color: white;
+  border: none;
+  padding: 0.7rem;
+  border-radius: 0.4rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.entrega-button:hover {
+  background-color: mediumseagreen;
+}
+
+/* === RESPONSIVE === */
+
+@media (max-width: 430px) {
+  .checkout-container {
+    margin: 1rem;
+    padding: 1rem;
+    font-size: 0.85rem; 
+  }
+
+  .checkout-table th,
+  .checkout-table td {
+    padding: 0.4rem;
+    font-size: 0.8rem;
+  }
+
+  .checkout-buttons {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+
+  .generic-button {
+    width: 100%;
+    font-size: 0.85rem;
+    padding: 0.8rem;
+  }
+
+  .entrega-container {
+    padding: 1rem;
+    font-size: 0.85rem;
+  }
+
+  .entrega-group input {
+    font-size: 0.85rem;
+  }
+
+  .entrega-button {
+    font-size: 0.85rem;
+    padding: 0.7rem;
+  }
+}
+
+
+@media (max-width: 375px) {
+  .checkout-container {
+    margin: 0.5rem;
+    padding: 0.8rem;
+    font-size: 0.8rem;
+  }
+
+  .checkout-table th,
+  .checkout-table td {
+    font-size: 0.75rem;
+    padding: 0.35rem;
+  }
+
+  .generic-button {
+    font-size: 0.8rem;
+    padding: 0.7rem;
+  }
+
+  .entrega-container {
+    font-size: 0.8rem;
+  }
+
+  .entrega-group label,
+  .entrega-group input {
+    font-size: 0.8rem;
+  }
+
+  .entrega-button {
+    font-size: 0.8rem;
+    padding: 0.6rem;
+  }
 }
