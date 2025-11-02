@@ -33,7 +33,7 @@ export default function Checkout(){
     }
 
     return(
-        <div className="checkout-container">
+        <div className="checkout-container" lang="es">
             <h1>Tu carrito de compras{usuario ? `, ${usuario.nombre}` : ''}</h1>
             <table className='checkout-table'>
                 <thead>
@@ -42,7 +42,7 @@ export default function Checkout(){
                         <th>Precio</th>
                         <th>Cantidad</th>
                         <th>Subtotal</th>
-                        <th>Accion</th>
+                        <th>Acción</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -53,7 +53,13 @@ export default function Checkout(){
                             <td>{p.cantidad}</td>
                             <td>${p.precio * p.cantidad}</td>
                             <td>
-                                <button className="generic-button delete" onClick={() => eliminarProducto(p.id)}> Eliminar </button>
+                                <button
+                                    aria-label={`Eliminar ${p.name} del carrito`} 
+                                    className="generic-button delete" 
+                                    onClick={() => eliminarProducto(p.id)}
+                                > 
+                                -
+                                </button>
                             </td>
                         </tr>
                     ))}
@@ -61,10 +67,18 @@ export default function Checkout(){
             </table>
             
             <div className="checkout-buttons">
-                <button onClick={handleLimpiarCarrito} className="generic-button delete">
+                <button 
+                    aria-label="Vaciar el contenido del carrito" 
+                    onClick={handleLimpiarCarrito} 
+                    className="generic-button delete"
+                >
                     Vaciar carrito
                 </button>
-                <button onClick={handleConfirmar} className="generic-button clear">
+                <button
+                    aria-label="Confirmar el pedido y proceder a la entrega" 
+                    onClick={handleConfirmar} 
+                    className="generic-button clear"
+                >
                     Confirmar pedido
                 </button>
             </div>
