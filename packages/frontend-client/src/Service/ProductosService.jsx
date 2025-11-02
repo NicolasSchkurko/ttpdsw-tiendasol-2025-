@@ -5,6 +5,13 @@ const getProductsSlowly = () => new Promise((resolve) => {
     setTimeout(()=>{resolve(productos)}, 1000)
 })
 
+const getProductById = (id) => new Promise((resolve) => {
+    setTimeout(()=>{
+        const producto = productos.find((prod) => parseInt(prod.id) === parseInt(id))
+        resolve(producto)
+    }, 1000)
+})
+
 const crearPedido = async (pedidoJson) => {
     try{
         const respuesta = await axios.post('http://localhost:3000/api/pedidos', pedidoJson, {headers:{'Cacche-Control':'no-cache'}})
@@ -14,4 +21,4 @@ const crearPedido = async (pedidoJson) => {
     }    
 }
 
-export {getProductsSlowly, crearPedido}
+export {getProductsSlowly, crearPedido, getProductById}

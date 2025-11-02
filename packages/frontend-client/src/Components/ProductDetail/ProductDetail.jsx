@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom"; // Corregido el import
 import Loading from "../Loading/Loading";
 import {getProductsSlowly} from "../../Service/ProductosService";
 import { useCarrito } from "../../Context/CarritoContext";
+import { getProductById } from "../../Service/ProductosService";
 
 const productoACarrito = (product, cantidad) => ({...product, cantidad})
 
@@ -27,13 +28,14 @@ export default function ProductDetail(){
     }, [id]); // Solo depende de 'id'
 
     const [cantidad, setCantidad] = useState(1);
-    const [productos, setProductos] = useState([])
+    const [producto, setProducto] = useState(null);
     const [loading, setLoading] = useState(true)
 
+    //NOTA: Para cada llamado que hagamos a la Backend, deberiamos usar funciones auxiliares en el service
     const cargarProductos = async () => {
         setLoading(true); // Es buena idea poner el loading en true al INICIO de la carga
-        const products = await getProductsSlowly()
-        setProductos(products)
+        const product = await getProductById(id)
+        setProducto(product)
         setLoading(false)
     }
 
@@ -43,8 +45,6 @@ export default function ProductDetail(){
         )
     }
 
-    
-    const producto = productos.find(p => parseInt(p.id) === parseInt(id));
 
     const aumentarCantidad = () => {
         if (cantidad < producto.stock) {
