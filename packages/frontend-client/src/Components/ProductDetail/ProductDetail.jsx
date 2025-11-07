@@ -6,10 +6,13 @@ import Loading from "../Loading/Loading";
 import { useCarrito } from "../../Context/CarritoContext";
 import { getProductById } from "../../Service/ProductosService";
 import ErrorLoading from "../ErrorLoading/ErrorLoading";
+import WarningAlert from "../Alerts/WarningAlert";
 
 const productoACarrito = (product, cantidad) => ({...product, cantidad})
 
 export default function ProductDetail(){
+    const [mostrarAdvertencia, setMostrarAdvertencia] = useState(false)
+    
     // 1. Corregido el nombre de la variable (typo)
     const navigate = useNavigate(); 
 
@@ -68,7 +71,7 @@ export default function ProductDetail(){
         const productoYaEnCarrito = carrito.some(item => item.id === producto.id);
 
         if (productoYaEnCarrito) {
-            alert("Este producto ya está en el carrito"); 
+            setMostrarAdvertencia(true)
             return;
         }
 
@@ -89,6 +92,14 @@ export default function ProductDetail(){
 
     return(
         <div className="product-detail-container">
+
+            {mostrarAdvertencia && (
+                <WarningAlert
+                    tipoMensaje={`El producto "${producto.name} ya esta en el carrito."`}
+                    onClose={() => setMostrarAdvertencia(false)}
+                />
+            )}
+
             <div className="product-detail-box">
                 <img src={producto.img} alt= {`Producto ${producto.name}`} className="product-detail-image"></img>
                 <div className="product-detail-info">
