@@ -6,6 +6,7 @@ import { useUser } from '../../../Context/UserContext'
 
 export default function UserCard(){
     const {usuario} = useUser()
+    
     return(
         <Container className="d-flex justify-content-center mt-4">
             <Card

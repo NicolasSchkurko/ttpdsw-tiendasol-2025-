@@ -4,9 +4,21 @@ import Tabs from 'react-bootstrap/Tabs';
 import Image from 'react-bootstrap/Image';
 import { useUser } from '../Context/UserContext';
 import UserCard from '../Components/Cards/UserCard/UserCard';
+import { useNavigate } from 'react-router';
+import { useEffect } from 'react';
 
 export default function ConfigurationProfile() {
   const { usuario } = useUser();
+
+  const navigate = useNavigate()
+
+    useEffect(() => {
+        if(usuario===null){
+            navigate('/login')
+        }
+        
+    }, [usuario, navigate])
+
 
   return (
     <Container className="my-4">
