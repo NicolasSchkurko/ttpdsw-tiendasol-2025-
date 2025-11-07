@@ -6,8 +6,12 @@ import { useCarrito } from '../Context/CarritoContext';
 import { useEffect } from 'react';
 import { getProductsSlowly } from '../Service/ProductosService';
 import Loading from '../Components/Loading/Loading';
+import WarningAlert from '../Components/Alerts/WarningAlert';
 
 export default function Checkout(){
+    const [mensajeAlerta, setMensajeAlerta] = useState('')
+    const [mostrarAlerta, setMostrarAlerta] = useState(false)
+    
     const [loading, setLoading] = useState(true)
 
     const [productos, setProductos] = useState([]);
@@ -61,7 +65,8 @@ export default function Checkout(){
             if (p.cantidad < producto.stock) {
                 return { ...p, cantidad: p.cantidad + 1 };
             } else {
-                alert(`No hay más stock disponible de ${p.name}`);
+                setMensajeAlerta(`No hay más stock disponible de ${p.name}`);
+                setMostrarAlerta(true)
             }
             }
             return p;
@@ -98,6 +103,7 @@ export default function Checkout(){
     return(
         <div className="checkout-container" lang="es">
             <h1>Tu carrito de compras{usuario ? `, ${usuario.nombre}` : ''}</h1>
+            {mostrarAlerta && <WarningAlert tipoMensaje={mensajeAlerta} onClose={() => setMostrarAlerta(false)}></WarningAlert>}
             <table className='checkout-table'>
                 <thead>
                     <tr>
