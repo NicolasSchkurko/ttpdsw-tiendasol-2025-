@@ -5,6 +5,7 @@ import { getProductsSlowly } from "../Service/ProductosService"
 import Loading from '../Components/Loading/Loading'
 import Filter from '../Components/Filters/Filter';
 import ContentCarousel from '../Carousel/ContentCarousel/ContentCarousel';
+import CustomPagination from '../Components/Pagination/Paginacion';
 
 const Home = ({ appliedFilter}) => { 
     
@@ -49,6 +50,7 @@ const Home = ({ appliedFilter}) => {
     const endIndex = startIndex + itemsPerPage
     const visibleProducts = filteredProducts.slice(startIndex, endIndex)
 
+    /*
     const handleNext = () => {
         if (endIndex < filteredProducts.length) {
             setPage(prev => prev + 1)
@@ -60,7 +62,7 @@ const Home = ({ appliedFilter}) => {
             setPage(prev => prev - 1)
         }
     }
-
+    */
     return (
         <div className="home-container">
             {/* El filtro ahora es una sidebar */}
@@ -90,22 +92,11 @@ const Home = ({ appliedFilter}) => {
                 {/* Ocultamos la paginación si no hay resultados */}
                 {filteredProducts.length > 0 && (
                     <>
-                        <div className="ver-mas-container">
-                            {page > 0 && (
-                                <button className="btn-ver izquierda" onClick={handlePrev}>
-                                    ← Anterior
-                                </button>
-                            )}
-                            {endIndex < filteredProducts.length && (
-                                <button className="btn-ver derecha" onClick={handleNext}>
-                                    Siguiente →
-                                </button>
-                            )}
-                        </div>
-
-                        <p className="page-indicator">
-                            Página {page + 1} de {Math.ceil(filteredProducts.length / itemsPerPage)}
-                        </p>
+                        <CustomPagination 
+                            currentPage={page+1}
+                            totalPages={Math.ceil(filteredProducts.length/itemsPerPage)}
+                            onPageChange={(newPage) => setPage(newPage - 1)}
+                        />
                     </>
                 )}
             </main>
