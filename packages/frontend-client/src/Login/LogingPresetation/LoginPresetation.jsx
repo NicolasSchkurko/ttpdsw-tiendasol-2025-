@@ -36,7 +36,7 @@ export default function LoginPresentation(){
             return
         }
         
-        login({id: usuarioEncontrado.id, nombre: username, rol: TipoUsuario.COMPRADOR})
+        login({id: usuarioEncontrado.id, nombre: username, telefono: usuarioEncontrado.telefono, email: usuarioEncontrado.email, rol: TipoUsuario.COMPRADOR})
         navigate('/')
     }
 
