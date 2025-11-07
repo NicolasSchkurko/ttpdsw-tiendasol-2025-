@@ -9,6 +9,7 @@ export default function CustomPagination({ currentPage, totalPages, onPageChange
   const maxVisible = 5;
   let startPage = Math.max(1, currentPage - Math.floor(maxVisible / 2));
   let endPage = startPage + maxVisible - 1;
+
   if (endPage > totalPages) {
     endPage = totalPages;
     startPage = Math.max(1, endPage - maxVisible + 1);
@@ -16,11 +17,15 @@ export default function CustomPagination({ currentPage, totalPages, onPageChange
 
   if (startPage > 1) {
     paginationItems.push(
-      <Pagination.Item key={1} onClick={() => onPageChange(1)}>
+      <Pagination.Item 
+        key={1} 
+        onClick={() => onPageChange(1)}
+        aria-label={`Ir a la página 1`}
+        >
         1
       </Pagination.Item>
     );
-    if (startPage > 2) paginationItems.push(<Pagination.Ellipsis key="start-ellipsis" disabled />);
+    if (startPage > 2) paginationItems.push(<Pagination.Ellipsis key="start-ellipsis" disabled aria-hidden="true"/>);
   }
 
   for (let i = startPage; i <= endPage; i++) {
@@ -29,6 +34,8 @@ export default function CustomPagination({ currentPage, totalPages, onPageChange
         key={i}
         active={i === currentPage}
         onClick={() => onPageChange(i)}
+        aria-current={i === currentPage ? 'page' : undefined}
+        aria-label={i === currentPage ? `Página actual, ${i}` : `Ir a la página ${i}`}
       >
         {i}
       </Pagination.Item>
@@ -37,32 +44,40 @@ export default function CustomPagination({ currentPage, totalPages, onPageChange
 
   if (endPage < totalPages) {
     if (endPage < totalPages - 1)
-      paginationItems.push(<Pagination.Ellipsis key="end-ellipsis" disabled />);
-    paginationItems.push(
-      <Pagination.Item key={totalPages} onClick={() => onPageChange(totalPages)}>
-        {totalPages}
-      </Pagination.Item>
-    );
-  }
+        paginationItems.push(<Pagination.Ellipsis key="end-ellipsis" disabled aria-hidden="true" />);
+        paginationItems.push(
+        <Pagination.Item 
+            key={totalPages} 
+            onClick={() => onPageChange(totalPages) } 
+            aria-label={`Ir a la pagina ${totalPages}`}
+            >
+            {totalPages}
+        </Pagination.Item>
+        );
+    }
 
   return (
     <Pagination className="justify-content-center mt-4">
       <Pagination.First
         disabled={currentPage === 1}
         onClick={() => onPageChange(1)}
+        aria-label="Primera página"
       />
       <Pagination.Prev
         disabled={currentPage === 1}
         onClick={() => onPageChange(currentPage - 1)}
+        aria-label="Página anterior"
       />
       {paginationItems}
       <Pagination.Next
         disabled={currentPage === totalPages}
         onClick={() => onPageChange(currentPage + 1)}
+        aria-label="Pagina siguiente"
       />
       <Pagination.Last
         disabled={currentPage === totalPages}
         onClick={() => onPageChange(totalPages)}
+        aria-label="Última página"
       />
     </Pagination>
   );

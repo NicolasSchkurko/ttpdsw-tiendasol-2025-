@@ -17,27 +17,30 @@ export default function ProductDetail(){
 
     const {id} = useParams();
 
+    const [cantidad, setCantidad] = useState(1);
+    const [producto, setProducto] = useState(null);
+    const [loading, setLoading] = useState(true)
+
     // 2. CORRECCIÓN DE BUGS EN USEEFFECT:
     //    - Se quitó [carrito] de las dependencias. No queremos recargar
     //      todo si solo cambia el carrito.
     //    - Se cambió setCantidad(0) por setCantidad(1) para que resetee
     //      la cantidad a 1 (tu estado inicial) CADA VEZ que el 'id' cambie.
+    
+    //NOTA: Para cada llamado que hagamos a la Backend, deberiamos usar funciones auxiliares en el service
+    
     useEffect(() => {
+        const cargarProductos = async () => {
+            setLoading(true);
+            const product = await getProductById(id);
+            setProducto(product);
+            setLoading(false);
+        };
+
         cargarProductos();
         setCantidad(1); // Resetea la cantidad a 1 cuando el producto (id) cambia
     }, [id]); // Solo depende de 'id'
 
-    const [cantidad, setCantidad] = useState(1);
-    const [producto, setProducto] = useState(null);
-    const [loading, setLoading] = useState(true)
-
-    //NOTA: Para cada llamado que hagamos a la Backend, deberiamos usar funciones auxiliares en el service
-    const cargarProductos = async () => {
-        setLoading(true); // Es buena idea poner el loading en true al INICIO de la carga
-        const product = await getProductById(id)
-        setProducto(product)
-        setLoading(false)
-    }
 
     if(loading){
         return(
@@ -79,7 +82,7 @@ export default function ProductDetail(){
 
     if (!producto) 
     return (
-        <div class="product-detail-container">
+        <div class="product-detail-container" role="alert">
             <ErrorLoading errorMessage={"Ups... Parece que el producto buscado no existe."}/>
         </div>
     )
@@ -87,7 +90,7 @@ export default function ProductDetail(){
     return(
         <div className="product-detail-container">
             <div className="product-detail-box">
-                <img src={producto.img} alt="Producto" className="product-detail-image"></img>
+                <img src={producto.img} alt= {`Producto ${producto.name}`} className="product-detail-image"></img>
                 <div className="product-detail-info">
                     <h2 className="product-detail-name">{producto.name}</h2>
                     <div className="product-detail-data">
@@ -97,15 +100,43 @@ export default function ProductDetail(){
                         </p>
                         <p><strong>Precio:</strong> ${producto.precio}</p>
                         <p><strong>Stock disponible:</strong> {producto.stock}</p>
-
+                        <p><strong>Vendedor:</strong> {producto.vendedor}</p>
                         <div className="product-detail-quantity-container">
-                            <div className="product-detail-quantity">
-                                <button onClick={disminuirCantidad}>-</button>
-                                <span className="cantidad-valor">{cantidad}</span>
-                                <button onClick={aumentarCantidad}>+</button>
+                            <div 
+                                className="product-detail-quantity"
+                                role="group"
+                                aria-label="Seleccionar cantidad de producto"
+                            >
+                                <button 
+                                    onClick={disminuirCantidad}
+                                    aria-label="Disminuir cantidad"
+                                    aria-controls="cantidad-producto"
+                                    disabled={cantidad <= 1}
+                                >
+                                    -
+                                </button>
+                                <span 
+                                    className="cantidad-valor"
+                                    role="status"
+                                    aria-label="polite"
+                                >
+                                    {cantidad}
+                                </span>
+                                <button 
+                                    onClick={aumentarCantidad}
+                                    aria-label="Aumentar cantidad"
+                                    aria-controls="cantidad-producto"
+                                    disabled={cantidad >= producto.stock}
+                                >+
+                                </button>
                             </div>  
                             <div className="add-to-cart">
-                                <button onClick={agregarACarrito}><strong>Agregar al carrito</strong></button>
+                                <button 
+                                    onClick={agregarACarrito}
+                                    aria-label={`Agregar ${cantidad} del ${producto.name} al carrito`}
+                                >
+                                    <strong>Agregar al carrito</strong>
+                                </button>
                             </div>
                         </div>
                     </div>
