@@ -12,6 +12,7 @@ import PageDesing from './PageDesing/PageDesing';
 import { CarritoProvider } from './Context/CarritoContext';
 
 import 'bootstrap/dist/css/bootstrap.min.css';
+import ConfigurationProfile from './Configuration/ConfigurationProfile';
 
 function App() {
   // 1. ESTADOS DE BÚSQUEDA SEPARADOS
@@ -58,6 +59,7 @@ function App() {
           <Route path="/bienvenida" element={<LoginPage />} />
           <Route path="/productos/:id" element={<ProductPage/>}/>
           <Route path="/checkout" element={<Checkout/>}/>
+          <Route path='/configuracion' element={<ConfigurationProfile />}/>
           </Route>
         </Routes>
       </BrowserRouter>
