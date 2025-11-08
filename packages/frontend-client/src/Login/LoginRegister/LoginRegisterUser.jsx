@@ -6,6 +6,8 @@ import Image from 'react-bootstrap/Image';
 import Alert from 'react-bootstrap/Alert';
 import { useState } from 'react';
 import './LoginRegisterUser.css'; // <- agregamos CSS para los nodos
+import { usernameYaExistente, emailYaExistente, telefonoYaExistente } from '../../Service/UsuarioService';
+
 
 export default function LoginRegister() {
   const [paso, setPaso] = useState(1);
