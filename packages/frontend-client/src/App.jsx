@@ -3,12 +3,11 @@ import Home from './Home/Home';
 import ProductPage from './Components/ProductPage/ProductPage';
 import LoginPage from './Login/LoginPage.jsx/LoginPage';
 import LoginPresentation from './Login/LogingPresetation/LoginPresetation';
-import LoginRegister from './Login/LoginRegister/LoginRegister';
 import { useState } from 'react';
 import Checkout from './Checkout/Checkout';
 import { UserProvider } from './Context/UserContext';
 import PageDesing from './PageDesing/PageDesing';
-
+import LoginRegisterUser from './Login/LoginRegister/LoginRegisterUser';
 import { CarritoProvider } from './Context/CarritoContext';
 
 import 'bootstrap/dist/css/bootstrap.min.css';
@@ -55,7 +54,7 @@ function App() {
             }
           />
           <Route path="/login" element={<LoginPresentation />} />
-          <Route path="/login/register" element={<LoginRegister />} />
+          <Route path="/login/register" element={<LoginRegisterUser />} />
           <Route path="/bienvenida" element={<LoginPage />} />
           <Route path="/productos/:id" element={<ProductPage/>}/>
           <Route path="/checkout" element={<Checkout/>}/>

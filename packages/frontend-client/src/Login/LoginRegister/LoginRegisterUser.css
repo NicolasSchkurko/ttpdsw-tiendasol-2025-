@@ -1,0 +1,54 @@
+.progress-container {
+  position: relative;
+  margin-top: 1rem;
+}
+
+.progress-line {
+  height: 6px;
+  border-radius: 5px;
+  background-color: #e0e0e0;
+  margin-top: 25px;
+  overflow: visible;
+}
+
+.steps {
+  position: absolute;
+  top: -18px; /* mueve los nodos sobre la barra */
+  left: 0;
+  width: 100%;
+  height: 0;
+}
+
+.step {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #e0e0e0;
+  color: #555;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateX(-50%);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  z-index: 2;
+}
+
+/* Posiciones exactas de los nodos */
+.step:nth-child(1) {
+  left: 30%;
+}
+.step:nth-child(2) {
+  left: 63%;
+}
+.step:nth-child(3) {
+  left: 97%;
+}
+
+/* Estado activo */
+.step.active {
+  background-color: #0d6efd; /* azul bootstrap */
+  color: white;
+  box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.3);
+}
