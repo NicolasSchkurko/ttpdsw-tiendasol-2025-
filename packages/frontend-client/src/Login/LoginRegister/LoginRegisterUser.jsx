@@ -18,31 +18,45 @@ export default function LoginRegister() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
 
+    const esEmailInvalido = () => {
+        return (!email.includes('@')) || (email.length < 10) || (email.includes('"')) || (email.includes("'"))
+    }
+
+    const esTelefonoInvalido = () => {
+        return !/^\d{6,}$/.test(telefono)
+    }
+
+
+
   const avanzar = () => {
-    if (paso === 1) {
-      if (!email.includes('@')) {
-        setError('Por favor, ingrese un correo electrónico válido.');
-        return;
-      }
-      setError('');
-      setPaso(2);
-      setProgreso(33);
-    } else if (paso === 2) {
-      if (!/^\d{6,}$/.test(telefono)) {
-        setError('Ingrese solo números (mínimo 6 dígitos).');
-        return;
-        }
-      setError('')
-      setPaso(3);
-      setProgreso(66);
-    } else if (paso === 3) {
-      if (username.trim() === '' || password.trim() === '') {
-        setError('Debe completar todos los campos.');
-        return;
-      }
-      setError('');
-      setProgreso(100);
-      alert('✅ Registro completado con éxito');
+    switch(paso){
+        case 1:
+            if (esEmailInvalido()) {
+                setError('Por favor, ingrese un correo electrónico válido.');
+                return;
+            }
+            setError('');
+            setPaso(2);
+            setProgreso(33);
+            break
+        case 2:
+            if (esTelefonoInvalido()) {
+                setError('Ingrese solo números (mínimo 6 dígitos).');
+                return;
+            }
+            setError('')
+            setPaso(3);
+            setProgreso(66); 
+            break 
+        case 3:
+            if (username.trim() === '' || password.trim() === '') {
+                setError('Debe completar todos los campos.');
+                return;
+            }
+            setError('');
+            setProgreso(100);
+            alert('✅ Registro completado con éxito');
+            break
     }
   };
 
@@ -60,13 +74,14 @@ export default function LoginRegister() {
     <Container className="mt-5" style={{ maxWidth: '500px' }}>
       {/* Indicador visual de pasos */}
       <div className="progress-container mb-4">
-        <div className="steps">
+        {/*<div className="steps">
           <div className={`step ${paso >= 1 ? 'active' : ''}`}>1</div>
           <div className={`step ${paso >= 2 ? 'active' : ''}`}>2</div>
           <div className={`step ${paso >= 3 ? 'active' : ''}`}>3</div>
         </div>
+        */}
         <ProgressBar now={progreso} className="progress-line" />
-      </div>
+        </div>
 
       <Card className="p-4 shadow-sm text-center">
         {error && (
