@@ -1,5 +1,4 @@
 import "./ProductCarousel.css"
-import ProductItem from "../Products/ProductItem"
 import ProductCard from "../Cards/CardProduct/ProductCard"
 
 export default function ProductCarousel({productos}) {
