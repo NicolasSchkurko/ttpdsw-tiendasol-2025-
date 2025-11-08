@@ -1,4 +1,4 @@
-import usuarios from "../Mockdata/Usuarios"
+import usuarios from "../Mockdata/Usuarios.jsx"
 
 //NOTA EZE IMPORTANTE: aca estoy usando el mock, pero a futuro no modifiquemas el nombre o los parametros de las funciones
 // solo reemplacemos el mock por la backend
@@ -7,9 +7,16 @@ const getUserById = (idUser) => new Promise((resolve) => {
     setTimeout(()=>{
         const usuarioBuscado = usuarios.find((id) => parseInt(id) === parseInt(idUser))
         resolve(usuarioBuscado)
-    }, 1000)
+    }, 800)
 })
 
+const getUsers = () =>
+  new Promise((resolve) => {
+    setTimeout(() => {
+        const usuariosMock = usuarios
+      resolve(usuariosMock);
+    }, 1000);
+  });
 
 /**
  * Verifica si ya existe un nombre de usuario
@@ -36,7 +43,7 @@ const emailYaExistente = async (newEmail) => {
  */
 const telefonoYaExistente = async (newTelefono) => {
   const listaUsuarios = await getUsers();
-  return listaUsuarios.some((u) => u.telefono === newTelefono);
+  return listaUsuarios.some((u) => u.telefono === String(newTelefono));
 };
 
 export {
