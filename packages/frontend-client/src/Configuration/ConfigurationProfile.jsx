@@ -14,12 +14,10 @@ export default function ConfigurationProfile() {
 
   useEffect(() => {
     if (usuario === null) {
-      // Redirige al login si no hay usuario
       navigate('/login');
     }
   }, [usuario, navigate]);
 
-  // 🧠 Evita renderizar antes de tener usuario (previene errores)
   if (!usuario) {
     return (
       <Container
