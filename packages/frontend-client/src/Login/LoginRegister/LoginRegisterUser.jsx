@@ -4,61 +4,120 @@ import Card from 'react-bootstrap/Card';
 import Button from 'react-bootstrap/Button';
 import Image from 'react-bootstrap/Image';
 import Alert from 'react-bootstrap/Alert';
+import Spinner from 'react-bootstrap/Spinner';
 import { useState } from 'react';
-import './LoginRegisterUser.css'; // <- agregamos CSS para los nodos
-import { usernameYaExistente, emailYaExistente, telefonoYaExistente } from '../../Service/UsuarioService';
-
+import { useNavigate } from 'react-router';
+import './LoginRegisterUser.css';
+import {
+  usernameYaExistente,
+  emailYaExistente,
+  telefonoYaExistente,
+  creacionUsuario,
+} from '../../Service/UsuarioService';
+import { useUser } from '../../Context/UserContext';
 
 export default function LoginRegister() {
+  const [estadoCargando, setEstadoCargando] = useState(false);
   const [paso, setPaso] = useState(1);
   const [progreso, setProgreso] = useState(0);
   const [error, setError] = useState('');
-
+  const {login} = useUser()
+  const navegate = useNavigate()
   // Campos
   const [email, setEmail] = useState('');
   const [telefono, setTelefono] = useState('');
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
 
-    const esEmailInvalido = () => {
-        return (!email.includes('@')) || (email.length < 10) || (email.includes('"')) || (email.includes("'"))
-    }
+  const esEmailInvalido = () => {
+    return (
+      !email.includes('@') ||
+      email.length < 10 ||
+      email.includes('"') ||
+      email.includes("'")
+    );
+  };
 
-    const esTelefonoInvalido = () => {
-        return !/^\d{6,}$/.test(telefono)
-    }
+  const esTelefonoInvalido = () => {
+    return !/^\d{6,}$/.test(telefono);
+  };
 
+  const avanzar = async () => {
+    switch (paso) {
+      case 1:
+        if (esEmailInvalido()) {
+          setError('Por favor, ingrese un correo electrónico válido.');
+          return;
+        }
 
+        try {
+          setEstadoCargando(true); // 🔹 Activamos el spinner
 
-  const avanzar = () => {
-    switch(paso){
-        case 1:
-            if (esEmailInvalido()) {
-                setError('Por favor, ingrese un correo electrónico válido.');
-                return;
-            }
-            setError('');
-            setPaso(2);
-            setProgreso(33);
-            break
-        case 2:
-            if (esTelefonoInvalido()) {
-                setError('Ingrese solo números (mínimo 6 dígitos).');
-                return;
-            }
-            setError('')
-            setPaso(3);
-            setProgreso(66); 
-            break 
-        case 3:
-            if (username.trim() === '' || password.trim() === '') {
-                setError('Debe completar todos los campos.');
-                return;
-            }
-            setError('');
-            setProgreso(100);
-            alert('✅ Registro completado con éxito');
-            break
+          const respuestaEmail = await emailYaExistente(email);
+
+          if (respuestaEmail) {
+            setError('Email ya registrado, por favor ingrese otro.');
+            return;
+          }
+
+          setError('');
+          setPaso(2);
+          setProgreso(33);
+        } finally {
+          setEstadoCargando(false); // 🔹 Desactivamos el spinner
+        }
+        break;
+
+      case 2:
+        if (esTelefonoInvalido()) {
+          setError('Ingrese solo números (mínimo 6 dígitos).');
+          return;
+        }
+
+        try {
+          setEstadoCargando(true);
+
+          const respuestaTelefono = await telefonoYaExistente(telefono);
+
+          if (respuestaTelefono) {
+            setError('Este teléfono ya está registrado.');
+            return;
+          }
+
+          setError('');
+          setPaso(3);
+          setProgreso(66);
+        } finally {
+          setEstadoCargando(false);
+        }
+        break;
+
+      case 3:
+        if (username.trim() === '' || password.trim() === '') {
+          setError('Debe completar todos los campos.');
+          return;
+        }
+
+        try {
+          setEstadoCargando(true);
+
+          const usuarioExiste = await usernameYaExistente(username);
+
+          if (usuarioExiste) {
+            setError('Nombre de usuario no disponible.');
+            return;
+          }
+
+          setError('');
+          setProgreso(100);
+          alert('✅ Registro completado con éxito');
+        } finally {
+          const usuarioNuevo = await creacionUsuario(username, email, password, telefono)
+          login(usuarioNuevo)
+          navegate('/')
+          setEstadoCargando(false);
+        }
+        break;
     }
   };
 
@@ -73,17 +132,29 @@ export default function LoginRegister() {
   };
 
   return (
-    <Container className="mt-5" style={{ maxWidth: '500px' }}>
-      {/* Indicador visual de pasos */}
+    <Container className="mt-5" style={{ maxWidth: '500px', position: 'relative' }}>
+      {/* Spinner de carga */}
+      {estadoCargando && (
+        <div
+          className="spinner-overlay"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            backgroundColor: 'rgba(255,255,255,0.7)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            zIndex: 10,
+            borderRadius: '10px',
+          }}
+        >
+          <Spinner animation="border" variant="primary" role="status" />
+        </div>
+      )}
+
       <div className="progress-container mb-4">
-        {/*<div className="steps">
-          <div className={`step ${paso >= 1 ? 'active' : ''}`}>1</div>
-          <div className={`step ${paso >= 2 ? 'active' : ''}`}>2</div>
-          <div className={`step ${paso >= 3 ? 'active' : ''}`}>3</div>
-        </div>
-        */}
         <ProgressBar now={progreso} className="progress-line" />
-        </div>
+      </div>
 
       <Card className="p-4 shadow-sm text-center">
         {error && (
@@ -99,14 +170,17 @@ export default function LoginRegister() {
               ¡Bienvenido/a a <strong>Tienda Sol</strong>!
             </h4>
             <p className="text-muted mb-4">
-              Para comenzar, ingresa tu correo electrónico.  
-              Así podrás recibir nuestras ofertas y mantenerte en contacto.
+              Para comenzar, ingresa tu correo electrónico.
             </p>
 
             <div className="d-flex justify-content-center mb-3">
               <Image
                 src="/images/email.png"
-                style={{ maxWidth: '100px', marginTop: '2rem', marginBottom: '2rem' }}
+                style={{
+                  maxWidth: '100px',
+                  marginTop: '2rem',
+                  marginBottom: '2rem',
+                }}
                 roundedCircle
                 alt="Email icon"
               />
@@ -124,7 +198,9 @@ export default function LoginRegister() {
                 className="form-control mb-3"
                 placeholder="ejemplo@correo.com"
               />
-              <p className="text-muted mb-4">*Recuerde incluir el '@' en el email</p>
+              <p className="text-muted mb-4">
+                *Recuerde incluir el '@' en el email
+              </p>
             </div>
           </>
         )}
@@ -136,14 +212,15 @@ export default function LoginRegister() {
               ¡Perfecto, su email ha sido registrado <strong>exitosamente</strong>!
             </h4>
             <h5 className="mb-3">Continuemos con tu número de teléfono</h5>
-            <p className="text-muted mb-4">
-              Por favor, ingrese su número de teléfono para poder contactarnos con usted.
-            </p>
 
             <div className="d-flex justify-content-center mb-3">
               <Image
                 src="/images/phone.png"
-                style={{ maxWidth: '100px', marginTop: '2rem', marginBottom: '2rem' }}
+                style={{
+                  maxWidth: '100px',
+                  marginTop: '2rem',
+                  marginBottom: '2rem',
+                }}
                 roundedCircle
                 alt="Teléfono icon"
               />
@@ -176,7 +253,11 @@ export default function LoginRegister() {
             <div className="d-flex justify-content-center mb-3">
               <Image
                 src="/images/DefaultUserIcon.png"
-                style={{ maxWidth: '100px', marginTop: '2rem', marginBottom: '2rem' }}
+                style={{
+                  maxWidth: '100px',
+                  marginTop: '2rem',
+                  marginBottom: '2rem',
+                }}
                 roundedCircle
                 alt="User icon"
               />
@@ -210,10 +291,10 @@ export default function LoginRegister() {
         )}
 
         <div className="d-flex justify-content-between mt-4">
-          <Button variant="secondary" onClick={retroceder} disabled={paso === 1}>
+          <Button variant="secondary" onClick={retroceder} disabled={paso === 1 || estadoCargando}>
             Atrás
           </Button>
-          <Button variant="primary" onClick={avanzar}>
+          <Button variant="primary" onClick={avanzar} disabled={estadoCargando}>
             {paso < 3 ? 'Siguiente' : 'Finalizar'}
           </Button>
         </div>
