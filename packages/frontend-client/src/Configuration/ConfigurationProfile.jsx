@@ -4,21 +4,35 @@ import Tabs from 'react-bootstrap/Tabs';
 import Image from 'react-bootstrap/Image';
 import { useUser } from '../Context/UserContext';
 import UserCard from '../Components/Cards/UserCard/UserCard';
-import { useNavigate } from 'react-router';
+import { useNavigate } from 'react-router-dom';
 import { useEffect } from 'react';
+import Spinner from 'react-bootstrap/Spinner';
 
 export default function ConfigurationProfile() {
   const { usuario } = useUser();
+  const navigate = useNavigate();
 
-  const navigate = useNavigate()
+  useEffect(() => {
+    if (usuario === null) {
+      // Redirige al login si no hay usuario
+      navigate('/login');
+    }
+  }, [usuario, navigate]);
 
-    useEffect(() => {
-        if(usuario===null){
-            navigate('/login')
-        }
-        
-    }, [usuario, navigate])
-
+  // 🧠 Evita renderizar antes de tener usuario (previene errores)
+  if (!usuario) {
+    return (
+      <Container
+        className="d-flex justify-content-center align-items-center"
+        style={{ height: '60vh' }}
+      >
+        <div className="text-center">
+          <Spinner animation="border" variant="primary" className="mb-3" />
+          <p className="text-muted">Redirigiendo al login...</p>
+        </div>
+      </Container>
+    );
+  }
 
   return (
     <Container className="my-4">
@@ -27,10 +41,10 @@ export default function ConfigurationProfile() {
           src="images/DefaultUserIcon.png"
           roundedCircle
           style={{
-            width: "8rem",
-            height: "8rem",
-            objectFit: "cover",
-            border: "5px solid #007bff",
+            width: '8rem',
+            height: '8rem',
+            objectFit: 'cover',
+            border: '5px solid #007bff',
           }}
           className="mb-3 shadow-sm"
         />
@@ -45,7 +59,7 @@ export default function ConfigurationProfile() {
         </Tab>
 
         <Tab eventKey="profile" title="Perfil">
-          <UserCard></UserCard>
+          <UserCard />
         </Tab>
       </Tabs>
     </Container>
