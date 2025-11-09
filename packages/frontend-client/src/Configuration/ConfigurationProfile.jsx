@@ -7,6 +7,7 @@ import UserCard from '../Components/Cards/UserCard/UserCard';
 import { useNavigate } from 'react-router-dom';
 import { useEffect } from 'react';
 import Spinner from 'react-bootstrap/Spinner';
+import Pedidos from '../Components/Pedido/Pedidos';
 
 export default function ConfigurationProfile() {
   const { usuario } = useUser();
@@ -49,11 +50,9 @@ export default function ConfigurationProfile() {
         <h4 className="fw-bold">{usuario.nombre}</h4>
       </div>
 
-      <Tabs defaultActiveKey="profile" id="fill-tab" className="mb-3" fill>
+      <Tabs defaultActiveKey="pedido" id="fill-tab" className="mb-3" fill>
         <Tab eventKey="pedido" title="Estado de pedidos">
-          <Container fluid="md" className="text-center py-4">
-            <p className="text-muted">No hay pedidos registrados aún.</p>
-          </Container>
+          <Pedidos usuario={usuario} />
         </Tab>
 
         <Tab eventKey="profile" title="Perfil">
