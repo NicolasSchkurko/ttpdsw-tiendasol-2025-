@@ -1,4 +1,5 @@
 import usuarios from "../Mockdata/Usuarios.jsx"
+import { TipoUsuario } from "../utils/enums.js"
 
 //NOTA EZE IMPORTANTE: aca estoy usando el mock, pero a futuro no modifiquemas el nombre o los parametros de las funciones
 // solo reemplacemos el mock por la backend
@@ -46,10 +47,17 @@ const telefonoYaExistente = async (newTelefono) => {
   return listaUsuarios.some((u) => u.telefono === String(newTelefono));
 };
 
+const creacionUsuario = async (nombre, email, password, telefono) => {
+  const idGenerica = 12
+  const nuevoUsuario = {id: idGenerica, nombre: String(nombre), telefono: parseInt(telefono), email: String(email), rol: TipoUsuario.COMPRADOR}
+  return nuevoUsuario
+}
+
 export {
   getUserById,
   getUsers,
   usernameYaExistente,
   emailYaExistente,
   telefonoYaExistente,
+  creacionUsuario
 };
