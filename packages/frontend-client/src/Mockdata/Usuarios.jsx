@@ -33,7 +33,7 @@ const usuarios = [
   },
   {
     id: "5",
-    nombre: "Kiki",
+    nombre: "GameWorld",
     email: "Okms12@gmail.com",
     telefono: "1112354556",
     tipo: "vendedor",
