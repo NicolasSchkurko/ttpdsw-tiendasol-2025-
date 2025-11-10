@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Lora:wght@400;600&family=Montserrat:wght@300;400;600;700&display=swap');
 
 .footer-model {
-  background-color: #111;
+  background-color: rgb(255,144,140);
   color: #e5e5e5;
   padding: 2.5rem 1rem;
   font-family: 'Montserrat', sans-serif;
@@ -29,13 +29,13 @@
 .footer-section p,
 .footer-section a {
   font-size: 0.7rem;
-  color: #ccc;
+  color: #ffffff;
   line-height: 1.5;
   text-decoration: none;
 }
 
 .footer-section a:hover {
-  color: #ffcc00;
+  color: #ffffff;
   transition: color 0.3s ease;
 }
 
@@ -66,10 +66,10 @@
 }
 
 .footer-bottom {
-  border-top: 1px solid #333;
+  border-top: 1px solid #ffffff;
   margin-top: 2rem;
   padding-top: 1rem;
   text-align: center;
   font-size: 0.8rem;
-  color: #aaa;
+  color: #ffffff;
 }
