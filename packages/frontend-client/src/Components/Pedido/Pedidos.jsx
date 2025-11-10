@@ -36,7 +36,7 @@ export default function Pedidos({ usuario }) {
   }
 
   return (
-    <Container className="py-3" aria-label="Lista de pedidos del usuario">
+    <Container className="py-3 " aria-label="Lista de pedidos del usuario">
       <Accordion alwaysOpen>
         {pedidos.map((pedido, index) => (
           <Accordion.Item

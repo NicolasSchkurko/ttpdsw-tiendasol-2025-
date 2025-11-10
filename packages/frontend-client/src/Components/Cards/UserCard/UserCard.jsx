@@ -8,10 +8,16 @@ export default function UserCard(){
     const {usuario} = useUser()
     
     return(
-        <Container className="d-flex justify-content-center mt-4">
+        <Container className="d-flex justify-content-center mt-4" >
             <Card
-              className="shadow-sm border-0"
-              style={{ maxWidth: "400px", width: "100%" }}
+              className="border-2"
+              style={{
+                maxWidth: "400px",
+                width: "100%",
+                backgroundColor: "white",
+                boxShadow: "0 4px 15px rgba(0, 0, 0, 0.1)", // sombra suave
+                borderRadius: "10px",
+              }}
             >
               <Card.Body className="text-center">
                 <Card.Title className="mb-3">

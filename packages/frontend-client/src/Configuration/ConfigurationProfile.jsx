@@ -49,16 +49,24 @@ export default function ConfigurationProfile() {
         />
         <h4 className="fw-bold">{usuario.nombre}</h4>
       </div>
+      <Container
+        className="p-4 rounded"
+        style={{
+          backgroundColor: 'white',
+          borderRadius: '12px',
+          boxShadow: '0 4px 15px rgba(0, 0, 0, 0.3)', // ← sombreado elegante
+        }}
+      >
+        <Tabs defaultActiveKey="pedido" id="fill-tab" className="mb-3" fill >
+          <Tab eventKey="pedido" title="Estado de pedidos" style={{ backgroundColor: 'white', borderRadius: '10px', boxShadow: '0 4px 15px rgba(0, 0, 0, 0.12)'}}>
+            <Pedidos usuario={usuario} />
+          </Tab>
 
-      <Tabs defaultActiveKey="pedido" id="fill-tab" className="mb-3" fill>
-        <Tab eventKey="pedido" title="Estado de pedidos">
-          <Pedidos usuario={usuario} />
-        </Tab>
-
-        <Tab eventKey="profile" title="Perfil">
-          <UserCard />
-        </Tab>
-      </Tabs>
+          <Tab eventKey="profile" title="Perfil" style={{ backgroundColor: 'white', borderRadius: '10px'}}>
+            <UserCard />
+          </Tab>
+        </Tabs>
+      </Container>
     </Container>
   );
 }
