@@ -1,11 +1,12 @@
 import "./Header.css";
-import { Link, useNavigate, useLocation } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import SearchBar from "../SearchBar/SearchBar";
 import { useUser } from '../../Context/UserContext';
 import { useState, useRef, useEffect } from "react";
 import { LuSearch } from "react-icons/lu";
 import { LuShoppingCart } from "react-icons/lu";
-
+import NavDropdown from 'react-bootstrap/NavDropdown';
+import Button from "react-bootstrap/Button";
 // 1. RECIBIMOS LAS NUEVAS PROPS
 const Header = ({ inputValue, onInputChange, onSearchSubmit, onClearSearch }) => {
     const { usuario, logout } = useUser();
@@ -25,7 +26,7 @@ const Header = ({ inputValue, onInputChange, onSearchSubmit, onClearSearch }) =>
     }, [menuAbierto]);
 
     const navigate = useNavigate();
-    const location = useLocation();
+    //const location = useLocation();
 
     const handleLocalSubmit = (e) => {
         e.preventDefault();
@@ -37,8 +38,8 @@ const Header = ({ inputValue, onInputChange, onSearchSubmit, onClearSearch }) =>
         setMenuAbierto(prev => !prev);
     };
 
-    const [dropdownAbierto, setDropdownAbierto] = useState(false);
-    const toggleDropdown = () => setDropdownAbierto(prev => !prev);
+    //const [dropdownAbierto, setDropdownAbierto] = useState(false);
+    //const toggleDropdown = () => setDropdownAbierto(prev => !prev);
 
 
     return (
@@ -94,27 +95,74 @@ const Header = ({ inputValue, onInputChange, onSearchSubmit, onClearSearch }) =>
                     </div>
                 )}
             </div>
-            <div className="acciones-generales">
-                    <Link to="/productos">
-                        <button className="productos-button">Todo</button>
-                    </Link>
-                    <Link to="/productos/ofertas">
-                        <button className="productos-button">Ofertas</button>
-                    </Link>
-                    <Link to="/productos/nuevo">
-                        <button className="productos-button">Nuevo</button>
-                    </Link>
-                    <div className="dropdown">
-                        <button className="productos-button" onClick={toggleDropdown}>Categorias</button>
-                        {dropdownAbierto && (
-                            <ul className="dropdown-list">
-                                <li>Opción 1</li>
-                                <li>Opción 2</li>
-                                <li>Opción 3</li>
-                            </ul>
-                        )}
-                    </div>
-                </div>
+            <div
+  className="d-flex justify-content-start align-items-center gap-0 border-0 rounded position-relative py-1 px-2"
+  style={{
+    backgroundColor: '#47525D',
+  }}
+>
+  <Button
+    as={Link}
+    to="/productos"
+    variant="light"
+    className="border-0 rounded-0 px-4 fw-semibold"
+    style={{
+      backgroundColor: '#47525D',
+      color: 'white',
+    }}
+  >
+    Todo
+  </Button>
+
+  <Button
+    as={Link}
+    to="/productos/ofertas"
+    variant="light"
+    className="border-0 rounded-0 px-4 fw-semibold"
+    style={{
+      backgroundColor: '#47525D',
+      color: 'white',
+    }}
+  >
+    Ofertas
+  </Button>
+
+  <Button
+    as={Link}
+    to="/productos/nuevo"
+    variant="light"
+    className="border-0 rounded-0 px-4 fw-semibold"
+    style={{
+      backgroundColor: '#47525D',
+      color: 'white',
+    }}
+  >
+    Nuevo
+  </Button>
+
+  <NavDropdown
+    title={<span style={{ color: 'white', fontWeight: '600' }}>Categorías</span>}
+    id="categorias-dropdown"
+    menuVariant="light"
+    className="rounded-0"
+    style={{
+      backgroundColor: '#47525D',
+      border: 'none',
+    }}
+  >
+    <NavDropdown.Item as={Link} to="/productos/categoria/1">
+      Opción 1
+    </NavDropdown.Item>
+    <NavDropdown.Item as={Link} to="/productos/categoria/2">
+      Opción 2
+    </NavDropdown.Item>
+    <NavDropdown.Item as={Link} to="/productos/categoria/3">
+      Opción 3
+    </NavDropdown.Item>
+  </NavDropdown>
+</div>
+
+
         </header>
 
     );

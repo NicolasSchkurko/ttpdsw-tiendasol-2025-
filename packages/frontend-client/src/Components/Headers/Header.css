@@ -2,7 +2,7 @@
 /* === LAYOUT MÓVIL (Angosto) < 800px === */
 /* ======================================= */
 .header-web {
-  background-color: rgb(255,222,233);
+  background-color: #5D6C7A;
   color: white;
   box-shadow: 0 10px 9px rgba(0, 0, 0, 0.3);
   padding: 1rem;
@@ -33,7 +33,7 @@
   font-family: "Bagel Fat One", system-ui;
   font-size: 1.3rem;
   font-weight: 500;
-  color: rgb(228, 77, 50);
+  color: white;
   padding: 0;
   margin: 0;
   text-align: center; 
@@ -47,7 +47,7 @@
   font-family: "Bagel Fat One", system-ui;
   font-size: 2rem;
   font-weight: 500;
-  color: rgb(228, 77, 50);
+  color: #FADD87;
   cursor: pointer;
   text-decoration: none;
 
@@ -71,7 +71,7 @@
 .cart-link {
   order: 2;
   margin-left: auto;
-  color: rgb(228, 77, 50);
+  color:#FADD87;
 }
 
 /* Fila 2: Botones (centrados) */
@@ -106,7 +106,7 @@
 }
 
 .login-link {
-  background-color:  rgb(228, 77, 50);
+  background-color: #FADD87;
   color: white;
   font-weight: 600;
   border: none;
@@ -118,7 +118,7 @@
 }
 
 .login-link2 {
-  background-color:  rgb(255, 160, 143);
+  background-color: #FADD87;
   color: white;
   font-weight: 600;
   border: none;
@@ -140,7 +140,7 @@
 }
 .search-button {
   background: none;
-  color: rgb(228, 77, 50);
+  color: #FADD87;
   font-weight: 600;
   border: none;
   border-radius: 1rem;
@@ -159,6 +159,8 @@
 }
 
 .productos-button {
+  color: #FADD87;
+  font-weight: 700;
   background: none;
   border: none;
 }
