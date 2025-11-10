@@ -1,35 +1,82 @@
 /* ======================================= */
 /* === LAYOUT MÓVIL (Angosto) < 800px === */
 /* ======================================= */
-
 .header-web {
-  background-color: #252D4D;
+  background-color: rgb(255,222,233);
   color: white;
   box-shadow: 0 10px 9px rgba(0, 0, 0, 0.3);
   padding: 1rem;
   box-sizing: border-box;
 
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;       /* ✅ ahora los hijos se apilan verticalmente */
+  gap: 0.3rem;                  /* espacio entre barra celeste y contenido */
+
+}
+
+.header-content {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
   gap: 1rem;
 }
 
-/* Fila 1: Logo (izquierda) */
-.logo-link {
-  order: 1; 
+.barra-celeste {
+  height: 30px;
+  background-color: #a2d9f7;
+  margin: -1rem -1rem 0 -1rem;
+}
+
+.texto-publicitario {
+  font-family: "Bagel Fat One", system-ui;
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: rgb(228, 77, 50);
+  padding: 0;
+  margin: 0;
+  text-align: center; 
+}
+
+.nombre-tienda{
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font-family: "Bagel Fat One", system-ui;
+  font-size: 2rem;
+  font-weight: 500;
+  color: rgb(228, 77, 50);
+  cursor: pointer;
+  text-decoration: none;
+
+  display: flex;              /* activa flexbox */
+  align-items: center;        /* centra verticalmente */
+  justify-content: center;    /* centra horizontalmente */
+  height: 3.5rem;             /* igual que los íconos */
+  line-height: normal;        /* evita conflictos con flex */
+
+}
+
+.nombre-tienda:hover,
+.nombre-tienda:focus,
+.nombre-tienda:focus-visible {
+  background-color: rgba(255, 255, 255, 0.468); /* fondo blanquecino translúcido */
+  border-radius: 0.5rem;                      /* opcional: suaviza el borde */
+  outline: none;                              /* por si el navegador tiene una linea*/
 }
 
 /* Fila 1: Carrito (derecha) */
 .cart-link {
   order: 2;
   margin-left: auto;
+  color: rgb(228, 77, 50);
 }
 
 /* Fila 2: Botones (centrados) */
 .login-group {
   order: 3;
-  flex-basis: 100%; 
 
   display: flex;
   justify-content: center; 
@@ -38,25 +85,28 @@
 
 /* Fila 3: Búsqueda */
 .header-search-group {
-  order: 4;
-  flex-basis: 100%; 
-
   display: flex;
+  align-items: center;
   gap: 0.5rem;
+  max-width: 450px;
+  width: 100%;
 }
 
+.login-group,
+.header-search-group {
+  flex-basis: auto;
+  flex-grow: 0;
+  flex-shrink: 1;
+}
 
 .logo-link img {
   width: 3.5rem;
   height: 3.5rem;
   object-fit: contain;
 }
-.cart-link img {
-  width: 3.25rem;
-  height: 3.25rem;
-}
+
 .login-link {
-  background-color: #007bff;
+  background-color:  rgb(228, 77, 50);
   color: white;
   font-weight: 600;
   border: none;
@@ -66,25 +116,75 @@
   cursor: pointer;
   font-family: "Inter", sans-serif;
 }
+
+.login-link2 {
+  background-color:  rgb(255, 160, 143);
+  color: white;
+  font-weight: 600;
+  border: none;
+  border-radius: 1rem;
+  padding: 0.6rem 1rem;
+  font-size: 1rem;
+  cursor: pointer;
+  font-family: "Inter", sans-serif;
+}
+
 .header-search-group input {
-    flex-grow: 1;
+    flex: 1 1 auto;
     width: 0;
-    min-width: 50px;
+    min-width: 100px;
     padding: 0.6rem;
     border: none;
     border-radius: 1rem;
     font-size: 1rem;
 }
 .search-button {
-  background-color: #007bff;
-  color: white;
+  background: none;
+  color: rgb(228, 77, 50);
   font-weight: 600;
   border: none;
   border-radius: 1rem;
-  padding: 0.6rem 1.2rem;
+  padding: auto;
   font-size: 1rem;
   cursor: pointer;
   font-family: "Inter", sans-serif;
+
+  display: flex;              /* activa flexbox */
+  align-items: center;        /* centra verticalmente */
+  justify-content: center;    /* centra horizontalmente */
+}
+
+.search-button:hover svg {
+  color: #ffffff;
+}
+
+.productos-button {
+  background: none;
+  border: none;
+}
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 0.5rem;
+  list-style: none;
+  z-index: 10;
+}
+
+.acciones-generales{
+  display: flex;
+  justify-content: left;
+  gap: 3rem;
+  padding: 0rem 0;
 }
 
 
@@ -129,7 +229,7 @@
   height: 40px;
   border-radius: 50%;
   overflow: hidden;
-  border: 2px solid #007bff;
+  border: 2px solid rgb(228, 77, 50);
   display: flex;
   align-items: center;
   justify-content: center;

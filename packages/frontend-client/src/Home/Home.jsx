@@ -1,107 +1,46 @@
-import './Home.css'
-import ProductCarousel from "../Components/ProductCarousel/ProductCarousel"
-import { useEffect, useState, useMemo } from "react";
-import { getProductsSlowly } from "../Service/ProductosService" 
-import Loading from '../Components/Loading/Loading'
-import Filter from '../Components/Filters/Filter';
+import './Home.css';
+import ProductCarousel from "../Components/ProductCarousel/ProductCarousel";
+import { useEffect, useState } from "react";
+import { getProductsSlowly } from "../Service/ProductosService";
+import Loading from '../Components/Loading/Loading';
 import ContentCarousel from '../Carousel/ContentCarousel/ContentCarousel';
-import CustomPagination from '../Components/Pagination/Paginacion';
 
-const Home = ({ appliedFilter}) => { 
-    
-    const [allProducts, setAllProducts] = useState([])
-    const [page, setPage] = useState(0)
-    const [loading, setLoading] = useState(true)
-    const itemsPerPage = 8 
+const Home = () => {
+  const [allProducts, setAllProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-    useEffect(() => {
-        const cargarProductos = async () => {
-            const products = await getProductsSlowly();
-            setAllProducts(products);
-            setLoading(false);
-        };
-        cargarProductos();
-    }, []);
+  useEffect(() => {
+    const cargarProductos = async () => {
+      const products = await getProductsSlowly();
+      setAllProducts(products);
+      setLoading(false);
+    };
+    cargarProductos();
+  }, []);
 
-    // FILTRADO
-    const [filtros, setFiltros] = useState({});
-    const filteredProducts = useMemo(() => {
-        return allProducts.filter(product => {
-            const cumpleTexto = !appliedFilter || product.name.toLowerCase().includes(appliedFilter.toLowerCase());
-            const cumpleCategoria = !filtros.categoria || product.categoria === filtros.categoria;
-            const cumpleMin = !filtros.precioMin || product.precio >= filtros.precioMin;
-            const cumpleMax = !filtros.precioMax || product.precio <= filtros.precioMax;
-            return cumpleTexto && cumpleCategoria && cumpleMin && cumpleMax;
-        });
-    }, [allProducts, appliedFilter, filtros]);
+  if (loading) {
+    return <Loading />;
+  }
 
-    // Si el filtro cambia, volvemos a la página 1
-    useEffect(() => {
-        setPage(0);
-    }, [appliedFilter, filtros]);
+  // Mostrar solo los primeros 4 productos
+  const visibleProducts = allProducts.slice(0, 8);
 
-
-    if (loading) {
-        return <Loading />
-    }
-
-    // PAGINACIÓN (sobre lista FILTRADA)
-    const startIndex = page * itemsPerPage
-    const endIndex = startIndex + itemsPerPage
-    const visibleProducts = filteredProducts.slice(startIndex, endIndex)
-
-    /*
-    const handleNext = () => {
-        if (endIndex < filteredProducts.length) {
-            setPage(prev => prev + 1)
-        }
-    }
-
-    const handlePrev = () => {
-        if (page > 0) {
-            setPage(prev => prev - 1)
-        }
-    }
-    */
-    return (
-        <div className="home-container">
-            {/* El filtro ahora es una sidebar */}
-            <div>
-                <Filter productos={allProducts} onFilterChange={setFiltros} />
-            </div>
-            {/* ¡¡CAMBIO CRÍTICO!! Envolvemos el resto en <main> */}
-            <main className="main-content">
-                {/* Título dinámico */}
-                <h1 className="carousel-title">
-                    {appliedFilter ? `Resultados para "${appliedFilter}"` : "¡Nuestras sugerencias especiales!"}
-                </h1>
-
-                <div carousel-wrapper>
-                    <ContentCarousel />
-                </div>
-
-                <ProductCarousel productos={visibleProducts} />
-
-                {/* Mensaje si no hay resultados */}
-                {filteredProducts.length === 0 && !loading && (
-                    <p className="no-products-message">
-                        No se encontraron productos para tu búsqueda.
-                    </p>
-                )}
-
-                {/* Ocultamos la paginación si no hay resultados */}
-                {filteredProducts.length > 0 && (
-                    <>
-                        <CustomPagination 
-                            currentPage={page+1}
-                            totalPages={Math.ceil(filteredProducts.length/itemsPerPage)}
-                            onPageChange={(newPage) => setPage(newPage - 1)}
-                        />
-                    </>
-                )}
-            </main>
+  return (
+    <div className="home-container">
+      <main className="main-content">
+        <div className="carousel-wrapper">
+          <ContentCarousel />
         </div>
-    )
-}
 
-export default Home
+        <h1 className="productos-recomendados">
+          ¡Nuestras sugerencias especiales!
+        </h1>
+        <hr className="linea" />
+
+        <ProductCarousel productos={visibleProducts} />
+      </main>
+    </div>
+  );
+};
+
+export default Home;

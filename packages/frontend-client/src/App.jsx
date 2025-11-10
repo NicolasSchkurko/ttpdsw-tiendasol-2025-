@@ -1,6 +1,7 @@
-import { BrowserRouter, Routes, Route} from 'react-router-dom';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Home from './Home/Home';
 import ProductPage from './Components/ProductPage/ProductPage';
+import ProductsPage from './ProductsPage/ProductsPage';
 import LoginPage from './Login/LoginPage.jsx/LoginPage';
 import LoginPresentation from './Login/LogingPresetation/LoginPresetation';
 import { useState } from 'react';
@@ -37,31 +38,34 @@ function App() {
   return (
     <UserProvider>
       <CarritoProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={
-            <PageDesing inputValue={inputValue}
-            onInputChange={handleInputChange}
-            onSearchSubmit={handleSearchSubmit}
-            onClearSearch={handleClearSearch}>
-          </PageDesing>}>
-          <Route
-            index
-            element={
-              <Home
-                appliedFilter={appliedFilter}
+        <BrowserRouter>
+          <Routes>
+            <Route
+              path="/"
+              element={
+                <PageDesing
+                  inputValue={inputValue}
+                  onInputChange={handleInputChange}
+                  onSearchSubmit={handleSearchSubmit}
+                  onClearSearch={handleClearSearch}
+                />
+              }
+            >
+
+              <Route
+                index
+                element={<Home/>}
               />
-            }
-          />
-          <Route path="/login" element={<LoginPresentation />} />
-          <Route path="/login/register" element={<LoginRegisterUser />} />
-          <Route path="/bienvenida" element={<LoginPage />} />
-          <Route path="/productos/:id" element={<ProductPage/>}/>
-          <Route path="/checkout" element={<Checkout/>}/>
-          <Route path='/configuracion' element={<ConfigurationProfile />}/>
-          </Route>
-        </Routes>
-      </BrowserRouter>
+              <Route path="/login" element={<LoginPresentation />} />
+              <Route path="/login/register" element={<LoginRegisterUser />} />
+              <Route path="/bienvenida" element={<LoginPage />} />
+              <Route path="productos" element={<ProductsPage appliedFilter={appliedFilter}/>} />
+              <Route path="/productos/:id" element={<ProductPage />} />
+              <Route path="/checkout" element={<Checkout />} />
+              <Route path='/configuracion' element={<ConfigurationProfile />} />
+            </Route>
+          </Routes>
+        </BrowserRouter>
       </CarritoProvider>
     </UserProvider>
   );

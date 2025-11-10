@@ -1,11 +1,23 @@
 .page-layout {
+  background: linear-gradient(rgb(255,220,120) 30%,rgb(255,144,140) 70%);
   display: flex;
   flex-direction: column;
   min-height: 100vh; /* ocupa toda la altura de la ventana */
+}
+
+.fondo-sticker {
+  position: absolute;
+  bottom: 0; /* o top: 0, según dónde lo quieras */
+  right: -90px;
+  width: 600px; /* ajustá el tamaño */
+  z-index: 0; /* detrás de todo */
+  pointer-events: none; /* no interfiere con clics */
 }
 
 /* El contenido principal crece para empujar el footer hacia abajo */
 .page-design {
   flex: 1; /* toma todo el espacio disponible entre header y footer */
   padding: 2rem 0; /* opcional: agrega aire */
+  position: relative;
+  overflow: hidden;
 }
