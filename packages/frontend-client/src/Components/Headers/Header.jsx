@@ -105,11 +105,7 @@ const Header = ({ inputValue, onInputChange, onSearchSubmit, onClearSearch }) =>
     as={Link}
     to="/productos"
     variant="light"
-    className="border-0 rounded-0 px-4 fw-semibold"
-    style={{
-      backgroundColor: '#AF672C',
-      color: 'white',
-    }}
+    className="nav-btn-light"
   >
     Todo
   </Button>
@@ -118,11 +114,7 @@ const Header = ({ inputValue, onInputChange, onSearchSubmit, onClearSearch }) =>
     as={Link}
     to="/productos/ofertas"
     variant="light"
-    className="border-0 rounded-0 px-4 fw-semibold"
-    style={{
-      backgroundColor: '#AF672C',
-      color: 'white',
-    }}
+    className='nav-btn-light' 
   >
     Ofertas
   </Button>
@@ -131,11 +123,7 @@ const Header = ({ inputValue, onInputChange, onSearchSubmit, onClearSearch }) =>
     as={Link}
     to="/productos/nuevo"
     variant="light"
-    className="border-0 rounded-0 px-4 fw-semibold"
-    style={{
-      backgroundColor: '#AF672C',
-      color: 'white',
-    }}
+    className='nav-btn-light' 
   >
     Nuevo
   </Button>
@@ -144,11 +132,7 @@ const Header = ({ inputValue, onInputChange, onSearchSubmit, onClearSearch }) =>
     title={<span style={{ color: 'white', fontWeight: '600' }}>Categorías</span>}
     id="categorias-dropdown"
     menuVariant="light"
-    className="rounded-0"
-    style={{
-      backgroundColor: '#AF672C',
-      border: 'none',
-    }}
+    className='nav-btn-light' 
   >
     <NavDropdown.Item as={Link} to="/productos/categoria/1">
       Opción 1

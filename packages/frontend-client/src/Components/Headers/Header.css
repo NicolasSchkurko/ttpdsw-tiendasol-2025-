@@ -105,29 +105,26 @@
   object-fit: contain;
 }
 
-.login-link {
-  background-color: #FADD87;
-  color: white;
-  font-weight: 600;
-  border: none;
+.login-link,
+.login-link2 {
+  background-color: #6C68F6;
+  color: #EA86F6;
+  font-weight: 100;
+  border: 1.75px solid black;       /* 🟩 borde negro de 2 píxeles */
   border-radius: 1rem;
-  padding: 0.6rem 1rem;
-  font-size: 1rem;
+  padding: 0.4rem 1rem;
+  font-size: 1.25rem;
   cursor: pointer;
-  font-family: "Inter", sans-serif;
+  font-family: "Bagel Fat One", system-ui;
+  transition: all 0.2s ease;     /* animación suave */
 }
 
-.login-link2 {
-  background-color: #FADD87;
-  color: white;
-  font-weight: 600;
-  border: none;
-  border-radius: 1rem;
-  padding: 0.6rem 1rem;
-  font-size: 1rem;
-  cursor: pointer;
-  font-family: "Inter", sans-serif;
+.login-link:hover,
+.login-link2:hover {
+  background-color: white;       /* al pasar el mouse cambia fondo */
+  color: black;                  /* texto negro */
 }
+
 
 .header-search-group input {
     flex: 1 1 auto;
@@ -187,6 +184,15 @@
   justify-content: left;
   gap: 3rem;
   padding: 0rem 0;
+}
+
+.nav-btn-light {
+  transform: scaleY(.9); /* aplana verticalmente un poco */
+  letter-spacing: 1px;    /* compensa la forma */
+  background-color: #AF672C;
+  font-family: "Bagel Fat One"; 
+  color: white;
+  border: none;
 }
 
 
