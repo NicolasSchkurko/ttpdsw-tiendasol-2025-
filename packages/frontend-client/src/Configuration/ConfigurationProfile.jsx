@@ -8,6 +8,7 @@ import { useNavigate } from 'react-router-dom';
 import { useEffect } from 'react';
 import Spinner from 'react-bootstrap/Spinner';
 import Pedidos from '../Components/Pedido/Pedidos';
+import ProductCreator from '../Components/ProductCreator/ProductCreator';
 
 export default function ConfigurationProfile() {
   const { usuario } = useUser();
@@ -64,6 +65,10 @@ export default function ConfigurationProfile() {
 
           <Tab eventKey="profile" title="Perfil" style={{ backgroundColor: 'white', borderRadius: '10px'}}>
             <UserCard />
+          </Tab>
+
+          <Tab eventKey="productCreation" title="Crear nuevo producto" style={{ backgroundColor: 'white', borderRadius: '10px'}}>
+            <ProductCreator></ProductCreator>
           </Tab>
         </Tabs>
       </Container>
