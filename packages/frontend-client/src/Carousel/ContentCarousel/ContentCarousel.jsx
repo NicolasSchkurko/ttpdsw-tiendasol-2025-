@@ -16,15 +16,22 @@ function ContentCarousel() {
       >
         <Carousel.Item>
           <div className="carousel-image-container">
-            <img src="/images/lampara.png" alt="Entrega de Paquete" className="carousel-image" />
+            <img src="/images/FunkyImages/FunkyVibes1.jpg" alt="Entrega de Paquete" className="carousel-image" />
           </div>
         </Carousel.Item>
 
         <Carousel.Item>
           <div className="carousel-image-container">
-            <img src="/images/tocadisco.png" alt="Compra desde el celular" className="carousel-image" />
+            <img src="/images/FunkyImages/FunkyVibes2.jpg" alt="Compra desde el celular" className="carousel-image" />
           </div>
         </Carousel.Item>
+
+        <Carousel.Item>
+          <div className="carousel-image-container">
+            <img src="/images/FunkyImages/FunkyVibes3.jpg" alt="Compra desde el celular" className="carousel-image" />
+          </div>
+        </Carousel.Item>
+
       </Carousel>
     </div>
 
