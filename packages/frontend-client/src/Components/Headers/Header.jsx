@@ -96,55 +96,55 @@ const Header = ({ inputValue, onInputChange, onSearchSubmit, onClearSearch }) =>
                 )}
             </div>
             <div
-  className="d-flex justify-content-start align-items-center gap-0 border-0 rounded position-relative py-1 px-2"
-  style={{
-    backgroundColor: '#AF672C',
-  }}
->
-  <Button
-    as={Link}
-    to="/productos"
-    variant="light"
-    className="nav-btn-light"
-  >
-    Todo
-  </Button>
+              className="d-flex justify-content-start align-items-center gap-0 border-0 rounded position-relative py-1 px-2"
+              style={{
+                backgroundColor: '#AF672C',
+              }}
+            >
+              <Button
+                as={Link}
+                to="/productos"
+                variant="light"
+                className="nav-btn-light"
+              >
+                Todo
+              </Button>
 
-  <Button
-    as={Link}
-    to="/productos/ofertas"
-    variant="light"
-    className='nav-btn-light' 
-  >
-    Ofertas
-  </Button>
+              <Button
+                as={Link}
+                to="/productos/ofertas"
+                variant="light"
+                className='nav-btn-light' 
+              >
+                Ofertas
+              </Button>
 
-  <Button
-    as={Link}
-    to="/productos/nuevo"
-    variant="light"
-    className='nav-btn-light' 
-  >
-    Nuevo
-  </Button>
+              <Button
+                as={Link}
+                to="/productos/nuevo"
+                variant="light"
+                className='nav-btn-light' 
+              >
+                Nuevo
+              </Button>
 
-  <NavDropdown
-    title={<span style={{ color: 'white', fontWeight: '600' }}>Categorías</span>}
-    id="categorias-dropdown"
-    menuVariant="light"
-    className='nav-btn-light' 
-  >
-    <NavDropdown.Item as={Link} to="/productos/categoria/1">
-      Opción 1
-    </NavDropdown.Item>
-    <NavDropdown.Item as={Link} to="/productos/categoria/2">
-      Opción 2
-    </NavDropdown.Item>
-    <NavDropdown.Item as={Link} to="/productos/categoria/3">
-      Opción 3
-    </NavDropdown.Item>
-  </NavDropdown>
-</div>
+              <NavDropdown
+                title={<span style={{ color: 'white', fontWeight: '600' }}>Categorías</span>}
+                id="categorias-dropdown"
+                menuVariant="light"
+                className='nav-btn-light' 
+              >
+                <NavDropdown.Item as={Link} to="/productos/categoria/1">
+                  Opción 1
+                </NavDropdown.Item>
+                <NavDropdown.Item as={Link} to="/productos/categoria/2">
+                  Opción 2
+                </NavDropdown.Item>
+                <NavDropdown.Item as={Link} to="/productos/categoria/3">
+                  Opción 3
+                </NavDropdown.Item>
+              </NavDropdown>
+            </div>
 
 
         </header>

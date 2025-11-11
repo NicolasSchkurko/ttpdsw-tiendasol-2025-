@@ -1,21 +1,22 @@
 .carousel-wrapper {
-  width: 90%;
-  margin: 0 auto;
+  width: 100%;              /* 🔥 Antes: 90% */
+  margin: 0;
   position: relative;
 }
 
 .carousel-image-container {
-  width: 100%;
-  height: 400px;               /* Altura por defecto en escritorio */
+  width: 100vw;              /* 🔥 ocupa todo el ancho de la ventana */
+  max-width: 100%;           /* evita desbordes */
+  margin: 0;
   position: relative;
   overflow: hidden;
-  margin: 0 auto;
+  height: 400px;             /* altura de escritorio */
 }
 
 .carousel-image {
   width: 100%;
   height: 100%;
-  object-fit: cover;           /* Se adapta y recorta sobrante */
+  object-fit: cover;
   object-position: center;
 }
 
@@ -41,11 +42,13 @@
 }
 
 .carousel-control-prev {
-  left: -25px !important;
+  left: 30px !important;   /* 🔥 más hacia adentro */
 }
+
 .carousel-control-next {
-  right: -25px !important;
+  right: 30px !important;  /* 🔥 más hacia adentro */
 }
+
 
 .custom-prev-icon,
 .custom-next-icon {
@@ -61,11 +64,6 @@
   left: 0;
   width: 100%;
   height: 30%;
-  background: linear-gradient(
-    to top,
-    rgba(0, 0, 0, 0.6),
-    rgba(0, 0, 0, 0)
-  );
   pointer-events: none;
 }
 
@@ -75,6 +73,14 @@
     aspect-ratio: 16 / 9;   /* 🔥 más ancho que alto */
     height: auto;           /* deja que la altura se calcule automáticamente */
   }
+
+  .carousel-control-prev {
+    left: 15px !important;
+  }
+  .carousel-control-next {
+    right: 15px !important;
+  }
+  
 }
 
 /* 💻 Tablets */
