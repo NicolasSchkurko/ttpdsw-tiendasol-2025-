@@ -98,7 +98,7 @@ const Header = ({ inputValue, onInputChange, onSearchSubmit, onClearSearch }) =>
             <div
   className="d-flex justify-content-start align-items-center gap-0 border-0 rounded position-relative py-1 px-2"
   style={{
-    backgroundColor: '#47525D',
+    backgroundColor: '#AF672C',
   }}
 >
   <Button
@@ -107,7 +107,7 @@ const Header = ({ inputValue, onInputChange, onSearchSubmit, onClearSearch }) =>
     variant="light"
     className="border-0 rounded-0 px-4 fw-semibold"
     style={{
-      backgroundColor: '#47525D',
+      backgroundColor: '#AF672C',
       color: 'white',
     }}
   >
@@ -120,7 +120,7 @@ const Header = ({ inputValue, onInputChange, onSearchSubmit, onClearSearch }) =>
     variant="light"
     className="border-0 rounded-0 px-4 fw-semibold"
     style={{
-      backgroundColor: '#47525D',
+      backgroundColor: '#AF672C',
       color: 'white',
     }}
   >
@@ -133,7 +133,7 @@ const Header = ({ inputValue, onInputChange, onSearchSubmit, onClearSearch }) =>
     variant="light"
     className="border-0 rounded-0 px-4 fw-semibold"
     style={{
-      backgroundColor: '#47525D',
+      backgroundColor: '#AF672C',
       color: 'white',
     }}
   >
@@ -146,7 +146,7 @@ const Header = ({ inputValue, onInputChange, onSearchSubmit, onClearSearch }) =>
     menuVariant="light"
     className="rounded-0"
     style={{
-      backgroundColor: '#47525D',
+      backgroundColor: '#AF672C',
       border: 'none',
     }}
   >
