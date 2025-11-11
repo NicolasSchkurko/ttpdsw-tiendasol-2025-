@@ -32,6 +32,12 @@ function ContentCarousel() {
           </div>
         </Carousel.Item>
 
+        <Carousel.Item>
+          <div className="carousel-image-container">
+            <img src="/images/FunkyImages/FunkyVibes4.jpg" alt="Compra desde el celular" className="carousel-image" />
+          </div>
+        </Carousel.Item>
+
       </Carousel>
     </div>
 
