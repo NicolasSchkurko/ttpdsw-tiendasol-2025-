@@ -47,8 +47,10 @@ export class PedidoService {
           pedidoDto.moneda,
           pedidoDto.direccionDeEntrega,
         );
-
+        console.log("QQQQQQQQQQQQQQQQQQQ")
         return this.pedidoRepository.crear(nuevoPedido).then((pedidoCreado) => {
+          console.log(pedidoCreado.vendedor)
+          console.log(pedidoCreado.comprador)
           return this.notificacionService
             .notificarPedidoCreado({
               vendedor: pedidoCreado.vendedor,

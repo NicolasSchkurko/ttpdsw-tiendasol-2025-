@@ -35,6 +35,7 @@ export class ProductoService {
           productoDto.fotos,
           productoDto.disponible,
         );
+        console.log(nuevoProducto.toJSON())
 
         // Persist the product
         return this.productoRepository.crear(nuevoProducto);

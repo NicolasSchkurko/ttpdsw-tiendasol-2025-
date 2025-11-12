@@ -73,7 +73,7 @@ export const productoSchema = new mongoose.Schema({
 // _id generado automáticamente
 export const productoSchema2 = new mongoose.Schema(
   {
-    id: { type: String, required: true, unique: true },
+    id: String,
     vendedor: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Users",
