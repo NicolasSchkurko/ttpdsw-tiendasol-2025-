@@ -17,6 +17,7 @@ export class ProductoService {
     return this.usuarioService
       .buscarUsuarioPorId(productoDto.vendedorId)
       .then((vendedor) => {
+        console.log(vendedor)
         if (vendedor.tipo !== "vendedor") {
           throw new NoEsVendedor(productoDto.vendedorId);
         }

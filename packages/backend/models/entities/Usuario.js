@@ -10,17 +10,19 @@ class Usuario {
    */
   id;
   nombre;
+  password;
   email;
   telefono;
   tipo;
   fechaAlta;
 
-  constructor(id, nombre, email, telefono, tipo, fechaAlta) {
+  constructor(id, nombre, email, telefono, tipo, password = null, fechaAlta) {
     this.id = id;
     this.nombre = nombre;
     this.email = email;
     this.telefono = telefono;
     this.tipo = tipo;
+    this.password = password;
     this.fechaAlta = fechaAlta;
   }
 
@@ -31,9 +33,11 @@ class Usuario {
       email: this.email,
       telefono: this.telefono,
       tipo: this.tipo,
+      password: this.password,
       fechaAlta: this.fechaAlta,
     };
   }
+  
 }
 
 export { Usuario };

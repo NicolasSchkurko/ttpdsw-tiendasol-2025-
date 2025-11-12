@@ -17,17 +17,16 @@ export class ProductoRepository {
    * @returns {Promise<Producto>} El producto creado.
    */
   crear(producto) {
-    return this.ProductoModel.findOne()
-      .sort({ id: -1 })
-      .then((ultimoProducto) => {
-        const maxId = ultimoProducto ? parseInt(ultimoProducto.id) : 0;
-        producto.id = String(maxId + 1);
-        return this.ProductoModel.create(producto.toJSON());
-      })
-      .then((newProduct) => {
-        return mapToProducto(newProduct);
-      });
-  }
+  return this.ProductoModel.find()
+    .lean()
+    .then((productos) => {
+      const ids = productos.map((p) => parseInt(p.id));
+      const maxId = ids.length > 0 ? Math.max(...ids) : 0;
+      producto.id = String(maxId + 1);
+      return this.ProductoModel.create(producto.toJSON());
+    })
+    .then((newProduct) => mapToProducto(newProduct));
+}
 
   /**
    * Busca un producto por su ID en Mongo.

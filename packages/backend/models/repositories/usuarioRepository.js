@@ -110,13 +110,15 @@ export class UsuarioRepository {
 
 function mapToUsuario(dataObject) {
   if (!dataObject) return null;
-  const { id, nombre, email, telefono, tipo, fechaAlta } = dataObject;
+  const { id, nombre, email,password,  telefono, tipo, fechaAlta } = dataObject;
+  console.log(dataObject)
   return new Usuario(
     String(id),
     nombre,
     email,
     telefono,
     tipo,
+    password,
     new Date(fechaAlta),
   );
 }

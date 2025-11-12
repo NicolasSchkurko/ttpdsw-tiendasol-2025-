@@ -8,6 +8,7 @@ export class ProductoController {
 
   crear(req, res, next) {
     const result = crearProductoSchema.safeParse(req.body);
+    console.log(result)
     if (result.error) {
       throw new ErrorDeValidacion("body", result.error.errors);
     }

@@ -17,6 +17,7 @@ export const idSchema = z.object({
 
 export const crearUsuarioSchema = z.object({
   nombre: z.string().min(1, "El nombre es requerido."),
+  password: z.string().min(7, "La contraseña necesita al menos 7 caracteres"),
   email: z.email("El formato del email no es válido."),
   telefono: z.string().min(1, "El teléfono es requerido."),
   tipo: z.enum(
@@ -37,7 +38,7 @@ export const crearProductoSchema = z.object({
   moneda: z.string().default("ARS"),
   categorias: z.array(z.string()).optional(),
   stock: z.number().int().min(0, "El stock no puede ser negativo."),
-  fotos: z.array(z.url("Debe ser una URL válida.")).optional(),
+  fotos: z.array(z.string()).optional(),
   disponible: z.boolean().default(true),
 });
 

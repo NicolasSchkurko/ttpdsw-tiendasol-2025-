@@ -16,13 +16,14 @@ export class UsuarioService {
       .chequeoRegistro(usuarioDto.email, usuarioDto.telefono)
       .then(() => {
         const nuevoUsuario = new Usuario(
-          null, // El ID se asigna en el repositorio.
+          null,
           usuarioDto.nombre,
           usuarioDto.email,
           usuarioDto.telefono,
           usuarioDto.tipo,
-          new Date(), // La fecha de alta es cuando se crea.
-        );
+          usuarioDto.password,
+          new Date()
+)
         return this.usuarioRepository.crear(nuevoUsuario);
       });
   }
