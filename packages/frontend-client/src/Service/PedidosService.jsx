@@ -1,18 +1,33 @@
-import pedido from '../Mockdata/pedido.json'
+import axios from "axios";
 
-const getPedidos = () =>
-  new Promise((resolve) => {
-    setTimeout(() => {
-      resolve(pedido);
-    }, 1000);
-  });
+const API_URL = "http://localhost:3000/api/pedidos";
 
+/**
+ * Obtiene todos los pedidos desde la base de datos.
+ */
+const getPedidos = async () => {
+  try {
+    const response = await axios.get(API_URL);
+    // El backend devuelve { pedidos: [...], paginacion: {...} }
+    return response.data.pedidos;
+  } catch (error) {
+    console.error("Error al obtener los pedidos:", error);
+    throw new Error(
+      error.response?.data?.message || "No se pudieron obtener los pedidos."
+    );
+  }
+};
+
+/**
+ * Busca los pedidos de un usuario específico.
+ * @param {string | number} idUsuario - ID del usuario comprador.
+ */
 const buscarPedidosDeUsuario = async (idUsuario) => {
   const pedidos = await getPedidos();
 
   // Filtra los pedidos cuyo comprador.id coincide con el idUsuario
   const pedidosDelUsuario = pedidos.filter(
-    (p) => p.comprador.id === String(idUsuario)
+    (p) => String(p.comprador.id) === String(idUsuario)
   );
 
   return pedidosDelUsuario;

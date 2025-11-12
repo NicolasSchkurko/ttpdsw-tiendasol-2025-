@@ -45,7 +45,7 @@ export default function Pedidos({ usuario }) {
             aria-label={`Pedido número ${pedido.id}`}
           >
             <Accordion.Header>
-              🧾 Pedido #{pedido.id} — {new Date(pedido.fechaCreacion.$date).toLocaleDateString()} — {pedido.estadoPedido}
+              🧾 Pedido #{pedido.id} — {new Date(pedido.fechaCreacion?.$date || pedido.fechaCreacion).toLocaleDateString()} — {pedido.estadoPedido}
             </Accordion.Header>
             <Accordion.Body>
               <h6 className="fw-bold mt-2 mb-2">🛒 Productos</h6>
