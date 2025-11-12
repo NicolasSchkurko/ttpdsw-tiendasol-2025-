@@ -13,11 +13,10 @@ export class NotificacionRepository {
 
   crear(notificacion) {
     return this.NotificacionModel.findOne()
-      .sort({ _id: -1 }) // Ordenamos por _id
+      .sort({ id: -1 })
       .then((ultimaNotif) => {
-        // Asumimos IDs numéricos simples
-        const maxId = ultimaNotif ? parseInt(ultimaNotif._id) : 0;
-        notificacion._id = String(maxId + 1); // Asignamos a _id
+        const maxId = ultimaNotif ? parseInt(ultimaNotif.id) : 0;
+        notificacion.id = String(maxId + 1);
 
         return this.NotificacionModel.create(notificacion.toJSON());
       })
@@ -53,9 +52,8 @@ listaDeNotificaconesPaginadas(filtroDb = {}, paginacion = {}) {
 }
 
   marcarComoLeida(id) {
-    // Usamos findByIdAndUpdate que busca por _id
-    return this.NotificacionModel.findByIdAndUpdate(
-      String(id),
+    return this.NotificacionModel.findOneAndUpdate(
+      { id: String(id) },
       { $set: { leida: true, fechaLeida: new Date() } },
       { new: true },
     )
@@ -88,7 +86,7 @@ function mapToNotificacion(dataObject) {
 
   const usuarioDestinoPlano = dataObject.usuarioDestino;
   const usuarioDestino = new Usuario(
-    usuarioDestinoPlano._id, // Leemos _id
+    usuarioDestinoPlano.id,
     usuarioDestinoPlano.nombre,
     usuarioDestinoPlano.email,
     usuarioDestinoPlano.telefono,
@@ -97,7 +95,7 @@ function mapToNotificacion(dataObject) {
   );
 
   const notificacion = new Notificacion(
-    String(dataObject._id), // Leemos _id
+    String(dataObject.id),
     usuarioDestino,
     dataObject.mensaje,
   );

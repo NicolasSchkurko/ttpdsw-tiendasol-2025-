@@ -19,7 +19,7 @@ export class PedidoRepository {
     return Promise.resolve(pedido.esDelMismoVendedor())
       .then(() => this.crearID())
       .then((id) => {
-        pedido._id = id; // Asignamos a _id
+        pedido.id = id;
         return this.PedidoModel.create(pedido.toJSON());
       })
       .then((newPedido) => {
@@ -38,9 +38,8 @@ export class PedidoRepository {
     return this.buscarPedido(idPedido).then((pedidoEntity) => {
       return Promise.resolve(pedidoEntity.marcarComoCancelado(usuario, motivo))
         .then(() => {
-          // Buscamos por _id para actualizar
           return this.PedidoModel.updateOne(
-            { _id: idPedido },
+            { id: idPedido },
             { $set: pedidoEntity.toJSON() },
             { strict: false },
           );
@@ -55,9 +54,8 @@ export class PedidoRepository {
     return this.buscarPedido(idPedido).then((pedidoEntity) => {
       return Promise.resolve(pedidoEntity.marcarComoEnviado(vendedor))
         .then(() => {
-          // Buscamos por _id para actualizar
           return this.PedidoModel.updateOne(
-            { _id: idPedido },
+            { id: idPedido },
             { $set: pedidoEntity.toJSON() },
             { strict: false },
           );
@@ -74,8 +72,7 @@ export class PedidoRepository {
    * @returns {Promise<Pedido>} El pedido solicitado como una entidad.
    */
   buscarPedido(idPedido) {
-    // Usamos findById que busca por _id
-    return this.PedidoModel.findById(String(idPedido))
+    return this.PedidoModel.findOne({ id: String(idPedido) }, { _id: 0 })
       .lean()
       .then((pedidoBuscado) => {
         if (!pedidoBuscado) {
@@ -126,8 +123,7 @@ export class PedidoRepository {
    * @returns {Promise<Pedido[]>} Una lista de los pedidos del usuario.
    */
   historialUser(idUser) {
-    // Buscamos por comprador._id
-    return this.PedidoModel.find({ "comprador._id": String(idUser) })
+    return this.PedidoModel.find({ "comprador.id": String(idUser) }, { _id: 0 })
       .lean()
       .then((pedidosUser) => {
         return mapToPedidos(pedidosUser);
@@ -136,9 +132,9 @@ export class PedidoRepository {
 
   crearID() {
     return this.PedidoModel.findOne()
-      .sort({ _id: -1 }) // Ordenamos por _id
+      .sort({ id: -1 })
       .then((maxId) => {
-        const numberMaxId = maxId ? parseInt(maxId._id) + 1 : 1;
+        const numberMaxId = maxId ? parseInt(maxId.id) + 1 : 1;
         return String(numberMaxId);
       });
   }
@@ -164,7 +160,7 @@ function mapToPedido(dataObject) {
 
   const compradorPlano = dataObject.comprador;
   const comprador = new Usuario(
-    compradorPlano._id, // Leemos _id
+    compradorPlano.id,
     compradorPlano.nombre,
     compradorPlano.email,
     compradorPlano.telefono,
@@ -176,7 +172,7 @@ function mapToPedido(dataObject) {
     const productoPlano = item.producto;
     const vendedorPlano = productoPlano.vendedor;
     const vendedor = new Usuario(
-      vendedorPlano._id, // Leemos _id
+      vendedorPlano.id,
       vendedorPlano.nombre,
       vendedorPlano.email,
       vendedorPlano.telefono,
@@ -184,7 +180,7 @@ function mapToPedido(dataObject) {
       new Date(vendedorPlano.fechaAlta),
     );
     const producto = new Producto(
-      productoPlano._id, // Leemos _id
+      productoPlano.id,
       vendedor,
       productoPlano.titulo,
       productoPlano.descripcion,
@@ -199,7 +195,7 @@ function mapToPedido(dataObject) {
   });
 
   const pedido = new Pedido(
-    dataObject._id, // Leemos _id
+    dataObject.id,
     comprador,
     itemsPedidos,
     dataObject.moneda,
@@ -211,3 +207,4 @@ function mapToPedido(dataObject) {
   
   return pedido;
 }
+
