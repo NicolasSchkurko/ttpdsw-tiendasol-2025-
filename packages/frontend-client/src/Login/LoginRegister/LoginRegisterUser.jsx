@@ -120,7 +120,7 @@ export default function LoginRegister() {
             nombre: username,
             email,
             telefono,
-            tipo: "comprador",
+            rol: "comprador",
           };
 
           // 🔹 Guardar usuario en contexto
