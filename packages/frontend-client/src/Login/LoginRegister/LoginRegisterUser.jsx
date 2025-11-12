@@ -102,19 +102,35 @@ export default function LoginRegister() {
           setEstadoCargando(true);
 
           const usuarioExiste = await usernameYaExistente(username);
-
           if (usuarioExiste) {
             setError('Nombre de usuario no disponible.');
             return;
           }
 
+          // Si pasa todas las validaciones:
           setError('');
           setProgreso(100);
+
+          // 🔹 Crear usuario en el backend
+          const respuesta = await creacionUsuario(username, email, password, telefono);
+
+          // 🔹 Crear objeto de usuario local para guardar en el contexto
+          const usuarioNuevo = {
+            id: respuesta.usuarioId,
+            nombre: username,
+            email,
+            telefono,
+            tipo: "comprador",
+          };
+
+          // 🔹 Guardar usuario en contexto
+          login(usuarioNuevo);
+
           alert('✅ Registro completado con éxito');
+          navegate('/');
+        } catch (error) {
+          setError(error.message);
         } finally {
-          const usuarioNuevo = await creacionUsuario(username, email, password, telefono)
-          login(usuarioNuevo)
-          navegate('/')
           setEstadoCargando(false);
         }
         break;
