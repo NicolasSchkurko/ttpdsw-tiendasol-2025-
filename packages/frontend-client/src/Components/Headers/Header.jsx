@@ -105,7 +105,14 @@ const Header = ({ inputValue, onInputChange, onSearchSubmit, onClearSearch }) =>
                 as={Link}
                 to="/productos"
                 variant="light"
-                className="nav-btn-light"
+                style={{
+                  transform: 'scaleY(.9)', 
+                  letterSpacing: '1px',
+                  backgroundColor:'#AF672C',
+                  fontFamily: "Bagel Fat One",
+                  color: 'white',
+                  border: 'none'
+                }}
               >
                 Todo
               </Button>
@@ -114,7 +121,14 @@ const Header = ({ inputValue, onInputChange, onSearchSubmit, onClearSearch }) =>
                 as={Link}
                 to="/productos/ofertas"
                 variant="light"
-                className='nav-btn-light' 
+                style={{
+                  transform: 'scaleY(.9)', 
+                  letterSpacing: '1px',
+                  backgroundColor:'#AF672C',
+                  fontFamily: "Bagel Fat One",
+                  color: 'white',
+                  border: 'none'
+                }} 
               >
                 Ofertas
               </Button>
@@ -123,7 +137,14 @@ const Header = ({ inputValue, onInputChange, onSearchSubmit, onClearSearch }) =>
                 as={Link}
                 to="/productos/nuevo"
                 variant="light"
-                className='nav-btn-light' 
+                style={{
+                  transform: 'scaleY(.9)', 
+                  letterSpacing: '1px',
+                  backgroundColor:'#AF672C',
+                  fontFamily: "Bagel Fat One",
+                  color: 'white',
+                  border: 'none'
+                }}
               >
                 Nuevo
               </Button>
@@ -132,7 +153,14 @@ const Header = ({ inputValue, onInputChange, onSearchSubmit, onClearSearch }) =>
                 title={<span style={{ color: 'white', fontWeight: '600' }}>Categorías</span>}
                 id="categorias-dropdown"
                 menuVariant="light"
-                className='nav-btn-light' 
+                style={{
+                  transform: 'scaleY(.9)', 
+                  letterSpacing: '1px',
+                  backgroundColor:'#AF672C',
+                  fontFamily: "Bagel Fat One",
+                  color: 'white',
+                  border: 'none'
+                }} 
               >
                 <NavDropdown.Item as={Link} to="/productos/categoria/1">
                   Opción 1
