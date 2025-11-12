@@ -8,6 +8,7 @@ import Spinner from 'react-bootstrap/Spinner';
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import './LoginRegisterUser.css';
+import Form from 'react-bootstrap/Form';
 import {
   usernameYaExistente,
   emailYaExistente,
@@ -24,6 +25,8 @@ export default function LoginRegister() {
   const {login} = useUser()
   const navegate = useNavigate()
   // Campos
+
+  const [rol, setRol] = useState('comprador');
   const [email, setEmail] = useState('');
   const [telefono, setTelefono] = useState('');
   const [username, setUsername] = useState('');
@@ -302,6 +305,20 @@ export default function LoginRegister() {
                 onChange={(e) => setPassword(e.target.value)}
                 className="form-control mb-3"
               />
+
+              <Form.Group className="mb-3 text-start">
+                <Form.Label className="fw-semibold">Tipo de cuenta</Form.Label>
+                <Form.Select
+                  value={rol}
+                  onChange={(e) => setRol(e.target.value)}
+                  className="form-control"
+                >
+                  <option value="comprador">Comprador</option>
+                  <option value="vendedor">Vendedor</option>
+                  <option value="admin">Administrador</option>
+                </Form.Select>
+              </Form.Group>
+
             </div>
           </>
         )}

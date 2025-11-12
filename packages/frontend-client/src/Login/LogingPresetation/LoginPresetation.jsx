@@ -39,7 +39,7 @@ export default function LoginPresentation() {
                 nombre: usuarioEncontrado.nombre,
                 telefono: usuarioEncontrado.telefono,
                 email: usuarioEncontrado.email,
-                rol: usuarioEncontrado.rol || TipoUsuario.COMPRADOR
+                rol: usuarioEncontrado.tipo|| TipoUsuario.COMPRADOR
             })
 
             navigate('/')

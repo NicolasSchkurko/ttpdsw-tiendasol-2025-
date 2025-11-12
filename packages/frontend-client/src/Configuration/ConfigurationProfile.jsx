@@ -49,27 +49,50 @@ export default function ConfigurationProfile() {
           className="mb-3 shadow-sm"
         />
         <h4 className="fw-bold">{usuario.nombre}</h4>
+        <p className="text-muted" style={{ marginTop: '-5px' }}>
+          Rol: {usuario.rol}
+        </p>
       </div>
+
       <Container
         className="p-4 rounded"
         style={{
           backgroundColor: 'white',
           borderRadius: '12px',
-          boxShadow: '0 4px 15px rgba(0, 0, 0, 0.3)', // ← sombreado elegante
+          boxShadow: '0 4px 15px rgba(0, 0, 0, 0.3)',
         }}
       >
-        <Tabs defaultActiveKey="pedido" id="fill-tab" className="mb-3" fill >
-          <Tab eventKey="pedido" title="Estado de pedidos" style={{ backgroundColor: 'white', borderRadius: '10px', boxShadow: '0 4px 15px rgba(0, 0, 0, 0.12)'}}>
+        <Tabs defaultActiveKey="pedido" id="fill-tab" className="mb-3" fill>
+          <Tab
+            eventKey="pedido"
+            title="Estado de pedidos"
+            style={{
+              backgroundColor: 'white',
+              borderRadius: '10px',
+              boxShadow: '0 4px 15px rgba(0, 0, 0, 0.12)',
+            }}
+          >
             <Pedidos usuario={usuario} />
           </Tab>
 
-          <Tab eventKey="profile" title="Perfil" style={{ backgroundColor: 'white', borderRadius: '10px'}}>
+          <Tab
+            eventKey="profile"
+            title="Perfil"
+            style={{ backgroundColor: 'white', borderRadius: '10px' }}
+          >
             <UserCard />
           </Tab>
 
-          <Tab eventKey="productCreation" title="Crear nuevo producto" style={{ backgroundColor: 'white', borderRadius: '10px'}}>
-            <ProductCreator></ProductCreator>
-          </Tab>
+          {/* 🔹 Solo visible para vendedores o admin */}
+          {(usuario.rol === 'vendedor' || usuario.rol === 'admin') && (
+            <Tab
+              eventKey="productCreation"
+              title="Crear nuevo producto"
+              style={{ backgroundColor: 'white', borderRadius: '10px' }}
+            >
+              <ProductCreator />
+            </Tab>
+          )}
         </Tabs>
       </Container>
     </Container>
