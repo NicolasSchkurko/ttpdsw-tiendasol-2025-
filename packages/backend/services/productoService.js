@@ -72,7 +72,7 @@ export class ProductoService {
       if (precioMin) filtroDb.precioUnitario.$gte = Number(precioMin);
       if (precioMax) filtroDb.precioUnitario.$lte = Number(precioMax);
     }
-    if (vendedor) filtroDb["vendedor.id"] = vendedor;
+    if (vendedor) filtroDb["vendedorId"] = vendedor;
 
     // 2. Parseamos valores y calculamos offset
     const parsedPagina = Number(pagina) || 1;

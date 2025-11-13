@@ -23,8 +23,8 @@ export class PedidoRepository {
         return this.PedidoModel.create(pedido.toJSON());
       })
       .then((newPedido) => {
-        console.log("DDDDDDDDDDDDD")
-        console.log(newPedido)
+        console.log("DDDDDDDDDDDDD");
+        console.log(newPedido);
         return mapToPedido(newPedido);
       });
   }
@@ -74,7 +74,7 @@ export class PedidoRepository {
    * @returns {Promise<Pedido>} El pedido solicitado como una entidad.
    */
   buscarPedido(idPedido) {
-    return this.PedidoModel.findOne({ id: String(idPedido) }, { _id: 0 })
+    return this.PedidoModel.findOne({ id: String(idPedido) })
       .lean()
       .then((pedidoBuscado) => {
         if (!pedidoBuscado) {
@@ -125,7 +125,8 @@ export class PedidoRepository {
    * @returns {Promise<Pedido[]>} Una lista de los pedidos del usuario.
    */
   historialUser(idUser) {
-    return this.PedidoModel.find({ "comprador.id": String(idUser) }, { _id: 0 })
+    // CAMBIO: Se eliminó la proyección { _id: 0 }
+    return this.PedidoModel.find({ "comprador.id": String(idUser) })
       .lean()
       .then((pedidosUser) => {
         return mapToPedidos(pedidosUser);
@@ -170,9 +171,9 @@ function mapToPedido(dataObject) {
     null,
     compradorPlano.fechaAlta,
   );
-  console.log("PPPPPPPPPPPPPP")
-  console.log(comprador)
-  console.log(compradorPlano)
+  console.log("PPPPPPPPPPPPPP");
+  console.log(comprador);
+  console.log(compradorPlano);
 
   const itemsPedidos = dataObject.itemsPedidos.map((item) => {
     const productoPlano = item.producto;
@@ -187,9 +188,9 @@ function mapToPedido(dataObject) {
       new Date(),
     );
 
-    console.log("PPPPPPPPPPPPPP")
-    console.log(vendedor)
-    console.log(vendedorPlano)
+    console.log("PPPPPPPPPPPPPP");
+    console.log(vendedor);
+    console.log(vendedorPlano);
 
     const producto = new Producto(
       productoPlano.id,
@@ -212,11 +213,10 @@ function mapToPedido(dataObject) {
     itemsPedidos,
     dataObject.moneda,
     dataObject.direccionDeEntrega,
-    dataObject.estadoPedido
+    dataObject.estadoPedido,
   );
-  
+
   pedido.fechaCreacion = new Date(dataObject.fechaCreacion);
-  
+
   return pedido;
 }
-

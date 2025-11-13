@@ -3,7 +3,7 @@ import { boolean } from "zod";
 
 export const usuarioSchema = new mongoose.Schema(
   {
-    id: { type: String, required: true, unique: true },
+    id: { type: Number, required: true, unique: true }, 
     nombre: { type: String, required: true },
     email: { type: String, required: true },
     password: { type: String, required: true },
@@ -19,7 +19,7 @@ export const usuarioSchema = new mongoose.Schema(
 );
 
 const vendedorSchema = new mongoose.Schema({
-  id: String,
+  id: Number, 
   nombre: String,
   email: String,
   telefono: String,
@@ -28,7 +28,7 @@ const vendedorSchema = new mongoose.Schema({
 });
 
 const compradorSchema = new mongoose.Schema({
-  id: { type: String, required: true },
+  id: { type: Number, required: true }, 
   nombre: { type: String, required: true },
   email: { type: String, required: true },
   telefono: { type: String, required: true },
@@ -37,7 +37,7 @@ const compradorSchema = new mongoose.Schema({
 });
 
 const usuarioDestinoSchema = new mongoose.Schema({
-  id: { type: String, required: true },
+  id: { type: Number, required: true }, 
   nombre: { type: String, required: true },
   email: { type: String, required: true },
   telefono: { type: String, required: true },
@@ -47,7 +47,7 @@ const usuarioDestinoSchema = new mongoose.Schema({
 
 export const notificacionSchema = new mongoose.Schema(
   {
-    id: String,
+    id: Number, 
     usuarioDestino: usuarioDestinoSchema,
     mensaje: String,
     fechaAlta: Date,
@@ -58,7 +58,7 @@ export const notificacionSchema = new mongoose.Schema(
 );
 
 export const productoSchema = new mongoose.Schema({
-  id: String,
+  id: Number, 
   vendedor: vendedorSchema,
   titulo: String,
   descripcion: String,
@@ -73,7 +73,7 @@ export const productoSchema = new mongoose.Schema({
 // _id generado automáticamente
 export const productoSchema2 = new mongoose.Schema(
   {
-    id: String,
+    id: Number, 
     vendedor: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Users",
@@ -114,7 +114,7 @@ const direccionSchema = new mongoose.Schema({
 // --- Documento principal de Pedido ---
 export const pedidoSchema = new mongoose.Schema(
   {
-    id: String,
+    id: Number, 
     comprador: compradorSchema,
     itemsPedidos: [itemPedidoSchema],
     total: Number,

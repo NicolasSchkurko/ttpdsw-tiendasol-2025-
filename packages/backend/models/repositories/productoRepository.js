@@ -17,16 +17,18 @@ export class ProductoRepository {
    * @returns {Promise<Producto>} El producto creado.
    */
   crear(producto) {
-  return this.ProductoModel.find()
-    .lean()
-    .then((productos) => {
-      const ids = productos.map((p) => parseInt(p.id));
-      const maxId = ids.length > 0 ? Math.max(...ids) : 0;
-      producto.id = String(maxId + 1);
-      return this.ProductoModel.create(producto.toJSON());
-    })
-    .then((newProduct) => mapToProducto(newProduct));
-}
+    // CAMBIO: Lógica de creación de ID mejorada.
+    // Igual a como lo haces en UsuarioRepository y NotificacionRepository.
+    return this.ProductoModel.findOne()
+      .sort({ id: -1 })
+      .lean()
+      .then((ultimoProducto) => {
+        const maxId = ultimoProducto ? parseInt(ultimoProducto.id) : 0;
+        producto.id = String(maxId + 1);
+        return this.ProductoModel.create(producto.toJSON());
+      })
+      .then((newProduct) => mapToProducto(newProduct));
+  }
 
   /**
    * Busca un producto por su ID en Mongo.
@@ -141,4 +143,3 @@ function mapToProducto(dataObject) {
 function mapToProductos(dataObjects) {
   return dataObjects.map(mapToProducto);
 }
-
