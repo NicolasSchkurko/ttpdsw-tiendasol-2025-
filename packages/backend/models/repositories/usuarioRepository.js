@@ -18,24 +18,23 @@ export class UsuarioRepository {
     return this.UsuarioModel.findOne()
       .sort({ id: -1 })
       .then((ultimoUsuario) => {
-        const maxId = ultimoUsuario ? parseInt(ultimoUsuario.id) : 0;
-        usuario.id = String(maxId + 1);
+        const maxId = ultimoUsuario ? ultimoUsuario.id : 0; 
+        usuario.id = maxId + 1; 
         return this.UsuarioModel.create(usuario.toJSON());
       })
       .then((newUser) => {
-        // Devolvemos un objeto plano (POJO) para evitar errores de serialización.
         return newUser.toJSON();
       });
   }
 
   /**
    * Busca un usuario por su ID en Mongo.
-   * @param {string} id - El ID del usuario a buscar.
+   * @param {number} id - El ID del usuario a buscar.
    * @returns {Promise<Usuario>} El usuario encontrado.
    * @throws {UsuarioNoExiste} Si no se encuentra el usuario.
    */
   buscarUsuario(id) {
-    return this.UsuarioModel.findOne({ id: String(id) })
+    return this.UsuarioModel.findOne({ id: id }) 
       .lean()
       .then((usuarioBuscado) => {
         if (!usuarioBuscado) {
@@ -46,7 +45,7 @@ export class UsuarioRepository {
   }
 
   buscarUsuarioBD(idLogico) {
-    return this.UsuarioModel.findOne({ id: idLogico });
+    return this.UsuarioModel.findOne({ id: idLogico }); 
   }
 
   /**
@@ -55,27 +54,18 @@ export class UsuarioRepository {
    * @returns {Promise<{ items: Usuario[], total: number }>}
    */
   buscarTodos(opciones = {}) {
-    // 1. Extraemos las opciones (defaults vienen del service)
     const { limite, offset, sortBy, sortOrder } = opciones;
-
-    // 2. Creamos el objeto de ordenamiento para Mongoose
     const sort = { [sortBy]: sortOrder === "asc" ? 1 : -1 };
-
-    // 3. Creamos la consulta para contar el total de documentos
-    const totalPromise = this.UsuarioModel.countDocuments(); // No hay filtros aquí
-
-    // 4. Creamos la consulta principal aplicando orden, skip y limit
-    const usuariosPromise = this.UsuarioModel.find() // Sin filtros
+    const totalPromise = this.UsuarioModel.countDocuments();
+    const usuariosPromise = this.UsuarioModel.find()
       .sort(sort)
       .skip(offset)
       .limit(limite)
       .lean()
-      .then((usuarios) => mapToUsuarios(usuarios)); // Mapeamos
+      .then((usuarios) => mapToUsuarios(usuarios));
 
-    // 5. Ejecutamos ambas promesas en paralelo
     return Promise.all([usuariosPromise, totalPromise]).then(
       ([items, total]) => {
-        // 6. Devolvemos el objeto que espera el servicio
         return { items, total };
       },
     );
@@ -110,10 +100,10 @@ export class UsuarioRepository {
 
 function mapToUsuario(dataObject) {
   if (!dataObject) return null;
-  const { id, nombre, email,password,  telefono, tipo, fechaAlta } = dataObject;
-  console.log(dataObject)
+  const { id, nombre, email, password, telefono, tipo, fechaAlta } = dataObject;
+  console.log(dataObject);
   return new Usuario(
-    String(id),
+    id, 
     nombre,
     email,
     telefono,

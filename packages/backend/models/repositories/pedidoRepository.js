@@ -31,7 +31,7 @@ export class PedidoRepository {
 
   /**
    * Maneja la cancelación de un pedido.
-   * @param {string} idPedido - El ID del pedido a cancelar.
+   * @param {number} idPedido - El ID del pedido a cancelar.
    * @param {Usuario} usuario - El usuario que realiza la cancelación.
    * @param {string} motivo - El motivo de la cancelación.
    * @returns {Promise<Pedido>} El pedido actualizado.
@@ -70,11 +70,11 @@ export class PedidoRepository {
 
   /**
    * Busca un pedido por su ID en Mongo.
-   * @param {string} idPedido - El ID del pedido a buscar.
+   * @param {number} idPedido - El ID del pedido a buscar.
    * @returns {Promise<Pedido>} El pedido solicitado como una entidad.
    */
   buscarPedido(idPedido) {
-    return this.PedidoModel.findOne({ id: String(idPedido) })
+    return this.PedidoModel.findOne({ id: idPedido }) 
       .lean()
       .then((pedidoBuscado) => {
         if (!pedidoBuscado) {
@@ -91,28 +91,17 @@ export class PedidoRepository {
    * @returns {Promise<{pedidos: Pedido[], total: number}>} Una lista de pedidos y el conteo total.
    */
   buscarTodos(filtroDb, opciones = {}) {
-    // 1. Extraemos las opciones (los defaults ya vienen del service)
     const { limite, offset, sortBy, sortOrder } = opciones;
-
-    // 2. Creamos el objeto de ordenamiento para Mongoose
-    // (ej: { fechaCreacion: -1 } para 'desc')
     const sort = { [sortBy]: sortOrder === "asc" ? 1 : -1 };
-
-    // 3. Creamos la consulta principal aplicando filtros, orden, skip y limit
     const query = this.PedidoModel.find(filtroDb)
       .sort(sort)
       .skip(offset)
       .limit(limite);
-
-    // 4. Creamos la consulta para contar el total de documentos (solo con filtro)
     const totalPromise = this.PedidoModel.countDocuments(filtroDb);
-
-    // 5. Ejecutamos la consulta principal y la mapeamos
     const pedidosPromise = query.lean().then((pedidos) => {
       return mapToPedidos(pedidos);
     });
 
-    // 6. Ejecutamos ambas promesas en paralelo y devolvemos el objeto esperado
     return Promise.all([pedidosPromise, totalPromise]).then(
       ([pedidos, total]) => {
         return { pedidos, total };
@@ -121,12 +110,11 @@ export class PedidoRepository {
   }
   /**
    * Busca el historial de pedidos para un usuario concreto en Mongo.
-   * @param {string} idUser - El ID del usuario a consultar.
+   * @param {number} idUser - El ID del usuario a consultar.
    * @returns {Promise<Pedido[]>} Una lista de los pedidos del usuario.
    */
   historialUser(idUser) {
-    // CAMBIO: Se eliminó la proyección { _id: 0 }
-    return this.PedidoModel.find({ "comprador.id": String(idUser) })
+    return this.PedidoModel.find({ "comprador.id": idUser }) 
       .lean()
       .then((pedidosUser) => {
         return mapToPedidos(pedidosUser);
@@ -137,8 +125,8 @@ export class PedidoRepository {
     return this.PedidoModel.findOne()
       .sort({ id: -1 })
       .then((maxId) => {
-        const numberMaxId = maxId ? parseInt(maxId.id) + 1 : 1;
-        return String(numberMaxId);
+        const numberMaxId = maxId ? maxId.id + 1 : 1; 
+        return numberMaxId; 
       });
   }
 
