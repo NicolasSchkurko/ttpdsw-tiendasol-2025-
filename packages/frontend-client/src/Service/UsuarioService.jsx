@@ -23,22 +23,19 @@ const getUsers = () =>
     }, 1000);
   });
 
-const verificarUsuario = async (nombreUsuario, contrasena) => {
+const loginUsuario = async (email, password) => {
   try {
-    const listaUsuarios = await getUsers(); // obtiene usuarios desde el backend
+    const response = await axios.post("http://localhost:3000/api/usuarios/login", {
+      email,
+      password,
+    });
 
-    const usuarioEncontrado = listaUsuarios.find(
-      (u) =>
-        u.nombre.toLowerCase() === nombreUsuario.toLowerCase() &&
-        u.password === contrasena
-    );
-
-    return usuarioEncontrado || null;
+    return response.data; // usuario + token si lo implementas
   } catch (error) {
-    console.error("Error al verificar usuario:", error);
-    return null;
+    return null; // o manejar errores específicos
   }
 };
+
 
 const creacionUsuario = async (nombre, email, password, telefono, tipo = "comprador") => {
   try {
@@ -104,5 +101,5 @@ export {
   emailYaExistente,
   telefonoYaExistente,
   creacionUsuario,
-  verificarUsuario
+  loginUsuario
 };

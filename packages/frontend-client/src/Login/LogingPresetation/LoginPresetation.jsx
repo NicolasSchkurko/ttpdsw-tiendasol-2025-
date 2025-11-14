@@ -4,21 +4,21 @@ import { useNavigate } from 'react-router'
 import { useUser } from '../../Context/UserContext'
 import { TipoUsuario } from '../../utils/enums'
 import { Link } from "react-router-dom"
-import { verificarUsuario } from '../../Service/UsuarioService.jsx'
+import { loginUsuario } from '../../Service/UsuarioService'
 import Spinner from 'react-bootstrap/Spinner'
 
 export default function LoginPresentation() {
     const navigate = useNavigate()
     const { login } = useUser()
 
-    const [username, setUsername] = useState('')
+    const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
     const [loading, setLoading] = useState(false)
 
     const handleLogin = async (e) => {
         e.preventDefault()
 
-        if (username.trim() === '' || password.trim() === '') {
+        if (email.trim() === '' || password.trim() === '') {
             alert('Por favor completá todos los campos.')
             return
         }
@@ -26,10 +26,12 @@ export default function LoginPresentation() {
         setLoading(true)
 
         try {
-            const usuarioEncontrado = await verificarUsuario(username, password)
+            const usuarioEncontradoDB = await loginUsuario(email, password)
+
+            const usuarioEncontrado = usuarioEncontradoDB.usuario
 
             if (!usuarioEncontrado) {
-                alert('Usuario o contraseña incorrectos.')
+                alert('Email o contraseña incorrectos.')
                 setLoading(false)
                 return
             }
@@ -39,7 +41,7 @@ export default function LoginPresentation() {
                 nombre: usuarioEncontrado.nombre,
                 telefono: usuarioEncontrado.telefono,
                 email: usuarioEncontrado.email,
-                rol: usuarioEncontrado.tipo|| TipoUsuario.COMPRADOR
+                rol: usuarioEncontrado.tipo || TipoUsuario.COMPRADOR
             })
 
             navigate('/')
@@ -54,10 +56,9 @@ export default function LoginPresentation() {
     return (
         <div className="login-pres-container">
             <div className="login-pres-card">
-                <h2 className='login-title'>Ingrese su usuario</h2>
+                <h2 className='login-title'>Ingrese a su cuenta</h2>
 
                 {loading ? (
-                    // 🌀 SPINNER reemplaza el formulario
                     <div className="spinner-fullscreen">
                         <Spinner animation="border" variant="warning" role="status" />
                         <p className="loading-text">Verificando credenciales...</p>
@@ -65,13 +66,13 @@ export default function LoginPresentation() {
                 ) : (
                     <form className="login-form" onSubmit={handleLogin}>
                         <div className="form-group">
-                            <label htmlFor="username">Usuario:</label>
+                            <label htmlFor="email">Email:</label>
                             <input
-                                type="text"
-                                id="username"
-                                value={username}
-                                onChange={(e) => setUsername(e.target.value)}
-                                placeholder="Ingresá tu usuario"
+                                type="email"
+                                id="email"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                placeholder="tuemail@gmail.com"
                             />
                         </div>
 
