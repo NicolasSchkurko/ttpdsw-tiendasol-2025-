@@ -49,17 +49,11 @@ const creacionUsuario = async (nombre, email, password, telefono, tipo = "compra
     // Envío al backend
     const response = await axios.post("http://localhost:3000/api/usuarios", {
       nombre,
-      email,
       password,
+      email,
       telefono,
       tipo,
     });
-
-    // El backend devuelve algo así:
-    // { message: "Usuario creado correctamente.", usuarioId: "6" }
-
-    console.log(response.data.message); // ✅ "Usuario creado correctamente."
-    console.log("ID del usuario:", response.data.usuarioId);
 
     // Retornamos el ID o el objeto completo según necesites
     return {
