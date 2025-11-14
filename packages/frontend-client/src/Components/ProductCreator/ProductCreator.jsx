@@ -4,7 +4,10 @@ import Button from "react-bootstrap/Button";
 import Card from "react-bootstrap/Card"
 import Col from "react-bootstrap/Col"
 import Row from "react-bootstrap/Row"
+import { useUser } from "../../Context/UserContext";
+
 export default function ProductCreator() {
+  const {usuario} = useUser()
   const [producto, setProducto] = useState({
     name: "",
     categoria: "",
@@ -12,7 +15,7 @@ export default function ProductCreator() {
     precio: "",
     descripcion: "",
     stock: "",
-    vendedor: ""
+    vendedor: usuario.id,
   });
 
   const [preview, setPreview] = useState(null);
@@ -111,18 +114,6 @@ export default function ProductCreator() {
             </Form.Group>
           </Col>
         </Row>
-
-        <Form.Group className="mb-3">
-          <Form.Label>Vendedor</Form.Label>
-          <Form.Control
-            type="text"
-            name="vendedor"
-            value={producto.vendedor}
-            onChange={handleChange}
-            placeholder="Ej: GameWorld"
-            required
-          />
-        </Form.Group>
 
         <Form.Group className="mb-4">
           <Form.Label>Imagen del producto</Form.Label>
