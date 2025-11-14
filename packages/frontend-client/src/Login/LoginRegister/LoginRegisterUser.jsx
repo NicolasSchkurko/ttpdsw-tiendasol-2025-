@@ -33,12 +33,8 @@ export default function LoginRegister() {
   const [password, setPassword] = useState('');
 
   const esEmailInvalido = () => {
-    return (
-      !email.includes('@') ||
-      email.length < 10 ||
-      email.includes('"') ||
-      email.includes("'")
-    );
+    const regex = /^[a-zA-Z]{3,}@[a-zA-Z]{3,}\.com$/;
+    return !regex.test(email);
   };
 
   const esTelefonoInvalido = () => {
@@ -217,9 +213,13 @@ export default function LoginRegister() {
                 className="form-control mb-3"
                 placeholder="ejemplo@correo.com"
               />
-              <p className="text-muted mb-4">
-                *Recuerde incluir el '@' en el email
-              </p>
+            
+              <ul className="text-muted small mt-2" style={{ lineHeight: "1.2" }}>
+                <li>Debe comenzar con <strong>al menos 3 letras</strong>.</li>
+                <li>Debe tener <strong>al menos 3 letras luego del '@'</strong>.</li>
+                <li>Debe finalizar con <strong>.com</strong>.</li>
+              </ul> 
+
             </div>
           </>
         )}
