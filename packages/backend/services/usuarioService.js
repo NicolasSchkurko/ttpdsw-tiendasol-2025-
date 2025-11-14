@@ -1,4 +1,5 @@
 import { Usuario } from "../models/entities/Usuario.js";
+import bcrypt from "bcrypt"
 
 export class UsuarioService {
   constructor(usuarioRepository, notificacionService) {
@@ -6,22 +7,45 @@ export class UsuarioService {
     this.notificacionService = notificacionService;
   }
 
+
+  async login(email, passwordPlano) {
+    // 1. Traer usuario desde el repository
+
+    const usuario = await this.usuarioRepository.buscarPorEmail(email);
+
+    if (!usuario) {
+      throw new Error("Usuario o contraseña inválidos");
+    }
+
+    // 2. Comparar la contraseña con bcrypt
+    const coincide = await bcrypt.compare(passwordPlano, usuario.password);
+
+    if (!coincide) {
+      throw new Error("Usuario o contraseña inválidos");
+    }
+
+    // 3. Todo OK, devolver usuario
+    return usuario;
+  }
+
+
   /**
    * Recibe un DTO y maneja la creación de un usuario.
    * @param {object} usuarioDto - DTO con los datos para crear un usuario.
    * @returns {Promise<Usuario>} El usuario creado.
    */
   crear(usuarioDto) {
+    const saltRounds = 10 
     return this.usuarioRepository
-      .chequeoRegistro(usuarioDto.email, usuarioDto.telefono)
-      .then(() => {
+      .chequeoRegistro(usuarioDto.email, usuarioDto.telefono).then(() => bcrypt.hash(usuarioDto.password, saltRounds))
+      .then((hashedPassword) => {
         const nuevoUsuario = new Usuario(
           null,
           usuarioDto.nombre,
           usuarioDto.email,
           usuarioDto.telefono,
           usuarioDto.tipo,
-          usuarioDto.password,
+          hashedPassword,
           new Date()
 )
         return this.usuarioRepository.crear(nuevoUsuario);

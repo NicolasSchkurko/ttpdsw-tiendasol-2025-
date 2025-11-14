@@ -9,6 +9,15 @@ export class UsuarioRepository {
     this.UsuarioModel = mongoose.model("Usuarios", usuarioSchema);
   }
 
+  buscarPorEmail(email) {
+    return this.UsuarioModel.findOne({ email }).lean()
+      .then((usuarioBuscado) => {
+        if (!usuarioBuscado) return null; 
+        return mapToUsuario(usuarioBuscado);
+      });
+  }
+
+
   /**
    * Guarda un usuario en la bdd.
    * @param {Usuario} usuario - La instancia de Usuario a guardar.

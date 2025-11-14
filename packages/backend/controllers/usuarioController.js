@@ -1,10 +1,35 @@
 import { idSchema, crearUsuarioSchema } from "../utils/requestSetter.js";
 import { ErrorDeValidacion } from "../errors/ErrorDeValidacion.js";
+import { loginUsuarioSchema } from "../utils/requestSetter.js";
 
 export class UsuarioController {
   constructor(usuarioService) {
     this.usuarioService = usuarioService;
   }
+
+  login(req, res, next) {
+    console.log(req.body)
+
+    const result = loginUsuarioSchema.safeParse(req.body);
+
+    if (!result.success) {
+      throw new ErrorDeValidacion("body", result.error.errors);
+    }
+
+
+    const { email, password } = req.body;
+
+    this.usuarioService
+      .login(email, password)
+      .then((usuario) => {
+        res.status(200).json({
+          message: "Login exitoso",
+          usuario,
+        });
+      })
+      .catch(next);
+  }
+
 
   crear(req, res, next) {
     const result = crearUsuarioSchema.safeParse(req.body);

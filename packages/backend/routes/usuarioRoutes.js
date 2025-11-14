@@ -262,6 +262,10 @@ export default function usuarioRoutes(usuarioController) {
     usuarioController.listarNotificaciones.bind(usuarioController),
   );
 
+  router.post(
+    `${pathUsuario}/login`, usuarioController.login.bind(usuarioController)
+  )
+
   router.use(comercioErrorHandler);
 
   return router;

@@ -15,6 +15,13 @@ export const idSchema = z.object({
 // --- Schemas para requests de Usuario ---
 // =================================================================
 
+export const loginUsuarioSchema = z.object({
+  email: z.string().email("El formato del email no es válido."),
+  password: z.string().min(1, "La contraseña no puede estar vacía."),
+});
+
+
+
 export const crearUsuarioSchema = z.object({
   nombre: z.string().min(1, "El nombre es requerido."),
   password: z.string().min(7, "La contraseña necesita al menos 7 caracteres"),
