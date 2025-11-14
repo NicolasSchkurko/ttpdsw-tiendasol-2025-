@@ -23,8 +23,6 @@ export class PedidoRepository {
         return this.PedidoModel.create(pedido.toJSON());
       })
       .then((newPedido) => {
-        console.log("DDDDDDDDDDDDD");
-        console.log(newPedido);
         return mapToPedido(newPedido);
       });
   }
@@ -159,9 +157,6 @@ function mapToPedido(dataObject) {
     null,
     compradorPlano.fechaAlta,
   );
-  console.log("PPPPPPPPPPPPPP");
-  console.log(comprador);
-  console.log(compradorPlano);
 
   const itemsPedidos = dataObject.itemsPedidos.map((item) => {
     const productoPlano = item.producto;
@@ -175,10 +170,6 @@ function mapToPedido(dataObject) {
       null,
       new Date(),
     );
-
-    console.log("PPPPPPPPPPPPPP");
-    console.log(vendedor);
-    console.log(vendedorPlano);
 
     const producto = new Producto(
       productoPlano.id,
