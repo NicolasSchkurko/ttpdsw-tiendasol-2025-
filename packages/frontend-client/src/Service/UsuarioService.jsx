@@ -1,6 +1,5 @@
 import axios from "axios"
 import usuarios from "../Mockdata/Usuarios.jsx"
-import { TipoUsuario } from "../utils/enums.js"
 
 //NOTA EZE IMPORTANTE: aca estoy usando el mock, pero a futuro no modifiquemas el nombre o los parametros de las funciones
 // solo reemplacemos el mock por la backend
