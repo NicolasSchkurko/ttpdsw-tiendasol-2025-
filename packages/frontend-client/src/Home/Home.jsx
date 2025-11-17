@@ -12,6 +12,7 @@ const Home = () => {
   useEffect(() => {
     const cargarProductos = async () => {
       const products = await getProductsSlowly();
+      console.log("Productos cargados en Home:", products);
       setAllProducts(products);
       setLoading(false);
     };

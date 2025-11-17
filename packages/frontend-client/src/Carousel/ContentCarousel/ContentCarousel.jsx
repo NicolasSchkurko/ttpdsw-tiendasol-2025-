@@ -16,7 +16,7 @@ function ContentCarousel() {
       >
         <Carousel.Item>
           <div className="carousel-image-container">
-            <img src="/images/FunkyImages/FunkyVibes1.jpg" alt="Entrega de Paquete" className="carousel-image" />
+            <img src="/images/sol publi.png" alt="Entrega de Paquete" className="carousel-image" />
           </div>
         </Carousel.Item>
 

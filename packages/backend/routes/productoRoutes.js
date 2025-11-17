@@ -1,6 +1,9 @@
 import express from "express";
 import { comercioErrorHandler } from "../middlewares/resourceErrorHandler.js";
+import multer from "multer";
 
+const storage = multer.memoryStorage();
+const upload = multer({ storage });
 const pathProducto = "/productos";
 
 /**
@@ -226,6 +229,61 @@ export default function productoRoutes(productoController) {
     `${pathProducto}`,
     productoController.crear.bind(productoController),
   );
+
+  router.post(
+    `${pathProducto}/con-imagenes`,
+    upload.array("imagenes"),
+    async (req, res, next) => {
+      try {
+        const {
+          vendedorId,
+          titulo,
+          descripcion,
+          precioUnitario,
+          categorias,
+          moneda,
+          stock,
+          disponible,
+        } = req.body;
+        console.log("vendedorId recibido:", vendedorId);
+
+        const fotos = req.files.map((file) => ({
+          datos: file.buffer,
+          tipoMime: file.mimetype,
+          nombre: file.originalname,
+        }));
+
+        let categoriasParsed = [];
+        try {
+          categoriasParsed = JSON.parse(categorias);
+        } catch (e) {
+          console.warn("No se pudo parsear categorias:", categorias);
+        }
+
+        const productoDto = {
+          vendedorId,
+          titulo,
+          descripcion,
+          precioUnitario: Number(precioUnitario),
+          categorias: categoriasParsed, // si viene como string
+          moneda,
+          stock: Number(stock),
+          disponible: disponible === "true",
+          fotos,
+        };
+
+        const productoCreado = await productoController.productoService.crear(productoDto);
+
+        res.status(201).json({
+          message: "Producto creado correctamente.",
+          productoId: productoCreado.id,
+        });
+      } catch (err) {
+        next(err);
+      }
+    },
+  );
+
 
   router.use(comercioErrorHandler);
 

@@ -24,10 +24,11 @@
 
 .productos-recomendados {
     font-size: 4rem;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.rem;
     font-family: 'Bagel Fat One', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
     text-align: center;
-    color: white;
+    color: #ff5fc7;
+    -webkit-text-stroke: 0 !important;
     margin-top: 0; 
 }
 

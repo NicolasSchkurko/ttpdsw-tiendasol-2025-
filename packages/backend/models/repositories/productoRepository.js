@@ -2,11 +2,11 @@ import { Producto } from "../entities/Producto.js";
 import { Usuario } from "../entities/Usuario.js";
 import { ProductoNoExiste } from "../../errors/ProductoNoExiste.js";
 import mongoose from "mongoose";
-import { productoSchema } from "../../schemas/pedidoSchemaMongo.js";
+import { productoSchema2 } from "../../schemas/pedidoSchemaMongo.js";
 
 export class ProductoRepository {
   constructor() {
-    this.ProductoModel = mongoose.model("Productos", productoSchema);
+    this.ProductoModel = mongoose.model("Productos", productoSchema2);
   }
 
   /**
@@ -19,9 +19,12 @@ export class ProductoRepository {
       .sort({ id: -1 })
       .lean()
       .then((ultimoProducto) => {
-        const maxId = ultimoProducto ? ultimoProducto.id : 0; 
+        const maxId = ultimoProducto ? ultimoProducto.id : 0;
         producto.id = maxId + 1;
-        return this.ProductoModel.create(producto.toJSON());
+        const plain = producto.toJSON();
+        plain.vendedor = producto.vendedor.id; // 👈 usás el id lógico
+        console.log("Producto a guardar:", plain);
+        return this.ProductoModel.create(plain);
       })
       .then((newProduct) => mapToProducto(newProduct));
   }
@@ -33,7 +36,7 @@ export class ProductoRepository {
    * @throws {ProductoNoExiste} Si no se encuentra el producto.
    */
   buscarProducto(id) {
-    return this.ProductoModel.findOne({ id: id }) 
+    return this.ProductoModel.findOne({ id: id })
       .lean()
       .then((productoBuscado) => {
         if (!productoBuscado) {
@@ -76,7 +79,7 @@ export class ProductoRepository {
    */
   actualizarProducto(productoId, productoData) {
     return this.ProductoModel.findOneAndUpdate(
-      { id: productoId }, 
+      { id: productoId },
       { $set: productoData },
       { new: true },
     )
@@ -104,19 +107,9 @@ export class ProductoRepository {
 function mapToProducto(dataObject) {
   if (!dataObject) return null;
 
-  const vendedorPlano = dataObject.vendedor;
-  const vendedor = new Usuario(
-    vendedorPlano.id,
-    vendedorPlano.nombre,
-    vendedorPlano.email,
-    vendedorPlano.telefono,
-    vendedorPlano.tipo,
-    new Date(vendedorPlano.fechaAlta),
-  );
-
   return new Producto(
-    dataObject.id, 
-    vendedor,
+    dataObject.id,
+    dataObject.vendedor, // 👈 esto será un número (id lógico)
     dataObject.titulo,
     dataObject.descripcion,
     dataObject.precioUnitario,

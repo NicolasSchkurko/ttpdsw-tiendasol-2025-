@@ -6,7 +6,6 @@ import './PageDesing.css'
 export default function PageDesing({inputValue, onInputChange, onSearchSubmit, onClearSearch}){
     return(
         <div className="page-layout">
-          <img src="/images/sol_copado.png" alt="Decoración" className="fondo-sticker" />
           <Header inputValue={inputValue}
             onInputChange={onInputChange}
             onSearchSubmit={onSearchSubmit}
