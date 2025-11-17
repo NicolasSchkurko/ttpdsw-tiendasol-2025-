@@ -147,48 +147,19 @@ function mapToPedidos(dataObjects) {
 function mapToPedido(dataObject) {
   if (!dataObject) return null;
 
-  const compradorPlano = dataObject.comprador;
-  const comprador = new Usuario(
-    compradorPlano.id,
-    compradorPlano.nombre,
-    compradorPlano.email,
-    compradorPlano.telefono,
-    compradorPlano.tipo,
-    null,
-    compradorPlano.fechaAlta,
-  );
+  const compradorId = dataObject.comprador?.id ?? null;
 
   const itemsPedidos = dataObject.itemsPedidos.map((item) => {
-    const productoPlano = item.producto;
-    const vendedorPlano = productoPlano.vendedor;
-    const vendedor = new Usuario(
-      vendedorPlano.id,
-      vendedorPlano.nombre,
-      vendedorPlano.email,
-      vendedorPlano.telefono,
-      vendedorPlano.tipo,
-      null,
-      new Date(),
-    );
-
-    const producto = new Producto(
-      productoPlano.id,
-      vendedor,
-      productoPlano.titulo,
-      productoPlano.descripcion,
-      productoPlano.precioUnitario,
-      productoPlano.categorias,
-      productoPlano.moneda,
-      productoPlano.stock,
-      productoPlano.fotos,
-      productoPlano.disponible,
-    );
-    return new ItemPedido(producto, item.cantidad);
+    return new ItemPedido({
+      productoId: item.producto,
+      cantidad: item.cantidad,
+      precioUnitario: item.precioUnitario,
+    });
   });
 
   const pedido = new Pedido(
     dataObject.id,
-    comprador,
+    compradorId,
     itemsPedidos,
     dataObject.moneda,
     dataObject.direccionDeEntrega,

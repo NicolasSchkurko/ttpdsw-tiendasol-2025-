@@ -1,35 +1,41 @@
 class ItemPedido {
   /**
-   * @param {Producto} producto
-   * @param {Number} cantidad
-   * @param {Double} precioUnitario
+   * @param {Object} params
+   * @param {Number} params.productoId - ID lógico del producto
+   * @param {Number} params.cantidad - Cantidad solicitada
+   * @param {Number} params.precioUnitario - Precio unitario del producto
    */
-
-  constructor(producto, cantidad) {
-    this.producto = producto;
-    this.cantidad = cantidad;
-    this.precioUnitario = this.producto.precioUnitario;
-
-    if (!this.haySuficienteStock()) {
-      throw new Error(`No hay suficiente stock del producto`);
+  constructor({ productoId, cantidad, precioUnitario }) {
+    if (!productoId) {
+      throw new Error("El producto es inválido o no tiene ID.");
     }
+    if (typeof cantidad !== "number" || cantidad <= 0) {
+      throw new Error("La cantidad debe ser un número positivo.");
+    }
+    if (typeof precioUnitario !== "number" || precioUnitario <= 0) {
+      throw new Error("El precio unitario debe ser un número positivo.");
+    }
+
+    this.productoId = productoId;
+    this.cantidad = cantidad;
+    this.precioUnitario = precioUnitario;
+    this.precioTotal = this.cantidad * this.precioUnitario;
   }
 
-  subtotal() {
-    return this.cantidad * this.precioUnitario;
+  /**
+   * Calcula el subtotal del item
+   * @returns {Number}
+   */
+  calcularSubtotal() {
+    return this.precioTotal;
   }
 
-  haySuficienteStock() {
-    return this.producto.tieneStock(this.cantidad);
-  }
-
-  get precioTotal() {
-    return this.subtotal();
-  }
-
+  /**
+   * Devuelve el objeto serializable para guardar en MongoDB
+   */
   toJSON() {
     return {
-      producto: this.producto?.toJSON?.() ?? this.producto,
+      productoId: this.productoId,
       cantidad: this.cantidad,
       precioUnitario: this.precioUnitario,
       precioTotal: this.precioTotal,

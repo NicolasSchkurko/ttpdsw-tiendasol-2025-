@@ -100,7 +100,7 @@ export const productoSchema2 = new mongoose.Schema(
 );
 
 const itemPedidoSchema = new mongoose.Schema({
-  producto: productoSchema,
+  productoId: Number, //productoId
   cantidad: Number,
   precioUnitario: Number,
   precioTotal: Number,

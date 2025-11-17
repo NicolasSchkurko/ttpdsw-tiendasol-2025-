@@ -6,9 +6,13 @@
   flex-direction: column;
   justify-content: space-between;
   border: 2px solid black !important; 
-  border-radius: 3rem !important;
+  border-radius: 2rem !important;
   overflow: hidden; 
   background-color: #fff;
+}
+
+.product-card:hover{
+  border: 2px solid #ffd600 !important;
 }
 
 .product-image {

@@ -103,7 +103,7 @@
 }
 
 .cart-link:hover {
-  color:#ff5fc7;
+  color:#ffd600;
 }
 
 /* Fila 2: Botones (centrados) */
@@ -190,7 +190,7 @@
 }
 
 .search-button:hover svg {
-  color: #ff5fc7;
+  color: #ffd600;
 }
 
 .productos-button {
@@ -282,7 +282,7 @@
 }
 
 .user-icon:hover{
-  border: 3px solid #ff5fc7;
+  border: 3px solid #ffd600;
 }
 
 .user-icon img {

@@ -18,6 +18,11 @@ const getPedidos = async () => {
   }
 };
 
+export async function crearPedido(pedidoDto) {
+  const response = await axios.post('/api/pedidos', pedidoDto);
+  return response.data;
+}
+
 /**
  * Busca los pedidos de un usuario específico.
  * @param {string | number} idUsuario - ID del usuario comprador.

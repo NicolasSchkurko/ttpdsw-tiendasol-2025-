@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { monedaSchema } from "./../schemas/utilsSchemas.js";
 
 // =================================================================
 // --- Schemas para requests generales ---
@@ -62,22 +63,22 @@ const itemPedidoSchema = z.object({
 });
 
 const direccionSchema = z.object({
-  calle: z.string(),
-  altura: z.string(),
+  calle: z.string().min(2, "La calle es obligatoria."),
+  altura: z.string().min(1, "La altura es obligatoria."),
   piso: z.string().optional(),
   departamento: z.string().optional(),
-  codigoPostal: z.string(),
-  ciudad: z.string(),
-  provincia: z.string(),
-  pais: z.string(),
-});
+  codigoPostal: z.string().regex(/^\d+$/, "Debe contener solo números."),
+  ciudad: z.string().min(2, "La ciudad es obligatoria."),
+  provincia: z.string().min(2, "La provincia es obligatoria."),
+  pais: z.string()
+})
 
 export const crearPedidoSchema = z.object({
   compradorId: z.string().min(1, "El compradorId no puede estar vacío."),
   items: z
     .array(itemPedidoSchema)
     .min(1, "El pedido debe tener al menos un item."),
-  moneda: z.string().default("ARS"),
+  moneda: monedaSchema,
   direccionDeEntrega: direccionSchema,
 });
 
