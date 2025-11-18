@@ -20,5 +20,16 @@ const crearPedido = async (pedidoJson) => {
         return 'Hubo un error al guardar el pedido: ' + error.message
     }    
 }
+// Obtener productos por vendedor usando mockdata
+const getProductosPorVendedor = (vendedorId) => {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            const productosVendedor = productos.filter(
+                (prod) => String(prod.vendedorId) === String(vendedorId)
+            );
+            resolve(productosVendedor);
+        }, 1000);
+    })
+}
 
-export {getProductsSlowly, crearPedido, getProductById}
+export { getProductsSlowly, crearPedido, getProductById, getProductosPorVendedor };

@@ -1,0 +1,27 @@
+.mis-productos-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+
+.mis-productos-title {
+  font-family: "Bagel Fat One", cursive;
+  font-size: 2.2rem;
+  color: #af672c;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.mis-productos-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  justify-content: center;
+}
+
+.mis-productos-empty {
+  color: #af672c;
+  font-size: 1.2rem;
+  text-align: center;
+  margin-top: 32px;
+}

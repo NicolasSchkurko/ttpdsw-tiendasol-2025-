@@ -95,83 +95,108 @@ const Header = ({ inputValue, onInputChange, onSearchSubmit, onClearSearch }) =>
                     </div>
                 )}
             </div>
+
             <div
-              className="d-flex justify-content-start align-items-center gap-0 border-0 rounded position-relative py-1 px-2"
+              className="d-flex align-items-center gap-0 border-0 rounded position-relative py-1 px-2"
               style={{
                 backgroundColor: '#AF672C',
+                display: 'flex',
               }}
             >
-              <Button
-                as={Link}
-                to="/productos"
-                variant="light"
-                style={{
-                  transform: 'scaleY(.9)', 
-                  letterSpacing: '1px',
-                  backgroundColor:'#AF672C',
-                  fontFamily: "Bagel Fat One",
-                  color: 'white',
-                  border: 'none'
-                }}
-              >
-                Todo
-              </Button>
+              {/* Sección izquierda: botones actuales */}
+              <div style={{ display: 'flex', gap: '10px' }}>
+                <Button
+                  as={Link}
+                  to="/productos"
+                  variant="light"
+                  style={{
+                    transform: 'scaleY(.9)', 
+                    letterSpacing: '1px',
+                    backgroundColor:'#AF672C',
+                    fontFamily: "Bagel Fat One",
+                    color: 'white',
+                    border: 'none'
+                  }}
+                >
+                  Todo
+                </Button>
 
-              <Button
-                as={Link}
-                to="/productos/ofertas"
-                variant="light"
-                style={{
-                  transform: 'scaleY(.9)', 
-                  letterSpacing: '1px',
-                  backgroundColor:'#AF672C',
-                  fontFamily: "Bagel Fat One",
-                  color: 'white',
-                  border: 'none'
-                }} 
-              >
-                Ofertas
-              </Button>
+                <Button
+                  as={Link}
+                  to="/productos/ofertas"
+                  variant="light"
+                  style={{
+                    transform: 'scaleY(.9)', 
+                    letterSpacing: '1px',
+                    backgroundColor:'#AF672C',
+                    fontFamily: "Bagel Fat One",
+                    color: 'white',
+                    border: 'none'
+                  }} 
+                >
+                  Ofertas
+                </Button>
 
-              <Button
-                as={Link}
-                to="/productos/nuevo"
-                variant="light"
-                style={{
-                  transform: 'scaleY(.9)', 
-                  letterSpacing: '1px',
-                  backgroundColor:'#AF672C',
-                  fontFamily: "Bagel Fat One",
-                  color: 'white',
-                  border: 'none'
-                }}
-              >
-                Nuevo
-              </Button>
+                <Button
+                  as={Link}
+                  to="/productos/nuevo"
+                  variant="light"
+                  style={{
+                    transform: 'scaleY(.9)', 
+                    letterSpacing: '1px',
+                    backgroundColor:'#AF672C',
+                    fontFamily: "Bagel Fat One",
+                    color: 'white',
+                    border: 'none'
+                  }}
+                >
+                  Nuevo
+                </Button>
 
-              <NavDropdown
-                title={<span style={{ color: 'white', fontWeight: '600' }}>Categorías</span>}
-                id="categorias-dropdown"
-                menuVariant="light"
-                style={{
-                  transform: 'scaleY(.9)', 
-                  letterSpacing: '1px',
-                  backgroundColor:'#AF672C',
-                  fontFamily: "Bagel Fat One",
-                  color: 'white',
-                  border: 'none'
-                }} 
-              >
-                <NavDropdown.Item as={Link} to="/productos/categoria/1">
-                  Opción 1
-                </NavDropdown.Item>
-                <NavDropdown.Item as={Link} to="/productos/categoria/2">
-                  Opción 2
-                </NavDropdown.Item>
-                <NavDropdown.Item as={Link} to="/productos/categoria/3">
-                  Opción 3
-                </NavDropdown.Item>
-              </NavDropdown>
+                <NavDropdown
+                  title={<span style={{ color: 'white', fontWeight: '600' }}>Categorías</span>}
+                  id="categorias-dropdown"
+                  menuVariant="light"
+                  style={{
+                    transform: 'scaleY(.9)', 
+                    letterSpacing: '1px',
+                    backgroundColor:'#AF672C',
+                    fontFamily: "Bagel Fat One",
+                    color: 'white',
+                    border: 'none'
+                  }} 
+                >
+                  <NavDropdown.Item as={Link} to="/productos/categoria/1">
+                    Opción 1
+                  </NavDropdown.Item>
+                  <NavDropdown.Item as={Link} to="/productos/categoria/2">
+                    Opción 2
+                  </NavDropdown.Item>
+                  <NavDropdown.Item as={Link} to="/productos/categoria/3">
+                    Opción 3
+                  </NavDropdown.Item>
+                </NavDropdown>
+              </div>
+              {/* Sección derecha: botón Mis productos, solo para vendedores */}
+              {/*{usuario?.tipo === "vendedor" && (*/ /*descomentar para validacion*/}  
+                <div style={{ marginLeft: 'auto' }}>
+                  <Button
+                    as={Link}
+                    to="/mis-productos"
+                    variant="light"
+                    style={{
+                      transform: 'scaleY(.9)',
+                      letterSpacing: '1px',
+                      backgroundColor: '#AF672C',
+                      fontFamily: "Bagel Fat One",
+                      color: 'white',
+                      border: 'none'
+                    }}
+                  >
+                    Mis productos
+                  </Button>
+                </div>
+              {/*)}*/}
             </div>
 
 

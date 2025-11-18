@@ -14,6 +14,8 @@ import { CarritoProvider } from './Context/CarritoContext';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import ConfigurationProfile from './Configuration/ConfigurationProfile';
 
+import MisProductos from "./Vendedor/misProductos.jsx";
+
 function App() {
   // 1. ESTADOS DE BÚSQUEDA SEPARADOS
   const [inputValue, setInputValue] = useState(''); // Lo que está en la caja de texto
@@ -63,6 +65,7 @@ function App() {
               <Route path="/productos/:id" element={<ProductPage />} />
               <Route path="/checkout" element={<Checkout />} />
               <Route path='/configuracion' element={<ConfigurationProfile />} />
+              <Route path='/mis-productos' element={<MisProductos />} />
             </Route>
           </Routes>
         </BrowserRouter>
