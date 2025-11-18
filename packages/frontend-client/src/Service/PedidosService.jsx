@@ -18,10 +18,17 @@ const getPedidos = async () => {
   }
 };
 
-export async function crearPedido(pedidoDto) {
-  const response = await axios.post('/api/pedidos', pedidoDto);
-  return response.data;
-}
+// En pedidosservice.jsx
+const crearPedido = async (pedidoDto) => {
+  try {
+    console.log("📦 Pedido enviado al backend:", pedidoDto);
+    const response = await axios.post(API_URL, pedidoDto);
+    return response.data;
+  } catch (error) {
+    console.error("❌ Error al crear pedido:", error.message);
+    throw error;
+  }
+};
 
 /**
  * Busca los pedidos de un usuario específico.
@@ -38,4 +45,4 @@ const buscarPedidosDeUsuario = async (idUsuario) => {
   return pedidosDelUsuario;
 };
 
-export { getPedidos, buscarPedidosDeUsuario };
+export { getPedidos, buscarPedidosDeUsuario, crearPedido };

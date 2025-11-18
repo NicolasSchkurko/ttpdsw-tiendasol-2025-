@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import './Entrega.css';
 import { useNavigate } from 'react-router-dom';
-import { crearPedido } from '../Service/ProductosService'; // Asegurate de que esta función haga el POST
+import { crearPedido } from '../Service/PedidosService'; // Asegurate de que esta función haga el POST
 import { TipoUsuario } from '../utils/enums';
 import AlertError from '../Components/Alerts/ErrorAlert';
 
@@ -34,11 +34,14 @@ export default function Entrega({ carrito, usuario, limpiarCarrito }) {
         }
 
         const pedido = {
-            compradorId: String(usuario.id),
+            compradorId: Number(usuario.id),
             items: carrito.map((p) => ({
-                productoId: String(p.id),
+                productoId: Number(p.id), //Por las dudas
                 cantidad: p.cantidad,
+                precioUnitario: p.precio,
+                precioTotal: p.precio * p.cantidad
             })),
+            total: carrito.reduce((sum, p) => sum + p.precio * p.cantidad, 0),
             moneda: "PESO_ARG",
             direccionDeEntrega: {
                 calle: formData.calle,
@@ -48,13 +51,17 @@ export default function Entrega({ carrito, usuario, limpiarCarrito }) {
                 codigoPostal: formData.codigoPostal,
                 ciudad: formData.ciudad,
                 provincia: formData.provincia,
-                pais: formData.pais,
+                pais: formData.pais
             },
+            estadoPedido: "pendiente",
+            fechaCreacion: new Date()
         };
 
         try {
+            console.log("Pedido que se envía:", JSON.stringify(pedido, null, 2));
             const respuesta = await crearPedido(pedido);
-            alert('✅ Pedido creado con éxito');
+            console.log("✅ Pedido creado:", respuesta);
+            alert(respuesta.message || "Pedido creado correctamente.");
             limpiarCarrito();
             navigate('/');
         } catch (error) {

@@ -22,24 +22,6 @@ export default function Checkout() {
 
     const { usuario } = useUser();
 
-    const pedidoDto = {
-        compradorId: usuario.id,
-        moneda: 'PESO_ARG', // o la que elijas
-        direccionDeEntrega: {
-            calle: 'Av. Siempre Viva',
-            altura: '742',
-            codigoPostal: '1234',
-            ciudad: 'Springfield',
-            provincia: 'Buenos Aires',
-            pais: 'Argentina',
-        },
-        items: carrito.map((item) => ({
-            productoId: item.id,
-            cantidad: item.cantidad,
-        })),
-    };
-
-
     useEffect(() => {
         const cargarProductos = async () => {
             const prods = await getProductsSlowly();

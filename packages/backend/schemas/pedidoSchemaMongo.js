@@ -47,7 +47,7 @@ const usuarioDestinoSchema = new mongoose.Schema({
 export const notificacionSchema = new mongoose.Schema(
   {
     id: Number,
-    usuarioDestino: usuarioDestinoSchema,
+    usuarioDestino: Number,
     mensaje: String,
     fechaAlta: Date,
     leida: Boolean,
@@ -58,7 +58,7 @@ export const notificacionSchema = new mongoose.Schema(
 
 export const productoSchema = new mongoose.Schema({
   id: Number,
-  vendedor: vendedorSchema,
+  vendedor: Number,
   titulo: String,
   descripcion: String,
   precioUnitario: Number,
@@ -123,7 +123,8 @@ const direccionSchema = new mongoose.Schema({
 export const pedidoSchema = new mongoose.Schema(
   {
     id: Number,
-    comprador: compradorSchema,
+    comprador: Number,
+    vendedorId: Number,
     itemsPedidos: [itemPedidoSchema],
     total: Number,
     moneda: String,

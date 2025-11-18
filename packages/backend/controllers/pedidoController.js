@@ -12,11 +12,13 @@ export class PedidoController {
   }
 
   crear(req, res, next) {
+    console.log("🧾 Pedido recibido:", req.body);
     const resultBody = crearPedidoSchema.safeParse(req.body);
     if (resultBody.error) {
+      console.error("❌ Error de validación detallado:", resultBody.error.format());
       throw new ErrorDeValidacion("body", resultBody.error.errors);
     }
-
+    console.log("Intentando crear el pedido...");
     this.pedidoService
       .crear(resultBody.data)
       .then((nuevoPedido) => {

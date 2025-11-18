@@ -63,15 +63,4 @@ const getProductById = async (id) => {
   }
 };
 
-const crearPedido = async (pedidoJson) => {
-    try {
-        await axios.post("http://localhost:3000/api/pedidos", pedidoJson, {
-            headers: { "Cache-Control": "no-cache" },
-        });
-        return "Datos de entrega guardados correctamente.";
-    } catch (error) {
-        return "Hubo un error al guardar el pedido: " + error.message;
-    }
-};
-
-export { getProductsSlowly, getProductById, crearPedido };
+export { getProductsSlowly, getProductById };

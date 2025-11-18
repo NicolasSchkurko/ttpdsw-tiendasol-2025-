@@ -39,7 +39,7 @@ export const crearUsuarioSchema = z.object({
 // =================================================================
 
 export const crearProductoSchema = z.object({
-  vendedorId: z.string().min(1, "El vendedorId no puede estar vacío."),
+  vendedorId: z.number().int().positive("El vendedorId debe ser un número positivo."),
   titulo: z.string().min(3, "El título debe tener al menos 3 caracteres."),
   descripcion: z.string().optional(),
   precioUnitario: z.number().positive("El precio debe ser un número positivo."),
@@ -55,11 +55,8 @@ export const crearProductoSchema = z.object({
 // =================================================================
 
 const itemPedidoSchema = z.object({
-  productoId: z.string().min(1, "El productoId no puede estar vacío."),
-  cantidad: z
-    .number()
-    .int()
-    .positive("La cantidad debe ser un entero positivo."),
+  productoId: z.number().int().positive("El productoId debe ser un número positivo."),
+  cantidad: z.number().int().positive("La cantidad debe ser un entero positivo."),
 });
 
 const direccionSchema = z.object({
@@ -74,23 +71,17 @@ const direccionSchema = z.object({
 })
 
 export const crearPedidoSchema = z.object({
-  compradorId: z.string().min(1, "El compradorId no puede estar vacío."),
-  items: z
-    .array(itemPedidoSchema)
-    .min(1, "El pedido debe tener al menos un item."),
+  compradorId: z.number().int().positive("El compradorId debe ser un número positivo."),
+  items: z.array(itemPedidoSchema).min(1, "El pedido debe tener al menos un item."),
   moneda: monedaSchema,
   direccionDeEntrega: direccionSchema,
 });
 
 export const cancelarPedidoSchema = z.object({
-  usuarioId: z.string().min(1, "El usuarioId no puede estar vacío."),
-
-  motivo: z
-    .string()
-    .min(5, "El motivo debe tener al menos 5 caracteres.")
-    .optional(),
+  usuarioId: z.number().int().positive("El usuarioId no puede estar vacío."),
+  motivo: z.string().min(5, "El motivo debe tener al menos 5 caracteres.").optional(),
 });
 
 export const enviarPedidoSchema = z.object({
-  usuarioId: z.string().min(1, "El usuarioId (vendedor) no puede estar vacío."),
+  usuarioId: z.number().int().positive("El usuarioId (vendedor) no puede estar vacío."),
 });
