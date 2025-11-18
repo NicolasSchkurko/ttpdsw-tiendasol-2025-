@@ -7,7 +7,7 @@ import { LuSearch } from "react-icons/lu";
 import { LuShoppingCart } from "react-icons/lu";
 import NavDropdown from 'react-bootstrap/NavDropdown';
 import Button from "react-bootstrap/Button";
-// 1. RECIBIMOS LAS NUEVAS PROPS
+
 const Header = ({ inputValue, onInputChange, onSearchSubmit, onClearSearch }) => {
     const { usuario, logout } = useUser();
     const [menuAbierto, setMenuAbierto] = useState(false);
@@ -26,7 +26,6 @@ const Header = ({ inputValue, onInputChange, onSearchSubmit, onClearSearch }) =>
     }, [menuAbierto]);
 
     const navigate = useNavigate();
-    //const location = useLocation();
 
     const handleLocalSubmit = (e) => {
         e.preventDefault();
@@ -38,10 +37,6 @@ const Header = ({ inputValue, onInputChange, onSearchSubmit, onClearSearch }) =>
         setMenuAbierto(prev => !prev);
     };
 
-    //const [dropdownAbierto, setDropdownAbierto] = useState(false);
-    //const toggleDropdown = () => setDropdownAbierto(prev => !prev);
-
-
     return (
         <header className="header-web">
             <div className="barra-celeste">
@@ -50,20 +45,20 @@ const Header = ({ inputValue, onInputChange, onSearchSubmit, onClearSearch }) =>
 
             <div className="header-content">
                 <div className="logo-busqueda-group">
-                  <Link to="/" className="nombre-tienda">
-                    <img src="/images/tienda sol.png" alt="Tienda Sol" className="logo-tienda" />
-                  </Link>
-                  <div className="header-search-group">
-                    <SearchBar
-                        placeHolder="Buscar productos..."
-                        value={inputValue || ''}
-                        onChange={onInputChange}
-                        onSubmit={handleLocalSubmit}
-                    />
-                    <button className="search-button" onClick={handleLocalSubmit}>
-                        <LuSearch size={28} strokeWidth={3} />
-                    </button>
-                  </div>
+                    <Link to="/" className="nombre-tienda">
+                        <img src="/images/tienda sol.png" alt="Tienda Sol" className="logo-tienda" />
+                    </Link>
+                    <div className="header-search-group">
+                        <SearchBar
+                            placeHolder="Buscar productos..."
+                            value={inputValue || ''}
+                            onChange={onInputChange}
+                            onSubmit={handleLocalSubmit}
+                        />
+                        <button className="search-button" onClick={handleLocalSubmit}>
+                            <LuSearch size={28} strokeWidth={3} />
+                        </button>
+                    </div>
                 </div>
                 {usuario ? (
                     <div className="user-actions">
@@ -97,32 +92,7 @@ const Header = ({ inputValue, onInputChange, onSearchSubmit, onClearSearch }) =>
                     </div>
                 )}
             </div>
-            <div className="opciones-cabecera">
-              <Link to="/productos" className="boton">
-                Productos
-              </Link>
-              <Link to="/productos" className="boton">
-                Ofertas
-              </Link>
-              <Link to="/productos" className="boton">
-                Nuevo
-              </Link>
-              <NavDropdown
-                title={<span style={{ color: 'black', fontWeight: '600'}}>Categorías</span>}
-                id="categorias-dropdown"
-                className="boton"
-              >
-                <NavDropdown.Item as={Link} to="/productos/categoria/1">
-                  Opción 1
-                </NavDropdown.Item>
-                <NavDropdown.Item as={Link} to="/productos/categoria/2">
-                  Opción 2
-                </NavDropdown.Item>
-                <NavDropdown.Item as={Link} to="/productos/categoria/3">
-                  Opción 3
-                </NavDropdown.Item>
-              </NavDropdown>
-
+            
             <div
               className="d-flex align-items-center gap-0 border-0 rounded position-relative py-1 px-2"
               style={{
@@ -130,105 +100,100 @@ const Header = ({ inputValue, onInputChange, onSearchSubmit, onClearSearch }) =>
                 display: 'flex',
               }}
             >
-              {/* Sección izquierda: botones actuales */}
-              <div style={{ display: 'flex', gap: '10px' }}>
-                <Button
-                  as={Link}
-                  to="/productos"
-                  variant="light"
-                  style={{
-                    transform: 'scaleY(.9)', 
-                    letterSpacing: '1px',
-                    backgroundColor:'#AF672C',
-                    fontFamily: "Bagel Fat One",
-                    color: 'white',
-                    border: 'none'
-                  }}
-                >
-                  Todo
-                </Button>
+                <div style={{ display: 'flex', gap: '10px' }}>
+                    <Button
+                        as={Link}
+                        to="/productos"
+                        variant="light"
+                        style={{
+                            transform: 'scaleY(.9)', 
+                            letterSpacing: '1px',
+                            backgroundColor:'#AF672C',
+                            fontFamily: "Bagel Fat One",
+                            color: 'white',
+                            border: 'none'
+                        }}
+                    >
+                        Todo
+                    </Button>
 
-                <Button
-                  as={Link}
-                  to="/productos/ofertas"
-                  variant="light"
-                  style={{
-                    transform: 'scaleY(.9)', 
-                    letterSpacing: '1px',
-                    backgroundColor:'#AF672C',
-                    fontFamily: "Bagel Fat One",
-                    color: 'white',
-                    border: 'none'
-                  }} 
-                >
-                  Ofertas
-                </Button>
+                    <Button
+                        as={Link}
+                        to="/productos/ofertas"
+                        variant="light"
+                        style={{
+                            transform: 'scaleY(.9)', 
+                            letterSpacing: '1px',
+                            backgroundColor:'#AF672C',
+                            fontFamily: "Bagel Fat One",
+                            color: 'white',
+                            border: 'none'
+                        }} 
+                    >
+                        Ofertas
+                    </Button>
 
-                <Button
-                  as={Link}
-                  to="/productos/nuevo"
-                  variant="light"
-                  style={{
-                    transform: 'scaleY(.9)', 
-                    letterSpacing: '1px',
-                    backgroundColor:'#AF672C',
-                    fontFamily: "Bagel Fat One",
-                    color: 'white',
-                    border: 'none'
-                  }}
-                >
-                  Nuevo
-                </Button>
+                    <Button
+                        as={Link}
+                        to="/productos/nuevo"
+                        variant="light"
+                        style={{
+                            transform: 'scaleY(.9)', 
+                            letterSpacing: '1px',
+                            backgroundColor:'#AF672C',
+                            fontFamily: "Bagel Fat One",
+                            color: 'white',
+                            border: 'none'
+                        }}
+                    >
+                        Nuevo
+                    </Button>
 
-                <NavDropdown
-                  title={<span style={{ color: 'white', fontWeight: '600' }}>Categorías</span>}
-                  id="categorias-dropdown"
-                  menuVariant="light"
-                  style={{
-                    transform: 'scaleY(.9)', 
-                    letterSpacing: '1px',
-                    backgroundColor:'#AF672C',
-                    fontFamily: "Bagel Fat One",
-                    color: 'white',
-                    border: 'none'
-                  }} 
-                >
-                  <NavDropdown.Item as={Link} to="/productos/categoria/1">
-                    Opción 1
-                  </NavDropdown.Item>
-                  <NavDropdown.Item as={Link} to="/productos/categoria/2">
-                    Opción 2
-                  </NavDropdown.Item>
-                  <NavDropdown.Item as={Link} to="/productos/categoria/3">
-                    Opción 3
-                  </NavDropdown.Item>
-                </NavDropdown>
-              </div>
-              {/* Sección derecha: botón Mis productos, solo para vendedores */}
-              {/*{usuario?.tipo === "vendedor" && (*/ /*descomentar para validacion*/}  
-                <div style={{ marginLeft: 'auto' }}>
-                  <Button
-                    as={Link}
-                    to="/mis-productos"
-                    variant="light"
-                    style={{
-                      transform: 'scaleY(.9)',
-                      letterSpacing: '1px',
-                      backgroundColor: '#AF672C',
-                      fontFamily: "Bagel Fat One",
-                      color: 'white',
-                      border: 'none'
-                    }}
-                  >
-                    Mis productos
-                  </Button>
+                    <NavDropdown
+                        title={<span style={{ color: 'white', fontWeight: '600' }}>Categorías</span>}
+                        id="categorias-dropdown"
+                        menuVariant="light"
+                        style={{
+                            transform: 'scaleY(.9)', 
+                            letterSpacing: '1px',
+                            backgroundColor:'#AF672C',
+                            fontFamily: "Bagel Fat One",
+                            color: 'white',
+                            border: 'none'
+                        }} 
+                    >
+                        <NavDropdown.Item as={Link} to="/productos/categoria/1">
+                            Opción 1
+                        </NavDropdown.Item>
+                        <NavDropdown.Item as={Link} to="/productos/categoria/2">
+                            Opción 2
+                        </NavDropdown.Item>
+                        <NavDropdown.Item as={Link} to="/productos/categoria/3">
+                            Opción 3
+                        </NavDropdown.Item>
+                    </NavDropdown>
                 </div>
-              {/*)}*/}
+                
+                    <div style={{ marginLeft: 'auto' }}>
+                        <Button
+                            as={Link}
+                            to="/mis-productos"
+                            variant="light"
+                            style={{
+                                transform: 'scaleY(.9)',
+                                letterSpacing: '1px',
+                                backgroundColor: '#AF672C',
+                                fontFamily: "Bagel Fat One",
+                                color: 'white',
+                                border: 'none'
+                            }}
+                        >
+                            Mis productos
+                        </Button>
+                    </div>
             </div>
 
-
         </header>
-
     );
 };
 

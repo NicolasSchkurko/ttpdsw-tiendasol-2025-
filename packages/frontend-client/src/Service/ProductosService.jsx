@@ -9,29 +9,6 @@ const getProductsSlowly = async () => {
         const productosAdaptados = data.items.map((p) => {
             let imagen = "https://placehold.co/150x150?text=Sin+imagen";
 
-const crearPedido = async (pedidoJson) => {
-    try{
-        const respuesta = await axios.post('http://localhost:3000/api/pedidos', pedidoJson, {headers:{'Cacche-Control':'no-cache'}})
-        return 'Datos de entrega guardados correctamente.'
-    }catch(error){
-        return 'Hubo un error al guardar el pedido: ' + error.message
-    }    
-}
-// Obtener productos por vendedor usando mockdata
-const getProductosPorVendedor = (vendedorId) => {
-    return new Promise((resolve) => {
-        setTimeout(() => {
-            const productosVendedor = productos.filter(
-                (prod) => String(prod.vendedorId) === String(vendedorId)
-            );
-            resolve(productosVendedor);
-        }, 1000);
-    })
-}
-
-export { getProductsSlowly, crearPedido, getProductById, getProductosPorVendedor };
-
-
             const foto = p.fotos?.[0];
             const base64 = foto?.datos;
 
@@ -44,46 +21,80 @@ export { getProductsSlowly, crearPedido, getProductById, getProductosPorVendedor
                 name: p.titulo,
                 precio: p.precioUnitario,
                 img: imagen,
+                stock: p.stock,
+                vendedorId: p.vendedorId 
             };
         });
 
         return productosAdaptados;
     } catch (error) {
-        console.error("Error al obtener productos del backend:", error.message);
-        return productos;
+        console.error("API caída o error de red. Usando Mock Data.", error.message);
+        return new Promise((resolve) => {
+            setTimeout(() => resolve(productos), 1000);
+        });
     }
 };
+
 
 const getProductById = async (id) => {
-  try {
-    const res = await axios.get(`http://localhost:3000/api/productos/${id}`);
-    const p = res.data;
+    try {
+        const res = await axios.get(`http://localhost:3000/api/productos/${id}`);
+        const p = res.data;
 
-    let imagen = "https://placehold.co/150x150?text=Sin+imagen";
+        let imagen = "https://placehold.co/150x150?text=Sin+imagen";
 
-    const foto = p.fotos?.[0];
-    const base64 = foto?.datos;
+        const foto = p.fotos?.[0];
+        const base64 = foto?.datos;
 
-    if (foto?.tipoMime && base64) {
-      imagen = `data:${foto.tipoMime};base64,${base64}`;
+        if (foto?.tipoMime && base64) {
+            imagen = `data:${foto.tipoMime};base64,${base64}`;
+        }
+
+        return {
+            id: p.id,
+            name: p.titulo,
+            precio: p.precioUnitario,
+            img: imagen,
+            descripcion: p.descripcion,
+            stock: p.stock,
+            categorias: p.categorias,
+            moneda: p.moneda,
+            disponible: p.disponible,
+            vendedor: p.vendedor,
+        };
+    } catch (error) {
+        console.error(`Error al obtener producto ${id}. Usando Mock.`, error.message);
+        return new Promise((resolve) => {
+            setTimeout(() => {
+                const producto = productos.find((prod) => String(prod.id) === String(id));
+                resolve(producto);
+            }, 1000);
+        });
     }
-
-    return {
-      id: p.id,
-      name: p.titulo,
-      precio: p.precioUnitario,
-      img: imagen,
-      descripcion: p.descripcion,
-      stock: p.stock,
-      categorias: p.categorias,
-      moneda: p.moneda,
-      disponible: p.disponible,
-      vendedor: p.vendedor,
-    };
-  } catch (error) {
-    console.error("Error al obtener producto por ID:", error.message);
-    return null;
-  }
 };
 
-export { getProductsSlowly, getProductById };
+// 3. Crear Pedido
+const crearPedido = async (pedidoJson) => {
+    try {
+        const respuesta = await axios.post('http://localhost:3000/api/pedidos', pedidoJson, {
+            headers: { 'Cache-Control': 'no-cache' }
+        });
+        return 'Datos de entrega guardados correctamente.';
+    } catch (error) {
+        return 'Hubo un error al guardar el pedido: ' + error.message;
+    }
+};
+
+const getProductosPorVendedor = (vendedorId) => {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            const productosVendedor = productos.filter(
+                (prod) => String(prod.vendedorId) === String(vendedorId)
+            );
+            resolve(productosVendedor);
+        }, 1000);
+    });
+};
+
+
+export { getProductsSlowly, getProductById, crearPedido, getProductosPorVendedor };
