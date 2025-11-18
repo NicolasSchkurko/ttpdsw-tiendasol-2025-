@@ -49,9 +49,11 @@ const Header = ({ inputValue, onInputChange, onSearchSubmit, onClearSearch }) =>
             </div>
 
             <div className="header-content">
-                <Link to="/" className="nombre-tienda">Tienda Sol</Link>
-
-                <div className="header-search-group">
+                <div className="logo-busqueda-group">
+                  <Link to="/" className="nombre-tienda">
+                    <img src="/images/tienda sol.png" alt="Tienda Sol" className="logo-tienda" />
+                  </Link>
+                  <div className="header-search-group">
                     <SearchBar
                         placeHolder="Buscar productos..."
                         value={inputValue || ''}
@@ -61,8 +63,8 @@ const Header = ({ inputValue, onInputChange, onSearchSubmit, onClearSearch }) =>
                     <button className="search-button" onClick={handleLocalSubmit}>
                         <LuSearch size={28} strokeWidth={3} />
                     </button>
+                  </div>
                 </div>
-
                 {usuario ? (
                     <div className="user-actions">
                         <Link to="/checkout" className="cart-link">
@@ -95,6 +97,31 @@ const Header = ({ inputValue, onInputChange, onSearchSubmit, onClearSearch }) =>
                     </div>
                 )}
             </div>
+            <div className="opciones-cabecera">
+              <Link to="/productos" className="boton">
+                Productos
+              </Link>
+              <Link to="/productos" className="boton">
+                Ofertas
+              </Link>
+              <Link to="/productos" className="boton">
+                Nuevo
+              </Link>
+              <NavDropdown
+                title={<span style={{ color: 'black', fontWeight: '600'}}>Categorías</span>}
+                id="categorias-dropdown"
+                className="boton"
+              >
+                <NavDropdown.Item as={Link} to="/productos/categoria/1">
+                  Opción 1
+                </NavDropdown.Item>
+                <NavDropdown.Item as={Link} to="/productos/categoria/2">
+                  Opción 2
+                </NavDropdown.Item>
+                <NavDropdown.Item as={Link} to="/productos/categoria/3">
+                  Opción 3
+                </NavDropdown.Item>
+              </NavDropdown>
 
             <div
               className="d-flex align-items-center gap-0 border-0 rounded position-relative py-1 px-2"

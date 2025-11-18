@@ -8,7 +8,7 @@ function ProductCard({ item }) {
   const handleClick = () => {
     navigate(`/productos/${item.id}`);
   };
-
+console.log("Imagen del producto:", item.img);
   return (
     <Card className="product-card" onClick={handleClick}>
       <Card.Img

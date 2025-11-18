@@ -17,7 +17,6 @@ export class ProductoService {
     return this.usuarioService
       .buscarUsuarioPorId(productoDto.vendedorId)
       .then((vendedor) => {
-        console.log(vendedor)
         if (vendedor.tipo !== "vendedor") {
           throw new NoEsVendedor(productoDto.vendedorId);
         }
@@ -35,7 +34,6 @@ export class ProductoService {
           productoDto.fotos,
           productoDto.disponible,
         );
-        console.log(nuevoProducto.toJSON())
 
         // Persist the product
         return this.productoRepository.crear(nuevoProducto);
@@ -136,7 +134,76 @@ export class ProductoService {
           productoId,
           producto.toJSON(),
         );
+
       });
   }
+
+  validarVendedor(productoId, vendedorId) {
+    return this.productoRepository.buscarProducto(productoId).then((producto) => {
+      return producto.vendedor === vendedorId;
+    });
+  }
+
+  validarStock(productoId, cantidad) {
+    return this.productoRepository.buscarProducto(productoId).then((producto) => {
+      return cantidad <= producto.stock;
+    });
+  }
+
+  validarProducto(productoId, vendedorId, cantidad) {
+    return this.productoRepository.buscarProducto(productoId).then((producto) => {
+      const vendedorOk = producto.vendedor === vendedorId;
+      const stockOk = cantidad <= producto.stock;
+      return vendedorOk && stockOk;
+    });
+  }
+
+  getPrecioUnitario(productoId) {
+    return this.productoRepository.buscarProducto(productoId).then((producto) => {
+      return producto.precioUnitario;
+    });
+  }
+
+  obtenerIdVendedor(productoId) {
+    return this.productoRepository.buscarProducto(productoId).then((producto) => {
+      return producto.vendedor;
+    });
+  }
+
+  /**
+ * Valida una lista de productos y prepara los datos para crear un pedido.
+ * @param {Array<{ productoId: number, cantidad: number }>} itemsDto
+ * @returns {Promise<{ vendedorId: number, items: Array<{ productoId: number, cantidad: number, precioUnitario: number }> }>}
+ */
+  validarYPrepararItems(itemsDto) {
+    if (!Array.isArray(itemsDto) || itemsDto.length === 0) {
+      return Promise.reject(new Error("La lista de ítems está vacía o mal formada."));
+    }
+
+    const primerProductoId = itemsDto[0].productoId;
+
+    return this.productoRepository.buscarProducto(primerProductoId).then((primerProducto) => {
+      const vendedorId = primerProducto.vendedor; //tomo el id del vendedor del primer producto para compararlo con el resto
+
+      const validaciones = itemsDto.map((item) =>
+        this.validarProducto(item.productoId, vendedorId, item.cantidad).then((esValido) => {
+          if (!esValido) {
+            throw new Error(`Producto ${item.productoId} inválido o sin stock suficiente.`);
+          }
+          return this.getPrecioUnitario(item.productoId).then((precioUnitario) => ({
+            productoId: item.productoId,
+            cantidad: item.cantidad,
+            precioUnitario,
+          }));
+        })
+      );
+
+      return Promise.all(validaciones).then((itemsValidados) => ({
+        vendedorId,
+        items: itemsValidados,
+      }));
+    });
+  }
+
 }
 

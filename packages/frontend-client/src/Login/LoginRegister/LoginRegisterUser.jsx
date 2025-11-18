@@ -111,7 +111,7 @@ export default function LoginRegister() {
           setProgreso(100);
 
           // 🔹 Crear usuario en el backend
-          const respuesta = await creacionUsuario(username, email, password, telefono);
+          const respuesta = await creacionUsuario(username, email, password, telefono, rol);
 
           // 🔹 Crear objeto de usuario local para guardar en el contexto
           const usuarioNuevo = {

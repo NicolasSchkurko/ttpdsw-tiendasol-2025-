@@ -1,9 +1,8 @@
 import mongoose from "mongoose";
-import { boolean } from "zod";
 
 export const usuarioSchema = new mongoose.Schema(
   {
-    id: { type: Number, required: true, unique: true }, 
+    id: { type: Number, required: true, unique: true },
     nombre: { type: String, required: true },
     email: { type: String, required: true },
     password: { type: String, required: true },
@@ -19,7 +18,7 @@ export const usuarioSchema = new mongoose.Schema(
 );
 
 const vendedorSchema = new mongoose.Schema({
-  id: Number, 
+  id: Number,
   nombre: String,
   email: String,
   telefono: String,
@@ -28,7 +27,7 @@ const vendedorSchema = new mongoose.Schema({
 });
 
 const compradorSchema = new mongoose.Schema({
-  id: { type: Number, required: true }, 
+  id: { type: Number, required: true },
   nombre: { type: String, required: true },
   email: { type: String, required: true },
   telefono: { type: String, required: true },
@@ -37,7 +36,7 @@ const compradorSchema = new mongoose.Schema({
 });
 
 const usuarioDestinoSchema = new mongoose.Schema({
-  id: { type: Number, required: true }, 
+  id: { type: Number, required: true },
   nombre: { type: String, required: true },
   email: { type: String, required: true },
   telefono: { type: String, required: true },
@@ -47,8 +46,8 @@ const usuarioDestinoSchema = new mongoose.Schema({
 
 export const notificacionSchema = new mongoose.Schema(
   {
-    id: Number, 
-    usuarioDestino: usuarioDestinoSchema,
+    id: Number,
+    usuarioDestino: Number,
     mensaje: String,
     fechaAlta: Date,
     leida: Boolean,
@@ -58,8 +57,8 @@ export const notificacionSchema = new mongoose.Schema(
 );
 
 export const productoSchema = new mongoose.Schema({
-  id: Number, 
-  vendedor: vendedorSchema,
+  id: Number,
+  vendedor: Number,
   titulo: String,
   descripcion: String,
   precioUnitario: Number,
@@ -73,11 +72,11 @@ export const productoSchema = new mongoose.Schema({
 // _id generado automáticamente
 export const productoSchema2 = new mongoose.Schema(
   {
-    id: Number, 
+    id: Number,
     vendedor: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "Users",
+      type: Number, // 👈 usás el id lógico
       required: true,
+
     },
     titulo: { type: String, required: true },
     descripcion: { type: String, required: true },
@@ -85,14 +84,23 @@ export const productoSchema2 = new mongoose.Schema(
     categorias: { type: [String], required: true },
     moneda: { type: String, required: true },
     stock: { type: Number, required: true },
-    fotos: { type: [String], required: true },
-    disponible: { type: boolean, required: true },
+    fotos: {
+      type: [
+        {
+          datos: Buffer,
+          tipoMime: String,
+          nombre: String // opcional
+        }
+      ],
+      required: true
+    },
+    disponible: { type: Boolean, required: true },
   },
   { versionKey: false },
 );
 
 const itemPedidoSchema = new mongoose.Schema({
-  producto: productoSchema,
+  productoId: Number, //productoId
   cantidad: Number,
   precioUnitario: Number,
   precioTotal: Number,
@@ -114,8 +122,9 @@ const direccionSchema = new mongoose.Schema({
 // --- Documento principal de Pedido ---
 export const pedidoSchema = new mongoose.Schema(
   {
-    id: Number, 
-    comprador: compradorSchema,
+    id: Number,
+    compradorId: Number,
+    vendedorId: Number,
     itemsPedidos: [itemPedidoSchema],
     total: Number,
     moneda: String,

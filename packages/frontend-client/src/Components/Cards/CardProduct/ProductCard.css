@@ -5,17 +5,22 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-  border: none;
+  border: 2px solid black !important; 
+  border-radius: 2rem !important;
   overflow: hidden; 
   background-color: #fff;
 }
 
+.product-card:hover{
+  border: 2px solid #ffd600 !important;
+}
+
 .product-image {
   width: 100%;
-  height: 18rem;         
+  height: 14rem;         
   object-fit: contain;   
   background-color: #fff;
+  padding: 10px;
 }
 
 .product-body {
@@ -41,7 +46,7 @@
   font-size: 1.3rem;
   text-align: center;
   margin-bottom: 0;
-  color: #f1b100;
+  color: #ff5fc7;
 }
 
 

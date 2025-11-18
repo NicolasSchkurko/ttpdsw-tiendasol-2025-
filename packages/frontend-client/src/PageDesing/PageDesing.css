@@ -1,10 +1,19 @@
 .page-layout {
-  background: linear-gradient(rgb(255,220,120) 30%,rgb(255,144,140) 70%);
+  background-size: cover;            /* La imagen cubre todo el fondo */
+  background-position: center;       /* Centrada */
+  background-repeat: no-repeat;      /* No se repite */
+  background-attachment: fixed;      /* Opcional: efecto parallax */
   display: flex;
   flex-direction: column;
-  min-height: 100vh; /* ocupa toda la altura de la ventana */
+  min-height: 100vh;
   position: relative;
   overflow: hidden;
+}
+
+.page-design {
+  flex: 1;
+  padding: 2rem 0;
+  background-color: rgba(255, 255, 255, 0.737); /* blanco semitransparente */
 }
 
 .fondo-sticker {

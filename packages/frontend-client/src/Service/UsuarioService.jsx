@@ -37,7 +37,7 @@ const loginUsuario = async (email, password) => {
 };
 
 
-const creacionUsuario = async (nombre, email, password, telefono, tipo = "comprador") => {
+const creacionUsuario = async (nombre, email, password, telefono, tipo) => {
   try {
     // Simula una pequeña demora (opcional)
     await new Promise((resolve) => setTimeout(resolve, 800));

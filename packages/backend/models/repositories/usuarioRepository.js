@@ -43,7 +43,8 @@ export class UsuarioRepository {
    * @throws {UsuarioNoExiste} Si no se encuentra el usuario.
    */
   buscarUsuario(id) {
-    return this.UsuarioModel.findOne({ id: id }) 
+    console.log("Buscando usuario con ID:", id, "Tipo:", typeof id);
+    return this.UsuarioModel.findOne({ id: Number(id) }) 
       .lean()
       .then((usuarioBuscado) => {
         if (!usuarioBuscado) {
