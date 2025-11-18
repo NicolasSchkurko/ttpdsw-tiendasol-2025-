@@ -10,26 +10,17 @@ export class PedidoService {
   }
 
   crear(pedidoDto) {
-    console.log("Validando comprador...");
     const compradorPromise = this.usuarioService.buscarUsuarioPorId(pedidoDto.compradorId);
 
-    console.log("Validando y preparando ítems...");
     const itemsPreparadosPromise = this.productoService.validarYPrepararItems(pedidoDto.items);
 
     return Promise.all([compradorPromise, itemsPreparadosPromise])
       .then(([comprador, { vendedorId, items }]) => {
-        console.log("🧾 Ítems validados:", items);
-        console.log("🧱 Construyendo ItemPedido...");
         const itemsPedidos = items.map((item) => new ItemPedido(item));
-        console.log("📦 ItemsPedidos construidos:", itemsPedidos);
-        console.log("👤 Comprador:", comprador);
-        console.log("🛒 Moneda:", pedidoDto.moneda);
-        console.log("📍 Dirección:", pedidoDto.direccionDeEntrega);
-        console.log("🧑‍💼 VendedorId:", vendedorId);
 
         const nuevoPedido = new Pedido(
           null,
-          comprador,
+          comprador.id,
           vendedorId,
           itemsPedidos,
           pedidoDto.moneda,

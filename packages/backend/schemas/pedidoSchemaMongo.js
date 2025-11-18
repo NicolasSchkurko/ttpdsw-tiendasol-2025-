@@ -123,7 +123,7 @@ const direccionSchema = new mongoose.Schema({
 export const pedidoSchema = new mongoose.Schema(
   {
     id: Number,
-    comprador: Number,
+    compradorId: Number,
     vendedorId: Number,
     itemsPedidos: [itemPedidoSchema],
     total: Number,

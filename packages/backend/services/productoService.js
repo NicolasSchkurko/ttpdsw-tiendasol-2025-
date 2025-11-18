@@ -17,7 +17,6 @@ export class ProductoService {
     return this.usuarioService
       .buscarUsuarioPorId(productoDto.vendedorId)
       .then((vendedor) => {
-        console.log(vendedor)
         if (vendedor.tipo !== "vendedor") {
           throw new NoEsVendedor(productoDto.vendedorId);
         }
@@ -35,7 +34,6 @@ export class ProductoService {
           productoDto.fotos,
           productoDto.disponible,
         );
-        console.log(nuevoProducto.toJSON())
 
         // Persist the product
         return this.productoRepository.crear(nuevoProducto);

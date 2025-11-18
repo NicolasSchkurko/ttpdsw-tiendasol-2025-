@@ -39,7 +39,7 @@ const buscarPedidosDeUsuario = async (idUsuario) => {
 
   // Filtra los pedidos cuyo comprador.id coincide con el idUsuario
   const pedidosDelUsuario = pedidos.filter(
-    (p) => String(p.comprador.id) === String(idUsuario)
+    (p) => String(p.comprador) === String(idUsuario)
   );
 
   return pedidosDelUsuario;

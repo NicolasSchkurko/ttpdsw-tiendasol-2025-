@@ -17,7 +17,6 @@ export class ProductoRepository {
         producto.id = maxId + 1;
         const plain = producto.toJSON();
         plain.vendedor = producto.vendedor.id;
-        console.log("Producto a guardar:", plain);
         return this.ProductoModel.create(plain);
       })
       .then((newProduct) => mapToProducto(newProduct));
@@ -103,7 +102,6 @@ export class ProductoRepository {
 
 function mapToProducto(dataObject) {
   if (!dataObject) return null;
-  console.log("🔍 Mapeando producto:", dataObject);
 
   return new Producto(
     dataObject.id,
