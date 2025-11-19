@@ -15,8 +15,8 @@ export class NotificacionRepository {
     return this.NotificacionModel.findOne()
       .sort({ id: -1 })
       .then((ultimaNotif) => {
-        const maxId = ultimaNotif ? ultimaNotif.id : 0; 
-        notificacion.id = maxId + 1; 
+        const maxId = ultimaNotif ? ultimaNotif.id : 0;
+        notificacion.id = maxId + 1;
 
         return this.NotificacionModel.create(notificacion.toJSON());
       })
@@ -83,18 +83,10 @@ export class NotificacionRepository {
 function mapToNotificacion(dataObject) {
   if (!dataObject) return null;
 
-  const usuarioDestinoPlano = dataObject.usuarioDestino;
-  const usuarioDestino = new Usuario(
-    usuarioDestinoPlano.id,
-    usuarioDestinoPlano.nombre,
-    usuarioDestinoPlano.email,
-    usuarioDestinoPlano.telefono,
-    usuarioDestinoPlano.tipo,
-    new Date(usuarioDestinoPlano.fechaAlta),
-  );
+  const usuarioDestino = dataObject.usuarioDestino; // solo el ID
 
   const notificacion = new Notificacion(
-    dataObject.id, 
+    dataObject.id,
     usuarioDestino,
     dataObject.mensaje,
   );

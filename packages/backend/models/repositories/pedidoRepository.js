@@ -33,6 +33,17 @@ export class PedidoRepository {
     });
   }
 
+  aceptarPedido(idPedido, usuario) {
+    return this.buscarPedido(idPedido).then((pedidoEntity) => {
+      pedidoEntity.marcarComoAceptado(usuario); // cambia el estado internamente
+      return this.PedidoModel.updateOne(
+        { id: idPedido },
+        { $set: pedidoEntity.toJSON() },
+        { strict: false }
+      ).then(() => pedidoEntity); // guarda el cambio en MongoDB
+    });
+  }
+
   enviarPedido(idPedido, vendedor) {
     return this.buscarPedido(idPedido).then((pedidoEntity) => {
       return Promise.resolve(pedidoEntity.marcarComoEnviado(vendedor))
@@ -45,6 +56,14 @@ export class PedidoRepository {
         })
         .then(() => pedidoEntity);
     });
+  }
+
+  actualizar(pedidoEntity) {
+    return this.PedidoModel.updateOne(
+      { id: pedidoEntity.id },
+      { $set: pedidoEntity.toJSON() },
+      { strict: false }
+    ).then(() => pedidoEntity);
   }
 
   buscarPedido(idPedido) {
@@ -126,6 +145,7 @@ function mapToPedido(dataObject) {
   );
 
   pedido.fechaCreacion = new Date(dataObject.fechaCreacion);
+  pedido.settearEstado(); // ← esta línea es clave
 
   return pedido;
 }

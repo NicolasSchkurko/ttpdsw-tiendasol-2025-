@@ -85,3 +85,7 @@ export const cancelarPedidoSchema = z.object({
 export const enviarPedidoSchema = z.object({
   usuarioId: z.number().int().positive("El usuarioId (vendedor) no puede estar vacío."),
 });
+
+export const aceptarPedidoSchema = z.object({
+  usuarioId: z.number().int().positive("El usuarioId (vendedor) no puede estar vacío."),
+});

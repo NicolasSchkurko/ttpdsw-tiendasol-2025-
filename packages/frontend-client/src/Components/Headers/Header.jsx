@@ -6,7 +6,7 @@ import { useState, useRef, useEffect } from "react";
 import { LuSearch } from "react-icons/lu";
 import { LuShoppingCart } from "react-icons/lu";
 import NavDropdown from 'react-bootstrap/NavDropdown';
-import Button from "react-bootstrap/Button";
+
 
 const Header = ({ inputValue, onInputChange, onSearchSubmit, onClearSearch }) => {
     const { usuario, logout } = useUser();
@@ -36,7 +36,7 @@ const Header = ({ inputValue, onInputChange, onSearchSubmit, onClearSearch }) =>
     const toggleMenu = () => {
         setMenuAbierto(prev => !prev);
     };
-
+    console.log("Usuario:", usuario);
     return (
         <header className="header-web">
             <div className="barra-celeste">
@@ -45,25 +45,25 @@ const Header = ({ inputValue, onInputChange, onSearchSubmit, onClearSearch }) =>
 
             <div className="header-content">
                 <div className="logo-busqueda-group">
-                    <Link to="/" className="nombre-tienda">
-                        <img src="/images/tienda sol.png" alt="Tienda Sol" className="logo-tienda" />
-                    </Link>
-                    <div className="header-search-group">
-                        <SearchBar
-                            placeHolder="Buscar productos..."
-                            value={inputValue || ''}
-                            onChange={onInputChange}
-                            onSubmit={handleLocalSubmit}
-                        />
-                        <button className="search-button" onClick={handleLocalSubmit}>
-                            <LuSearch size={28} strokeWidth={3} />
-                        </button>
-                    </div>
+                      <Link to="/" className="nombre-tienda">
+                            <img src="/images/tienda sol.png" alt="Tienda Sol" className="logo-tienda" />
+                      </Link>
+                      <div className="header-search-group">
+                            <SearchBar
+                                placeHolder="Buscar productos..."
+                                value={inputValue || ''}
+                                onChange={onInputChange}
+                                onSubmit={handleLocalSubmit}
+                            />
+                            <button className="search-button" onClick={handleLocalSubmit}>
+                                <LuSearch size={28} strokeWidth={3} />
+                            </button>
+                      </div>
                 </div>
                 {usuario ? (
                     <div className="user-actions">
                         <Link to="/checkout" className="cart-link">
-                            <LuShoppingCart size={30} strokeWidth={3}/>
+                            <LuShoppingCart size={30} strokeWidth={3} />
                         </Link>
                         <div className="user-menu-container">
                             <div className="user-icon" onClick={toggleMenu}>
@@ -72,6 +72,10 @@ const Header = ({ inputValue, onInputChange, onSearchSubmit, onClearSearch }) =>
                             {menuAbierto && (
                                 <div className="user-dropdown" ref={menuRef}>
                                     <button onClick={() => navigate("/configuracion")}>Configuración</button>
+                                    <button onClick={() => navigate("/notificaciones")}>Notificaciones</button>
+                                    {usuario?.rol === "vendedor" && (
+                                        <button onClick={() => navigate("/mi+tienda")}>Mi tienda</button>
+                                    )}
                                     <button onClick={() => {
                                         logout();
                                         setMenuAbierto(false);

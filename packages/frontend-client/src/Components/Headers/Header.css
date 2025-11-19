@@ -128,6 +128,11 @@
   width: 100%;
 }
 
+.header-search-group:hover{
+  border: 2px solid #ffd600; 
+  box-shadow: 3px 3px 0 #ffd600;
+}
+
 .login-group,
 .header-search-group {
   flex-basis: auto;

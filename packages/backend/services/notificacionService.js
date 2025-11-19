@@ -6,68 +6,45 @@ export class NotificacionService {
     this.notificacionRepository = notificacionRepository;
   }
 
-  /**
-   * Genera y envía una notificación para un pedido recién creado.
-   * @param {object} dto - DTO con la información del pedido.
-   * @returns {Promise<Notificacion>} La notificación creada.
-   */
   notificarPedidoCreado(pedido) {
-    const { vendedor, comprador, items, total, direccion } = pedido;
-
-    // genero el mensaje de la notificación
-    const mensaje = notificacionTemplates.pedidoCreado(
-      comprador.nombre,
-      items.map((p) => p.producto.titulo),
-      total,
-      direccion,
-    );
-
-    // Creo una nueva instancia de notificación
-    const notificacion = new Notificacion(null, vendedor, mensaje);
-
-    // Return la promesa para crear la notificación
+    const { vendedorId, compradorId, items, total, direccion } = pedido;
+    const mensaje = notificacionTemplates.pedidoCreado(compradorId, items, total, direccion);
+    const notificacion = new Notificacion(null, vendedorId, mensaje);
     return this.notificacionRepository.crear(notificacion);
   }
 
-  notificarPedidoCancelado(pedido){
-    const mensaje = notificacionTemplates.pedidoCancelado(pedido.comprador, pedido.id)
-
-    const notificacion = new Notificacion(null ,pedido.vendedor, mensaje)
-
-    return this.notificacionRepository.crear(notificacion)
+  notificarPedidoCancelado(pedido) {
+    const mensaje = notificacionTemplates.pedidoCancelado(pedido.compradorId, pedido.pedidoId);
+    const notificacion = new Notificacion(null, pedido.destinatarioId, mensaje);
+    return this.notificacionRepository.crear(notificacion);
   }
 
-  notificarPedidoEnviado(pedido){
-    const mensaje = notificacionTemplates.pedidoEnviado(pedido.id)
-
-    const notificacion = new Notificacion(null, pedido.comprador, mensaje)
-
-    return this.notificacionRepository.crear(notificacion)
+  notificarPedidoPreparado(pedidoId, compradorId) {
+    const mensaje = notificacionTemplates.pedidoPreparado(pedidoId);
+    const notificacion = new Notificacion(null, compradorId, mensaje);
+    return this.notificacionRepository.crear(notificacion);
   }
 
-  /**
- * Obtiene la lista paginada de notificaciones para un usuario concreto.
- * @param {string} id - El ID del usuario.
- * @param {object} filtros - Filtros y paginación.
- * @returns {Promise<{ items: Notificacion[], total: number }>}
- */
-listarPorUsuario(id, filtros = {}) {
-  const { estado, limit = 10, offset = 0 } = filtros;
-  const filtroDb = {};
+  notificarPedidoEnviado(pedidoId, compradorId) {
+    const mensaje = notificacionTemplates.pedidoEnviado(pedidoId);
+    const notificacion = new Notificacion(null, compradorId, mensaje);
+    return this.notificacionRepository.crear(notificacion);
+  }
 
-  filtroDb["usuarioDestino.id"] = String(id);
+  notificarRecepcionConfirmada(pedidoId, vendedorId) {
+    const mensaje = notificacionTemplates.pedidoRecibido(pedidoId);
+    const notificacion = new Notificacion(null, vendedorId, mensaje);
+    return this.notificacionRepository.crear(notificacion);
+  }
 
-  if (estado === "leida") filtroDb["leida"] = true;
-  if (estado === "no-leida") filtroDb["leida"] = false;
+  listarPorUsuario(id, filtros = {}) {
+    const { estado, limit = 10, offset = 0 } = filtros;
+    const filtroDb = { usuarioDestino: Number(id) };
+    if (estado === "leida") filtroDb.leida = true;
+    if (estado === "no-leida") filtroDb.leida = false;
+    return this.notificacionRepository.listaDeNotificaconesPaginadas(filtroDb, { limit: Number(limit), offset: Number(offset) });
+  }
 
-  return this.notificacionRepository.listaDeNotificaconesPaginadas(filtroDb, { limit: Number(limit), offset: Number(offset) });
-}
-
-  /**
-   * Marca una notificación específica como leída.
-   * @param {string} id - El ID de la notificación.
-   * @returns {Promise<Notificacion>} La notificación actualizada.
-   */
   marcarComoLeida(id) {
     return this.notificacionRepository.marcarComoLeida(id);
   }

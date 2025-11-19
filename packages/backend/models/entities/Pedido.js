@@ -93,15 +93,43 @@ class Pedido {
   }
 
   marcarComoEnviado(vendedor) {
-    // Validación de identidad del vendedor debe hacerse en el servicio
-    this.statePedido.marcarComoEnviado(this, vendedor);
+    if (this.estadoPedido === 'PENDIENTE') {
+      this.actualizarNuevoEstado('EN_PROCESO', vendedor);
+    } else if (this.estadoPedido === 'EN_PROCESO') {
+      this.actualizarNuevoEstado('ENVIADO', vendedor);
+    } else {
+      throw new ErrorDeValidacionUser("No se puede enviar un pedido en este estado.");
+    }
   }
 
   marcarComoCancelado(usuario, motivo) {
-    if (usuario.id !== this.compradorId) {
-      throw new ErrorDeValidacionUser("No lo CANCELA el mismo comprador");
+    const esComprador = usuario.id === this.compradorId;
+    const esVendedor = usuario.id === this.vendedorId;
+
+    if (!esComprador && !esVendedor) {
+      throw new ErrorDeValidacionUser("Solo el comprador o vendedor pueden cancelar el pedido");
     }
-    this.statePedido.marcarComoCancelado(this, motivo);
+
+    this.actualizarNuevoEstado("CANCELADO", usuario, motivo);
+  }
+
+  marcarComoAceptado(usuario) {
+    if (usuario.id !== this.compradorId) {
+      throw new ErrorDeValidacionUser("Solo el comprador puede aceptar el pedido.");
+    }
+    this.statePedido.marcarComoAceptado(this, usuario);
+  }
+
+  marcarComoEntregado(usuario) {
+    if (usuario.id !== this.compradorId) {
+      throw new ErrorDeValidacionUser("Solo el comprador puede confirmar la recepción.");
+    }
+
+    if (this.estadoPedido !== "ENVIADO") {
+      throw new ErrorDeValidacionUser("Solo se puede confirmar pedidos que estén enviados.");
+    }
+
+    this.actualizarNuevoEstado("ENTREGADO", usuario);
   }
 
   toJSON() {

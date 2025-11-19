@@ -310,6 +310,16 @@ export default function pedidoRoutes(pedidoController) {
     pedidoController.enviar.bind(pedidoController),
   );
 
+  router.post(
+    `${pathPedido}/:id/aceptar`,
+    pedidoController.aceptar.bind(pedidoController),
+  );
+
+  router.post(
+    `${pathPedido}/:id/confirmar`,
+    pedidoController.confirmar.bind(pedidoController),
+  );
+
   router.use(comercioErrorHandler);
 
   return router;
