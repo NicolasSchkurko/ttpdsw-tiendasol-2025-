@@ -1,0 +1,141 @@
+.card-vendedor {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  padding: 1rem;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+.card-vendedor-img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.card-vendedor-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  width: 100%;
+  margin-left: 0;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+}
+.card-vendedor-precio, .card-vendedor-stock {
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  font-weight: bold;
+  cursor: default;
+  text-align: left;
+  width: 100%;
+  margin-left: 0;
+  margin-bottom: 0.1rem;
+}
+.card-vendedor-edit-btn, .card-vendedor-delete-btn{
+  margin-right: 0.5rem;
+  padding: 0.4rem 1rem;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.card-vendedor-edit-btn {
+  background: #007bff;
+  color: #fff;
+}
+.card-vendedor-delete-btn {
+  background: #dc3545;
+  color: #fff;
+}
+.card-vendedor-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.card-vendedor-modal {
+  background: #fff;
+  border-radius: 16px;
+  padding: 2.5rem 2rem;
+  box-shadow: 0 4px 32px rgba(255, 140, 0, 0.18);
+  min-width: 350px;
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  border: 2px solid #ffb47a;
+}
+.card-vendedor-modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  color: #ff7f50;
+  cursor: pointer;
+  z-index: 10;
+}
+.card-vendedor-modal-actions {
+  margin-top: 2rem;
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+.card-vendedor-modal-save {
+  background: linear-gradient(90deg, #ffb47a 0%, #ff7f50 100%);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(255, 140, 0, 0.08);
+  transition: background 0.2s;
+}
+.card-vendedor-modal-save:hover {
+  background: linear-gradient(90deg, #ff7f50 0%, #ffb47a 100%);
+}
+.card-vendedor-modal-cancel {
+  background: linear-gradient(90deg, #ffb47a 0%, #ff7f50 100%);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(255, 140, 0, 0.08);
+  transition: background 0.2s;
+}
+.card-vendedor-modal-cancel:hover {
+  background: linear-gradient(90deg, #ff7f50 0%, #ffb47a 100%);
+}
+.card-vendedor-modal label {
+  display: block;
+  margin-bottom: 1.2rem;
+  font-weight: 500;
+  color: #d2691e;
+}
+.card-vendedor-modal input[type="number"] {
+  display: block;
+  width: 100%;
+  margin-top: 0.4rem;
+  margin-bottom: 1rem;
+  padding: 0.5rem;
+  border-radius: 6px;
+  border: 1px solid #ffb47a;
+  background: #fffaf3;
+  font-size: 1rem;
+  color: #d2691e;
+}

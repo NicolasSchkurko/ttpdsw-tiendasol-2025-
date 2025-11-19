@@ -1,6 +1,27 @@
 import axios from "axios";
 import productos from "../Mockdata/Productos";
 
+// Actualizar producto (precio, stock)
+const updateProducto = async (id, cambios) => {
+    try {
+        const res = await axios.put(`http://localhost:3000/api/productos/${id}`, cambios);
+        return res.data;
+    } catch (error) {
+        throw new Error('No se pudo actualizar el producto: ' + error.message);
+    }
+
+};
+
+// Eliminar producto
+const deleteProducto = async (id) => {
+    try {
+        await axios.delete(`http://localhost:3000/api/productos/${id}`);
+        return true;
+    } catch (error) {
+        throw new Error('No se pudo eliminar el producto: ' + error.message);
+    }
+};
+
 const getProductsSlowly = async () => {
     try {
         const res = await axios.get("http://localhost:3000/api/productos");
@@ -121,4 +142,4 @@ const getProductosPorVendedor = async (vendedorId) => {
 };
 
 
-export { getProductsSlowly, getProductById, crearPedido, getProductosPorVendedor };
+export { getProductsSlowly, getProductById, crearPedido, getProductosPorVendedor, updateProducto, deleteProducto };

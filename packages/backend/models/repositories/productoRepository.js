@@ -4,6 +4,29 @@ import mongoose from "mongoose";
 import { productoSchema2 } from "../../schemas/pedidoSchemaMongo.js";
 
 export class ProductoRepository {
+      // Eliminar producto
+      eliminar(id) {
+        return this.ProductoModel.deleteOne({ id: Number(id) })
+          .then((result) => {
+            if (result.deletedCount === 0) throw new ProductoNoExiste(id);
+            return true;
+          });
+      }
+    // Actualizar precio y stock
+    actualizar(id, cambios) {
+      return this.ProductoModel.findOneAndUpdate(
+        { id: Number(id) },
+        {
+          ...(cambios.precioUnitario !== undefined && { precioUnitario: cambios.precioUnitario }),
+          ...(cambios.stock !== undefined && { stock: cambios.stock })
+        },
+        { new: true }
+      ).lean()
+      .then((productoActualizado) => {
+        if (!productoActualizado) throw new ProductoNoExiste(id);
+        return mapToProducto(productoActualizado);
+      });
+    }
   constructor() {
     this.ProductoModel = mongoose.model("Productos", productoSchema2);
   }

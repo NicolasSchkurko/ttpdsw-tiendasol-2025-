@@ -2,6 +2,26 @@ import { idSchema, crearProductoSchema } from "../utils/requestSetter.js";
 import { ErrorDeValidacion } from "../errors/ErrorDeValidacion.js";
 
 export class ProductoController {
+      eliminar(req, res, next) {
+        const { id } = req.params;
+        this.productoService.eliminar(id)
+          .then(() => {
+            res.status(200).json({ message: "Producto eliminado correctamente." });
+          })
+          .catch(next);
+      }
+    actualizar(req, res, next) {
+      const { id } = req.params;
+      const { precioUnitario, stock } = req.body;
+      this.productoService.actualizar(id, { precioUnitario, stock })
+        .then((productoActualizado) => {
+          res.status(200).json({
+            message: "Producto actualizado correctamente.",
+            producto: productoActualizado,
+          });
+        })
+        .catch(next);
+    }
   constructor(productoService) {
     this.productoService = productoService;
   }

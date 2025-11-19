@@ -39,9 +39,6 @@ const Header = ({ inputValue, onInputChange, onSearchSubmit, onClearSearch }) =>
 
     return (
         <header className="header-web">
-            <div className="barra-celeste">
-                <h1 className="texto-publicitario">¡Compra o el sol te matara!</h1>
-            </div>
 
             <div className="header-content">
                 <div className="logo-busqueda-group">
@@ -67,7 +64,7 @@ const Header = ({ inputValue, onInputChange, onSearchSubmit, onClearSearch }) =>
                         </Link>
                         <div className="user-menu-container">
                             <div className="user-icon" onClick={toggleMenu}>
-                                <img src="/images/jojo.png" alt="Usuario" />
+                                <img src="/images/DefaultUserIcon.png" alt="Usuario" />
                             </div>
                             {menuAbierto && (
                                 <div className="user-dropdown" ref={menuRef}>
@@ -188,7 +185,7 @@ const Header = ({ inputValue, onInputChange, onSearchSubmit, onClearSearch }) =>
                                 border: 'none'
                             }}
                         >
-                            Mis productos
+                            Mis Publicaciones
                         </Button>
                     </div>
             </div>
