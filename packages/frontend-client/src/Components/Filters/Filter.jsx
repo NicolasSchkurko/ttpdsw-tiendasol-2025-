@@ -135,7 +135,7 @@ function Filter({ onFilterChange, productos = [], categoriaInicial }) {
               min={minLog}
               max={maxLog}
               step="any" 
-              value={toLog(precioMin !== '' ? precioMin : minGlobal)}
+              value={Math.min(Math.max(toLog(precioMin !== '' ? precioMin : minGlobal), minLog), maxLog)}
               onChange={(e) => {
                 const val = fromLog(Number(e.target.value));
                 const safeVal = Math.min(val, (precioMax || maxGlobal));
@@ -148,7 +148,7 @@ function Filter({ onFilterChange, productos = [], categoriaInicial }) {
               min={minLog}
               max={maxLog}
               step="any" 
-              value={toLog(precioMax !== '' ? precioMax : maxGlobal)}
+              value={Math.min(Math.max(toLog(precioMax !== '' ? precioMax : maxGlobal), minLog), maxLog)}
               onChange={(e) => {
                 const val = fromLog(Number(e.target.value));
                 const safeVal = Math.max(val, (precioMin || minGlobal));
