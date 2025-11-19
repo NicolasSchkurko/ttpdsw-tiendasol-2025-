@@ -65,7 +65,7 @@ export default function ConfigurationProfile() {
         <Tabs defaultActiveKey="pedido" id="fill-tab" className="mb-3" fill>
           <Tab
             eventKey="pedido"
-            title="Estado de pedidos"
+            title="Pedidos"
             style={{
               backgroundColor: 'white',
               borderRadius: '10px',

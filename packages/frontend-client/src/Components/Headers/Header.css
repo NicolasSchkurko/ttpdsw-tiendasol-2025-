@@ -128,6 +128,11 @@
   width: 100%;
 }
 
+.header-search-group:hover{
+  border: 2px solid #ffd600; 
+  box-shadow: 3px 3px 0 #ffd600;
+}
+
 .login-group,
 .header-search-group {
   flex-basis: auto;
@@ -227,7 +232,6 @@
 .nav-btn-light {
   transform: scaleY(.9); /* aplana verticalmente un poco */
   letter-spacing: 1px;    /* compensa la forma */
-  background-color: #AF672C;
   font-family: "Bagel Fat One"; 
   color: rgb(0, 0, 0);
   border: none;

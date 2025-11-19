@@ -10,11 +10,11 @@ import { UserProvider } from './Context/UserContext';
 import PageDesing from './PageDesing/PageDesing';
 import LoginRegisterUser from './Login/LoginRegister/LoginRegisterUser';
 import { CarritoProvider } from './Context/CarritoContext';
+import Tienda from './Tienda/Tienda';
+import Notificaciones from './Notificaciones/Notificaciones';
 
 import 'bootstrap/dist/css/bootstrap.min.css';
 import ConfigurationProfile from './Configuration/ConfigurationProfile';
-
-import MisProductos from "./Vendedor/misProductos.jsx";
 
 function App() {
   // 1. ESTADOS DE BÚSQUEDA SEPARADOS
@@ -65,7 +65,8 @@ function App() {
               <Route path="/productos/:id" element={<ProductPage />} />
               <Route path="/checkout" element={<Checkout />} />
               <Route path='/configuracion' element={<ConfigurationProfile />} />
-              <Route path='/mis-productos' element={<MisProductos />} />
+              <Route path='/mi+tienda' element={<Tienda />} />
+              <Route path='/notificaciones' element={<Notificaciones />} />
             </Route>
           </Routes>
         </BrowserRouter>

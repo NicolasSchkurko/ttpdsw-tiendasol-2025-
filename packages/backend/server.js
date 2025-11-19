@@ -15,7 +15,7 @@ export class Server {
     this.app.use(morgan(":method :url :status - :response-time ms"));
     this.app.use(cors({
       origin: "http://localhost:4000",
-      methods: ["GET", "POST", "PUT", "DELETE"],
+      methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
       credentials: true
     }));
 
