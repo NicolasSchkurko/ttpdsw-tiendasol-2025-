@@ -8,14 +8,11 @@ export class UsuarioController {
   }
 
   login(req, res, next) {
-    console.log(req.body)
-
     const result = loginUsuarioSchema.safeParse(req.body);
 
     if (!result.success) {
       throw new ErrorDeValidacion("body", result.error.errors);
     }
-
 
     const { email, password } = req.body;
 
@@ -49,11 +46,9 @@ export class UsuarioController {
   }
 
   buscarTodos(req, res, next) {
-    // 1. Pasa todos los query params (filtros, paginación, sorting) al servicio
     this.usuarioService
       .buscarTodos(req.query)
       .then((resultado) => {
-        // 2. El servicio ahora devuelve el objeto de respuesta completo
         res.status(200).json(resultado);
       })
       .catch(next);
@@ -65,9 +60,16 @@ export class UsuarioController {
       throw new ErrorDeValidacion("params", resultParams.error.errors);
     }
 
+    // --- CORRECCIÓN CRÍTICA ---
+    // Convertimos el ID a Number para que coincida con los datos migrados en Mongo
+    const idNumerico = Number(resultParams.data.id);
+
     this.usuarioService
-      .buscarUsuarioPorId(resultParams.data.id)
+      .buscarUsuarioPorId(idNumerico)
       .then((usuario) => {
+        if (!usuario) {
+            return res.status(404).json({ message: "Usuario no encontrado" });
+        }
         res.status(200).json(usuario);
       })
       .catch(next);
@@ -78,9 +80,12 @@ export class UsuarioController {
     if (resultParams.error) {
       throw new ErrorDeValidacion("params", resultParams.error.errors);
     }
+    
+    // También aquí por si acaso usas notificaciones
+    const idNumerico = Number(resultParams.data.id);
 
     this.usuarioService
-      .listarNotificacionesDeUsuario(resultParams.data.id, req.query)
+      .listarNotificacionesDeUsuario(idNumerico, req.query)
       .then((resultado) => {
         res.status(200).json(resultado);
       })

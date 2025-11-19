@@ -7,10 +7,12 @@ import { LuSearch } from "react-icons/lu";
 import { LuShoppingCart } from "react-icons/lu";
 import NavDropdown from 'react-bootstrap/NavDropdown';
 import Button from "react-bootstrap/Button";
+import { getProductsSlowly } from "../../Service/ProductosService"; 
 
 const Header = ({ inputValue, onInputChange, onSearchSubmit, onClearSearch }) => {
     const { usuario, logout } = useUser();
     const [menuAbierto, setMenuAbierto] = useState(false);
+    const [categorias, setCategorias] = useState([]);
     const menuRef = useRef();
 
     useEffect(() => {
@@ -24,6 +26,19 @@ const Header = ({ inputValue, onInputChange, onSearchSubmit, onClearSearch }) =>
             document.removeEventListener("mousedown", handleClickOutside);
         };
     }, [menuAbierto]);
+
+    // Cargar categorías dinámicamente desde el servicio
+    useEffect(() => {
+        const fetchCategorias = async () => {
+            const productos = await getProductsSlowly();
+            const cats = new Set();
+            productos.forEach((p) => {
+                if (p.categoria) cats.add(p.categoria);
+            });
+            setCategorias(Array.from(cats).sort());
+        };
+        fetchCategorias();
+    }, []);
 
     const navigate = useNavigate();
 
@@ -162,35 +177,39 @@ const Header = ({ inputValue, onInputChange, onSearchSubmit, onClearSearch }) =>
                             border: 'none'
                         }} 
                     >
-                        <NavDropdown.Item as={Link} to="/productos/categoria/1">
-                            Opción 1
-                        </NavDropdown.Item>
-                        <NavDropdown.Item as={Link} to="/productos/categoria/2">
-                            Opción 2
-                        </NavDropdown.Item>
-                        <NavDropdown.Item as={Link} to="/productos/categoria/3">
-                            Opción 3
-                        </NavDropdown.Item>
+                        {categorias.length > 0 ? (
+                            categorias.map((cat, index) => (
+                                <NavDropdown.Item 
+                                    key={index} 
+                                    as={Link} 
+                                    to={`/productos?categoria=${encodeURIComponent(cat)}`}
+                                >
+                                    {cat}
+                                </NavDropdown.Item>
+                            ))
+                        ) : (
+                            <NavDropdown.Item disabled>Cargando...</NavDropdown.Item>
+                        )}
                     </NavDropdown>
                 </div>
                 
-                    <div style={{ marginLeft: 'auto' }}>
-                        <Button
-                            as={Link}
-                            to="/mis-productos"
-                            variant="light"
-                            style={{
-                                transform: 'scaleY(.9)',
-                                letterSpacing: '1px',
-                                backgroundColor: '#AF672C',
-                                fontFamily: "Bagel Fat One",
-                                color: 'white',
-                                border: 'none'
-                            }}
-                        >
-                            Mis productos
-                        </Button>
-                    </div>
+                <div style={{ marginLeft: 'auto' }}>
+                    <Button
+                        as={Link}
+                        to="/mis-productos"
+                        variant="light"
+                        style={{
+                            transform: 'scaleY(.9)',
+                            letterSpacing: '1px',
+                            backgroundColor: '#AF672C',
+                            fontFamily: "Bagel Fat One",
+                            color: 'white',
+                            border: 'none'
+                        }}
+                    >
+                        Mis productos
+                    </Button>
+                </div>
             </div>
 
         </header>

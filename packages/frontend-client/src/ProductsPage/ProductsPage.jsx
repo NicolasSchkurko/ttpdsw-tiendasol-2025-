@@ -1,6 +1,7 @@
 import './ProductsPage.css'
 import ProductCarousel from "../Components/ProductCarousel/ProductCarousel"
 import { useEffect, useState, useMemo } from "react";
+import { useSearchParams } from "react-router-dom";
 import { getProductsSlowly } from "../Service/ProductosService" 
 import Loading from '../Components/Loading/Loading'
 import Filter from '../Components/Filters/Filter';
@@ -13,6 +14,10 @@ const ProductsPage = ({ appliedFilter }) => {
     const [loading, setLoading] = useState(true)
     const itemsPerPage = 8 
 
+    // Leer parámetros de la URL
+    const [searchParams] = useSearchParams();
+    const categoriaURL = searchParams.get('categoria');
+
     useEffect(() => {
         const cargarProductos = async () => {
             const products = await getProductsSlowly();
@@ -22,8 +27,18 @@ const ProductsPage = ({ appliedFilter }) => {
         cargarProductos();
     }, []);
 
-    // FILTRADO
+    // FILTRADO - Inicializar con categoría de URL si existe
     const [filtros, setFiltros] = useState({});
+    
+    // Actualizar filtros cuando cambie la categoría en URL
+    useEffect(() => {
+        if (categoriaURL) {
+            setFiltros(prev => ({
+                ...prev,
+                categoria: categoriaURL
+            }));
+        }
+    }, [categoriaURL]);
     
     const filteredProducts = useMemo(() => {
         return allProducts.filter(product => {
@@ -62,7 +77,11 @@ const ProductsPage = ({ appliedFilter }) => {
                 
                 {/* Columna Izquierda: Filtros */}
                 <aside className="sidebar-wrapper">
-                    <Filter productos={allProducts} onFilterChange={setFiltros} />
+                    <Filter 
+                        productos={allProducts} 
+                        onFilterChange={setFiltros}
+                        categoriaInicial={categoriaURL || ''}
+                    />
                 </aside>
 
                 {/* Columna Derecha: Productos y Paginación */}
