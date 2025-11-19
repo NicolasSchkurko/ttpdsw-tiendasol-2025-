@@ -33,10 +33,15 @@ const ProductsPage = ({ appliedFilter }) => {
     // Actualizar filtros cuando cambie la categoría en URL
     useEffect(() => {
         if (categoriaURL) {
-            setFiltros(prev => ({
-                ...prev,
+            setFiltros({
                 categoria: categoriaURL
-            }));
+            });
+        } else {
+            // Si no hay categoría en URL, limpiar el filtro de categoría
+            setFiltros(prev => {
+                const { categoria, ...rest } = prev;
+                return rest;
+            });
         }
     }, [categoriaURL]);
     
