@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
-import ProductCreator from "../Components/ProductCreator/ProductCreator";
+import ProductCreator from "../ProductCreator/ProductCreator";
 import { useNavigate } from "react-router-dom";
-import ProductCard from "../Components/Cards/CardProduct/ProductCard";
-import Paginacion from "../Components/Pagination/Paginacion";
-import { getProductosPorVendedor } from "../Service/ProductosService";
-import { useUser } from "../Context/UserContext";
+import ProductCard from "../Cards/CardProduct/ProductCard";
+import Paginacion from "../Pagination/Paginacion";
+import { getProductosPorVendedor } from "../../Service/ProductosService";
+import { useUser } from "../../Context/UserContext";
 import "./misProductos.css";
-import Loading from "../Components/Loading/Loading";
+import Loading from "../Loading/Loading";
 
 function MisProductos() {
   const navigate = useNavigate();

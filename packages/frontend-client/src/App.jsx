@@ -16,8 +16,6 @@ import Notificaciones from './Notificaciones/Notificaciones';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import ConfigurationProfile from './Configuration/ConfigurationProfile';
 
-import MisProductos from "./Vendedor/misProductos.jsx";
-
 function App() {
   // 1. ESTADOS DE BÚSQUEDA SEPARADOS
   const [inputValue, setInputValue] = useState(''); // Lo que está en la caja de texto
@@ -69,7 +67,6 @@ function App() {
               <Route path='/configuracion' element={<ConfigurationProfile />} />
               <Route path='/mi+tienda' element={<Tienda />} />
               <Route path='/notificaciones' element={<Notificaciones />} />
-              <Route path='/mis-productos' element={<MisProductos />} />
             </Route>
           </Routes>
         </BrowserRouter>

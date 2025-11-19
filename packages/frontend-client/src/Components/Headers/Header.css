@@ -232,7 +232,6 @@
 .nav-btn-light {
   transform: scaleY(.9); /* aplana verticalmente un poco */
   letter-spacing: 1px;    /* compensa la forma */
-  background-color: #AF672C;
   font-family: "Bagel Fat One"; 
   color: rgb(0, 0, 0);
   border: none;
