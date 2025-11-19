@@ -1,12 +1,16 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import './Filter.css';
 
-function Filter({ onFilterChange, productos = [] }) {
+function Filter({ onFilterChange, productos = [], categoriaInicial }) {
+  const [categoria, setCategoria] = useState('');
   const [precioMin, setPrecioMin] = useState('');
   const [precioMax, setPrecioMax] = useState('');
-  const [categoria, setCategoria] = useState('');
 
-  // 1. CALCULAR LÍMITES GLOBALES
+  // Sincronizar categoría cuando cambia categoriaInicial
+  useEffect(() => {
+    setCategoria(categoriaInicial || '');
+  }, [categoriaInicial]);
+
   const { minGlobal, maxGlobal, categoriasDisponibles } = useMemo(() => {
     if (!productos || productos.length === 0) {
       return { minGlobal: 0, maxGlobal: 10000, categoriasDisponibles: [] };
@@ -35,7 +39,6 @@ function Filter({ onFilterChange, productos = [] }) {
     };
   }, [productos]);
 
-  // 2. INICIALIZAR ESTADOS
   useEffect(() => {
     if (productos.length > 0) {
       if (precioMin === '' || precioMin < minGlobal) setPrecioMin(minGlobal);
@@ -43,25 +46,19 @@ function Filter({ onFilterChange, productos = [] }) {
     }
   }, [minGlobal, maxGlobal, productos.length]);
 
-  // --- LÓGICA LOGARÍTMICA ---
-  // Usamos un valor mínimo seguro > 0 para el logaritmo
   const minLog = Math.log(minGlobal > 0 ? minGlobal : 1);
   const maxLog = Math.log(maxGlobal > 0 ? maxGlobal : 10);
 
-  // Convierte de Valor Real -> Posición Logarítmica (para el value del input)
   const toLog = (value) => {
     if (value <= 0) return minLog;
     return Math.log(value);
   };
 
-  // Convierte de Posición Logarítmica -> Valor Real (para el estado)
   const fromLog = (logValue) => {
-    // CAMBIO: Redondear a 2 decimales en lugar de entero
     const val = Math.exp(logValue);
     return Math.round(val * 100) / 100;
   };
 
-  // Calcula el porcentaje visual basado en la escala logarítmica
   const getPercent = (value) => {
     if (minGlobal === maxGlobal) return 0;
     const currentLog = toLog(value || minGlobal);
@@ -72,23 +69,12 @@ function Filter({ onFilterChange, productos = [] }) {
   const percentMin = getPercent(precioMin !== '' ? precioMin : minGlobal);
   const percentMax = getPercent(precioMax !== '' ? precioMax : maxGlobal);
 
-  const formatPrice = (amount) => {
-    return new Intl.NumberFormat('es-AR', {
-      style: 'currency',
-      currency: 'ARS',
-      maximumFractionDigits: 2, // Opcional: si quieres ver decimales en los límites pequeños de abajo
-      notation: "compact", 
-      compactDisplay: "short"
-    }).format(amount);
-  };
-  
-  // Formateador completo para el tooltip o texto principal
   const formatPriceFull = (amount) => {
      return new Intl.NumberFormat('es-AR', {
       style: 'currency',
       currency: 'ARS',
-      minimumFractionDigits: 2, // CAMBIO: Forzar 2 decimales
-      maximumFractionDigits: 2, // CAMBIO: Limitar a 2 decimales
+      minimumFractionDigits: 2, 
+      maximumFractionDigits: 2, 
     }).format(amount);
   }
 
@@ -144,12 +130,11 @@ function Filter({ onFilterChange, productos = [] }) {
                '--right-pos': `${100 - percentMax}%`
             }}
           >
-            {/* Input Mínimo (Logarítmico) */}
             <input
               type="range"
               min={minLog}
               max={maxLog}
-              step="any" /* CAMBIO CLAVE: 'any' evita el error de validación */
+              step="any" 
               value={toLog(precioMin !== '' ? precioMin : minGlobal)}
               onChange={(e) => {
                 const val = fromLog(Number(e.target.value));
@@ -158,12 +143,11 @@ function Filter({ onFilterChange, productos = [] }) {
               }}
             />
             
-            {/* Input Máximo (Logarítmico) */}
             <input
               type="range"
               min={minLog}
               max={maxLog}
-              step="any" /* CAMBIO CLAVE: 'any' evita el error de validación */
+              step="any" 
               value={toLog(precioMax !== '' ? precioMax : maxGlobal)}
               onChange={(e) => {
                 const val = fromLog(Number(e.target.value));
@@ -174,8 +158,8 @@ function Filter({ onFilterChange, productos = [] }) {
           </div>
           
           <div style={{display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: '#888'}}>
-            <span>{formatPrice(minGlobal)}</span>
-            <span>{formatPrice(maxGlobal)}</span>
+            <span>{formatPriceFull(minGlobal)}</span>
+            <span>{formatPriceFull(maxGlobal)}</span>
           </div>
         </div>
 
