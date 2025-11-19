@@ -70,10 +70,17 @@ export default function ProductDetail() {
     }
   };
 
-  const precioFormateado = new Intl.NumberFormat("es-AR", {
-    style: "currency",
-    currency: producto.moneda || "ARS",
-  }).format(producto.precio);
+  // Solo aceptamos 'ARS' como código válido
+  const monedaValida = producto.moneda === "ARS" ? "ARS" : "ARS";
+  let precioFormateado;
+  try {
+    precioFormateado = new Intl.NumberFormat("es-AR", {
+      style: "currency",
+      currency: monedaValida,
+    }).format(producto.precio);
+  } catch (e) {
+    precioFormateado = `$${producto.precio}`;
+  }
 
   const hayStock = producto.disponible && producto.stock > 0;
 

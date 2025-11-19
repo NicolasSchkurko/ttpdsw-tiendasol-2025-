@@ -201,7 +201,7 @@ const Header = ({
         <div style={{ marginLeft: "auto" }}>
           <Button
             as={Link}
-            to="/mis-productos"
+            to="/mi+tienda"
             variant="light"
             style={{
               transform: "scaleY(.9)",

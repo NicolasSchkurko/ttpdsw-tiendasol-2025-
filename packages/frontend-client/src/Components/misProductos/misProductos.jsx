@@ -1,12 +1,10 @@
 import { useEffect, useState } from "react";
 import ProductCreator from "../ProductCreator/ProductCreator";
 import { useNavigate } from "react-router-dom";
-import CardProductVendedor from "../Components/Cards/CardProductVendedor/CardProductVendedor";
-import Paginacion from "../Components/Pagination/Paginacion";
-import { getProductosPorVendedor } from "../Service/ProductosService";
-import { updateProducto } from "../Service/ProductosService";
-import { deleteProducto } from "../Service/ProductosService";
-import { useUser } from "../Context/UserContext";
+import CardProductVendedor from "../Cards/CardProductVendedor/CardProductVendedor";
+import Paginacion from "../Pagination/Paginacion";
+import { getProductosPorVendedor, updateProducto, deleteProducto } from "../../Service/ProductosService";
+import { useUser } from "../../Context/UserContext";
 import "./misProductos.css";
 import Loading from "../Loading/Loading";
 
