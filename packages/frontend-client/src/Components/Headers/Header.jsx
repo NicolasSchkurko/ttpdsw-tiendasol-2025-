@@ -6,7 +6,7 @@ import { useState, useRef, useEffect } from "react";
 import { LuSearch } from "react-icons/lu";
 import { LuShoppingCart } from "react-icons/lu";
 import NavDropdown from 'react-bootstrap/NavDropdown';
-
+import Button from "react-bootstrap/Button";
 
 const Header = ({ inputValue, onInputChange, onSearchSubmit, onClearSearch }) => {
     const { usuario, logout } = useUser();

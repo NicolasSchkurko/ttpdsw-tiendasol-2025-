@@ -67,6 +67,9 @@ function App() {
               <Route path="/productos/:id" element={<ProductPage />} />
               <Route path="/checkout" element={<Checkout />} />
               <Route path='/configuracion' element={<ConfigurationProfile />} />
+              <Route path='/mi+tienda' element={<Tienda />} />
+              <Route path='/notificaciones' element={<Notificaciones />} />
+              <Route path='/mis-productos' element={<MisProductos />} />
             </Route>
           </Routes>
         </BrowserRouter>
