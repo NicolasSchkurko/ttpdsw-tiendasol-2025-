@@ -17,6 +17,7 @@
   box-sizing: border-box;
 }
 
+
 .main-content {
   flex: 1;
   min-width: 0;

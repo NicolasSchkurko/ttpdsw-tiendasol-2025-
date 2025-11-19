@@ -1,3 +1,70 @@
+.card-vendedor {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.card-vendedor-actions {
+  margin-top: auto;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  padding-bottom: 1rem;
+}
+.card-vendedor {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.card-vendedor-info {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+.card-vendedor-actions {
+  margin-top: auto;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  padding-bottom: 1rem;
+}
+.mis-productos-list .card-vendedor {
+  width: 260px;
+  min-width: 260px;
+  max-width: 260px;
+  height: 370px;
+  min-height: 370px;
+  max-height: 370px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.mis-productos-toast-exito {
+  position: fixed;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ffb347;
+  color: #fff;
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  font-size: 1.2rem;
+  z-index: 9999;
+  animation: fadeInOut 2.5s;
+}
+
+@keyframes fadeInOut {
+  0% { opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { opacity: 0; }
+}
 /* Modal superpuesto para crear producto */
 .mis-productos-modal-overlay {
   position: fixed;

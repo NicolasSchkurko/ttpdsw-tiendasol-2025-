@@ -1,3 +1,4 @@
+
 import express from "express";
 import { comercioErrorHandler } from "../middlewares/resourceErrorHandler.js";
 import multer from "multer";
@@ -283,6 +284,16 @@ export default function productoRoutes(productoController) {
         next(err);
       }
     },
+  );
+    // Eliminar producto
+    router.delete(
+      `${pathProducto}/:id`,
+      productoController.eliminar.bind(productoController)
+    );
+  // Actualizar producto (precio, stock)
+  router.put(
+    `${pathProducto}/:id`,
+    productoController.actualizar.bind(productoController)
   );
 
   router.use(comercioErrorHandler);

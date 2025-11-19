@@ -7,7 +7,7 @@ import { LuSearch } from "react-icons/lu";
 import { LuShoppingCart } from "react-icons/lu";
 import NavDropdown from "react-bootstrap/NavDropdown";
 import Button from "react-bootstrap/Button";
-import { getProductsSlowly } from "../../Service/ProductosService";
+import { getProductsSlowly } from "../../Service/ProductosService"; // Importamos el servicio
 
 const Header = ({
   inputValue,
@@ -17,7 +17,10 @@ const Header = ({
 }) => {
   const { usuario, logout } = useUser();
   const [menuAbierto, setMenuAbierto] = useState(false);
+  
+  // --- NUEVO: Estado para categorías dinámicas ---
   const [categorias, setCategorias] = useState([]);
+  
   const menuRef = useRef();
 
   useEffect(() => {
@@ -32,14 +35,29 @@ const Header = ({
     };
   }, [menuAbierto]);
 
+  // --- NUEVO: Cargar categorías desde el Backend ---
   useEffect(() => {
     const fetchCategorias = async () => {
-      const productos = await getProductsSlowly();
-      const cats = new Set();
-      productos.forEach((p) => {
-        if (p.categoria) cats.add(p.categoria);
-      });
-      setCategorias(Array.from(cats).sort());
+      try {
+        // 1. Pedimos todos los productos
+        const productos = await getProductsSlowly();
+        
+        // 2. Extraemos categorías únicas usando un Set
+        const cats = new Set();
+        productos.forEach((p) => {
+            // Soportamos tanto array de categorías como string simple
+            if (Array.isArray(p.categorias)) {
+                p.categorias.forEach(c => cats.add(c));
+            } else if (p.categoria) {
+                cats.add(p.categoria);
+            }
+        });
+        
+        // 3. Guardamos ordenadas alfabéticamente
+        setCategorias(Array.from(cats).sort());
+      } catch (error) {
+        console.error("Error al cargar categorías en Header:", error);
+      }
     };
     fetchCategorias();
   }, []);
@@ -186,6 +204,7 @@ const Header = ({
             Nuevo
           </Button>
 
+          {/* --- DROPDOWN DINÁMICO --- */}
           <NavDropdown
             title={
               <span style={{ color: "white", fontWeight: "600" }}>
@@ -203,11 +222,13 @@ const Header = ({
               border: "none",
             }}
           >
+            {/* Renderizamos las categorías si existen */}
             {categorias.length > 0 ? (
               categorias.map((cat, index) => (
                 <NavDropdown.Item
                   key={index}
                   as={Link}
+                  // Esto navega a ProductsPage y activa el filtro automáticamente
                   to={`/productos?categoria=${encodeURIComponent(cat)}`}
                 >
                   {cat}
@@ -222,7 +243,7 @@ const Header = ({
         <div style={{ marginLeft: "auto" }}>
           <Button
             as={Link}
-            to="/mis-productos"
+            to="/mi+tienda"
             variant="light"
             style={{
               transform: "scaleY(.9)",

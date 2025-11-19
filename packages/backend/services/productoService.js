@@ -2,6 +2,14 @@ import { Producto } from "../models/entities/Producto.js";
 import { NoEsVendedor } from "../errors/NoEsVendedor.js";
 
 export class ProductoService {
+      // Eliminar producto
+      eliminar(id) {
+        return this.productoRepository.eliminar(id);
+      }
+    // Actualizar precio y stock
+    actualizar(id, cambios) {
+      return this.productoRepository.actualizar(id, cambios);
+    }
   constructor(productoRepository, usuarioService) {
     this.productoRepository = productoRepository;
     this.usuarioService = usuarioService;

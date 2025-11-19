@@ -6,7 +6,7 @@ import Col from "react-bootstrap/Col";
 import Row from "react-bootstrap/Row";
 import { useUser } from "../../Context/UserContext";
 
-export default function ProductCreator() {
+export default function ProductCreator({ onCreado }) {
   const { usuario } = useUser();
   const [producto, setProducto] = useState({
     name: "",
@@ -15,10 +15,13 @@ export default function ProductCreator() {
     precio: "",
     descripcion: "",
     stock: "",
-    vendedor: usuario.id,
+    vendedor: usuario ? usuario.id : "",
   });
-
   const [preview, setPreview] = useState(null);
+
+  if (!usuario) {
+    return <div style={{ padding: '2rem', textAlign: 'center', color: '#dc3545' }}>Debes estar logueado para crear productos.</div>;
+  }
 
   const handleChange = (e) => {
     const { name, value, files } = e.target;
@@ -69,7 +72,7 @@ export default function ProductCreator() {
       );
 
       if (res.ok) {
-        alert("Producto creado con éxito 🎉");
+        if (onCreado) onCreado();
         setProducto({
           name: "",
           categoria: "",
@@ -81,7 +84,8 @@ export default function ProductCreator() {
         });
         setPreview(null);
       } else {
-        alert("Error al crear el producto");
+        // Opcional: mostrar error visual discreto
+        console.error("Error al crear el producto");
       }
     } catch (err) {
       console.error("Error al enviar el producto:", err);
