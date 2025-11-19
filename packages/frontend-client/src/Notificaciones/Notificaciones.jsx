@@ -22,10 +22,21 @@ export default function Notificaciones() {
     }, [usuario]);
 
     const marcarComoLeida = (id) => {
-        axios.patch(`http://localhost:3000/api/notificaciones/${id}/leida`)
-            .then(() => {
-                setNoLeidas((prev) => prev.filter((n) => n.id !== id));
+        axios.patch(`http://localhost:3000/api/notificaciones/${id}/leida`).then(() => {
+            setNoLeidas((prevNoLeidas) => {
+                const noti = prevNoLeidas.find((n) => n.id === id);
+                if (!noti) return prevNoLeidas;
+
+                // Agregamos la notificación al array de leídas
+                setLeidas((prevLeidas) => [
+                    ...prevLeidas,
+                    { ...noti, leida: true, fechaLeida: new Date().toISOString() },
+                ]);
+
+                // La quitamos del array de no leídas
+                return prevNoLeidas.filter((n) => n.id !== id);
             });
+        });
     };
 
     return (
