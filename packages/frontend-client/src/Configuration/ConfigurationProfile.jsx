@@ -1,14 +1,14 @@
-import Container from 'react-bootstrap/Container';
-import Tab from 'react-bootstrap/Tab';
-import Tabs from 'react-bootstrap/Tabs';
-import Image from 'react-bootstrap/Image';
-import { useUser } from '../Context/UserContext';
-import UserCard from '../Components/Cards/UserCard/UserCard';
-import { useNavigate } from 'react-router-dom';
-import { useEffect } from 'react';
-import Spinner from 'react-bootstrap/Spinner';
-import Pedidos from '../Components/Pedido/Pedidos';
-import ProductCreator from '../Components/ProductCreator/ProductCreator';
+import Container from "react-bootstrap/Container";
+import Tab from "react-bootstrap/Tab";
+import Tabs from "react-bootstrap/Tabs";
+import Image from "react-bootstrap/Image";
+import { useUser } from "../Context/UserContext";
+import UserCard from "../Components/Cards/UserCard/UserCard";
+import { useNavigate } from "react-router-dom";
+import { useEffect } from "react";
+import Spinner from "react-bootstrap/Spinner";
+import Pedidos from "../Components/Pedido/Pedidos";
+import ProductCreator from "../Components/ProductCreator/ProductCreator";
 
 export default function ConfigurationProfile() {
   const { usuario } = useUser();
@@ -16,7 +16,7 @@ export default function ConfigurationProfile() {
 
   useEffect(() => {
     if (usuario === null) {
-      navigate('/login');
+      navigate("/login");
     }
   }, [usuario, navigate]);
 
@@ -24,7 +24,7 @@ export default function ConfigurationProfile() {
     return (
       <Container
         className="d-flex justify-content-center align-items-center"
-        style={{ height: '60vh' }}
+        style={{ height: "60vh" }}
       >
         <div className="text-center">
           <Spinner animation="border" variant="primary" className="mb-3" />
@@ -41,15 +41,15 @@ export default function ConfigurationProfile() {
           src="images/DefaultUserIcon.png"
           roundedCircle
           style={{
-            width: '8rem',
-            height: '8rem',
-            objectFit: 'cover',
-            border: '5px solid #007bff',
+            width: "8rem",
+            height: "8rem",
+            objectFit: "cover",
+            border: "5px solid #007bff",
           }}
           className="mb-3 shadow-sm"
         />
         <h4 className="fw-bold">{usuario.nombre}</h4>
-        <p className="text-muted" style={{ marginTop: '-5px' }}>
+        <p className="text-muted" style={{ marginTop: "-5px" }}>
           Rol: {usuario.rol}
         </p>
       </div>
@@ -57,19 +57,19 @@ export default function ConfigurationProfile() {
       <Container
         className="p-4 rounded"
         style={{
-          backgroundColor: 'white',
-          borderRadius: '12px',
-          boxShadow: '0 4px 15px rgba(0, 0, 0, 0.3)',
+          backgroundColor: "white",
+          borderRadius: "12px",
+          boxShadow: "0 4px 15px rgba(0, 0, 0, 0.3)",
         }}
       >
         <Tabs defaultActiveKey="pedido" id="fill-tab" className="mb-3" fill>
           <Tab
             eventKey="pedido"
-            title="Estado de pedidos"
+            title="Pedidos"
             style={{
-              backgroundColor: 'white',
-              borderRadius: '10px',
-              boxShadow: '0 4px 15px rgba(0, 0, 0, 0.12)',
+              backgroundColor: "white",
+              borderRadius: "10px",
+              boxShadow: "0 4px 15px rgba(0, 0, 0, 0.12)",
             }}
           >
             <Pedidos usuario={usuario} />
@@ -78,11 +78,10 @@ export default function ConfigurationProfile() {
           <Tab
             eventKey="profile"
             title="Perfil"
-            style={{ backgroundColor: 'white', borderRadius: '10px' }}
+            style={{ backgroundColor: "white", borderRadius: "10px" }}
           >
             <UserCard />
           </Tab>
-
         </Tabs>
       </Container>
     </Container>

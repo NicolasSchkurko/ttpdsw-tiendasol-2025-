@@ -11,59 +11,36 @@
   justify-content: flex-start;
 }
 .carousel-container {
-    max-width: 24cm;
-    margin: 0 auto;
-    padding: 0.4cm;
-    box-sizing: border-box;
-}
-
-.carousel-title {
-    font-size: 1cm;
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    text-align: center;
+  /* Antes tenías max-width: 24cm que era muy rígido. 
+       Ahora dejamos que ocupe el 100% del espacio que le deje la sidebar */
+  width: 100%;
+  margin: 0 auto;
+  padding: 1rem;
+  box-sizing: border-box;
 }
 
 .carousel-wrapper {
-    align-items: center;
+  /* Centrado simple */
+  display: flex;
+  justify-content: center;
+  width: 100%;
 }
 
 
 
 .carousel-viewport {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
   gap: 1.5rem;
-  justify-content: center;
-  align-items: flex-start;
   width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
+
+  /* --- LA MAGIA DEL GRID --- */
+  /* Esto dice: "Crea tantas columnas como quepan, 
+       siempre que cada tarjeta mida al menos 240px de ancho" */
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+
+  justify-content: center;
+  justify-items: center;
 }
 
-@media (max-width: 399px) {
-  .carousel-viewport {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* 📱 Móviles típicos (400px–767px, ej: 375x667, 414x896, etc.) → 2 por fila */
-@media (min-width: 375px) and (max-width: 767px) {
-  .carousel-viewport {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
-  }
-}
-
-/* 3 cards por fila en tablets (≥768px) */
-@media (min-width: 768px) and (max-width: 1023px) {
-  .carousel-viewport {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-/* 💻 Tablets / escritorio (≥900px): 4 por fila */
-@media (min-width: 900px) {
-  .carousel-viewport {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
+/* Ya no necesitamos todas esas @media queries complicadas.
+   El grid se adapta solo, tenga o no tenga sidebar al lado. */

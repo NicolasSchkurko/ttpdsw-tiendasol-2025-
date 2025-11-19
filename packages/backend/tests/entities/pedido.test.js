@@ -16,14 +16,13 @@ describe("Pedido", () => {
   };
 
   const mockComprador = new Usuario(
-  "1",
-  "Muerte a Mundo Gaturro",
-  "clubpenguincomeback@gmail.com",
-  "456",
-  "comprador",
-  new Date()
-);
-
+    "1",
+    "Muerte a Mundo Gaturro",
+    "clubpenguincomeback@gmail.com",
+    "456",
+    "comprador",
+    new Date(),
+  );
 
   const mockProducto = {
     id: "1",
@@ -46,7 +45,13 @@ describe("Pedido", () => {
     const item1 = new ItemPedido(mockProducto, 2);
     const item2 = new ItemPedido(mockProducto, 1);
 
-    const pedido = new Pedido("1", mockComprador, [item1, item2], "ARS", direccion);
+    const pedido = new Pedido(
+      "1",
+      mockComprador,
+      [item1, item2],
+      "ARS",
+      direccion,
+    );
     expect(pedido.total).toBe(300);
   });
 

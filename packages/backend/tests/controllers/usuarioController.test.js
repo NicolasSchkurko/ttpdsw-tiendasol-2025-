@@ -87,7 +87,9 @@ describe("UsuarioController", () => {
   test("buscarPorId: lanza ErrorDeValidacion si el ID es inválido", async () => {
     mockReq = { params: { id: "" } };
 
-    await expect(() => controller.buscarPorId(mockReq, mockRes, mockNext)).toThrow(ErrorDeValidacion);
+    await expect(() =>
+      controller.buscarPorId(mockReq, mockRes, mockNext),
+    ).toThrow(ErrorDeValidacion);
   });
 
   test("listarNotificaciones: devuelve notificaciones si el usuario existe", async () => {
@@ -96,15 +98,18 @@ describe("UsuarioController", () => {
       query: { estado: "no-leida" },
     };
 
-    const notificacionesMock = [
-      { id: "1", mensaje: "Tu pedido fue enviado" },
-    ];
+    const notificacionesMock = [{ id: "1", mensaje: "Tu pedido fue enviado" }];
 
-    mockService.listarNotificacionesDeUsuario.mockResolvedValue(notificacionesMock);
+    mockService.listarNotificacionesDeUsuario.mockResolvedValue(
+      notificacionesMock,
+    );
 
     await controller.listarNotificaciones(mockReq, mockRes, mockNext);
 
-    expect(mockService.listarNotificacionesDeUsuario).toHaveBeenCalledWith("1", { estado: "no-leida" });
+    expect(mockService.listarNotificacionesDeUsuario).toHaveBeenCalledWith(
+      "1",
+      { estado: "no-leida" },
+    );
     expect(mockRes.status).toHaveBeenCalledWith(200);
     expect(mockRes.json).toHaveBeenCalledWith(notificacionesMock);
   });

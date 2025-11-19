@@ -24,7 +24,6 @@ import {
   idSchema,
 } from "../../schemas/requestSchemas.js";
 
-
 describe("PedidoController", () => {
   let controller;
   let mockService;

@@ -12,26 +12,25 @@ describe("ProductoRepository", () => {
         sort: jest.fn().mockResolvedValue({ id: "1" }),
       })),
       create: jest.fn().mockResolvedValue({
-  toJSON: () => ({
-    id: "2",
-    titulo: "Nuevo",
-    precioUnitario: 100,
-    vendedor: {
-      id: "1",
-      nombre: "Solapa",
-      email: "si@gmail.com",
-      telefono: "123",
-      tipo: "vendedor",
-      fechaAlta: new Date(),
-    },
-    categorias: [],
-    moneda: "ARS",
-    stock: 10,
-    fotos: [],
-    disponible: true,
-  }),
-})
-,
+        toJSON: () => ({
+          id: "2",
+          titulo: "Nuevo",
+          precioUnitario: 100,
+          vendedor: {
+            id: "1",
+            nombre: "Solapa",
+            email: "si@gmail.com",
+            telefono: "123",
+            tipo: "vendedor",
+            fechaAlta: new Date(),
+          },
+          categorias: [],
+          moneda: "ARS",
+          stock: 10,
+          fotos: [],
+          disponible: true,
+        }),
+      }),
       find: jest.fn(() => ({
         lean: jest.fn().mockResolvedValue([
           {
@@ -65,42 +64,43 @@ describe("ProductoRepository", () => {
   });
 
   test("crear: asigna ID incremental y guarda producto", async () => {
-  const productoMock = {
-    id: null,
-    toJSON: jest.fn().mockReturnValue({
-      id: "2",
-      titulo: "Nuevo",
-      precioUnitario: 100,
-      vendedor: {
-        id: "1",
-        nombre: "Solapa",
-        email: "si@gmail.com",
-        telefono: "123",
-        tipo: "vendedor",
-        fechaAlta: new Date(),
-      },
-      categorias: [],
-      moneda: "ARS",
-      stock: 10,
-      fotos: [],
-      disponible: true,
-    }),
-  };
+    const productoMock = {
+      id: null,
+      toJSON: jest.fn().mockReturnValue({
+        id: "2",
+        titulo: "Nuevo",
+        precioUnitario: 100,
+        vendedor: {
+          id: "1",
+          nombre: "Solapa",
+          email: "si@gmail.com",
+          telefono: "123",
+          tipo: "vendedor",
+          fechaAlta: new Date(),
+        },
+        categorias: [],
+        moneda: "ARS",
+        stock: 10,
+        fotos: [],
+        disponible: true,
+      }),
+    };
 
-  mockModel.create = jest.fn().mockResolvedValue(productoMock.toJSON());
+    mockModel.create = jest.fn().mockResolvedValue(productoMock.toJSON());
 
-  const result = await repo.crear(productoMock);
+    const result = await repo.crear(productoMock);
 
-  expect(productoMock.id).toBe("2");
-  expect(mockModel.create).toHaveBeenCalledWith(expect.objectContaining({
-    id: "2",
-    titulo: "Nuevo",
-    vendedor: expect.objectContaining({ id: "1" }),
-  }));
-  expect(result.id).toBe("2");
-  expect(result.titulo).toBe("Nuevo");
-});
-
+    expect(productoMock.id).toBe("2");
+    expect(mockModel.create).toHaveBeenCalledWith(
+      expect.objectContaining({
+        id: "2",
+        titulo: "Nuevo",
+        vendedor: expect.objectContaining({ id: "1" }),
+      }),
+    );
+    expect(result.id).toBe("2");
+    expect(result.titulo).toBe("Nuevo");
+  });
 
   test("buscarProducto: devuelve producto mapeado si existe", async () => {
     mockModel.findOne = jest.fn(() => ({

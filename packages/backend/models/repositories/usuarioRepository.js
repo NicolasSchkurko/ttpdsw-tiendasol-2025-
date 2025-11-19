@@ -10,13 +10,13 @@ export class UsuarioRepository {
   }
 
   buscarPorEmail(email) {
-    return this.UsuarioModel.findOne({ email }).lean()
+    return this.UsuarioModel.findOne({ email })
+      .lean()
       .then((usuarioBuscado) => {
-        if (!usuarioBuscado) return null; 
+        if (!usuarioBuscado) return null;
         return mapToUsuario(usuarioBuscado);
       });
   }
-
 
   /**
    * Guarda un usuario en la bdd.
@@ -27,8 +27,8 @@ export class UsuarioRepository {
     return this.UsuarioModel.findOne()
       .sort({ id: -1 })
       .then((ultimoUsuario) => {
-        const maxId = ultimoUsuario ? ultimoUsuario.id : 0; 
-        usuario.id = maxId + 1; 
+        const maxId = ultimoUsuario ? ultimoUsuario.id : 0;
+        usuario.id = maxId + 1;
         return this.UsuarioModel.create(usuario.toJSON());
       })
       .then((newUser) => {
@@ -44,7 +44,7 @@ export class UsuarioRepository {
    */
   buscarUsuario(id) {
     console.log("Buscando usuario con ID:", id, "Tipo:", typeof id);
-    return this.UsuarioModel.findOne({ id: Number(id) }) 
+    return this.UsuarioModel.findOne({ id: Number(id) })
       .lean()
       .then((usuarioBuscado) => {
         if (!usuarioBuscado) {
@@ -55,7 +55,7 @@ export class UsuarioRepository {
   }
 
   buscarUsuarioBD(idLogico) {
-    return this.UsuarioModel.findOne({ id: idLogico }); 
+    return this.UsuarioModel.findOne({ id: idLogico });
   }
 
   /**
@@ -113,7 +113,7 @@ function mapToUsuario(dataObject) {
   const { id, nombre, email, password, telefono, tipo, fechaAlta } = dataObject;
   console.log(dataObject);
   return new Usuario(
-    id, 
+    id,
     nombre,
     email,
     telefono,

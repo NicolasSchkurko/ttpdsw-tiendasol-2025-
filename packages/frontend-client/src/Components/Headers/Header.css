@@ -1,19 +1,15 @@
-/* ======================================= */
-/* === LAYOUT MÓVIL (Angosto) < 800px === */
-/* ======================================= */
 .header-web {
-  background-color: rgba(255, 255, 255, 0.737);;
+  background-color: rgba(255, 255, 255, 0.737);
   color: white;
   padding: 1rem;
   box-shadow: 0 2px 0 black;
   box-sizing: border-box;
 
   display: flex;
-  flex-direction: column;       /* ✅ ahora los hijos se apilan verticalmente */
-  gap: 0.3rem;                  /* espacio entre barra celeste y contenido */
+  flex-direction: column;
+  gap: 0.3rem;
   margin-bottom: 0;
   padding-bottom: 0;
-
 }
 
 .header-content {
@@ -39,71 +35,71 @@
   color: #ff5fc7;
   padding: 0;
   margin: 0;
-  text-align: center; 
+  text-align: center;
 }
 
-.nombre-tienda{
+.nombre-tienda {
   background: none;
-  border:black;
+  border: black;
   padding: 0;
   margin: 0;
   font-family: "Bagel Fat One", system-ui;
   font-size: 2rem;
   font-weight: 500;
   text-shadow:
-  -1px -1px 0 black,
-   1px -1px 0 black,
-  -1px  1px 0 black,
-   1px  1px 0 black;
+    -1px -1px 0 black,
+    1px -1px 0 black,
+    -1px 1px 0 black,
+    1px 1px 0 black;
   color: #ffd600;
   cursor: pointer;
   text-decoration: none;
 
-  display: flex;              /* activa flexbox */
-  align-items: center;        /* centra verticalmente */
-  justify-content: center;    /* centra horizontalmente */
-  height: 2rem;             /* igual que los íconos */
-  line-height: normal;        /* evita conflictos con flex */
-
+  display: flex; /* activa flexbox */
+  align-items: center; /* centra verticalmente */
+  justify-content: center; /* centra horizontalmente */
+  height: 2rem; /* igual que los íconos */
+  line-height: normal; /* evita conflictos con flex */
 }
 
 .nombre-tienda:hover,
 .nombre-tienda:focus,
 .nombre-tienda:focus-visible {
-  background-color: rgba(255, 255, 255, 0.468); /* fondo blanquecino translúcido */
-  border-radius: 0.5rem;                      /* opcional: suaviza el borde */
-  outline: none;                              /* por si el navegador tiene una linea*/
+  background-color: rgba(
+    255,
+    255,
+    255,
+    0.468
+  ); /* fondo blanquecino translúcido */
+  border-radius: 0.5rem; /* opcional: suaviza el borde */
+  outline: none; /* por si el navegador tiene una linea*/
 }
 
 .logo-tienda {
-  height: 40px;       /* ajustá según el diseño original */
-  width: auto;        /* mantiene proporción */
+  height: 40px; /* ajustá según el diseño original */
+  width: auto; /* mantiene proporción */
   object-fit: contain;
-  filter: 
-    drop-shadow(-1px 0 0 black)   /* izquierda */
-    drop-shadow(1px 0 0 black)    /* derecha */
-    drop-shadow(0 -1px 0 black)   /* arriba */
-    drop-shadow(0 1px 0 black);   /* abajo */
-
+  filter: drop-shadow(-1px 0 0 black) /* izquierda */ drop-shadow(1px 0 0 black)
+    /* derecha */ drop-shadow(0 -1px 0 black) /* arriba */
+    drop-shadow(0 1px 0 black); /* abajo */
 }
 
 .logo-busqueda-group {
   display: flex;
   align-items: center;
-  gap: 1rem;           /* espacio entre logo y barra */
-  flex: 1 1 auto;      /* permite que se adapte al ancho */
+  gap: 1rem; /* espacio entre logo y barra */
+  flex: 1 1 auto; /* permite que se adapte al ancho */
 }
-
 
 /* Fila 1: Carrito (derecha) */
 .cart-link {
   order: 2;
   margin-left: auto;
-  color:#000000;
+  color: #000000;
 }
 
 .cart-link:hover {
-  color:#ffd600;
+  color: #ffd600;
 }
 
 /* Fila 2: Botones (centrados) */
@@ -111,7 +107,7 @@
   order: 3;
 
   display: flex;
-  justify-content: center; 
+  justify-content: center;
   gap: 0.8rem;
 }
 
@@ -121,11 +117,16 @@
   display: flex;
   align-items: center;
   border-radius: 2rem;
-  border: 2px solid black; 
+  border: 2px solid black;
   box-shadow: 3px 3px 0 black;
   gap: 0.5rem;
   max-width: 500px;
   width: 100%;
+}
+
+.header-search-group:hover {
+  border: 2px solid #ffd600;
+  box-shadow: 3px 3px 0 #ffd600;
 }
 
 .login-group,
@@ -165,13 +166,13 @@
 }
 
 .header-search-group input {
-    flex: 1 1 auto;
-    width: 0;
-    min-width: 100px;
-    padding: 0.6rem;
-    border: none;
-    border-radius: 1rem;
-    font-size: 1rem;
+  flex: 1 1 auto;
+  width: 0;
+  min-width: 100px;
+  padding: 0.6rem;
+  border: none;
+  border-radius: 1rem;
+  font-size: 1rem;
 }
 .search-button {
   background: none;
@@ -184,9 +185,9 @@
   cursor: pointer;
   font-family: "Inter", sans-serif;
 
-  display: flex;              /* activa flexbox */
-  align-items: center;        /* centra verticalmente */
-  justify-content: center;    /* centra horizontalmente */
+  display: flex; /* activa flexbox */
+  align-items: center; /* centra verticalmente */
+  justify-content: center; /* centra horizontalmente */
 }
 
 .search-button:hover svg {
@@ -194,7 +195,7 @@
 }
 
 .productos-button {
-  color: #FADD87;
+  color: #fadd87;
   font-weight: 700;
   background: none;
   border: none;
@@ -217,7 +218,7 @@
   z-index: 10;
 }
 
-.acciones-generales{
+.acciones-generales {
   display: flex;
   justify-content: left;
   gap: 3rem;
@@ -225,49 +226,42 @@
 }
 
 .nav-btn-light {
-  transform: scaleY(.9); /* aplana verticalmente un poco */
-  letter-spacing: 1px;    /* compensa la forma */
-  background-color: #AF672C;
-  font-family: "Bagel Fat One"; 
+  transform: scaleY(0.9); /* aplana verticalmente un poco */
+  letter-spacing: 1px; /* compensa la forma */
+  font-family: "Bagel Fat One";
   color: rgb(0, 0, 0);
   border: none;
 }
 
-
-/* ======================================== */
-/* === LAYOUT ESCRITORIO (Ancho) > 800px === */
-/* ======================================== */
-
 @media (min-width: 800px) {
+  .header-web {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+  }
 
-    .header-web {
-        flex-wrap: nowrap; 
-        justify-content: space-between;
-    }
+  /* 1. Logo (Izquierda) */
+  .logo-link {
+    order: 1;
+  }
 
-    /* 1. Logo (Izquierda) */
-    .logo-link {
-        order: 1;
-    }
+  /* 2. Búsqueda (Medio) */
+  .header-search-group {
+    order: 2;
+    flex-basis: auto;
+    width: 100%;
+    max-width: 450px;
+  }
 
-    /* 2. Búsqueda (Medio) */
-    .header-search-group {
-        order: 2;
-        flex-basis: auto; 
-        width: 100%;
-        max-width: 450px;
-    }
+  /* 3. Botones (Derecha) */
+  .login-group {
+    order: 3;
+    flex-basis: auto;
+    justify-content: flex-start;
+  }
 
-    /* 3. Botones (Derecha) */
-    .login-group {
-        order: 3;
-        flex-basis: auto; 
-        justify-content: flex-start;
-    }
-
-    .user-actions {
-      order: 3;
-    }
+  .user-actions {
+    order: 3;
+  }
 }
 
 .user-icon {
@@ -281,7 +275,7 @@
   justify-content: center;
 }
 
-.user-icon:hover{
+.user-icon:hover {
   border: 3px solid #ffd600;
 }
 
@@ -307,12 +301,12 @@
 
 .user-dropdown {
   position: absolute;
-  top: 110%; /* justo debajo del ícono */
+  top: 110%;
   right: 0;
   background-color: white;
   border: 1px solid #ccc;
   border-radius: 8px;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
   padding: 0.5rem;
   z-index: 10;
   display: flex;
@@ -327,7 +321,7 @@
   text-align: left;
   font-size: 1rem;
   cursor: pointer;
-  color: #252D4D;
+  color: #252d4d;
 }
 
 .user-dropdown button:hover {
@@ -361,8 +355,7 @@
   border-radius: 0.25rem;
   position: relative;
   margin: auto;
-  margin-top: -0.3rem;     /* 🔥 Acerca los botones a la sombra */
-  padding-top: 0.4rem;     /* opcional: pequeño espacio interno */
+  margin-top: -0.3rem;
+  padding-top: 0.4rem;
   padding-bottom: 0.2rem;
 }
-

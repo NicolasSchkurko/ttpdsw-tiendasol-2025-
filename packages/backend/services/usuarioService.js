@@ -1,12 +1,11 @@
 import { Usuario } from "../models/entities/Usuario.js";
-import bcrypt from "bcrypt"
+import bcrypt from "bcrypt";
 
 export class UsuarioService {
   constructor(usuarioRepository, notificacionService) {
     this.usuarioRepository = usuarioRepository;
     this.notificacionService = notificacionService;
   }
-
 
   async login(email, passwordPlano) {
     // 1. Traer usuario desde el repository
@@ -28,16 +27,16 @@ export class UsuarioService {
     return usuario;
   }
 
-
   /**
    * Recibe un DTO y maneja la creación de un usuario.
    * @param {object} usuarioDto - DTO con los datos para crear un usuario.
    * @returns {Promise<Usuario>} El usuario creado.
    */
   crear(usuarioDto) {
-    const saltRounds = 10 
+    const saltRounds = 10;
     return this.usuarioRepository
-      .chequeoRegistro(usuarioDto.email, usuarioDto.telefono).then(() => bcrypt.hash(usuarioDto.password, saltRounds))
+      .chequeoRegistro(usuarioDto.email, usuarioDto.telefono)
+      .then(() => bcrypt.hash(usuarioDto.password, saltRounds))
       .then((hashedPassword) => {
         const nuevoUsuario = new Usuario(
           null,
@@ -46,8 +45,8 @@ export class UsuarioService {
           usuarioDto.telefono,
           usuarioDto.tipo,
           hashedPassword,
-          new Date()
-)
+          new Date(),
+        );
         return this.usuarioRepository.crear(nuevoUsuario);
       });
   }

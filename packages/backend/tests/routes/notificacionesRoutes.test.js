@@ -50,7 +50,9 @@ describe("notificacionRoutes", () => {
   });
 
   test("PATCH /notificaciones/:id/leida → responde con 500 si no se encuentra la notificación", async () => {
-    mockService.marcarComoLeida.mockRejectedValue(new Error("Notificación con ID 999 no encontrada."));
+    mockService.marcarComoLeida.mockRejectedValue(
+      new Error("Notificación con ID 999 no encontrada."),
+    );
 
     const res = await request(app).patch("/notificaciones/999/leida");
 

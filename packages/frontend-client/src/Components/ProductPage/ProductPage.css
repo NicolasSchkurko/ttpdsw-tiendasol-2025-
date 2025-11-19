@@ -1,28 +1,28 @@
-.product-page-container{
-    display: flex;
-    flex-direction: column;
-    justify-content: center; 
-    align-items: center;       
-    padding: 1cm;
+.product-page-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 1cm;
 }
 
-.back-botton{
-    margin-left: 3rem;
-    border: none;
-    margin-top: 2rem;
-    align-self: flex-start;
-    background-color: #858AA2;
-    color: white;
-    border-radius: 1rem;
-    box-shadow: 0px 3px 5px rgba(0, 0, 0, 0.2);
-    padding: 1rem 2rem;
-    cursor: pointer;
-    font-size: 1.5rem;
-    font-weight: 600;
-    transition: background 0.2s ease;
+.back-botton {
+  margin-left: 3rem;
+  border: none;
+  margin-top: 2rem;
+  align-self: flex-start;
+  background-color: #858aa2;
+  color: white;
+  border-radius: 1rem;
+  box-shadow: 0px 3px 5px rgba(0, 0, 0, 0.2);
+  padding: 1rem 2rem;
+  cursor: pointer;
+  font-size: 1.5rem;
+  font-weight: 600;
+  transition: background 0.2s ease;
 }
 
-.product-page-wrapper{
-    align-items: center;
-    position: relative;
+.product-page-wrapper {
+  align-items: center;
+  position: relative;
 }

@@ -31,6 +31,6 @@ export function setupSwagger(app) {
   app.use(
     "/api-docs",
     swaggerUi.serve,
-    swaggerUi.setup(swaggerSpecs, swaggerOptions)
+    swaggerUi.setup(swaggerSpecs, swaggerOptions),
   );
 }

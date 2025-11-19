@@ -1,36 +1,36 @@
-import Container from 'react-bootstrap/Container';
-import ProgressBar from 'react-bootstrap/ProgressBar';
-import Card from 'react-bootstrap/Card';
-import Button from 'react-bootstrap/Button';
-import Image from 'react-bootstrap/Image';
-import Alert from 'react-bootstrap/Alert';
-import Spinner from 'react-bootstrap/Spinner';
-import { useState } from 'react';
-import { useNavigate } from 'react-router';
-import './LoginRegisterUser.css';
-import Form from 'react-bootstrap/Form';
+import Container from "react-bootstrap/Container";
+import ProgressBar from "react-bootstrap/ProgressBar";
+import Card from "react-bootstrap/Card";
+import Button from "react-bootstrap/Button";
+import Image from "react-bootstrap/Image";
+import Alert from "react-bootstrap/Alert";
+import Spinner from "react-bootstrap/Spinner";
+import { useState } from "react";
+import { useNavigate } from "react-router";
+import "./LoginRegisterUser.css";
+import Form from "react-bootstrap/Form";
 import {
   usernameYaExistente,
   emailYaExistente,
   telefonoYaExistente,
   creacionUsuario,
-} from '../../Service/UsuarioService';
-import { useUser } from '../../Context/UserContext';
+} from "../../Service/UsuarioService";
+import { useUser } from "../../Context/UserContext";
 
 export default function LoginRegister() {
   const [estadoCargando, setEstadoCargando] = useState(false);
   const [paso, setPaso] = useState(1);
   const [progreso, setProgreso] = useState(0);
-  const [error, setError] = useState('');
-  const {login} = useUser()
-  const navegate = useNavigate()
+  const [error, setError] = useState("");
+  const { login } = useUser();
+  const navegate = useNavigate();
   // Campos
 
-  const [rol, setRol] = useState('comprador');
-  const [email, setEmail] = useState('');
-  const [telefono, setTelefono] = useState('');
-  const [username, setUsername] = useState('');
-  const [password, setPassword] = useState('');
+  const [rol, setRol] = useState("comprador");
+  const [email, setEmail] = useState("");
+  const [telefono, setTelefono] = useState("");
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
 
   const esEmailInvalido = () => {
     const regex = /^[a-zA-Z]{3,}@[a-zA-Z]{3,}\.com$/;
@@ -45,7 +45,7 @@ export default function LoginRegister() {
     switch (paso) {
       case 1:
         if (esEmailInvalido()) {
-          setError('Por favor, ingrese un correo electrónico válido.');
+          setError("Por favor, ingrese un correo electrónico válido.");
           return;
         }
 
@@ -55,21 +55,21 @@ export default function LoginRegister() {
           const respuestaEmail = await emailYaExistente(email);
 
           if (respuestaEmail) {
-            setError('Email ya registrado, por favor ingrese otro.');
+            setError("Email ya registrado, por favor ingrese otro.");
             return;
           }
 
-          setError('');
+          setError("");
           setPaso(2);
           setProgreso(33);
         } finally {
-          setEstadoCargando(false); // 🔹 Desactivamos el spinner
+          setEstadoCargando(false);
         }
         break;
 
       case 2:
         if (esTelefonoInvalido()) {
-          setError('Ingrese solo números (mínimo 6 dígitos).');
+          setError("Ingrese solo números (mínimo 6 dígitos).");
           return;
         }
 
@@ -79,11 +79,11 @@ export default function LoginRegister() {
           const respuestaTelefono = await telefonoYaExistente(telefono);
 
           if (respuestaTelefono) {
-            setError('Este teléfono ya está registrado.');
+            setError("Este teléfono ya está registrado.");
             return;
           }
 
-          setError('');
+          setError("");
           setPaso(3);
           setProgreso(66);
         } finally {
@@ -92,8 +92,8 @@ export default function LoginRegister() {
         break;
 
       case 3:
-        if (username.trim() === '' || password.trim() === '') {
-          setError('Debe completar todos los campos.');
+        if (username.trim() === "" || password.trim() === "") {
+          setError("Debe completar todos los campos.");
           return;
         }
 
@@ -102,18 +102,21 @@ export default function LoginRegister() {
 
           const usuarioExiste = await usernameYaExistente(username);
           if (usuarioExiste) {
-            setError('Nombre de usuario no disponible.');
+            setError("Nombre de usuario no disponible.");
             return;
           }
 
-          // Si pasa todas las validaciones:
-          setError('');
+          setError("");
           setProgreso(100);
 
-          // 🔹 Crear usuario en el backend
-          const respuesta = await creacionUsuario(username, email, password, telefono, rol);
+          const respuesta = await creacionUsuario(
+            username,
+            email,
+            password,
+            telefono,
+            rol,
+          );
 
-          // 🔹 Crear objeto de usuario local para guardar en el contexto
           const usuarioNuevo = {
             id: respuesta.usuarioId,
             nombre: username,
@@ -122,11 +125,10 @@ export default function LoginRegister() {
             rol: "comprador",
           };
 
-          // 🔹 Guardar usuario en contexto
           login(usuarioNuevo);
 
-          alert('✅ Registro completado con éxito');
-          navegate('/');
+          alert("✅ Registro completado con éxito");
+          navegate("/");
         } catch (error) {
           setError(error.message);
         } finally {
@@ -139,7 +141,7 @@ export default function LoginRegister() {
   const retroceder = () => {
     if (paso > 1) {
       setPaso(paso - 1);
-      setError('');
+      setError("");
 
       if (paso === 2) setProgreso(0);
       else if (paso === 3) setProgreso(33);
@@ -147,20 +149,23 @@ export default function LoginRegister() {
   };
 
   return (
-    <Container className="mt-5" style={{ maxWidth: '500px', position: 'relative' }}>
+    <Container
+      className="mt-5"
+      style={{ maxWidth: "500px", position: "relative" }}
+    >
       {/* Spinner de carga */}
       {estadoCargando && (
         <div
           className="spinner-overlay"
           style={{
-            position: 'absolute',
+            position: "absolute",
             inset: 0,
-            backgroundColor: 'rgba(255,255,255,0.7)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
+            backgroundColor: "rgba(255,255,255,0.7)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
             zIndex: 10,
-            borderRadius: '10px',
+            borderRadius: "10px",
           }}
         >
           <Spinner animation="border" variant="primary" role="status" />
@@ -192,9 +197,9 @@ export default function LoginRegister() {
               <Image
                 src="/images/email.png"
                 style={{
-                  maxWidth: '100px',
-                  marginTop: '2rem',
-                  marginBottom: '2rem',
+                  maxWidth: "100px",
+                  marginTop: "2rem",
+                  marginBottom: "2rem",
                 }}
                 roundedCircle
                 alt="Email icon"
@@ -213,13 +218,21 @@ export default function LoginRegister() {
                 className="form-control mb-3"
                 placeholder="ejemplo@correo.com"
               />
-            
-              <ul className="text-muted small mt-2" style={{ lineHeight: "1.2" }}>
-                <li>Debe comenzar con <strong>al menos 3 letras</strong>.</li>
-                <li>Debe tener <strong>al menos 3 letras luego del '@'</strong>.</li>
-                <li>Debe finalizar con <strong>.com</strong>.</li>
-              </ul> 
 
+              <ul
+                className="text-muted small mt-2"
+                style={{ lineHeight: "1.2" }}
+              >
+                <li>
+                  Debe comenzar con <strong>al menos 3 letras</strong>.
+                </li>
+                <li>
+                  Debe tener <strong>al menos 3 letras luego del '@'</strong>.
+                </li>
+                <li>
+                  Debe finalizar con <strong>.com</strong>.
+                </li>
+              </ul>
             </div>
           </>
         )}
@@ -228,7 +241,8 @@ export default function LoginRegister() {
         {paso === 2 && (
           <>
             <h4 className="mb-2">
-              ¡Perfecto, su email ha sido registrado <strong>exitosamente</strong>!
+              ¡Perfecto, su email ha sido registrado{" "}
+              <strong>exitosamente</strong>!
             </h4>
             <h5 className="mb-3">Continuemos con tu número de teléfono</h5>
 
@@ -236,9 +250,9 @@ export default function LoginRegister() {
               <Image
                 src="/images/phone.png"
                 style={{
-                  maxWidth: '100px',
-                  marginTop: '2rem',
-                  marginBottom: '2rem',
+                  maxWidth: "100px",
+                  marginTop: "2rem",
+                  marginBottom: "2rem",
                 }}
                 roundedCircle
                 alt="Teléfono icon"
@@ -273,9 +287,9 @@ export default function LoginRegister() {
               <Image
                 src="/images/DefaultUserIcon.png"
                 style={{
-                  maxWidth: '100px',
-                  marginTop: '2rem',
-                  marginBottom: '2rem',
+                  maxWidth: "100px",
+                  marginTop: "2rem",
+                  marginBottom: "2rem",
                 }}
                 roundedCircle
                 alt="User icon"
@@ -318,17 +332,20 @@ export default function LoginRegister() {
                   <option value="admin">Administrador</option>
                 </Form.Select>
               </Form.Group>
-
             </div>
           </>
         )}
 
         <div className="d-flex justify-content-between mt-4">
-          <Button variant="secondary" onClick={retroceder} disabled={paso === 1 || estadoCargando}>
+          <Button
+            variant="secondary"
+            onClick={retroceder}
+            disabled={paso === 1 || estadoCargando}
+          >
             Atrás
           </Button>
           <Button variant="primary" onClick={avanzar} disabled={estadoCargando}>
-            {paso < 3 ? 'Siguiente' : 'Finalizar'}
+            {paso < 3 ? "Siguiente" : "Finalizar"}
           </Button>
         </div>
       </Card>

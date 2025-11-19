@@ -263,8 +263,9 @@ export default function usuarioRoutes(usuarioController) {
   );
 
   router.post(
-    `${pathUsuario}/login`, usuarioController.login.bind(usuarioController)
-  )
+    `${pathUsuario}/login`,
+    usuarioController.login.bind(usuarioController),
+  );
 
   router.use(comercioErrorHandler);
 

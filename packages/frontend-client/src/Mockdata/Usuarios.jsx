@@ -5,7 +5,7 @@ const usuarios = [
     email: "juan.perez@example.com",
     telefono: "1122334455",
     tipo: "vendedor",
-    contrasena: "JuanP#2025"
+    contrasena: "JuanP#2025",
   },
   {
     id: "2",
@@ -13,7 +13,7 @@ const usuarios = [
     email: "Funardo@gmail.com",
     telefono: "1129324654",
     tipo: "vendedor",
-    contrasena: "CosmeF!452"
+    contrasena: "CosmeF!452",
   },
   {
     id: "3",
@@ -21,7 +21,7 @@ const usuarios = [
     email: "PatoCuak@gmail.com",
     telefono: "1234543229",
     tipo: "comprador",
-    contrasena: "G0rdaOgu#29"
+    contrasena: "G0rdaOgu#29",
   },
   {
     id: "4",
@@ -29,7 +29,7 @@ const usuarios = [
     email: "HotWheels1890@gmail.com",
     telefono: "1234432134",
     tipo: "comprador",
-    contrasena: "Joestar1890!"
+    contrasena: "Joestar1890!",
   },
   {
     id: "5",
@@ -37,8 +37,8 @@ const usuarios = [
     email: "Okms12@gmail.com",
     telefono: "1112354556",
     tipo: "vendedor",
-    contrasena: "Kiki#5561"
-  }
-]
+    contrasena: "Kiki#5561",
+  },
+];
 
-export default usuarios
+export default usuarios;

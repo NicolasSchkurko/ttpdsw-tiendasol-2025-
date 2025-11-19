@@ -26,10 +26,21 @@ export class PedidoRepository {
           return this.PedidoModel.updateOne(
             { id: idPedido },
             { $set: pedidoEntity.toJSON() },
-            { strict: false }
+            { strict: false },
           );
         })
         .then(() => pedidoEntity);
+    });
+  }
+
+  aceptarPedido(idPedido, usuario) {
+    return this.buscarPedido(idPedido).then((pedidoEntity) => {
+      pedidoEntity.marcarComoAceptado(usuario); 
+      return this.PedidoModel.updateOne(
+        { id: idPedido },
+        { $set: pedidoEntity.toJSON() },
+        { strict: false },
+      ).then(() => pedidoEntity);
     });
   }
 
@@ -40,11 +51,19 @@ export class PedidoRepository {
           return this.PedidoModel.updateOne(
             { id: idPedido },
             { $set: pedidoEntity.toJSON() },
-            { strict: false }
+            { strict: false },
           );
         })
         .then(() => pedidoEntity);
     });
+  }
+
+  actualizar(pedidoEntity) {
+    return this.PedidoModel.updateOne(
+      { id: pedidoEntity.id },
+      { $set: pedidoEntity.toJSON() },
+      { strict: false },
+    ).then(() => pedidoEntity);
   }
 
   buscarPedido(idPedido) {
@@ -66,11 +85,15 @@ export class PedidoRepository {
       .skip(offset)
       .limit(limite);
     const totalPromise = this.PedidoModel.countDocuments(filtroDb);
-    const pedidosPromise = query.lean().then((pedidos) => mapToPedidos(pedidos));
+    const pedidosPromise = query
+      .lean()
+      .then((pedidos) => mapToPedidos(pedidos));
 
-    return Promise.all([pedidosPromise, totalPromise]).then(([pedidos, total]) => {
-      return { pedidos, total };
-    });
+    return Promise.all([pedidosPromise, totalPromise]).then(
+      ([pedidos, total]) => {
+        return { pedidos, total };
+      },
+    );
   }
 
   historialUser(idUser) {
@@ -92,11 +115,13 @@ export class PedidoRepository {
     return mongoose
       .connect(uri)
       .then(() => console.log("Conectado a MongoDB desde PedidoRepository"))
-      .catch((err) => console.error("Error de conexión en PedidoRepository", err));
+      .catch((err) =>
+        console.error("Error de conexión en PedidoRepository", err),
+      );
   }
 }
 
-// --- Funciones de Mapeo ---
+
 
 function mapToPedidos(dataObjects) {
   return dataObjects.map(mapToPedido);
@@ -105,7 +130,8 @@ function mapToPedidos(dataObjects) {
 function mapToPedido(dataObject) {
   if (!dataObject) return null;
 
-  const compradorId = dataObject.comprador?.id ?? dataObject.compradorId ?? null;
+  const compradorId =
+    dataObject.comprador?.id ?? dataObject.compradorId ?? null;
 
   const itemsPedidos = dataObject.itemsPedidos.map((item) => {
     return new ItemPedido({
@@ -122,10 +148,11 @@ function mapToPedido(dataObject) {
     itemsPedidos,
     dataObject.moneda,
     dataObject.direccionDeEntrega,
-    dataObject.estadoPedido
+    dataObject.estadoPedido,
   );
 
   pedido.fechaCreacion = new Date(dataObject.fechaCreacion);
+  pedido.settearEstado(); 
 
   return pedido;
 }

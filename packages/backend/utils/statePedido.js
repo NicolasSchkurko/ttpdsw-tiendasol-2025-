@@ -1,111 +1,111 @@
-import {PedidoEntregado} from "../errors/PedidoEntregado.js"
-import {PedidoEnviado} from "../errors/PedidoEnviado.js"
-import {PedidoCancelado} from "../errors/PedidoCancelado.js"
-import { TipoEstadoPedido } from "./enums.js"
+import { PedidoEntregado } from "../errors/PedidoEntregado.js";
+import { PedidoEnviado } from "../errors/PedidoEnviado.js";
+import { PedidoCancelado } from "../errors/PedidoCancelado.js";
+import { TipoEstadoPedido } from "./enums.js";
 
-//NOTA Eze: pense aplicar State junto a un Singleton por temas de memoria y de no hacer constantemente new State
-// que solo exista un punto de acceso
+// NOTA Eze: patrón State + Singleton para evitar múltiples instancias
 
-class State{
-    marcarComoPendiente(pedido){
-        throw new Error("No puede ser cambiado a PENDIENTE.")
-    }
+class State {
+  marcarComoPendiente(pedido) {
+    throw new Error("No puede ser cambiado a PENDIENTE.");
+  }
 
-    marcarComoConfirmado(pedido){
-        throw new Error("No puede ser cambiado a CONFIRMADO.")
-    }
+  marcarComoConfirmado(pedido) {
+    throw new Error("No puede ser cambiado a CONFIRMADO.");
+  }
 
-    marcarComoEnPreparacion(pedido){
-        throw new Error("No puede ser cambiado a EN PREPARRACION.")
-    }
+  marcarComoEnPreparacion(pedido) {
+    throw new Error("No puede ser cambiado a EN PREPARACIÓN.");
+  }
 
-    marcarComoEnviado(pedido, vendedor){
-        throw new PedidoEnviado(pedido.id)
-    }
+  marcarComoEnviado(pedido, vendedor) {
+    throw new PedidoEnviado(pedido.id);
+  }
 
-    marcarComoEntregado(pedido){
-        throw new PedidoEntregado(pedido.id)
-    }
+  marcarComoEntregado(pedido) {
+    throw new PedidoEntregado(pedido.id);
+  }
 
-    marcarComoCancelado(pedido, motivo){
-        throw new PedidoCancelado(pedido.id)
-    }
+  marcarComoCancelado(pedido, usuario, motivo) {
+    throw new PedidoCancelado(pedido.id);
+  }
+
+  marcarComoAceptado(pedido) {
+    throw new Error("No puede ser cambiado a EN PROCESO.");
+  }
 }
 
-class StatePendiente extends State{
-    static instancia = new StatePendiente()
+class StatePendiente extends State {
+  static instancia = new StatePendiente();
 
-    marcarComoEnviado(pedido, vendedor){
-        pedido.actualizarNuevoEstado(
-        TipoEstadoPedido.ENVIADO,
-        vendedor,
-        "El pedido ha sido enviado");
-        
-        pedido.cambiarState(StateEnviado.instancia)
-    }
+  marcarComoAceptado(pedido, usuario) {
+    pedido.actualizarNuevoEstado(
+      TipoEstadoPedido.EN_PROCESO,
+      usuario,
+      "El pedido está en preparación",
+    );
+    pedido.cambiarState(StateEnPreparacion.instancia);
+  }
 
-    marcarComoCancelado(pedido, motivo){
-        pedido.actualizarNuevoEstado(
-            TipoEstadoPedido.CANCELADO,
-            pedido.usuario, 
-            motivo);
+  marcarComoEnviado(pedido, vendedor) {
+    pedido.actualizarNuevoEstado(
+      TipoEstadoPedido.ENVIADO,
+      vendedor,
+      "El pedido ha sido enviado",
+    );
+    pedido.cambiarState(StateEnviado.instancia);
+  }
 
-        pedido.cambiarState(StateCancelado.instancia)
-    }
-
+  marcarComoCancelado(pedido, usuario, motivo) {
+    pedido.actualizarNuevoEstado(TipoEstadoPedido.CANCELADO, usuario, motivo);
+    pedido.cambiarState(StateCancelado.instancia);
+  }
 }
 
-class StateEnviado extends State{
-    static instancia = new StateEnviado()
+class StateEnPreparacion extends State {
+  static instancia = new StateEnPreparacion();
+
+  marcarComoEnviado(pedido, vendedor) {
+    pedido.actualizarNuevoEstado(
+      TipoEstadoPedido.ENVIADO,
+      vendedor,
+      "El pedido ha sido enviado",
+    );
+    pedido.cambiarState(StateEnviado.instancia);
+  }
+
+  marcarComoCancelado(pedido, usuario, motivo) {
+    pedido.actualizarNuevoEstado(TipoEstadoPedido.CANCELADO, usuario, motivo);
+    pedido.cambiarState(StateCancelado.instancia);
+  }
 }
 
-class StateEnPreparacion extends State{
-    static instancia = new StateEnPreparacion()
+class StateConfirmado extends State {
+  static instancia = new StateConfirmado();
 
-    marcarComoEnviado(pedido, vendedor){
-        pedido.actualizarNuevoEstado(
-        TipoEstadoPedido.ENVIADO,
-        vendedor,
-        "El pedido ha sido enviado");
-        pedido.cambiarState(StateEnviado.instancia)
-    }
-
-    marcarComoCancelado(pedido, motivo){
-        pedido.actualizarNuevoEstado(
-            TipoEstadoPedido.CANCELADO,
-            pedido.usuario, 
-            motivo);
-
-        pedido.cambiarState(StateCancelado.instancia)
-    }
+  marcarComoCancelado(pedido, usuario, motivo) {
+    pedido.actualizarNuevoEstado(TipoEstadoPedido.CANCELADO, usuario, motivo);
+    pedido.cambiarState(StateCancelado.instancia);
+  }
 }
 
-class StateConfirmado extends State{
-    static instancia = new StateConfirmado()
-
-    marcarComoEnPreparacion(pedido){
-        pedido.actualizarNuevoEstado(
-            TipoEstadoPedido.CANCELADO,
-            pedido.usuario, 
-            "El pedido es En Preparacion");
-        pedido.cambiarState(StateEnPreparacion.instancia)
-    }
-
-    marcarComoCancelado(pedido, motivo){
-        pedido.actualizarNuevoEstado(
-            TipoEstadoPedido.CANCELADO,
-            pedido.usuario, 
-            motivo);
-        pedido.cambiarState(StateCancelado.instancia)
-    }
+class StateEnviado extends State {
+  static instancia = new StateEnviado();
 }
 
-class StateEntregado extends State{
-    static instancia = new StateEntregado()
+class StateEntregado extends State {
+  static instancia = new StateEntregado();
 }
 
-class StateCancelado extends State{
-    static instancia = new StateCancelado()
+class StateCancelado extends State {
+  static instancia = new StateCancelado();
 }
 
-export {StateEnPreparacion, StateConfirmado, StateCancelado, StateEntregado, StateEnviado, StatePendiente}
+export {
+  StatePendiente,
+  StateEnPreparacion,
+  StateConfirmado,
+  StateEnviado,
+  StateEntregado,
+  StateCancelado,
+};

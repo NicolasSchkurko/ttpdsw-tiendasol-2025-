@@ -76,7 +76,6 @@ export const productoSchema2 = new mongoose.Schema(
     vendedor: {
       type: Number, // 👈 usás el id lógico
       required: true,
-
     },
     titulo: { type: String, required: true },
     descripcion: { type: String, required: true },
@@ -89,10 +88,10 @@ export const productoSchema2 = new mongoose.Schema(
         {
           datos: Buffer,
           tipoMime: String,
-          nombre: String // opcional
-        }
+          nombre: String, // opcional
+        },
       ],
-      required: true
+      required: true,
     },
     disponible: { type: Boolean, required: true },
   },

@@ -1,0 +1,47 @@
+/* Estructura tipo tabla para resumen */
+.pedido-tabla {
+  border: 2px solid #ccc;
+  border-collapse: collapse;
+  width: 100%;
+  margin-bottom: 1rem;
+  background-color: #fff;
+}
+
+.pedido-tabla-row {
+  display: flex;
+  flex-wrap: wrap;
+  border-top: 2px solid #ccc;
+  padding: 0.5rem 0;
+}
+
+.pedido-tabla-row:first-child {
+  border-top: none;
+}
+
+.pedido-tabla-cell {
+  flex: 1 1 33%;
+  padding: 0.5rem;
+  border-right: 1px solid #ccc;
+}
+
+.pedido-tabla-row.vertical {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.pedido-tabla-cell:last-child {
+  border-right: none;
+}
+
+.pedido-producto-item {
+  border-top: 1px solid #ccc;
+  padding: 0.5rem 1rem;
+  background-color: #f9f9f9;
+}
+
+.acciones-pedido-header {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding-left: 1rem;
+}

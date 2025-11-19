@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import ProductCreator from "../Components/ProductCreator/ProductCreator";
+import ProductCreator from "../ProductCreator/ProductCreator";
 import { useNavigate } from "react-router-dom";
 import CardProductVendedor from "../Components/Cards/CardProductVendedor/CardProductVendedor";
 import Paginacion from "../Components/Pagination/Paginacion";
@@ -8,7 +8,7 @@ import { updateProducto } from "../Service/ProductosService";
 import { deleteProducto } from "../Service/ProductosService";
 import { useUser } from "../Context/UserContext";
 import "./misProductos.css";
-import Loading from "../Components/Loading/Loading";
+import Loading from "../Loading/Loading";
 
 function MisProductos() {
   const navigate = useNavigate();
@@ -75,15 +75,14 @@ function MisProductos() {
         .then(setProductos)
         .finally(() => setLoading(false));
     } else {
-      setLoading(false); // Si no hay usuario, termina el loading
+      setLoading(false);
     }
   }, [usuario]);
 
-  // Lógica de paginado
   const totalPaginas = Math.ceil(productos.length / productosPorPagina);
   const productosPagina = productos.slice(
     (pagina - 1) * productosPorPagina,
-    pagina * productosPorPagina
+    pagina * productosPorPagina,
   );
 
   return (
@@ -125,7 +124,10 @@ function MisProductos() {
           {showCreator && (
             <div className="mis-productos-modal-overlay">
               <div className="mis-productos-modal">
-                <button className="mis-productos-modal-close" onClick={() => setShowCreator(false)}>
+                <button
+                  className="mis-productos-modal-close"
+                  onClick={() => setShowCreator(false)}
+                >
                   &times;
                 </button>
                 <ProductCreator onCreado={handleProductoCreado} />

@@ -1,7 +1,7 @@
 class Notificacion {
   /**
    * @param {String} id
-   * @param {Usuario} usuarioDestino
+   * @param {Number} usuarioDestinoId
    * @param {String} mensaje
    * @param {Date} fechaAlta
    * @param {boolean} leida
@@ -14,9 +14,9 @@ class Notificacion {
   leida;
   fechaLeida;
 
-  constructor(id, usuarioDestino, mensaje) {
+  constructor(id, usuarioDestinoId, mensaje) {
     this.id = id;
-    this.usuarioDestino = usuarioDestino;
+    this.usuarioDestino = usuarioDestinoId; // ✅ solo el ID
     this.mensaje = mensaje;
     this.fechaAlta = new Date();
     this.leida = false;
@@ -31,7 +31,7 @@ class Notificacion {
   toJSON() {
     return {
       id: this.id,
-      usuarioDestino: this.usuarioDestino?.toJSON?.(),
+      usuarioDestino: this.usuarioDestino,
       mensaje: this.mensaje,
       fechaAlta: this.fechaAlta,
       leida: this.leida,

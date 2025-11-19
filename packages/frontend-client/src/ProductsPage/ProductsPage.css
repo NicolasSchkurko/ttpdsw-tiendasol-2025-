@@ -1,54 +1,38 @@
-/* ProductsPage.css */
-
 .carousel-wrapper {
   margin-top: 3rem;
   margin-bottom: 3rem;
 }
 
-/* --- LAYOUT PRINCIPAL --- */
 .home-container {
   display: flex;
-  /* CLAVE: Permite que los elementos bajen de renglón si falta espacio (Zoom) */
-  flex-wrap: wrap; 
+  flex-wrap: wrap;
   gap: 2rem;
   padding: 1rem;
   box-sizing: border-box;
   position: relative;
-  /* Alineación superior para que la sidebar no se estire a lo largo */
-  align-items: flex-start; 
+  align-items: flex-start;
 }
-
-/* --- SIDEBAR (CONTENEDOR DEL FILTRO) --- */
 .sidebar-wrapper {
-  /* Flex shorthand: grow(1) shrink(1) basis(300px) */
-  /* Intenta medir 300px, pero es flexible */
-  flex: 1 1 300px; 
-  
-  /* Ponemos un límite para que no se vea gigante al quedar sola */
-  max-width: 350px; 
+  flex: 1 1 300px;
+
+  max-width: 350px;
   min-width: 250px;
 
-  /* Comportamiento Sticky */
   position: sticky;
   top: 2rem;
   height: fit-content;
-  
-  /* Aseguramos que esté por encima en solapamientos leves */
-  z-index: 50; 
+
+  z-index: 50;
 }
 
-/* --- CONTENIDO PRINCIPAL --- */
 .main-content {
-  /* TRUCO FLEX: grow(999) obliga a ocupar todo el espacio sobrante.
-     basis(500px) dice: "Si tengo menos de 500px libres, bájame de renglón" */
-  flex: 999 1 500px; 
-  
-  min-width: 0; /* Evita desbordamientos en flexbox */
+  flex: 999 1 500px;
+
+  min-width: 0;
   position: relative;
   z-index: 1;
 }
 
-/* --- ESTILOS DE TEXTO Y DECORACIÓN --- */
 .home-container h1 {
   font-size: 3.25rem;
   font-weight: 1000;
@@ -59,14 +43,13 @@
   font-size: 4rem;
   text-shadow: 0 1px 5px rgba(0, 0, 0, 0.6);
   margin-bottom: 2.5rem;
-  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
   text-align: center;
   color: white;
   font-style: italic;
-  margin-top: 0; 
+  margin-top: 0;
 }
 
-/* Mensaje cuando no hay productos */
 .no-products-message {
   text-align: center;
   font-size: 1.5rem;
@@ -75,7 +58,6 @@
   font-weight: 500;
 }
 
-/* --- BOTONES VER MÁS --- */
 .ver-mas-container {
   position: relative;
   display: flex;
@@ -83,7 +65,7 @@
 }
 
 .btn-ver {
-  background-color: #858AA2;
+  background-color: #858aa2;
   color: white;
   border: none;
   padding: 1rem 1.8rem;
@@ -113,35 +95,29 @@
   margin-top: 1cm;
 }
 
-/* --- RESPONSIVE (TABLETS Y MÓVILES) --- */
-/* Subimos el breakpoint a 960px para proteger tablets y laptops pequeñas */
 @media (max-width: 1160px) {
-  
   .home-container {
-    /* Forzamos columna explícitamente en pantallas táctiles */
-    flex-direction: column; 
+    flex-direction: column;
   }
 
   .sidebar-wrapper {
-    /* Quitamos el sticky en móvil para que no moleste al hacer scroll */
-    position: static; 
+    position: static;
     width: 100%;
-    max-width: 100%; /* Ocupa todo el ancho disponible */
+    max-width: 100%;
     z-index: auto;
     margin-bottom: 2rem;
   }
 
   .main-content {
-    /* Reseteamos la base flex */
-    flex-basis: auto; 
+    flex-basis: auto;
     width: 100%;
   }
 
   .home-container h1 {
     font-size: 2.25rem;
   }
-  
+
   .carousel-title {
-    font-size: 2.5rem; /* Ajustamos título en móvil */
+    font-size: 2.5rem;
   }
 }

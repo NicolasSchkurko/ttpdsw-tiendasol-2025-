@@ -1,6 +1,10 @@
-import Pagination from 'react-bootstrap/Pagination';
+import Pagination from "react-bootstrap/Pagination";
 
-export default function CustomPagination({ currentPage, totalPages, onPageChange }) {
+export default function CustomPagination({
+  currentPage,
+  totalPages,
+  onPageChange,
+}) {
   if (totalPages <= 1) return null; // No mostrar si solo hay 1 página
 
   const paginationItems = [];
@@ -17,15 +21,22 @@ export default function CustomPagination({ currentPage, totalPages, onPageChange
 
   if (startPage > 1) {
     paginationItems.push(
-      <Pagination.Item 
-        key={1} 
+      <Pagination.Item
+        key={1}
         onClick={() => onPageChange(1)}
         aria-label={`Ir a la página 1`}
-        >
+      >
         1
-      </Pagination.Item>
+      </Pagination.Item>,
     );
-    if (startPage > 2) paginationItems.push(<Pagination.Ellipsis key="start-ellipsis" disabled aria-hidden="true"/>);
+    if (startPage > 2)
+      paginationItems.push(
+        <Pagination.Ellipsis
+          key="start-ellipsis"
+          disabled
+          aria-hidden="true"
+        />,
+      );
   }
 
   for (let i = startPage; i <= endPage; i++) {
@@ -34,27 +45,31 @@ export default function CustomPagination({ currentPage, totalPages, onPageChange
         key={i}
         active={i === currentPage}
         onClick={() => onPageChange(i)}
-        aria-current={i === currentPage ? 'page' : undefined}
-        aria-label={i === currentPage ? `Página actual, ${i}` : `Ir a la página ${i}`}
+        aria-current={i === currentPage ? "page" : undefined}
+        aria-label={
+          i === currentPage ? `Página actual, ${i}` : `Ir a la página ${i}`
+        }
       >
         {i}
-      </Pagination.Item>
+      </Pagination.Item>,
     );
   }
 
   if (endPage < totalPages) {
     if (endPage < totalPages - 1)
-        paginationItems.push(<Pagination.Ellipsis key="end-ellipsis" disabled aria-hidden="true" />);
-        paginationItems.push(
-        <Pagination.Item 
-            key={totalPages} 
-            onClick={() => onPageChange(totalPages) } 
-            aria-label={`Ir a la pagina ${totalPages}`}
-            >
-            {totalPages}
-        </Pagination.Item>
-        );
-    }
+      paginationItems.push(
+        <Pagination.Ellipsis key="end-ellipsis" disabled aria-hidden="true" />,
+      );
+    paginationItems.push(
+      <Pagination.Item
+        key={totalPages}
+        onClick={() => onPageChange(totalPages)}
+        aria-label={`Ir a la pagina ${totalPages}`}
+      >
+        {totalPages}
+      </Pagination.Item>,
+    );
+  }
 
   return (
     <Pagination className="justify-content-center mt-4">
