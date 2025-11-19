@@ -83,16 +83,6 @@ export default function ConfigurationProfile() {
             <UserCard />
           </Tab>
 
-          {/* 🔹 Solo visible para vendedores o admin */}
-          {(usuario.rol === 'vendedor' || usuario.rol === 'admin') && (
-            <Tab
-              eventKey="productCreation"
-              title="Crear nuevo producto"
-              style={{ backgroundColor: 'white', borderRadius: '10px' }}
-            >
-              <ProductCreator />
-            </Tab>
-          )}
         </Tabs>
       </Container>
     </Container>

@@ -85,15 +85,39 @@ const crearPedido = async (pedidoJson) => {
     }
 };
 
-const getProductosPorVendedor = (vendedorId) => {
-    return new Promise((resolve) => {
-        setTimeout(() => {
-            const productosVendedor = productos.filter(
-                (prod) => String(prod.vendedorId) === String(vendedorId)
-            );
-            resolve(productosVendedor);
-        }, 1000);
-    });
+
+const getProductosPorVendedor = async (vendedorId) => {
+    try {
+        const res = await axios.get(`http://localhost:3000/api/productos?vendedorId=${vendedorId}`);
+        const data = res.data;
+        const productosAdaptados = data.items.map((p) => {
+            let imagen = "https://placehold.co/150x150?text=Sin+imagen";
+            const foto = p.fotos?.[0];
+            const base64 = foto?.datos;
+            if (foto?.tipoMime && base64) {
+                imagen = `data:${foto.tipoMime};base64,${base64}`;
+            }
+            return {
+                id: p.id,
+                name: p.titulo,
+                precio: p.precioUnitario,
+                img: imagen,
+                stock: p.stock,
+                vendedorId: p.vendedorId 
+            };
+        });
+        return productosAdaptados;
+    } catch (error) {
+        console.error("API caída o error de red. Usando Mock Data.", error.message);
+        return new Promise((resolve) => {
+            setTimeout(() => {
+                const productosVendedor = productos.filter(
+                    (prod) => String(prod.vendedorId) === String(vendedorId)
+                );
+                resolve(productosVendedor);
+            }, 1000);
+        });
+    }
 };
 
 
