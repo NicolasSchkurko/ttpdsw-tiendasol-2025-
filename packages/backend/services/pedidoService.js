@@ -60,6 +60,25 @@ export class PedidoService {
       );
   }
 
+  aceptar(pedidoId, usuarioId) {
+    return this.usuarioService
+      .buscarUsuarioPorId(usuarioId)
+      .then((usuario) =>
+        this.pedidoRepository.aceptarPedido(pedidoId, usuario).then((pedidoEnviado) => pedidoEnviado)
+      );
+  }
+
+  confirmarRecepcion(pedidoId, usuarioId) {
+    return this.usuarioService
+      .buscarUsuarioPorId(usuarioId)
+      .then((usuario) =>
+        this.pedidoRepository.buscarPedido(pedidoId).then((pedidoEntity) => {
+          pedidoEntity.marcarComoEntregado(usuario);
+          return this.pedidoRepository.actualizar(pedidoEntity);
+        })
+      );
+  }
+
   consultar(id) {
     return this.pedidoRepository.buscarPedido(id);
   }

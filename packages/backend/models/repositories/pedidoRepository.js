@@ -33,6 +33,20 @@ export class PedidoRepository {
     });
   }
 
+  aceptarPedido(idPedido, usuario) {
+    return this.buscarPedido(idPedido).then((pedidoEntity) => {
+      return Promise.resolve(pedidoEntity.marcarComoAceptado(usuario))
+        .then(() => {
+          return this.PedidoModel.updateOne(
+            { id: idPedido },
+            { $set: pedidoEntity.toJSON() },
+            { strict: false }
+          );
+        })
+        .then(() => pedidoEntity);
+    });
+  }
+
   enviarPedido(idPedido, vendedor) {
     return this.buscarPedido(idPedido).then((pedidoEntity) => {
       return Promise.resolve(pedidoEntity.marcarComoEnviado(vendedor))
@@ -45,6 +59,14 @@ export class PedidoRepository {
         })
         .then(() => pedidoEntity);
     });
+  }
+
+  actualizar(pedidoEntity) {
+    return this.PedidoModel.updateOne(
+      { id: pedidoEntity.id },
+      { $set: pedidoEntity.toJSON() },
+      { strict: false }
+    ).then(() => pedidoEntity);
   }
 
   buscarPedido(idPedido) {

@@ -9,7 +9,7 @@ export const monedaSchema = z.enum(["DOLAR_USA", "PESO_ARG", "REALES"]);
 export const estadoPedidoSchema = z.enum([
   "PENDIENTE",
   "CONFIRMADO",
-  "EN_PREPARACION",
+  "EN_PROCESO",
   "ENTREGADO",
   "CANCELADO",
 ]);

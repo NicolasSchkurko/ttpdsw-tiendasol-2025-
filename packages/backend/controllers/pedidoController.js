@@ -2,6 +2,7 @@ import {
   crearPedidoSchema,
   cancelarPedidoSchema,
   enviarPedidoSchema,
+  aceptarPedidoSchema,
   idSchema,
 } from "../utils/requestSetter.js";
 import { ErrorDeValidacion } from "../errors/ErrorDeValidacion.js";
@@ -51,6 +52,27 @@ export class PedidoController {
       .catch(next);
   }
 
+  aceptar(req, res, next) {
+    const resultParams = idSchema.safeParse(req.params);
+    if (resultParams.error)
+      throw new ErrorDeValidacion("params", resultParams.error.errors);
+
+    const resultBody = aceptarPedidoSchema.safeParse(req.body);
+    if (resultBody.error)
+      throw new ErrorDeValidacion("body", resultBody.error.errors);
+
+    this.pedidoService
+      .aceptar(resultParams.data.id, resultBody.data.usuarioId)
+      .then((pedidoAceptado) => {
+        res.status(200).json({
+          message: "Pedido aceptado exitosamente.",
+          pedidoId: pedidoAceptado.id,
+          nuevoEstado: pedidoAceptado.estadoPedido,
+        });
+      })
+      .catch(next);
+  }
+
   enviar(req, res, next) {
     const resultParams = idSchema.safeParse(req.params);
 
@@ -69,6 +91,27 @@ export class PedidoController {
           message: "Pedido enviado exitosamente.",
           pedidoId: pedidoEnviado.id,
           nuevoEstado: pedidoEnviado.estadoPedido,
+        });
+      })
+      .catch(next);
+  }
+
+  confirmar(req, res, next) {
+    const resultParams = idSchema.safeParse(req.params);
+    if (resultParams.error)
+      throw new ErrorDeValidacion("params", resultParams.error.errors);
+
+    const resultBody = enviarPedidoSchema.safeParse(req.body); // reutilizamos schema con usuarioId
+    if (resultBody.error)
+      throw new ErrorDeValidacion("body", resultBody.error.errors);
+
+    this.pedidoService
+      .confirmarRecepcion(resultParams.data.id, resultBody.data.usuarioId)
+      .then((pedidoConfirmado) => {
+        res.status(200).json({
+          message: "Pedido confirmado como entregado.",
+          pedidoId: pedidoConfirmado.id,
+          nuevoEstado: pedidoConfirmado.estadoPedido,
         });
       })
       .catch(next);

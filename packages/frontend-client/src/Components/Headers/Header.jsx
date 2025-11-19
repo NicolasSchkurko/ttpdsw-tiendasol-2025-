@@ -77,6 +77,7 @@ const Header = ({ inputValue, onInputChange, onSearchSubmit, onClearSearch }) =>
                             {menuAbierto && (
                                 <div className="user-dropdown" ref={menuRef}>
                                     <button onClick={() => navigate("/configuracion")}>Configuración</button>
+                                    <button onClick={() => navigate("/mi+tienda")}>Mi tienda</button>
                                     <button onClick={() => {
                                         logout();
                                         setMenuAbierto(false);
