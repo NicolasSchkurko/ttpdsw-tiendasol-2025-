@@ -1,0 +1,368 @@
+/* ======================================= */
+/* === LAYOUT MÓVIL (Angosto) < 800px === */
+/* ======================================= */
+.header-web {
+  background-color: rgba(255, 255, 255, 0.737);;
+  color: white;
+  padding: 1rem;
+  box-shadow: 0 2px 0 black;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;       /* ✅ ahora los hijos se apilan verticalmente */
+  gap: 0.3rem;                  /* espacio entre barra celeste y contenido */
+  margin-bottom: 0;
+  padding-bottom: 0;
+
+}
+
+.header-content {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.barra-celeste {
+  height: 30px;
+  background-color: #00d0ff;
+  box-shadow: 0 3spx 0 black;
+  margin: -1rem -1rem 0 -1rem;
+}
+
+.texto-publicitario {
+  font-family: "Bagel Fat One", system-ui;
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: #ff5fc7;
+  padding: 0;
+  margin: 0;
+  text-align: center; 
+}
+
+.nombre-tienda{
+  background: none;
+  border:black;
+  padding: 0;
+  margin: 0;
+  font-family: "Bagel Fat One", system-ui;
+  font-size: 2rem;
+  font-weight: 500;
+  text-shadow:
+  -1px -1px 0 black,
+   1px -1px 0 black,
+  -1px  1px 0 black,
+   1px  1px 0 black;
+  color: #ffd600;
+  cursor: pointer;
+  text-decoration: none;
+
+  display: flex;              /* activa flexbox */
+  align-items: center;        /* centra verticalmente */
+  justify-content: center;    /* centra horizontalmente */
+  height: 2rem;             /* igual que los íconos */
+  line-height: normal;        /* evita conflictos con flex */
+
+}
+
+.nombre-tienda:hover,
+.nombre-tienda:focus,
+.nombre-tienda:focus-visible {
+  background-color: rgba(255, 255, 255, 0.468); /* fondo blanquecino translúcido */
+  border-radius: 0.5rem;                      /* opcional: suaviza el borde */
+  outline: none;                              /* por si el navegador tiene una linea*/
+}
+
+.logo-tienda {
+  height: 40px;       /* ajustá según el diseño original */
+  width: auto;        /* mantiene proporción */
+  object-fit: contain;
+  filter: 
+    drop-shadow(-1px 0 0 black)   /* izquierda */
+    drop-shadow(1px 0 0 black)    /* derecha */
+    drop-shadow(0 -1px 0 black)   /* arriba */
+    drop-shadow(0 1px 0 black);   /* abajo */
+
+}
+
+.logo-busqueda-group {
+  display: flex;
+  align-items: center;
+  gap: 1rem;           /* espacio entre logo y barra */
+  flex: 1 1 auto;      /* permite que se adapte al ancho */
+}
+
+
+/* Fila 1: Carrito (derecha) */
+.cart-link {
+  order: 2;
+  margin-left: auto;
+  color:#000000;
+}
+
+.cart-link:hover {
+  color:#ffd600;
+}
+
+/* Fila 2: Botones (centrados) */
+.login-group {
+  order: 3;
+
+  display: flex;
+  justify-content: center; 
+  gap: 0.8rem;
+}
+
+/* Fila 3: Búsqueda */
+.header-search-group {
+  background-color: rgb(255, 255, 255);
+  display: flex;
+  align-items: center;
+  border-radius: 2rem;
+  border: 2px solid black; 
+  box-shadow: 3px 3px 0 black;
+  gap: 0.5rem;
+  max-width: 500px;
+  width: 100%;
+}
+
+.login-group,
+.header-search-group {
+  flex-basis: auto;
+  flex-grow: 0;
+  flex-shrink: 1;
+}
+
+.logo-link img {
+  width: 3.5rem;
+  height: 3.5rem;
+  object-fit: contain;
+}
+
+.login-link,
+.login-link2 {
+  background-color: #fff;
+  color: #000;
+  font-weight: 100;
+  border: 2px solid black;
+  box-shadow: 3px 3px 0 black;
+  border-radius: 1rem;
+  padding: 0rem 1rem;
+  font-size: 1.25rem;
+  cursor: pointer;
+  font-family: "Bagel Fat One", system-ui;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.login-link:hover,
+.login-link2:hover {
+  background-color: #ffd600 !important;
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 black;
+}
+
+.header-search-group input {
+    flex: 1 1 auto;
+    width: 0;
+    min-width: 100px;
+    padding: 0.6rem;
+    border: none;
+    border-radius: 1rem;
+    font-size: 1rem;
+}
+.search-button {
+  background: none;
+  color: #000;
+  font-weight: 600;
+  border: none;
+  border-radius: 1rem;
+  padding: auto;
+  font-size: 1rem;
+  cursor: pointer;
+  font-family: "Inter", sans-serif;
+
+  display: flex;              /* activa flexbox */
+  align-items: center;        /* centra verticalmente */
+  justify-content: center;    /* centra horizontalmente */
+}
+
+.search-button:hover svg {
+  color: #ffd600;
+}
+
+.productos-button {
+  color: #FADD87;
+  font-weight: 700;
+  background: none;
+  border: none;
+}
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 0.5rem;
+  list-style: none;
+  z-index: 10;
+}
+
+.acciones-generales{
+  display: flex;
+  justify-content: left;
+  gap: 3rem;
+  padding: 0rem 0;
+}
+
+.nav-btn-light {
+  transform: scaleY(.9); /* aplana verticalmente un poco */
+  letter-spacing: 1px;    /* compensa la forma */
+  background-color: #AF672C;
+  font-family: "Bagel Fat One"; 
+  color: rgb(0, 0, 0);
+  border: none;
+}
+
+
+/* ======================================== */
+/* === LAYOUT ESCRITORIO (Ancho) > 800px === */
+/* ======================================== */
+
+@media (min-width: 800px) {
+
+    .header-web {
+        flex-wrap: nowrap; 
+        justify-content: space-between;
+    }
+
+    /* 1. Logo (Izquierda) */
+    .logo-link {
+        order: 1;
+    }
+
+    /* 2. Búsqueda (Medio) */
+    .header-search-group {
+        order: 2;
+        flex-basis: auto; 
+        width: 100%;
+        max-width: 450px;
+    }
+
+    /* 3. Botones (Derecha) */
+    .login-group {
+        order: 3;
+        flex-basis: auto; 
+        justify-content: flex-start;
+    }
+
+    .user-actions {
+      order: 3;
+    }
+}
+
+.user-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid rgb(0, 0, 0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-icon:hover{
+  border: 3px solid #ffd600;
+}
+
+.user-icon img {
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  object-fit: cover;
+}
+
+.user-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-left: auto;
+  order: 3;
+  flex-direction: row-reverse;
+}
+
+.user-menu-container {
+  position: relative;
+}
+
+.user-dropdown {
+  position: absolute;
+  top: 110%; /* justo debajo del ícono */
+  right: 0;
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  padding: 0.5rem;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  min-width: 150px;
+}
+
+.user-dropdown button {
+  background: none;
+  border: none;
+  padding: 0.5rem;
+  text-align: left;
+  font-size: 1rem;
+  cursor: pointer;
+  color: #252D4D;
+}
+
+.user-dropdown button:hover {
+  background-color: #f0f0f0;
+}
+
+.boton {
+  background-color: #ffffff00;
+  color: black;
+  border: none;
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: 0.4rem 1rem;
+  border-radius: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  display: inline-block;
+}
+
+.boton:hover {
+  background-color: #ffffff;
+}
+
+.opciones-cabecera {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 0.25rem;
+  position: relative;
+  margin: auto;
+  margin-top: -0.3rem;     /* 🔥 Acerca los botones a la sombra */
+  padding-top: 0.4rem;     /* opcional: pequeño espacio interno */
+  padding-bottom: 0.2rem;
+}
+

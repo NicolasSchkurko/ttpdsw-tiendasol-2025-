@@ -1,0 +1,70 @@
+.carousel-wrapper{
+    margin-top: 3rem;
+    margin-bottom: 3rem;
+}
+
+.linea {
+    border: none;
+    height: 3px;
+    background-color: #ffffff;
+    margin: 0;
+}
+
+.home-container {
+    display: flex;
+    gap: 2rem;
+    padding: 1rem;
+    box-sizing: border-box;
+}
+
+.main-content {
+    flex: 1; 
+    min-width: 0;
+}
+
+.productos-recomendados {
+    font-size: 4rem;
+    margin-bottom: 0.rem;
+    font-family: 'Bagel Fat One', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    text-align: center;
+    color: #ff5fc7;
+    -webkit-text-stroke: 0 !important;
+    margin-top: 0; 
+}
+
+.ver-mas-container {
+    position: relative;
+    display: flex;
+    width: 100%;
+}
+
+.btn-ver {
+    background-color: #858AA2;
+    color: rgb(255, 255, 255);
+    border: none;
+    padding: 1rem 1.8rem;
+    font-size: 1.3rem;
+    font-weight: 600;
+    border-radius: 1rem;
+    cursor: pointer;
+    font-family: "Ubuntu", sans-serif;
+    transition: background-color 0.2s ease;
+}
+
+.btn-ver :hover {
+    background-color: #76b7fc;
+}
+
+.btn-ver.izquierda {
+    margin-right: auto;
+
+}
+
+.btn-ver.derecha {
+    margin-left: auto;
+}
+
+.page-indicator {
+    text-align: center;
+    margin-top: 1cm;
+}

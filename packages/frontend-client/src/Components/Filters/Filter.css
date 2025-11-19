@@ -1,0 +1,192 @@
+/* --- SIDEBAR --- */
+.filters-sidebar {
+  flex-basis: 300px;
+  min-width: 250px;
+  padding: 1.5rem;
+  border-radius: 12px;
+  background-color: #f8f9fa;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  height: fit-content;
+  /* Aseguramos que no colapse si el contenido cambia ligeramente */
+  min-height: 300px; 
+  position: sticky; 
+  top: 2rem;
+  /* Transición suave si cambia de tamaño */
+  transition: height 0.2s ease;
+}
+
+.filters-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  color: #333;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.filter-group select {
+  padding: 0.5rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background-color: #ffffff;
+  font-size: 1rem;
+  width: 100%;
+}
+
+/* HEADER PRECIOS ESTABILIZADO */
+.price-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* Eliminamos wrap para evitar saltos de altura */
+  flex-wrap: nowrap; 
+  font-size: 0.9rem;
+  font-weight: bold;
+  margin-bottom: 0.8rem;
+  gap: 8px;
+  /* Altura fija para evitar saltos si cambia la fuente */
+  min-height: 1.5rem; 
+}
+
+.price-header span {
+  white-space: nowrap;
+  /* Clave: evita que los números 'bailen' de ancho */
+  font-variant-numeric: tabular-nums; 
+  overflow: hidden;
+  text-overflow: ellipsis;
+  
+  /* --- MODIFICACIÓN: Limita el largo --- */
+  display: inline-block; 
+  max-width: 85px; /* Ajusta este valor si necesitas más o menos espacio */
+  vertical-align: middle;
+}
+
+.price-header .separator {
+  color: #999;
+  font-weight: normal;
+  /* Evitamos que el separador se encoja */
+  flex-shrink: 0; 
+}
+
+/* --- SLIDER --- */
+.range-slider {
+  position: relative;
+  width: 100%;
+  height: 6px;
+  margin-top: 1rem;
+  margin-bottom: 1rem; 
+}
+
+/* FONDO GRIS (Track inactivo) */
+.range-slider::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background: #d3d3d3;
+  border-radius: 4px;
+  z-index: 1;
+}
+
+/* BARRA AZUL (Rango seleccionado) */
+.range-slider::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  height: 100%;
+  background: #007bff;
+  z-index: 2;
+  left: var(--left-pos, 0%);
+  right: var(--right-pos, 0%);
+  border-radius: 4px;
+}
+
+/* Inputs invisibles */
+.range-slider input[type="range"] {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 0;
+  width: 100%;
+  height: 18px;
+  background: none;
+  pointer-events: none;
+  -webkit-appearance: none;
+  z-index: 3;
+  margin: 0;
+}
+
+.range-slider input[type="range"]::-webkit-slider-runnable-track {
+  background: transparent;
+  border: none;
+}
+.range-slider input[type="range"]::-moz-range-track {
+  background: transparent;
+  border: none;
+}
+
+/* --- BOLITAS (Thumbs) --- */
+.range-slider input[type="range"]::-webkit-slider-thumb {
+  pointer-events: auto;
+  -webkit-appearance: none;
+  height: 18px;
+  width: 18px;
+  border-radius: 50%;
+  background: #007bff;
+  cursor: pointer;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  position: relative;
+  z-index: 10;
+}
+
+.range-slider input[type="range"]::-moz-range-thumb {
+  pointer-events: auto;
+  height: 18px;
+  width: 18px;
+  border-radius: 50%;
+  background: #007bff;
+  cursor: pointer;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  z-index: 10;
+}
+
+/* BOTONES */
+.filter-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.btn-aplicar, .btn-limpiar {
+  flex: 1;
+  padding: 0.75rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.btn-aplicar { background-color: #007bff; color: white; }
+.btn-aplicar:hover { background-color: #0056b3; }
+
+.btn-limpiar { background-color: #6c757d; color: white; }
+.btn-limpiar:hover { background-color: #5a6268; }
+
+@media (max-width: 768px) {
+  .filters-sidebar {
+    position: static;
+    width: 100%;
+    flex-basis: auto;
+  }
+}

@@ -1,0 +1,33 @@
+.page-layout {
+  background-size: cover;            /* La imagen cubre todo el fondo */
+  background-position: center;       /* Centrada */
+  background-repeat: no-repeat;      /* No se repite */
+  background-attachment: fixed;      /* Opcional: efecto parallax */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.page-design {
+  flex: 1;
+  padding: 2rem 0;
+  background-color: rgba(255, 255, 255, 0.737); /* blanco semitransparente */
+}
+
+.fondo-sticker {
+  position: absolute;
+  bottom: 0; /* o top: 0, según dónde lo quieras */
+  right: -90px;
+  width: 600px; /* ajustá el tamaño */
+  z-index: 0; /* detrás de todo */
+  pointer-events: none; /* no interfiere con clics */
+}
+
+/* El contenido principal crece para empujar el footer hacia abajo */
+.page-design {
+  flex: 1; /* toma todo el espacio disponible entre header y footer */
+  padding: 2rem 0; /* opcional: agrega aire */
+  
+}

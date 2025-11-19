@@ -1,0 +1,92 @@
+/* Modal superpuesto para crear producto */
+.mis-productos-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.mis-productos-modal {
+  background: #fff;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 32px rgba(0,0,0,0.18);
+  min-width: 350px;
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+}
+.mis-productos-modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  color: #007bff;
+  cursor: pointer;
+  z-index: 10;
+}
+/* Estilo para el contenedor vacío y el botón de crear producto */
+.mis-productos-empty-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.mis-productos-empty {
+  font-size: 1.2rem;
+  color: #666;
+  margin-bottom: 1rem;
+}
+
+.mis-productos-nuevo-btn {
+  background: linear-gradient(90deg, #af672c 0%, #af7e56 100%);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.8rem 2rem;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  transition: background 0.2s;
+}
+.mis-productos-nuevo-btn:hover {
+  background: linear-gradient(90deg, #f07f23 0%, #833719 100%);
+}
+.mis-productos-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+
+.mis-productos-title {
+  font-family: "Bagel Fat One", cursive;
+  font-size: 2.2rem;
+  color: #af672c;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.mis-productos-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  justify-content: center;
+}
+
+.mis-productos-empty {
+  color: #af672c;
+  font-size: 1.2rem;
+  text-align: center;
+  margin-top: 32px;
+}
