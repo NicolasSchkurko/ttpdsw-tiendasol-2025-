@@ -1,106 +1,184 @@
-import React, { useState, useMemo } from 'react'; // Importamos useMemo
+import React, { useState, useMemo, useEffect } from 'react';
 import './Filter.css';
 
-/**
- * Componente de barra lateral para filtros.
- * @param {function} onFilterChange - Función para notificar al componente padre de los cambios.
- * @param {Array} productos - La lista de *todos* los productos para extraer categorías.
- */
-function Filter({ onFilterChange, productos = [] }) { // Añadimos productos como prop
-  const [precioMin, setPrecioMin] = useState(0);
-  const [precioMax, setPrecioMax] = useState(10000);
+function Filter({ onFilterChange, productos = [] }) {
+  const [precioMin, setPrecioMin] = useState('');
+  const [precioMax, setPrecioMax] = useState('');
   const [categoria, setCategoria] = useState('');
 
-  // 1. Extraemos dinámicamente las categorías de los productos
-  // Usamos useMemo para que esto no se recalcule en cada render
-  const CATEGORIAS = useMemo(() => {
+  // 1. CALCULAR LÍMITES GLOBALES
+  const { minGlobal, maxGlobal, categoriasDisponibles } = useMemo(() => {
     if (!productos || productos.length === 0) {
-      return [];
+      return { minGlobal: 0, maxGlobal: 10000, categoriasDisponibles: [] };
     }
-    // Usamos 'categoria' (minúscula) basado en tu mock de Productos.jsx
-    const categoriasSet = new Set(productos.map(p => p.categoria));
-    return Array.from(categoriasSet).sort(); // Las ordenamos alfabéticamente
-  }, [productos]); // Se recalcula solo si 'productos' cambia
 
-  // Maneja el envío del formulario de filtros
+    let min = Infinity;
+    let max = -Infinity;
+    const cats = new Set();
+
+    productos.forEach((p) => {
+      const precio = parseFloat(p.precio);
+      if (!isNaN(precio)) {
+        if (precio < min) min = precio;
+        if (precio > max) max = precio;
+      }
+      if (p.categoria) cats.add(p.categoria);
+    });
+
+    if (min === Infinity) min = 0;
+    if (max === -Infinity) max = 10000;
+
+    return {
+      minGlobal: min,
+      maxGlobal: max,
+      categoriasDisponibles: Array.from(cats).sort(),
+    };
+  }, [productos]);
+
+  // 2. INICIALIZAR ESTADOS
+  useEffect(() => {
+    if (productos.length > 0) {
+      if (precioMin === '' || precioMin < minGlobal) setPrecioMin(minGlobal);
+      if (precioMax === '' || precioMax > maxGlobal) setPrecioMax(maxGlobal);
+    }
+  }, [minGlobal, maxGlobal, productos.length]);
+
+  // --- LÓGICA LOGARÍTMICA ---
+  // Usamos un valor mínimo seguro > 0 para el logaritmo
+  const minLog = Math.log(minGlobal > 0 ? minGlobal : 1);
+  const maxLog = Math.log(maxGlobal > 0 ? maxGlobal : 10);
+
+  // Convierte de Valor Real -> Posición Logarítmica (para el value del input)
+  const toLog = (value) => {
+    if (value <= 0) return minLog;
+    return Math.log(value);
+  };
+
+  // Convierte de Posición Logarítmica -> Valor Real (para el estado)
+  const fromLog = (logValue) => {
+    // CAMBIO: Redondear a 2 decimales en lugar de entero
+    const val = Math.exp(logValue);
+    return Math.round(val * 100) / 100;
+  };
+
+  // Calcula el porcentaje visual basado en la escala logarítmica
+  const getPercent = (value) => {
+    if (minGlobal === maxGlobal) return 0;
+    const currentLog = toLog(value || minGlobal);
+    const percent = ((currentLog - minLog) / (maxLog - minLog)) * 100;
+    return Math.min(Math.max(percent, 0), 100);
+  };
+
+  const percentMin = getPercent(precioMin !== '' ? precioMin : minGlobal);
+  const percentMax = getPercent(precioMax !== '' ? precioMax : maxGlobal);
+
+  const formatPrice = (amount) => {
+    return new Intl.NumberFormat('es-AR', {
+      style: 'currency',
+      currency: 'ARS',
+      maximumFractionDigits: 2, // Opcional: si quieres ver decimales en los límites pequeños de abajo
+      notation: "compact", 
+      compactDisplay: "short"
+    }).format(amount);
+  };
+  
+  // Formateador completo para el tooltip o texto principal
+  const formatPriceFull = (amount) => {
+     return new Intl.NumberFormat('es-AR', {
+      style: 'currency',
+      currency: 'ARS',
+      minimumFractionDigits: 2, // CAMBIO: Forzar 2 decimales
+      maximumFractionDigits: 2, // CAMBIO: Limitar a 2 decimales
+    }).format(amount);
+  }
+
   const handleSubmit = (e) => {
     e.preventDefault();
     onFilterChange({
-      // Usamos 'categoria' (minúscula)
-      categoria: categoria || undefined, 
-      precioMin: precioMin ? parseFloat(precioMin) : undefined,
-      precioMax: precioMax ? parseFloat(precioMax) : undefined,
+      categoria: categoria || undefined,
+      precioMin: precioMin !== '' ? parseFloat(precioMin) : undefined,
+      precioMax: precioMax !== '' ? parseFloat(precioMax) : undefined,
     });
   };
 
-  // Limpia los filtros y notifica al padre
   const handleClearFilters = () => {
-    setPrecioMin(0);
-    setPrecioMax(10000);
+    setPrecioMin(minGlobal);
+    setPrecioMax(maxGlobal);
     setCategoria('');
-    onFilterChange({}); // Envía un objeto vacío para limpiar
+    onFilterChange({});
   };
+
+  if (productos.length === 0) return null;
 
   return (
     <aside className="filters-sidebar">
       <h3 className="filters-title">Filtros</h3>
       <form onSubmit={handleSubmit}>
         
-        {/* Filtro por Categoría */}
         <div className="filter-group">
           <label htmlFor="categoria">Categoría</label>
-          <select 
-            id="categoria" 
-            value={categoria} 
+          <select
+            id="categoria"
+            value={categoria}
             onChange={(e) => setCategoria(e.target.value)}
           >
             <option value="">Todas</option>
-            {/* 2. Mapeamos las categorías dinámicas */}
-            {CATEGORIAS.map(cat => (
-              // Usamos la categoría tal cual (ej. "Tecnologia")
+            {categoriasDisponibles.map((cat) => (
               <option key={cat} value={cat}>{cat}</option>
             ))}
           </select>
         </div>
 
-        {/* Filtro por Precio */}
         <div className="filter-group">
           <label>Precio</label>
           <div className="price-header">
-            <span>Min: ${precioMin}</span>
-            <span>Max: ${precioMax}</span>
+            <span>{formatPriceFull(precioMin !== '' ? precioMin : minGlobal)}</span>
+            <span className="separator">-</span>
+            <span>{formatPriceFull(precioMax !== '' ? precioMax : maxGlobal)}</span>
           </div>
-          <div className="range-slider"
-              style={{
-              '--min': precioMin,
-              '--max': precioMax
-              }}>
+          
+          <div
+            className="range-slider"
+            style={{
+               '--left-pos': `${percentMin}%`,
+               '--right-pos': `${100 - percentMax}%`
+            }}
+          >
+            {/* Input Mínimo (Logarítmico) */}
             <input
               type="range"
-              min="0"
-              max="10000"
-              step="100"
-              value={precioMin}
+              min={minLog}
+              max={maxLog}
+              step="any" /* CAMBIO CLAVE: 'any' evita el error de validación */
+              value={toLog(precioMin !== '' ? precioMin : minGlobal)}
               onChange={(e) => {
-                const value = Math.min(Number(e.target.value), precioMax - 100);
-                setPrecioMin(value);
+                const val = fromLog(Number(e.target.value));
+                const safeVal = Math.min(val, (precioMax || maxGlobal));
+                setPrecioMin(safeVal);
               }}
             />
+            
+            {/* Input Máximo (Logarítmico) */}
             <input
               type="range"
-              min="0"
-              max="10000"
-              step="100"
-              value={precioMax}
+              min={minLog}
+              max={maxLog}
+              step="any" /* CAMBIO CLAVE: 'any' evita el error de validación */
+              value={toLog(precioMax !== '' ? precioMax : maxGlobal)}
               onChange={(e) => {
-                const value = Math.max(Number(e.target.value), precioMin + 100);
-                  setPrecioMax(value);
-                }}
-              />
+                const val = fromLog(Number(e.target.value));
+                const safeVal = Math.max(val, (precioMin || minGlobal));
+                setPrecioMax(safeVal);
+              }}
+            />
+          </div>
+          
+          <div style={{display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: '#888'}}>
+            <span>{formatPrice(minGlobal)}</span>
+            <span>{formatPrice(maxGlobal)}</span>
           </div>
         </div>
 
-        {/* Botones de acción */}
         <div className="filter-buttons">
           <button type="submit" className="btn-aplicar">Aplicar</button>
           <button type="button" className="btn-limpiar" onClick={handleClearFilters}>Limpiar</button>
@@ -111,4 +189,3 @@ function Filter({ onFilterChange, productos = [] }) { // Añadimos productos com
 }
 
 export default Filter;
-

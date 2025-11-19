@@ -6,7 +6,7 @@ import Loading from '../Components/Loading/Loading'
 import Filter from '../Components/Filters/Filter';
 import CustomPagination from '../Components/Pagination/Paginacion';
 
-const ProductsPage = ({ appliedFilter}) => { 
+const ProductsPage = ({ appliedFilter }) => { 
     
     const [allProducts, setAllProducts] = useState([])
     const [page, setPage] = useState(0)
@@ -24,6 +24,7 @@ const ProductsPage = ({ appliedFilter}) => {
 
     // FILTRADO
     const [filtros, setFiltros] = useState({});
+    
     const filteredProducts = useMemo(() => {
         return allProducts.filter(product => {
             const cumpleTexto = !appliedFilter || product.name.toLowerCase().includes(appliedFilter.toLowerCase());
@@ -50,38 +51,42 @@ const ProductsPage = ({ appliedFilter}) => {
     const visibleProducts = filteredProducts.slice(startIndex, endIndex)
 
     return (
-        <div className="home-container">
-            {/* El filtro ahora es una sidebar */}
-            <div>
-                <Filter productos={allProducts} onFilterChange={setFiltros} />
-            </div>
-            {/* ¡¡CAMBIO CRÍTICO!! Envolvemos el resto en <main> */}
-            <main className="main-content">
-                {/* Título dinámico */}
-                <h1 className="carousel-title">
-                    {appliedFilter ? `Resultados para "${appliedFilter}"` : "¡Nuestras sugerencias especiales!"}
-                </h1>
+        <div className="products-page-wrapper">
+            {/* 1. TÍTULO: Arriba de todo, ocupando el ancho completo */}
+            <h1 className="carousel-title">
+                {appliedFilter ? `Resultados para "${appliedFilter}"` : "¡Nuestras sugerencias especiales!"}
+            </h1>
 
-                <ProductCarousel productos={visibleProducts} />
+            {/* 2. CONTENEDOR FLEX: Divide el espacio restante en dos columnas */}
+            <div className="home-container">
+                
+                {/* Columna Izquierda: Filtros */}
+                <aside className="sidebar-wrapper">
+                    <Filter productos={allProducts} onFilterChange={setFiltros} />
+                </aside>
 
-                {/* Mensaje si no hay resultados */}
-                {filteredProducts.length === 0 && !loading && (
-                    <p className="no-products-message">
-                        No se encontraron productos para tu búsqueda.
-                    </p>
-                )}
+                {/* Columna Derecha: Productos y Paginación */}
+                <main className="main-content">
+                    
+                    <ProductCarousel productos={visibleProducts} />
 
-                {/* Ocultamos la paginación si no hay resultados */}
-                {filteredProducts.length > 0 && (
-                    <>
+                    {/* Mensaje si no hay resultados */}
+                    {filteredProducts.length === 0 && !loading && (
+                        <p className="no-products-message">
+                            No se encontraron productos para tu búsqueda.
+                        </p>
+                    )}
+
+                    {/* Paginación */}
+                    {filteredProducts.length > 0 && (
                         <CustomPagination 
                             currentPage={page+1}
                             totalPages={Math.ceil(filteredProducts.length/itemsPerPage)}
                             onPageChange={(newPage) => setPage(newPage - 1)}
                         />
-                    </>
-                )}
-            </main>
+                    )}
+                </main>
+            </div>
         </div>
     )
 }
