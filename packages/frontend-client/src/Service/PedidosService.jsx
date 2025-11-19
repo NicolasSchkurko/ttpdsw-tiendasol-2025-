@@ -12,7 +12,7 @@ const getPedidos = async () => {
   } catch (error) {
     console.error("Error al obtener los pedidos:", error);
     throw new Error(
-      error.response?.data?.message || "No se pudieron obtener los pedidos."
+      error.response?.data?.message || "No se pudieron obtener los pedidos.",
     );
   }
 };
@@ -68,5 +68,5 @@ export {
   getPedidoById,
   crearPedido,
   buscarPedidosDeUsuario,
-  buscarPedidosDeVendedor
+  buscarPedidosDeVendedor,
 };

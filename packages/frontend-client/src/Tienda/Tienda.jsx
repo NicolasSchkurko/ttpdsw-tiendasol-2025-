@@ -1,14 +1,14 @@
-import { useState } from 'react';
-import './Tienda.css';
-import Pedidos from '../Components/Pedido/Pedidos';
-import { useUser } from '../Context/UserContext';
+import { useState } from "react";
+import "./Tienda.css";
+import Pedidos from "../Components/Pedido/Pedidos";
+import { useUser } from "../Context/UserContext";
 import MisProductos from "../Components/misProductos/misProductos";
 import ProductCreator from "../Components/ProductCreator/ProductCreator";
 
 const Tienda = () => {
   const { usuario } = useUser();
-  const [pestañaActiva, setPestañaActiva] = useState('pedidos');
-  const [filtroEstado, setFiltroEstado] = useState('pendiente');
+  const [pestañaActiva, setPestañaActiva] = useState("pedidos");
+  const [filtroEstado, setFiltroEstado] = useState("pendiente");
   const [mostrarCreator, setMostrarCreator] = useState(false);
 
   return (
@@ -16,14 +16,14 @@ const Tienda = () => {
       {/* Pestañas superiores */}
       <div className="ventas-tabs">
         <button
-          className={pestañaActiva === 'pedidos' ? 'activo' : ''}
-          onClick={() => setPestañaActiva('pedidos')}
+          className={pestañaActiva === "pedidos" ? "activo" : ""}
+          onClick={() => setPestañaActiva("pedidos")}
         >
           Pedidos
         </button>
         <button
-          className={pestañaActiva === 'productos' ? 'activo' : ''}
-          onClick={() => setPestañaActiva('productos')}
+          className={pestañaActiva === "productos" ? "activo" : ""}
+          onClick={() => setPestañaActiva("productos")}
         >
           Productos
         </button>
@@ -31,17 +31,28 @@ const Tienda = () => {
 
       {/* Panel de contenido */}
       <div className="ventas-panel">
-        {pestañaActiva === 'pedidos' && (
+        {pestañaActiva === "pedidos" && (
           <div className="panel-pedidos">
             {/* Panel lateral con leyenda y selector */}
             <aside className="tienda-sidebar">
               <h4>Pedidos</h4>
               <ul className="estado-leyenda">
-                <li><span className="estado-dot pendiente"></span> pendientes</li>
-                <li><span className="estado-dot confirmados"></span> confirmados</li>
-                <li><span className="estado-dot en-preparacion"></span> en preparación</li>
-                <li><span className="estado-dot rechazado"></span> rechazados</li>
-                <li><span className="estado-dot realizado"></span> realizados</li>
+                <li>
+                  <span className="estado-dot pendiente"></span> pendientes
+                </li>
+                <li>
+                  <span className="estado-dot confirmados"></span> confirmados
+                </li>
+                <li>
+                  <span className="estado-dot en-preparacion"></span> en
+                  preparación
+                </li>
+                <li>
+                  <span className="estado-dot rechazado"></span> rechazados
+                </li>
+                <li>
+                  <span className="estado-dot realizado"></span> realizados
+                </li>
               </ul>
 
               <div className="selector-estado">
@@ -62,21 +73,32 @@ const Tienda = () => {
 
             {/* Listado de pedidos */}
             <div className="panel-pedidos-listado">
-              <Pedidos usuario={usuario} modoVendedor filtroEstado={filtroEstado} />
+              <Pedidos
+                usuario={usuario}
+                modoVendedor
+                filtroEstado={filtroEstado}
+              />
             </div>
           </div>
         )}
 
-        {pestañaActiva === 'productos' && (
+        {pestañaActiva === "productos" && (
           <div className="panel-productos">
             <div className="productos-header">
               <h4>🛍️ Mis productos</h4>
-              <button onClick={() => setMostrarCreator(true)}>Crear nuevo producto</button>
+              <button onClick={() => setMostrarCreator(true)}>
+                Crear nuevo producto
+              </button>
             </div>
 
             {mostrarCreator && (
               <div className="modal-producto">
-                <button onClick={() => setMostrarCreator(false)} className="cerrar-modal">✖</button>
+                <button
+                  onClick={() => setMostrarCreator(false)}
+                  className="cerrar-modal"
+                >
+                  ✖
+                </button>
                 <ProductCreator />
               </div>
             )}
@@ -84,7 +106,6 @@ const Tienda = () => {
             <MisProductos />
           </div>
         )}
-
       </div>
     </div>
   );

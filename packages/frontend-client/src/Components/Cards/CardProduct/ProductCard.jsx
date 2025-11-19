@@ -1,6 +1,6 @@
-import Card from 'react-bootstrap/Card';
-import { useNavigate } from 'react-router';
-import './ProductCard.css';
+import Card from "react-bootstrap/Card";
+import { useNavigate } from "react-router";
+import "./ProductCard.css";
 
 function ProductCard({ item }) {
   const navigate = useNavigate();
@@ -12,11 +12,7 @@ function ProductCard({ item }) {
   return (
     <Card className="product-card" onClick={handleClick}>
       <div className="image-frame">
-        <Card.Img
-          variant="top"
-          src={item.img}
-          className="product-image"
-        />
+        <Card.Img variant="top" src={item.img} className="product-image" />
       </div>
 
       <Card.Body className="product-body">

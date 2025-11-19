@@ -9,7 +9,7 @@ class ItemPedido {
     this.productoId = productoId;
     this.cantidad = cantidad;
     this.precioUnitario = precioUnitario;
-    this.precioTotal = cantidad * precioUnitario;//se calcula nuevamente el total por seguridad
+    this.precioTotal = cantidad * precioUnitario; //se calcula nuevamente el total por seguridad
   }
 
   toJSON() {

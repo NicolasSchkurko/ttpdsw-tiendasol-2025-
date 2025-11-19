@@ -1,9 +1,9 @@
-import './Home.css';
+import "./Home.css";
 import ProductCarousel from "../Components/ProductCarousel/ProductCarousel";
 import { useEffect, useState } from "react";
 import { getProductsSlowly } from "../Service/ProductosService";
-import Loading from '../Components/Loading/Loading';
-import ContentCarousel from '../Carousel/ContentCarousel/ContentCarousel';
+import Loading from "../Components/Loading/Loading";
+import ContentCarousel from "../Carousel/ContentCarousel/ContentCarousel";
 
 const Home = () => {
   const [allProducts, setAllProducts] = useState([]);
@@ -23,7 +23,7 @@ const Home = () => {
     return <Loading />;
   }
 
-  // Mostrar solo los primeros 4 productos
+  // Mostrar solo los primeros 8 productos
   const visibleProducts = allProducts.slice(0, 8);
 
   return (

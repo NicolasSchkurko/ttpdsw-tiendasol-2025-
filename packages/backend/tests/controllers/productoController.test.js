@@ -59,7 +59,9 @@ describe("ProductoController", () => {
   test("crear: lanza ErrorDeValidacion si el body es inválido", () => {
     mockReq = { body: { titulo: "" } };
 
-    expect(() => controller.crear(mockReq, mockRes, mockNext)).toThrow(ErrorDeValidacion);
+    expect(() => controller.crear(mockReq, mockRes, mockNext)).toThrow(
+      ErrorDeValidacion,
+    );
   });
 
   test("buscarPorId: devuelve producto si el ID es válido", async () => {
@@ -83,11 +85,15 @@ describe("ProductoController", () => {
   test("buscarPorId: lanza ErrorDeValidacion si el ID es inválido", () => {
     mockReq = { params: { id: "" } };
 
-    expect(() => controller.buscarPorId(mockReq, mockRes, mockNext)).toThrow(ErrorDeValidacion);
+    expect(() => controller.buscarPorId(mockReq, mockRes, mockNext)).toThrow(
+      ErrorDeValidacion,
+    );
   });
 
   test("buscarTodos: devuelve lista de productos con filtros", async () => {
-    mockReq = { query: { categoria: "electronica", pagina: "1", limite: "10" } };
+    mockReq = {
+      query: { categoria: "electronica", pagina: "1", limite: "10" },
+    };
 
     const productosMock = [
       { id: "1", titulo: "Laptop Gamer" },

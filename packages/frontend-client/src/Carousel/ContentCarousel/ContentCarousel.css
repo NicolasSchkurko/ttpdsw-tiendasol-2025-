@@ -1,5 +1,5 @@
 .carousel-wrapper {
-  width: 100%;              /* 🔥 Antes: 90% */
+  width: 100%;
   margin: 0 !important;
   position: relative;
 }
@@ -7,7 +7,7 @@
 .carousel-image-container {
   width: 100vw;
   max-width: 100%;
-  height: 700px; /* o cualquier altura fija que quieras */
+  height: 700px;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -24,12 +24,11 @@
   display: block;
 }
 
-/* Botones de control */
 .carousel-control-prev,
 .carousel-control-next {
   padding: 0 !important;
   margin: 0 !important;
-  border: 2px solid black !important; 
+  border: 2px solid black !important;
   background-color: rgb(255, 255, 255) !important;
   box-shadow: 3px 3px 0 black;
   opacity: 1 !important;
@@ -46,18 +45,18 @@
   cursor: pointer !important;
 }
 .carousel-control-prev {
-  left: 20px !important;   /* 🔥 más hacia adentro */
+  left: 20px !important;
 }
 .carousel-control-next {
-  right: 20px !important;  /* 🔥 más hacia adentro */
+  right: 20px !important;
 }
 
 .carousel-control-prev:hover,
 .carousel-control-next:hover {
   background-color: #ffd600 !important;
   border: 2px solid black !important;
-  transform: translate(3px, calc(-50% + 3px)) !important;/* 🔥 se mueve hacia la sombra */
-  box-shadow: 0 0 0 black !important;        /* 🔥 sombra desaparece */
+  transform: translate(3px, calc(-50% + 3px)) !important;
+  box-shadow: 0 0 0 black !important;
   transition: all 0.1s ease-in-out !important;
 }
 
@@ -67,9 +66,8 @@
   color: rgb(0, 0, 0);
 }
 
-/* Degradado inferior */
 .carousel-image-container::after {
-  content: '';
+  content: "";
   position: absolute;
   bottom: 0;
   left: 0;
@@ -78,11 +76,10 @@
   pointer-events: none;
 }
 
-/* 📱 Móviles (pantallas chicas) */
 @media (max-width: 800px) {
   .carousel-image-container {
-    aspect-ratio: 16 / 9;   /* 🔥 más ancho que alto */
-    height: auto;           /* deja que la altura se calcule automáticamente */
+    aspect-ratio: 16 / 9;
+    height: auto;
   }
 
   .carousel-control-prev {
@@ -91,27 +88,22 @@
   .carousel-control-next {
     right: 15px !important;
   }
-  
 }
 
-/* 💻 Tablets */
 @media (min-width: 601px) and (max-width: 1024px) {
   .carousel-image-container {
-    aspect-ratio: 4 / 3;    /* un poco más cuadrado que móvil */
+    aspect-ratio: 4 / 3;
     height: auto;
   }
 }
 
-/* Oculta los botones por defecto */
 .carousel-wrapper .carousel-control-prev,
 .carousel-wrapper .carousel-control-next {
   opacity: 0 !important;
   transition: opacity 0.3s ease-in-out;
 }
 
-/* Muestra los botones al hacer hover sobre el carrusel */
 .carousel-wrapper:hover .carousel-control-prev,
 .carousel-wrapper:hover .carousel-control-next {
   opacity: 1 !important;
 }
-

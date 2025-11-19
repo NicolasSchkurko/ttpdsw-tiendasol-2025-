@@ -134,76 +134,92 @@ export class ProductoService {
           productoId,
           producto.toJSON(),
         );
-
       });
   }
 
   validarVendedor(productoId, vendedorId) {
-    return this.productoRepository.buscarProducto(productoId).then((producto) => {
-      return producto.vendedor === vendedorId;
-    });
+    return this.productoRepository
+      .buscarProducto(productoId)
+      .then((producto) => {
+        return producto.vendedor === vendedorId;
+      });
   }
 
   validarStock(productoId, cantidad) {
-    return this.productoRepository.buscarProducto(productoId).then((producto) => {
-      return cantidad <= producto.stock;
-    });
+    return this.productoRepository
+      .buscarProducto(productoId)
+      .then((producto) => {
+        return cantidad <= producto.stock;
+      });
   }
 
   validarProducto(productoId, vendedorId, cantidad) {
-    return this.productoRepository.buscarProducto(productoId).then((producto) => {
-      const vendedorOk = producto.vendedor === vendedorId;
-      const stockOk = cantidad <= producto.stock;
-      return vendedorOk && stockOk;
-    });
+    return this.productoRepository
+      .buscarProducto(productoId)
+      .then((producto) => {
+        const vendedorOk = producto.vendedor === vendedorId;
+        const stockOk = cantidad <= producto.stock;
+        return vendedorOk && stockOk;
+      });
   }
 
   getPrecioUnitario(productoId) {
-    return this.productoRepository.buscarProducto(productoId).then((producto) => {
-      return producto.precioUnitario;
-    });
+    return this.productoRepository
+      .buscarProducto(productoId)
+      .then((producto) => {
+        return producto.precioUnitario;
+      });
   }
 
   obtenerIdVendedor(productoId) {
-    return this.productoRepository.buscarProducto(productoId).then((producto) => {
-      return producto.vendedor;
-    });
+    return this.productoRepository
+      .buscarProducto(productoId)
+      .then((producto) => {
+        return producto.vendedor;
+      });
   }
 
   /**
- * Valida una lista de productos y prepara los datos para crear un pedido.
- * @param {Array<{ productoId: number, cantidad: number }>} itemsDto
- * @returns {Promise<{ vendedorId: number, items: Array<{ productoId: number, cantidad: number, precioUnitario: number }> }>}
- */
+   * Valida una lista de productos y prepara los datos para crear un pedido.
+   * @param {Array<{ productoId: number, cantidad: number }>} itemsDto
+   * @returns {Promise<{ vendedorId: number, items: Array<{ productoId: number, cantidad: number, precioUnitario: number }> }>}
+   */
   validarYPrepararItems(itemsDto) {
     if (!Array.isArray(itemsDto) || itemsDto.length === 0) {
-      return Promise.reject(new Error("La lista de ítems está vacía o mal formada."));
+      return Promise.reject(
+        new Error("La lista de ítems está vacía o mal formada."),
+      );
     }
 
     const primerProductoId = itemsDto[0].productoId;
 
-    return this.productoRepository.buscarProducto(primerProductoId).then((primerProducto) => {
-      const vendedorId = primerProducto.vendedor; //tomo el id del vendedor del primer producto para compararlo con el resto
+    return this.productoRepository
+      .buscarProducto(primerProductoId)
+      .then((primerProducto) => {
+        const vendedorId = primerProducto.vendedor; 
+        const validaciones = itemsDto.map((item) =>
+          this.validarProducto(item.productoId, vendedorId, item.cantidad).then(
+            (esValido) => {
+              if (!esValido) {
+                throw new Error(
+                  `Producto ${item.productoId} inválido o sin stock suficiente.`,
+                );
+              }
+              return this.getPrecioUnitario(item.productoId).then(
+                (precioUnitario) => ({
+                  productoId: item.productoId,
+                  cantidad: item.cantidad,
+                  precioUnitario,
+                }),
+              );
+            },
+          ),
+        );
 
-      const validaciones = itemsDto.map((item) =>
-        this.validarProducto(item.productoId, vendedorId, item.cantidad).then((esValido) => {
-          if (!esValido) {
-            throw new Error(`Producto ${item.productoId} inválido o sin stock suficiente.`);
-          }
-          return this.getPrecioUnitario(item.productoId).then((precioUnitario) => ({
-            productoId: item.productoId,
-            cantidad: item.cantidad,
-            precioUnitario,
-          }));
-        })
-      );
-
-      return Promise.all(validaciones).then((itemsValidados) => ({
-        vendedorId,
-        items: itemsValidados,
-      }));
-    });
+        return Promise.all(validaciones).then((itemsValidados) => ({
+          vendedorId,
+          items: itemsValidados,
+        }));
+      });
   }
-
 }
-

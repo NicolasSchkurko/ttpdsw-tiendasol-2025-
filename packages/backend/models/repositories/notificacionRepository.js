@@ -78,12 +78,10 @@ export class NotificacionRepository {
   }
 }
 
-// --- Funciones de Mapeo ---
-
 function mapToNotificacion(dataObject) {
   if (!dataObject) return null;
 
-  const usuarioDestino = dataObject.usuarioDestino; // solo el ID
+  const usuarioDestino = dataObject.usuarioDestino; 
 
   const notificacion = new Notificacion(
     dataObject.id,

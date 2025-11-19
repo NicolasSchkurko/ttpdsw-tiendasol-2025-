@@ -24,15 +24,14 @@ function MisProductos() {
         .then(setProductos)
         .finally(() => setLoading(false));
     } else {
-      setLoading(false); // Si no hay usuario, termina el loading
+      setLoading(false);
     }
   }, [usuario]);
 
-  // Lógica de paginado
   const totalPaginas = Math.ceil(productos.length / productosPorPagina);
   const productosPagina = productos.slice(
     (pagina - 1) * productosPorPagina,
-    pagina * productosPorPagina
+    pagina * productosPorPagina,
   );
 
   return (
@@ -54,7 +53,10 @@ function MisProductos() {
           {showCreator && (
             <div className="mis-productos-modal-overlay">
               <div className="mis-productos-modal">
-                <button className="mis-productos-modal-close" onClick={() => setShowCreator(false)}>
+                <button
+                  className="mis-productos-modal-close"
+                  onClick={() => setShowCreator(false)}
+                >
                   &times;
                 </button>
                 <ProductCreator />

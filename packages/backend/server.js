@@ -13,11 +13,13 @@ export class Server {
     this.app.use(express.json());
 
     this.app.use(morgan(":method :url :status - :response-time ms"));
-    this.app.use(cors({
-      origin: "http://localhost:4000",
-      methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
-      credentials: true
-    }));
+    this.app.use(
+      cors({
+        origin: "http://localhost:4000",
+        methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+        credentials: true,
+      }),
+    );
 
     app.use(express.static("public"));
 
@@ -38,7 +40,7 @@ export class Server {
     this.app.listen(this.port, () => {
       console.log(`Servidor corriendo en http://localhost:${this.port}`);
       console.log(
-        `Documentación de API disponible en http://localhost:${this.port}/api-docs`
+        `Documentación de API disponible en http://localhost:${this.port}/api-docs`,
       );
     });
   }

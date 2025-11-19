@@ -10,7 +10,7 @@ describe("Usuario", () => {
       "profesorgarrison@hot.mail.com",
       "1122334455",
       "vendedor",
-      fechaAlta
+      fechaAlta,
     );
 
     expect(usuario.id).toBe("1");
@@ -30,7 +30,7 @@ describe("Usuario", () => {
       "lol@minecraft.com",
       "1199887766",
       "comprador",
-      fechaAlta
+      fechaAlta,
     );
 
     const json = usuario.toJSON();
@@ -47,7 +47,14 @@ describe("Usuario", () => {
 
   test("toJSON conserva el tipo Date en fechaAlta", () => {
     const fechaAlta = new Date();
-    const usuario = new Usuario("3", "Carlos", "c@yahoo.com", "111", "admin", fechaAlta);
+    const usuario = new Usuario(
+      "3",
+      "Carlos",
+      "c@yahoo.com",
+      "111",
+      "admin",
+      fechaAlta,
+    );
 
     const json = usuario.toJSON();
     expect(json.fechaAlta instanceof Date).toBe(true);

@@ -21,22 +21,18 @@ describe("pedidoRoutes", () => {
           .json({ message: "Pedido creado exitosamente.", pedidoId: "101" }),
       ),
       cancelar: jest.fn((_req, res) =>
-        res
-          .status(200)
-          .json({
-            message: "Pedido cancelado exitosamente.",
-            pedidoId: "123",
-            nuevoEstado: "CANCELADO",
-          }),
+        res.status(200).json({
+          message: "Pedido cancelado exitosamente.",
+          pedidoId: "123",
+          nuevoEstado: "CANCELADO",
+        }),
       ),
       enviar: jest.fn((_req, res) =>
-        res
-          .status(200)
-          .json({
-            message: "Pedido enviado exitosamente.",
-            pedidoId: "123",
-            nuevoEstado: "ENVIADO",
-          }),
+        res.status(200).json({
+          message: "Pedido enviado exitosamente.",
+          pedidoId: "123",
+          nuevoEstado: "ENVIADO",
+        }),
       ),
     };
 
@@ -98,7 +94,6 @@ describe("pedidoRoutes", () => {
   });
 
   test("comercioErrorHandler captura errores en POST /pedidos", async () => {
-  
     const errorController = {
       buscarTodos: jest.fn(),
       consultar: jest.fn(),

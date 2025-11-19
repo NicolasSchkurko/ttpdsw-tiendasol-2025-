@@ -80,7 +80,9 @@ describe("UsuarioService", () => {
   test("buscarUsuarioPorId: lanza error si no existe", async () => {
     mockRepository.buscarUsuario.mockRejectedValue(new UsuarioNoExiste("999"));
 
-    await expect(service.buscarUsuarioPorId("999")).rejects.toThrow(UsuarioNoExiste);
+    await expect(service.buscarUsuarioPorId("999")).rejects.toThrow(
+      UsuarioNoExiste,
+    );
   });
 
   test("listarNotificacionesDeUsuario: devuelve notificaciones si el usuario existe", async () => {
@@ -91,12 +93,18 @@ describe("UsuarioService", () => {
     ];
 
     mockRepository.buscarUsuario.mockResolvedValue(usuarioMock);
-    mockNotificacionService.listarPorUsuario.mockResolvedValue(notificacionesMock);
+    mockNotificacionService.listarPorUsuario.mockResolvedValue(
+      notificacionesMock,
+    );
 
-    const result = await service.listarNotificacionesDeUsuario("1", { estado: "no-leida" });
+    const result = await service.listarNotificacionesDeUsuario("1", {
+      estado: "no-leida",
+    });
 
     expect(mockRepository.buscarUsuario).toHaveBeenCalledWith("1");
-    expect(mockNotificacionService.listarPorUsuario).toHaveBeenCalledWith("1", { estado: "no-leida" });
+    expect(mockNotificacionService.listarPorUsuario).toHaveBeenCalledWith("1", {
+      estado: "no-leida",
+    });
     expect(result).toHaveLength(2);
     expect(result[0].mensaje).toContain("pedido");
   });

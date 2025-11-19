@@ -24,19 +24,19 @@ export default function ProductCreator() {
     const { name, value, files } = e.target;
 
     if (name === "imagenes" && files && files.length > 0) {
-      const validFiles = Array.from(files).filter(file => file.size <= 2 * 1024 * 1024);
+      const validFiles = Array.from(files).filter(
+        (file) => file.size <= 2 * 1024 * 1024,
+      );
 
       if (validFiles.length !== files.length) {
         alert("Una o más imágenes superan los 2MB");
         return;
       }
 
-      const previews = validFiles.map(file => URL.createObjectURL(file));
+      const previews = validFiles.map((file) => URL.createObjectURL(file));
       setProducto({ ...producto, imgFiles: validFiles });
       setPreview(previews);
-    }
-
-    else if (name === "stock") {
+    } else if (name === "stock") {
       const stockValue = Math.max(0, Number(value));
       setProducto({ ...producto, stock: stockValue });
     } else {
@@ -54,17 +54,19 @@ export default function ProductCreator() {
     formData.append("precioUnitario", producto.precio);
     formData.append("stock", producto.stock);
     formData.append("vendedorId", producto.vendedor);
-    formData.append("moneda", "PESO_ARG"); //agregar input para seleccionar moneda
+    formData.append("moneda", "PESO_ARG");
     producto.imgFiles.forEach((file) => {
-      formData.append("imagenes", file); // nombre plural, igual que en el input
+      formData.append("imagenes", file);
     });
 
-
     try {
-      const res = await fetch("http://localhost:3000/api/productos/con-imagenes", {
-        method: "POST",
-        body: formData,
-      });
+      const res = await fetch(
+        "http://localhost:3000/api/productos/con-imagenes",
+        {
+          method: "POST",
+          body: formData,
+        },
+      );
 
       if (res.ok) {
         alert("Producto creado con éxito 🎉");
@@ -190,7 +192,6 @@ export default function ProductCreator() {
             ))}
           </div>
         )}
-
 
         <div className="text-center">
           <Button type="submit" variant="primary">

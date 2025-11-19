@@ -8,13 +8,21 @@ export class NotificacionService {
 
   notificarPedidoCreado(pedido) {
     const { vendedorId, compradorId, items, total, direccion } = pedido;
-    const mensaje = notificacionTemplates.pedidoCreado(compradorId, items, total, direccion);
+    const mensaje = notificacionTemplates.pedidoCreado(
+      compradorId,
+      items,
+      total,
+      direccion,
+    );
     const notificacion = new Notificacion(null, vendedorId, mensaje);
     return this.notificacionRepository.crear(notificacion);
   }
 
   notificarPedidoCancelado(pedido) {
-    const mensaje = notificacionTemplates.pedidoCancelado(pedido.compradorId, pedido.pedidoId);
+    const mensaje = notificacionTemplates.pedidoCancelado(
+      pedido.compradorId,
+      pedido.pedidoId,
+    );
     const notificacion = new Notificacion(null, pedido.destinatarioId, mensaje);
     return this.notificacionRepository.crear(notificacion);
   }
@@ -42,7 +50,10 @@ export class NotificacionService {
     const filtroDb = { usuarioDestino: Number(id) };
     if (estado === "leida") filtroDb.leida = true;
     if (estado === "no-leida") filtroDb.leida = false;
-    return this.notificacionRepository.listaDeNotificaconesPaginadas(filtroDb, { limit: Number(limit), offset: Number(offset) });
+    return this.notificacionRepository.listaDeNotificaconesPaginadas(filtroDb, {
+      limit: Number(limit),
+      offset: Number(offset),
+    });
   }
 
   marcarComoLeida(id) {

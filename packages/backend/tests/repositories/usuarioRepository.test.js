@@ -48,41 +48,44 @@ describe("UsuarioRepository", () => {
     jest.clearAllMocks();
   });
 
-test("crear: asigna ID incremental y guarda usuario", async () => {
-  const usuarioMock = {
-    id: null,
-    toJSON: jest.fn().mockReturnValue({
-      id: "2",
-      nombre: "Analia",
-      email: "llora@hotmail.com",
-      telefono: "1199887766",
-      tipo: "vendedor",
-      fechaAlta: new Date(),
-    }),
-  };
+  test("crear: asigna ID incremental y guarda usuario", async () => {
+    const usuarioMock = {
+      id: null,
+      toJSON: jest.fn().mockReturnValue({
+        id: "2",
+        nombre: "Analia",
+        email: "llora@hotmail.com",
+        telefono: "1199887766",
+        tipo: "vendedor",
+        fechaAlta: new Date(),
+      }),
+    };
 
-  mockModel.findOne = jest.fn(() => ({
-    sort: jest.fn().mockResolvedValue({ id: "1" }),
-  }));
+    mockModel.findOne = jest.fn(() => ({
+      sort: jest.fn().mockResolvedValue({ id: "1" }),
+    }));
 
-  mockModel.create = jest.fn().mockResolvedValue({
-    toJSON: () => ({
-      id: "2",
-      nombre: "Analia",
-      email: "llora@hotmail.com",
-      telefono: "1199887766",
-      tipo: "vendedor",
-      fechaAlta: new Date(),
-    }),
+    mockModel.create = jest.fn().mockResolvedValue({
+      toJSON: () => ({
+        id: "2",
+        nombre: "Analia",
+        email: "llora@hotmail.com",
+        telefono: "1199887766",
+        tipo: "vendedor",
+        fechaAlta: new Date(),
+      }),
+    });
+
+    const result = await repo.crear(usuarioMock);
+
+    expect(usuarioMock.id).toBe("2");
+    expect(mockModel.create).toHaveBeenCalledWith(
+      expect.objectContaining({ id: "2", nombre: "Analia" }),
+    );
+    expect(result).toEqual(
+      expect.objectContaining({ id: "2", nombre: "Analia" }),
+    );
   });
-
-  const result = await repo.crear(usuarioMock);
-
-  expect(usuarioMock.id).toBe("2");
-  expect(mockModel.create).toHaveBeenCalledWith(expect.objectContaining({ id: "2", nombre: "Analia" }));
-  expect(result).toEqual(expect.objectContaining({ id: "2", nombre: "Analia" }));
-});
-
 
   test("buscarUsuario: devuelve usuario mapeado si existe", async () => {
     mockModel.findOne = jest.fn(() => ({

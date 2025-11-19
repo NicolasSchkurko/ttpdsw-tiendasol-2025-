@@ -27,7 +27,6 @@ export class UsuarioController {
       .catch(next);
   }
 
-
   crear(req, res, next) {
     const result = crearUsuarioSchema.safeParse(req.body);
     if (result.error) {
@@ -60,15 +59,14 @@ export class UsuarioController {
       throw new ErrorDeValidacion("params", resultParams.error.errors);
     }
 
-    // --- CORRECCIÓN CRÍTICA ---
-    // Convertimos el ID a Number para que coincida con los datos migrados en Mongo
+
     const idNumerico = Number(resultParams.data.id);
 
     this.usuarioService
       .buscarUsuarioPorId(idNumerico)
       .then((usuario) => {
         if (!usuario) {
-            return res.status(404).json({ message: "Usuario no encontrado" });
+          return res.status(404).json({ message: "Usuario no encontrado" });
         }
         res.status(200).json(usuario);
       })
@@ -80,7 +78,7 @@ export class UsuarioController {
     if (resultParams.error) {
       throw new ErrorDeValidacion("params", resultParams.error.errors);
     }
-    
+
     // También aquí por si acaso usas notificaciones
     const idNumerico = Number(resultParams.data.id);
 

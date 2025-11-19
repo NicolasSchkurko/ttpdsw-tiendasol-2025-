@@ -1,34 +1,37 @@
-import axios from "axios"
-import usuarios from "../Mockdata/Usuarios.jsx"
+import axios from "axios";
+import usuarios from "../Mockdata/Usuarios.jsx";
 
-//NOTA EZE IMPORTANTE: aca estoy usando el mock, pero a futuro no modifiquemas el nombre o los parametros de las funciones
-// solo reemplacemos el mock por la backend
-
-const getUserById = (idUser) => new Promise((resolve) => {
-    setTimeout(()=>{
-        const usuarioBuscado = usuarios.find((id) => parseInt(id) === parseInt(idUser))
-        resolve(usuarioBuscado)
-    }, 800)
-})
+const getUserById = (idUser) =>
+  new Promise((resolve) => {
+    setTimeout(() => {
+      const usuarioBuscado = usuarios.find(
+        (id) => parseInt(id) === parseInt(idUser),
+      );
+      resolve(usuarioBuscado);
+    }, 800);
+  });
 
 const getUsers = () =>
   new Promise((resolve, reject) => {
     setTimeout(async () => {
-      try{
+      try {
         const response = await axios.get("http://localhost:3000/api/usuarios");
-        resolve(response.data.items)
-      }catch(error){
-        reject(error)
+        resolve(response.data.items);
+      } catch (error) {
+        reject(error);
       }
     }, 1000);
   });
 
 const loginUsuario = async (email, password) => {
   try {
-    const response = await axios.post("http://localhost:3000/api/usuarios/login", {
-      email,
-      password,
-    });
+    const response = await axios.post(
+      "http://localhost:3000/api/usuarios/login",
+      {
+        email,
+        password,
+      },
+    );
 
     return response.data; // usuario + token si lo implementas
   } catch (error) {
@@ -36,13 +39,10 @@ const loginUsuario = async (email, password) => {
   }
 };
 
-
 const creacionUsuario = async (nombre, email, password, telefono, tipo) => {
   try {
-    // Simula una pequeña demora (opcional)
     await new Promise((resolve) => setTimeout(resolve, 800));
 
-    // Envío al backend
     const response = await axios.post("http://localhost:3000/api/usuarios", {
       nombre,
       password,
@@ -51,7 +51,6 @@ const creacionUsuario = async (nombre, email, password, telefono, tipo) => {
       tipo,
     });
 
-    // Retornamos el ID o el objeto completo según necesites
     return {
       id: response.data.usuarioId,
       message: response.data.message,
@@ -71,7 +70,7 @@ const creacionUsuario = async (nombre, email, password, telefono, tipo) => {
 const usernameYaExistente = async (newUserName) => {
   const listaUsuarios = await getUsers();
   return listaUsuarios.some(
-    (u) => u.nombre.toLowerCase() === newUserName.toLowerCase()
+    (u) => u.nombre.toLowerCase() === newUserName.toLowerCase(),
   );
 };
 
@@ -81,7 +80,7 @@ const usernameYaExistente = async (newUserName) => {
 const emailYaExistente = async (newEmail) => {
   const listaUsuarios = await getUsers();
   return listaUsuarios.some(
-    (u) => u.email.toLowerCase() === newEmail.toLowerCase()
+    (u) => u.email.toLowerCase() === newEmail.toLowerCase(),
   );
 };
 
@@ -93,7 +92,6 @@ const telefonoYaExistente = async (newTelefono) => {
   return listaUsuarios.some((u) => u.telefono === String(newTelefono));
 };
 
-
 export {
   getUserById,
   getUsers,
@@ -101,5 +99,5 @@ export {
   emailYaExistente,
   telefonoYaExistente,
   creacionUsuario,
-  loginUsuario
+  loginUsuario,
 };

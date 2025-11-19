@@ -1,17 +1,14 @@
-/* --- SIDEBAR --- */
 .filters-sidebar {
   flex-basis: 300px;
   min-width: 250px;
   padding: 1.5rem;
   border-radius: 12px;
   background-color: #f8f9fa;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
   height: fit-content;
-  /* Aseguramos que no colapse si el contenido cambia ligeramente */
-  min-height: 300px; 
-  position: sticky; 
+  min-height: 300px;
+  position: sticky;
   top: 2rem;
-  /* Transición suave si cambia de tamaño */
   transition: height 0.2s ease;
 }
 
@@ -38,53 +35,44 @@
   width: 100%;
 }
 
-/* HEADER PRECIOS ESTABILIZADO */
 .price-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  /* Eliminamos wrap para evitar saltos de altura */
-  flex-wrap: nowrap; 
+  flex-wrap: nowrap;
   font-size: 0.9rem;
   font-weight: bold;
   margin-bottom: 0.8rem;
   gap: 8px;
-  /* Altura fija para evitar saltos si cambia la fuente */
-  min-height: 1.5rem; 
+  min-height: 1.5rem;
 }
 
 .price-header span {
   white-space: nowrap;
-  /* Clave: evita que los números 'bailen' de ancho */
-  font-variant-numeric: tabular-nums; 
+  font-variant-numeric: tabular-nums;
   overflow: hidden;
   text-overflow: ellipsis;
-  
-  /* --- MODIFICACIÓN: Limita el largo --- */
-  display: inline-block; 
-  max-width: 85px; /* Ajusta este valor si necesitas más o menos espacio */
+  display: inline-block;
+  max-width: 85px;
   vertical-align: middle;
 }
 
 .price-header .separator {
   color: #999;
   font-weight: normal;
-  /* Evitamos que el separador se encoja */
-  flex-shrink: 0; 
+  flex-shrink: 0;
 }
 
-/* --- SLIDER --- */
 .range-slider {
   position: relative;
   width: 100%;
   height: 6px;
   margin-top: 1rem;
-  margin-bottom: 1rem; 
+  margin-bottom: 1rem;
 }
 
-/* FONDO GRIS (Track inactivo) */
 .range-slider::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   left: 0;
@@ -95,9 +83,8 @@
   z-index: 1;
 }
 
-/* BARRA AZUL (Rango seleccionado) */
 .range-slider::after {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   bottom: 0;
@@ -109,7 +96,6 @@
   border-radius: 4px;
 }
 
-/* Inputs invisibles */
 .range-slider input[type="range"] {
   position: absolute;
   top: 50%;
@@ -133,7 +119,6 @@
   border: none;
 }
 
-/* --- BOLITAS (Thumbs) --- */
 .range-slider input[type="range"]::-webkit-slider-thumb {
   pointer-events: auto;
   -webkit-appearance: none;
@@ -143,7 +128,7 @@
   background: #007bff;
   cursor: pointer;
   border: 2px solid #fff;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
   position: relative;
   z-index: 10;
 }
@@ -156,18 +141,18 @@
   background: #007bff;
   cursor: pointer;
   border: 2px solid #fff;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
   z-index: 10;
 }
 
-/* BOTONES */
 .filter-buttons {
   display: flex;
   gap: 1rem;
   margin-top: 1rem;
 }
 
-.btn-aplicar, .btn-limpiar {
+.btn-aplicar,
+.btn-limpiar {
   flex: 1;
   padding: 0.75rem;
   border: none;
@@ -177,11 +162,21 @@
   font-size: 0.9rem;
 }
 
-.btn-aplicar { background-color: #007bff; color: white; }
-.btn-aplicar:hover { background-color: #0056b3; }
+.btn-aplicar {
+  background-color: #007bff;
+  color: white;
+}
+.btn-aplicar:hover {
+  background-color: #0056b3;
+}
 
-.btn-limpiar { background-color: #6c757d; color: white; }
-.btn-limpiar:hover { background-color: #5a6268; }
+.btn-limpiar {
+  background-color: #6c757d;
+  color: white;
+}
+.btn-limpiar:hover {
+  background-color: #5a6268;
+}
 
 @media (max-width: 768px) {
   .filters-sidebar {

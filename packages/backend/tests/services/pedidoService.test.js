@@ -74,9 +74,13 @@ describe("PedidoService", () => {
   test("crear: lanza error si el comprador no existe", async () => {
     const pedidoDto = { compradorId: "999", items: [] };
 
-    usuarioService.buscarUsuarioPorId.mockRejectedValue(new Error("El comprador no existe"));
+    usuarioService.buscarUsuarioPorId.mockRejectedValue(
+      new Error("El comprador no existe"),
+    );
 
-    await expect(pedidoService.crear(pedidoDto)).rejects.toThrow("El comprador no existe");
+    await expect(pedidoService.crear(pedidoDto)).rejects.toThrow(
+      "El comprador no existe",
+    );
   });
 
   test("crear: lanza error si el producto no existe", async () => {
@@ -86,9 +90,13 @@ describe("PedidoService", () => {
     };
 
     usuarioService.buscarUsuarioPorId.mockResolvedValue({ id: "1" });
-    productoService.buscarPorId.mockRejectedValue(new Error("El producto no existe"));
+    productoService.buscarPorId.mockRejectedValue(
+      new Error("El producto no existe"),
+    );
 
-    await expect(pedidoService.crear(pedidoDto)).rejects.toThrow("El producto no existe");
+    await expect(pedidoService.crear(pedidoDto)).rejects.toThrow(
+      "El producto no existe",
+    );
   });
 
   test("cancelar: cancela un pedido correctamente", async () => {
@@ -115,7 +123,7 @@ describe("PedidoService", () => {
 
   test("consultar: devuelve un pedido por su ID", async () => {
     const mockPedido = { id: "123" };
-    
+
     pedidoRepository.buscarPedido.mockResolvedValue(mockPedido);
 
     const result = await pedidoService.consultar("123");

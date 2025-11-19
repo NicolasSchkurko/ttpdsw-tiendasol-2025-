@@ -45,16 +45,18 @@ export class ProductoRepository {
       .lean()
       .then((productos) => mapToProductos(productos));
 
-    return Promise.all([productosPromise, totalPromise]).then(([items, total]) => {
-      return { items, total };
-    });
+    return Promise.all([productosPromise, totalPromise]).then(
+      ([items, total]) => {
+        return { items, total };
+      },
+    );
   }
 
   actualizarProducto(productoId, productoData) {
     return this.ProductoModel.findOneAndUpdate(
       { id: productoId },
       { $set: productoData },
-      { new: true }
+      { new: true },
     )
       .lean()
       .then((productoActualizado) => {
@@ -70,7 +72,9 @@ export class ProductoRepository {
     return mongoose
       .connect(uri)
       .then(() => console.log("Conectado a MongoDB desde ProductoRepository"))
-      .catch((err) => console.error("Error de conexión en ProductoRepository", err));
+      .catch((err) =>
+        console.error("Error de conexión en ProductoRepository", err),
+      );
   }
 
   getPrecioUnitario(id) {
@@ -78,15 +82,21 @@ export class ProductoRepository {
   }
 
   obtenerIdVendedor(productoId) {
-    return this.buscarProducto(productoId).then((producto) => producto.vendedor);
+    return this.buscarProducto(productoId).then(
+      (producto) => producto.vendedor,
+    );
   }
 
   validarStock(id, cantidad) {
-    return this.buscarProducto(id).then((producto) => cantidad <= producto.stock);
+    return this.buscarProducto(id).then(
+      (producto) => cantidad <= producto.stock,
+    );
   }
 
   validarVendedor(productoId, vendedorId) {
-    return this.buscarProducto(productoId).then((producto) => producto.vendedor === vendedorId);
+    return this.buscarProducto(productoId).then(
+      (producto) => producto.vendedor === vendedorId,
+    );
   }
 
   validarProducto(productoId, vendedorId, cantidad) {
@@ -113,7 +123,7 @@ function mapToProducto(dataObject) {
     dataObject.moneda,
     dataObject.stock,
     dataObject.fotos,
-    dataObject.disponible
+    dataObject.disponible,
   );
 }
 

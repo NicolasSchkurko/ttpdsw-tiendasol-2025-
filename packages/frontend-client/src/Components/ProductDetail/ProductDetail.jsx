@@ -1,5 +1,5 @@
-import "./ProductDetail.css"
-import { useParams, useNavigate } from "react-router-dom"
+import "./ProductDetail.css";
+import { useParams, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import Loading from "../Loading/Loading";
 import { useCarrito } from "../../Context/CarritoContext";
@@ -7,149 +7,158 @@ import { getProductById } from "../../Service/ProductosService";
 import ErrorLoading from "../ErrorLoading/ErrorLoading";
 import WarningAlert from "../Alerts/WarningAlert";
 
-const productoACarrito = (product, cantidad) => ({...product, cantidad})
+const productoACarrito = (product, cantidad) => ({ ...product, cantidad });
 
-export default function ProductDetail(){
-    const [mostrarAdvertencia, setMostrarAdvertencia] = useState(false)
-    const navigate = useNavigate(); 
-    const {carrito, actualizarCarrito} = useCarrito();
-    const {id} = useParams();
+export default function ProductDetail() {
+  const [mostrarAdvertencia, setMostrarAdvertencia] = useState(false);
+  const navigate = useNavigate();
+  const { carrito, actualizarCarrito } = useCarrito();
+  const { id } = useParams();
 
-    const [cantidad, setCantidad] = useState(1);
-    const [producto, setProducto] = useState(null);
-    const [loading, setLoading] = useState(true);
+  const [cantidad, setCantidad] = useState(1);
+  const [producto, setProducto] = useState(null);
+  const [loading, setLoading] = useState(true);
 
-    useEffect(() => {
-        const cargarProductos = async () => {
-            setLoading(true);
-            try {
-                // El servicio ya trae el nombre del vendedor si hacía falta
-                const productData = await getProductById(id);
-                setProducto(productData);
-            } catch (error) {
-                console.error("Error al cargar producto", error);
-            } finally {
-                setLoading(false);
-            }
-        };
+  useEffect(() => {
+    const cargarProductos = async () => {
+      setLoading(true);
+      try {
+        // El servicio ya trae el nombre del vendedor si hacía falta
+        const productData = await getProductById(id);
+        setProducto(productData);
+      } catch (error) {
+        console.error("Error al cargar producto", error);
+      } finally {
+        setLoading(false);
+      }
+    };
 
-        cargarProductos();
-        setCantidad(1); 
-    }, [id]); 
+    cargarProductos();
+    setCantidad(1);
+  }, [id]);
 
-    if(loading) return <Loading />;
+  if (loading) return <Loading />;
 
-    if (!producto) return (
-        <div className="product-detail-container-error">
-            <ErrorLoading errorMessage={"Ups... Parece que el producto buscado no existe."}/>
-        </div>
+  if (!producto)
+    return (
+      <div className="product-detail-container-error">
+        <ErrorLoading
+          errorMessage={"Ups... Parece que el producto buscado no existe."}
+        />
+      </div>
     );
 
-    const aumentarCantidad = () => {
-        if (cantidad < producto.stock) setCantidad(cantidad + 1);
+  const aumentarCantidad = () => {
+    if (cantidad < producto.stock) setCantidad(cantidad + 1);
+  };
+
+  const disminuirCantidad = () => {
+    if (cantidad > 1) setCantidad(cantidad - 1);
+  };
+
+  const agregarACarrito = () => {
+    const productoYaEnCarrito = carrito.some((item) => item.id === producto.id);
+
+    if (productoYaEnCarrito) {
+      setMostrarAdvertencia(true);
+      return;
     }
 
-    const disminuirCantidad = () => {
-        if (cantidad > 1) setCantidad(cantidad - 1);
+    if (cantidad > 0) {
+      actualizarCarrito(productoACarrito(producto, cantidad));
+      navigate("/checkout");
     }
+  };
 
-    const agregarACarrito = () => {
-        const productoYaEnCarrito = carrito.some(item => item.id === producto.id);
+  const precioFormateado = new Intl.NumberFormat("es-AR", {
+    style: "currency",
+    currency: producto.moneda || "ARS",
+  }).format(producto.precio);
 
-        if (productoYaEnCarrito) {
-            setMostrarAdvertencia(true);
-            return;
-        }
+  const hayStock = producto.disponible && producto.stock > 0;
 
-        if(cantidad > 0){
-            actualizarCarrito(productoACarrito(producto, cantidad));
-            navigate('/checkout');
-        }
-    }
+  return (
+    <div className="product-detail-wrapper">
+      {mostrarAdvertencia && (
+        <WarningAlert
+          tipoMensaje={`El producto "${producto.name}" ya está en el carrito.`}
+          onClose={() => setMostrarAdvertencia(false)}
+        />
+      )}
 
-    const precioFormateado = new Intl.NumberFormat('es-AR', {
-        style: 'currency',
-        currency: producto.moneda || 'ARS'
-    }).format(producto.precio);
-
-    const hayStock = producto.disponible && producto.stock > 0;
-
-    return(
-        <div className="product-detail-wrapper">
-            {mostrarAdvertencia && (
-                <WarningAlert
-                    tipoMensaje={`El producto "${producto.name}" ya está en el carrito.`}
-                    onClose={() => setMostrarAdvertencia(false)}
-                />
-            )}
-
-            <div className="product-detail-card">
-                <div className="product-image-column">
-                    <img 
-                        src={producto.img} 
-                        alt={`Producto ${producto.name}`} 
-                        className="product-detail-image" 
-                    />
-                </div>
-
-                <div className="product-info-column">
-                    <h2 className="product-detail-name">{producto.name}</h2>
-                    
-                    <div className="product-meta">
-                        <p className="product-price">{precioFormateado}</p>
-                        
-                        <div className="product-specs">
-                            <div className="spec-item">
-                                <span className="spec-label">Vendedor:</span>
-                                <span className="spec-value">{producto.vendedor}</span>
-                            </div>
-                            <div className="spec-item">
-                                <span className="spec-label">Categorías:</span>
-                                <span className="spec-value">
-                                    {producto.categorias && producto.categorias.length > 0 
-                                        ? producto.categorias.join(", ") 
-                                        : producto.categoria}
-                                </span>
-                            </div>
-                            <div className="spec-item">
-                                <span className="spec-label">Stock:</span>
-                                <span className={`spec-value ${hayStock ? 'stock-ok' : 'stock-error'}`}>
-                                    {hayStock ? `${producto.stock} unidades` : 'Sin Stock'}
-                                </span>
-                            </div>
-                        </div>
-
-                        <div className="product-description">
-                            <h3>Descripción</h3>
-                            <p>{producto.descripcion}</p>
-                        </div>
-                    </div>
-
-                    <div className="purchase-controls">
-                        <div className="quantity-selector">
-                            <button 
-                                onClick={disminuirCantidad}
-                                disabled={cantidad <= 1 || !hayStock}
-                                className="qty-btn"
-                            >-</button>
-                            <span className="qty-display">{hayStock ? cantidad : 0}</span>
-                            <button 
-                                onClick={aumentarCantidad}
-                                disabled={cantidad >= producto.stock || !hayStock}
-                                className="qty-btn"
-                            >+</button>
-                        </div>  
-                        
-                        <button 
-                            className={`add-to-cart-btn ${!hayStock ? 'disabled' : ''}`}
-                            onClick={agregarACarrito}
-                            disabled={!hayStock}
-                        >
-                            {hayStock ? "Agregar al Carrito" : "No Disponible"}
-                        </button>
-                    </div>
-                </div>
-            </div>
+      <div className="product-detail-card">
+        <div className="product-image-column">
+          <img
+            src={producto.img}
+            alt={`Producto ${producto.name}`}
+            className="product-detail-image"
+          />
         </div>
-    )
+
+        <div className="product-info-column">
+          <h2 className="product-detail-name">{producto.name}</h2>
+
+          <div className="product-meta">
+            <p className="product-price">{precioFormateado}</p>
+
+            <div className="product-specs">
+              <div className="spec-item">
+                <span className="spec-label">Vendedor:</span>
+                <span className="spec-value">{producto.vendedor}</span>
+              </div>
+              <div className="spec-item">
+                <span className="spec-label">Categorías:</span>
+                <span className="spec-value">
+                  {producto.categorias && producto.categorias.length > 0
+                    ? producto.categorias.join(", ")
+                    : producto.categoria}
+                </span>
+              </div>
+              <div className="spec-item">
+                <span className="spec-label">Stock:</span>
+                <span
+                  className={`spec-value ${hayStock ? "stock-ok" : "stock-error"}`}
+                >
+                  {hayStock ? `${producto.stock} unidades` : "Sin Stock"}
+                </span>
+              </div>
+            </div>
+
+            <div className="product-description">
+              <h3>Descripción</h3>
+              <p>{producto.descripcion}</p>
+            </div>
+          </div>
+
+          <div className="purchase-controls">
+            <div className="quantity-selector">
+              <button
+                onClick={disminuirCantidad}
+                disabled={cantidad <= 1 || !hayStock}
+                className="qty-btn"
+              >
+                -
+              </button>
+              <span className="qty-display">{hayStock ? cantidad : 0}</span>
+              <button
+                onClick={aumentarCantidad}
+                disabled={cantidad >= producto.stock || !hayStock}
+                className="qty-btn"
+              >
+                +
+              </button>
+            </div>
+
+            <button
+              className={`add-to-cart-btn ${!hayStock ? "disabled" : ""}`}
+              onClick={agregarACarrito}
+              disabled={!hayStock}
+            >
+              {hayStock ? "Agregar al Carrito" : "No Disponible"}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 }

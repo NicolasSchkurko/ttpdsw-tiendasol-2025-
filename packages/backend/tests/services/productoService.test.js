@@ -24,59 +24,58 @@ describe("ProductoService", () => {
   });
 
   test("crear: crea un producto y devuelve el producto creado", async () => {
-  const productoDto = {
-    vendedorId: "1",
-    titulo: "Laptop Gamer",
-    descripcion: "Laptop con procesador i7",
-    precioUnitario: 1200,
-    moneda: "ARS",
-    categorias: ["electronica"],
-    stock: 5,
-    fotos: ["https://example.com/foto.jpg"],
-    disponible: true,
-  };
+    const productoDto = {
+      vendedorId: "1",
+      titulo: "Laptop Gamer",
+      descripcion: "Laptop con procesador i7",
+      precioUnitario: 1200,
+      moneda: "ARS",
+      categorias: ["electronica"],
+      stock: 5,
+      fotos: ["https://example.com/foto.jpg"],
+      disponible: true,
+    };
 
-  const vendedorMock = {
-    id: "1",
-    nombre: "Aiuowki",
-    email: "jiji@gmail.com",
-    telefono: "123456789",
-    tipo: "vendedor",
-    fechaAlta: new Date(),
-    toJSON: () => ({
+    const vendedorMock = {
       id: "1",
       nombre: "Aiuowki",
       email: "jiji@gmail.com",
       telefono: "123456789",
       tipo: "vendedor",
       fechaAlta: new Date(),
-    }),
-  };
+      toJSON: () => ({
+        id: "1",
+        nombre: "Aiuowki",
+        email: "jiji@gmail.com",
+        telefono: "123456789",
+        tipo: "vendedor",
+        fechaAlta: new Date(),
+      }),
+    };
 
-  mockUsuarioService.buscarUsuarioPorId.mockResolvedValue(vendedorMock);
+    mockUsuarioService.buscarUsuarioPorId.mockResolvedValue(vendedorMock);
 
-  const productoCreadoMock = {
-    id: "99",
-    titulo: "Laptop Gamer",
-    descripcion: "Laptop con procesador i7",
-    precioUnitario: 1200,
-    moneda: "ARS",
-    categorias: ["electronica"],
-    stock: 5,
-    fotos: ["https://example.com/foto.jpg"],
-    disponible: true,
-    vendedor: vendedorMock,
-  };
+    const productoCreadoMock = {
+      id: "99",
+      titulo: "Laptop Gamer",
+      descripcion: "Laptop con procesador i7",
+      precioUnitario: 1200,
+      moneda: "ARS",
+      categorias: ["electronica"],
+      stock: 5,
+      fotos: ["https://example.com/foto.jpg"],
+      disponible: true,
+      vendedor: vendedorMock,
+    };
 
-  mockRepository.crear.mockResolvedValue(productoCreadoMock);
+    mockRepository.crear.mockResolvedValue(productoCreadoMock);
 
-  const result = await service.crear(productoDto);
+    const result = await service.crear(productoDto);
 
-  expect(mockUsuarioService.buscarUsuarioPorId).toHaveBeenCalledWith("1");
-  expect(mockRepository.crear).toHaveBeenCalled();
-  expect(result).toEqual(productoCreadoMock);
-});
-
+    expect(mockUsuarioService.buscarUsuarioPorId).toHaveBeenCalledWith("1");
+    expect(mockRepository.crear).toHaveBeenCalled();
+    expect(result).toEqual(productoCreadoMock);
+  });
 
   test("buscarTodos: aplica filtros y devuelve productos", async () => {
     const filtros = {
@@ -96,7 +95,7 @@ describe("ProductoService", () => {
 
     expect(mockRepository.buscarTodos).toHaveBeenCalledWith(
       { categorias: { $in: ["electronica"] } },
-      { pagina: 1, limite: 10 }
+      { pagina: 1, limite: 10 },
     );
 
     expect(result).toHaveLength(2);

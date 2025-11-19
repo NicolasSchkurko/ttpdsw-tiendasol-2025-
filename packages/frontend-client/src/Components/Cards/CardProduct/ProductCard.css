@@ -6,13 +6,13 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  border: 2px solid black !important; 
+  border: 2px solid black !important;
   border-radius: 2rem !important;
-  overflow: hidden; 
+  overflow: hidden;
   background-color: #fff;
 }
 
-.product-card:hover{
+.product-card:hover {
   border: 2px solid #ffd600 !important;
 }
 .product-card:hover .image-frame {
@@ -21,7 +21,7 @@
 
 .image-frame {
   width: 100%;
-  margin:center;
+  margin: center;
   height: 14rem;
   background-color: #fff;
   display: flex;
@@ -64,7 +64,6 @@
   color: #ff5fc7;
 }
 
-
 @media (min-width: 375px) and (max-width: 767px) {
   .product-card {
     width: 10rem;
@@ -72,7 +71,7 @@
   }
 
   .product-image {
-    height: 8rem; 
+    height: 8rem;
   }
 
   .product-title {
@@ -96,7 +95,7 @@
   }
 
   .product-title {
-    font-size: 0.75rem; 
+    font-size: 0.75rem;
   }
 
   .product-price {

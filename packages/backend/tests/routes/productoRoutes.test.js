@@ -8,9 +8,22 @@ describe("productoRoutes", () => {
 
   beforeEach(() => {
     productoController = {
-      buscarTodos: jest.fn((_req, res) => res.status(200).json([{ id: "1", titulo: "Cartuchera" }])),
-      buscarPorId: jest.fn((req, res) => res.status(200).json({ id: req.params.id, titulo: "Cuchillo de Jeff The Killer" })),
-      crear: jest.fn((req, res) => res.status(201).json({ message: "Producto creado correctamente.", productoId: "99" })),
+      buscarTodos: jest.fn((_req, res) =>
+        res.status(200).json([{ id: "1", titulo: "Cartuchera" }]),
+      ),
+      buscarPorId: jest.fn((req, res) =>
+        res
+          .status(200)
+          .json({ id: req.params.id, titulo: "Cuchillo de Jeff The Killer" }),
+      ),
+      crear: jest.fn((req, res) =>
+        res
+          .status(201)
+          .json({
+            message: "Producto creado correctamente.",
+            productoId: "99",
+          }),
+      ),
     };
 
     app = express();

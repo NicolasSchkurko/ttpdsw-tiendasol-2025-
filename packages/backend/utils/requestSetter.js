@@ -21,8 +21,6 @@ export const loginUsuarioSchema = z.object({
   password: z.string().min(1, "La contraseña no puede estar vacía."),
 });
 
-
-
 export const crearUsuarioSchema = z.object({
   nombre: z.string().min(1, "El nombre es requerido."),
   password: z.string().min(7, "La contraseña necesita al menos 7 caracteres"),
@@ -39,7 +37,10 @@ export const crearUsuarioSchema = z.object({
 // =================================================================
 
 export const crearProductoSchema = z.object({
-  vendedorId: z.number().int().positive("El vendedorId debe ser un número positivo."),
+  vendedorId: z
+    .number()
+    .int()
+    .positive("El vendedorId debe ser un número positivo."),
   titulo: z.string().min(3, "El título debe tener al menos 3 caracteres."),
   descripcion: z.string().optional(),
   precioUnitario: z.number().positive("El precio debe ser un número positivo."),
@@ -55,8 +56,14 @@ export const crearProductoSchema = z.object({
 // =================================================================
 
 const itemPedidoSchema = z.object({
-  productoId: z.number().int().positive("El productoId debe ser un número positivo."),
-  cantidad: z.number().int().positive("La cantidad debe ser un entero positivo."),
+  productoId: z
+    .number()
+    .int()
+    .positive("El productoId debe ser un número positivo."),
+  cantidad: z
+    .number()
+    .int()
+    .positive("La cantidad debe ser un entero positivo."),
 });
 
 const direccionSchema = z.object({
@@ -67,25 +74,39 @@ const direccionSchema = z.object({
   codigoPostal: z.string().regex(/^\d+$/, "Debe contener solo números."),
   ciudad: z.string().min(2, "La ciudad es obligatoria."),
   provincia: z.string().min(2, "La provincia es obligatoria."),
-  pais: z.string()
-})
+  pais: z.string(),
+});
 
 export const crearPedidoSchema = z.object({
-  compradorId: z.number().int().positive("El compradorId debe ser un número positivo."),
-  items: z.array(itemPedidoSchema).min(1, "El pedido debe tener al menos un item."),
+  compradorId: z
+    .number()
+    .int()
+    .positive("El compradorId debe ser un número positivo."),
+  items: z
+    .array(itemPedidoSchema)
+    .min(1, "El pedido debe tener al menos un item."),
   moneda: monedaSchema,
   direccionDeEntrega: direccionSchema,
 });
 
 export const cancelarPedidoSchema = z.object({
   usuarioId: z.number().int().positive("El usuarioId no puede estar vacío."),
-  motivo: z.string().min(5, "El motivo debe tener al menos 5 caracteres.").optional(),
+  motivo: z
+    .string()
+    .min(5, "El motivo debe tener al menos 5 caracteres.")
+    .optional(),
 });
 
 export const enviarPedidoSchema = z.object({
-  usuarioId: z.number().int().positive("El usuarioId (vendedor) no puede estar vacío."),
+  usuarioId: z
+    .number()
+    .int()
+    .positive("El usuarioId (vendedor) no puede estar vacío."),
 });
 
 export const aceptarPedidoSchema = z.object({
-  usuarioId: z.number().int().positive("El usuarioId (vendedor) no puede estar vacío."),
+  usuarioId: z
+    .number()
+    .int()
+    .positive("El usuarioId (vendedor) no puede estar vacío."),
 });

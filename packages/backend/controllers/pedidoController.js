@@ -16,7 +16,10 @@ export class PedidoController {
     console.log("🧾 Pedido recibido:", req.body);
     const resultBody = crearPedidoSchema.safeParse(req.body);
     if (resultBody.error) {
-      console.error("❌ Error de validación detallado:", resultBody.error.format());
+      console.error(
+        "❌ Error de validación detallado:",
+        resultBody.error.format(),
+      );
       throw new ErrorDeValidacion("body", resultBody.error.errors);
     }
     console.log("Intentando crear el pedido...");
@@ -141,4 +144,3 @@ export class PedidoController {
       .catch(next);
   }
 }
-

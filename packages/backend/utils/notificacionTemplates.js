@@ -10,5 +10,6 @@ export const notificacionTemplates = {
     `Lamentamos comunicarte que tu pedido #${pedidoId} ha sido cancelado por el vendedor.`,
   pedidoCanceladoPorComprador: (compradorId, pedidoId) =>
     `El pedido #${pedidoId} realizado por el comprador ${compradorId} fue cancelado.`,
-  pedidoRecibido: (pedidoId) => `El pedido #${pedidoId} fue recibido por el comprador.`,
+  pedidoRecibido: (pedidoId) =>
+    `El pedido #${pedidoId} fue recibido por el comprador.`,
 };

@@ -209,7 +209,7 @@ export default function productoRoutes(productoController) {
    *               moneda:
    *                 type: string
    *               categorias:
- *                 type: array
+   *                 type: array
    *                 items:
    *                   type: string
    *               stock:
@@ -272,7 +272,8 @@ export default function productoRoutes(productoController) {
           fotos,
         };
 
-        const productoCreado = await productoController.productoService.crear(productoDto);
+        const productoCreado =
+          await productoController.productoService.crear(productoDto);
 
         res.status(201).json({
           message: "Producto creado correctamente.",
@@ -283,7 +284,6 @@ export default function productoRoutes(productoController) {
       }
     },
   );
-
 
   router.use(comercioErrorHandler);
 

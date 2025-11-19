@@ -1,17 +1,24 @@
 import Header from "../Components/Headers/Header";
 import Footer from "../Components/Footers/Footer";
 import { Outlet } from "react-router";
-import './PageDesing.css'
+import "./PageDesing.css";
 
-export default function PageDesing({ inputValue, onInputChange, onSearchSubmit, onClearSearch }) {
+export default function PageDesing({
+  inputValue,
+  onInputChange,
+  onSearchSubmit,
+  onClearSearch,
+}) {
   return (
     <div
       className="page-layout"
       style={{
-        backgroundImage: 'url("/images/white-background-and-wallpaper-by-crumpled-paper-texture-free-photo.jpg")',
+        backgroundImage:
+          'url("/images/white-background-and-wallpaper-by-crumpled-paper-texture-free-photo.jpg")',
       }}
     >
-      <Header inputValue={inputValue}
+      <Header
+        inputValue={inputValue}
         onInputChange={onInputChange}
         onSearchSubmit={onSearchSubmit}
         onClearSearch={onClearSearch}
@@ -21,5 +28,5 @@ export default function PageDesing({ inputValue, onInputChange, onSearchSubmit, 
       </div>
       <Footer />
     </div>
-  )
-} 
+  );
+}

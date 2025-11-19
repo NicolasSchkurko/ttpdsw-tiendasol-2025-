@@ -9,16 +9,20 @@ describe("usuarioRoutes", () => {
   beforeEach(() => {
     usuarioController = {
       buscarTodos: jest.fn((_req, res) =>
-        res.status(200).json([{ id: "1", nombre: "Juan Perez" }])
+        res.status(200).json([{ id: "1", nombre: "Juan Perez" }]),
       ),
       buscarPorId: jest.fn((req, res) =>
-        res.status(200).json({ id: req.params.id, nombre: "Juan Perez" })
+        res.status(200).json({ id: req.params.id, nombre: "Juan Perez" }),
       ),
       crear: jest.fn((req, res) =>
-        res.status(201).json({ message: "Usuario creado correctamente.", usuarioId: "99" })
+        res
+          .status(201)
+          .json({ message: "Usuario creado correctamente.", usuarioId: "99" }),
       ),
       listarNotificaciones: jest.fn((_req, res) =>
-        res.status(200).json([{ id: "1", mensaje: "Bienvenido", leida: false }])
+        res
+          .status(200)
+          .json([{ id: "1", mensaje: "Bienvenido", leida: false }]),
       ),
     };
 
@@ -60,7 +64,9 @@ describe("usuarioRoutes", () => {
   });
 
   test("GET /usuarios/:id/notificaciones devuelve notificaciones del usuario", async () => {
-    const res = await request(app).get("/usuarios/123/notificaciones?estado=no-leida");
+    const res = await request(app).get(
+      "/usuarios/123/notificaciones?estado=no-leida",
+    );
 
     expect(res.statusCode).toBe(200);
     expect(Array.isArray(res.body)).toBe(true);

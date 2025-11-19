@@ -63,9 +63,15 @@ export default function notificacionRoutes(notificacionController) {
     notificacionController.marcarComoLeida.bind(notificacionController),
   );
 
-  router.get(`${pathNotificacion}/no-leidas`, notificacionController.listarNoLeidas.bind(notificacionController));
+  router.get(
+    `${pathNotificacion}/no-leidas`,
+    notificacionController.listarNoLeidas.bind(notificacionController),
+  );
 
-  router.get(`${pathNotificacion}/leidas`, notificacionController.listarLeidas.bind(notificacionController));
+  router.get(
+    `${pathNotificacion}/leidas`,
+    notificacionController.listarLeidas.bind(notificacionController),
+  );
 
   router.use(comercioErrorHandler);
 

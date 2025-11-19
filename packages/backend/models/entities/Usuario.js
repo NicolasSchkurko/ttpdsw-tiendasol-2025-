@@ -37,7 +37,6 @@ class Usuario {
       fechaAlta: this.fechaAlta,
     };
   }
-  
 }
 
 export { Usuario };
