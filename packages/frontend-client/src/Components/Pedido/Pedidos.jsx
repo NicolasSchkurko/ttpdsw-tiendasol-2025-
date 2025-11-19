@@ -95,7 +95,7 @@ export default function Pedidos({ usuario, modoVendedor = false, filtroEstado = 
                   <div className="acciones-pedido-header">
                     {pedido.estadoPedido === 'PENDIENTE' && (
                       <>
-                        <button className="btn btn-warning btn-sm me-2" onClick={() => cambiarEstadoPedido(pedido.id, 'enviar', usuario.id)}>Marcar como En proceso</button>
+                        <button className="btn btn-warning btn-sm me-2" onClick={() => cambiarEstadoPedido(pedido.id, 'aceptar', usuario.id)}>Marcar como En proceso</button>
                         <button className="btn btn-danger btn-sm" onClick={() => cambiarEstadoPedido(pedido.id, 'cancelar', usuario.id)}>Cancelar</button>
                       </>
                     )}

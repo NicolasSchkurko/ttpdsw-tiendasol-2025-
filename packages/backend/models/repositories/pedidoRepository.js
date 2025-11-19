@@ -35,15 +35,12 @@ export class PedidoRepository {
 
   aceptarPedido(idPedido, usuario) {
     return this.buscarPedido(idPedido).then((pedidoEntity) => {
-      return Promise.resolve(pedidoEntity.marcarComoAceptado(usuario))
-        .then(() => {
-          return this.PedidoModel.updateOne(
-            { id: idPedido },
-            { $set: pedidoEntity.toJSON() },
-            { strict: false }
-          );
-        })
-        .then(() => pedidoEntity);
+      pedidoEntity.marcarComoAceptado(usuario); // cambia el estado internamente
+      return this.PedidoModel.updateOne(
+        { id: idPedido },
+        { $set: pedidoEntity.toJSON() },
+        { strict: false }
+      ).then(() => pedidoEntity); // guarda el cambio en MongoDB
     });
   }
 
@@ -148,6 +145,7 @@ function mapToPedido(dataObject) {
   );
 
   pedido.fechaCreacion = new Date(dataObject.fechaCreacion);
+  pedido.settearEstado(); // ← esta línea es clave
 
   return pedido;
 }

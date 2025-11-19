@@ -115,9 +115,9 @@ class Pedido {
 
   marcarComoAceptado(usuario) {
     if (usuario.id !== this.compradorId) {
-      throw new ErrorDeValidacionUser("No lo ACEPTA el mismo comprador");
+      throw new ErrorDeValidacionUser("Solo el comprador puede aceptar el pedido.");
     }
-    this.statePedido.marcarComoAceptado(this);
+    this.statePedido.marcarComoAceptado(this, usuario);
   }
 
   marcarComoEntregado(usuario) {

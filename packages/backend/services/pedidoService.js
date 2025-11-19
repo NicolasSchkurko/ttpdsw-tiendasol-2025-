@@ -1,5 +1,7 @@
 import { Pedido } from "../models/entities/Pedido.js";
 import { ItemPedido } from "../models/entities/ItemPedido.js";
+import { notificacionTemplates } from "../utils/notificacionTemplates.js";
+import { Notificacion } from "../models/entities/Notificacion.js";
 
 export class PedidoService {
   constructor(pedidoRepository, usuarioService, productoService, notificacionService) {
@@ -11,25 +13,25 @@ export class PedidoService {
 
   crear(pedidoDto) {
     const compradorPromise = this.usuarioService.buscarUsuarioPorId(pedidoDto.compradorId);
-
     const itemsPreparadosPromise = this.productoService.validarYPrepararItems(pedidoDto.items);
 
     return Promise.all([compradorPromise, itemsPreparadosPromise])
-      .then(([comprador, { vendedorId, items }]) => {
+      .then(async ([comprador, { vendedorId, items }]) => {
         const itemsPedidos = items.map((item) => new ItemPedido(item));
+        const vendedor = await this.usuarioService.buscarUsuarioPorId(vendedorId);
 
         const nuevoPedido = new Pedido(
           null,
           comprador.id,
-          vendedorId,
+          vendedor.id,
           itemsPedidos,
           pedidoDto.moneda,
           pedidoDto.direccionDeEntrega,
-          undefined // estadoPedido por defecto: PENDIENTE
+          undefined
         );
 
-        return this.pedidoRepository.crear(nuevoPedido).then((pedidoCreado) => {
-          const actualizarStockPromise = Promise.all(
+        return this.pedidoRepository.crear(nuevoPedido).then(async (pedidoCreado) => {
+          await Promise.all(
             pedidoCreado.itemsPedidos.map((item) =>
               this.productoService.buscarPorId(item.productoId).then((producto) => {
                 producto.stock -= item.cantidad;
@@ -38,7 +40,20 @@ export class PedidoService {
             )
           );
 
-          return actualizarStockPromise.then(() => pedidoCreado);
+          const productos = await Promise.all(
+            itemsPedidos.map((item) => this.productoService.buscarPorId(item.productoId))
+          );
+          const nombres = productos.map((p) => p.titulo);
+
+          await this.notificacionService.notificarPedidoCreado({
+            vendedorId: vendedor.id,
+            compradorId: comprador.id,
+            items: nombres,
+            total: pedidoCreado.total,
+            direccion: pedidoCreado.direccionDeEntrega,
+          });
+
+          return pedidoCreado;
         });
       });
   }
@@ -48,15 +63,19 @@ export class PedidoService {
     return this.usuarioService
       .buscarUsuarioPorId(usuarioId)
       .then((usuario) =>
-        this.pedidoRepository.cancelarPedido(pedidoId, usuario, motivo).then((pedidoCancelado) => pedidoCancelado)
-      );
-  }
+        this.pedidoRepository.cancelarPedido(pedidoId, usuario, motivo).then((pedidoCancelado) => {
+          const esVendedor = usuario.id === pedidoCancelado.vendedorId;
+          const destinatarioId = esVendedor
+            ? pedidoCancelado.compradorId
+            : pedidoCancelado.vendedorId;
 
-  enviar(pedidoId, usuarioId) {
-    return this.usuarioService
-      .buscarUsuarioPorId(usuarioId)
-      .then((usuario) =>
-        this.pedidoRepository.enviarPedido(pedidoId, usuario).then((pedidoEnviado) => pedidoEnviado)
+          const mensaje = esVendedor
+            ? notificacionTemplates.pedidoCanceladoPorVendedor(pedidoId)
+            : notificacionTemplates.pedidoCanceladoPorComprador(pedidoCancelado.compradorId, pedidoId);
+
+          const notificacion = new Notificacion(null, destinatarioId, mensaje);
+          return this.notificacionService.notificacionRepository.crear(notificacion).then(() => pedidoCancelado);
+        })
       );
   }
 
@@ -64,7 +83,23 @@ export class PedidoService {
     return this.usuarioService
       .buscarUsuarioPorId(usuarioId)
       .then((usuario) =>
-        this.pedidoRepository.aceptarPedido(pedidoId, usuario).then((pedidoEnviado) => pedidoEnviado)
+        this.pedidoRepository.aceptarPedido(pedidoId, usuario).then((pedidoAceptado) =>
+          this.notificacionService
+            .notificarPedidoPreparado(pedidoAceptado.id, pedidoAceptado.compradorId)
+            .then(() => pedidoAceptado)
+        )
+      );
+  }
+
+  enviar(pedidoId, usuarioId) {
+    return this.usuarioService
+      .buscarUsuarioPorId(usuarioId)
+      .then((usuario) =>
+        this.pedidoRepository.enviarPedido(pedidoId, usuario).then((pedidoEnviado) =>
+          this.notificacionService
+            .notificarPedidoEnviado(pedidoEnviado.id, pedidoEnviado.compradorId)
+            .then(() => pedidoEnviado)
+        )
       );
   }
 
@@ -74,7 +109,11 @@ export class PedidoService {
       .then((usuario) =>
         this.pedidoRepository.buscarPedido(pedidoId).then((pedidoEntity) => {
           pedidoEntity.marcarComoEntregado(usuario);
-          return this.pedidoRepository.actualizar(pedidoEntity);
+          return this.pedidoRepository.actualizar(pedidoEntity).then(() =>
+            this.notificacionService
+              .notificarRecepcionConfirmada(pedidoEntity.id, pedidoEntity.vendedorId)
+              .then(() => pedidoEntity)
+          );
         })
       );
   }
