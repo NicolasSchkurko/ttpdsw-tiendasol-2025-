@@ -1,10 +1,11 @@
 .filters-sidebar {
   flex-basis: 300px;
-  min-width: 250px;
+  min-width: 350px;
   padding: 1.5rem;
   border-radius: 12px;
-  background-color: #f8f9fa;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  background-color: white;
+  border: 2px solid black;
+  box-shadow: 3px 3px 0 black;
   height: fit-content;
   min-height: 300px;
   position: sticky;
@@ -12,11 +13,17 @@
   transition: height 0.2s ease;
 }
 
+.filter-group label {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #000;
+}
+
 .filters-title {
   font-size: 1.5rem;
   font-weight: 600;
   margin-bottom: 1.5rem;
-  color: #333;
+  color: black;
 }
 
 .filter-group {
@@ -27,12 +34,16 @@
 }
 
 .filter-group select {
-  padding: 0.5rem;
-  border-radius: 8px;
-  border: 1px solid #ccc;
-  background-color: #ffffff;
+  border: 2px solid black;
+  border-radius: 0.5rem;
+  padding: 0.4rem;
   font-size: 1rem;
-  width: 100%;
+  background-color: white!important;
+  color: black!important;
+}
+
+.filter-group select:hover {
+  border-color: #ffd600;
 }
 
 .price-header {
@@ -78,7 +89,9 @@
   left: 0;
   height: 100%;
   width: 100%;
-  background: #d3d3d3;
+  background: #00d0ff;
+  border: 1px solid black;
+  box-shadow: 0 2px black;
   border-radius: 4px;
   z-index: 1;
 }
@@ -89,7 +102,9 @@
   top: 0;
   bottom: 0;
   height: 100%;
-  background: #007bff;
+  background: #ff5fc7;
+  border: 1px solid black;
+  box-shadow: 0 2px black;
   z-index: 2;
   left: var(--left-pos, 0%);
   right: var(--right-pos, 0%);
@@ -106,6 +121,7 @@
   background: none;
   pointer-events: none;
   -webkit-appearance: none;
+  appearance:inherit;
   z-index: 3;
   margin: 0;
 }
@@ -125,23 +141,25 @@
   height: 18px;
   width: 18px;
   border-radius: 50%;
-  background: #007bff;
+  background: #ff5fc7;
   cursor: pointer;
-  border: 2px solid #fff;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  border: 1px solid black;
+  box-shadow: 0 2px black;
   position: relative;
   z-index: 10;
 }
 
-.range-slider input[type="range"]::-moz-range-thumb {
+.range-slider input[type="range"]::-webkit-slider-thumb:hover {
   pointer-events: auto;
+  -webkit-appearance: none;
   height: 18px;
   width: 18px;
   border-radius: 50%;
-  background: #007bff;
+  background: #ffd600;
   cursor: pointer;
-  border: 2px solid #fff;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  border: 1px solid black;
+  box-shadow: 0 2px black;
+  position: relative;
   z-index: 10;
 }
 
@@ -163,19 +181,27 @@
 }
 
 .btn-aplicar {
-  background-color: #007bff;
-  color: white;
+  background-color: white;
+  color: black;
+  border: 2px solid black;
+  box-shadow: 3px 3px 0 black;
 }
 .btn-aplicar:hover {
-  background-color: #0056b3;
+  background-color: #ffd600 !important;
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 black;
 }
 
 .btn-limpiar {
   background-color: #6c757d;
-  color: white;
+  color: black;
+  border: 2px solid black;
+  box-shadow: 3px 3px 0 black;
 }
 .btn-limpiar:hover {
-  background-color: #5a6268;
+  background-color: #ffd600 !important;
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 black;
 }
 
 @media (max-width: 768px) {
