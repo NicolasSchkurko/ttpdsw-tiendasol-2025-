@@ -36,6 +36,11 @@
   padding: 0;
   margin: 0;
   text-align: center;
+  text-shadow:
+    -1px -1px 0 white,
+    1px -1px 0 white,
+    -1px 1px 0 white,
+    1px 1px 0 white;
 }
 
 .nombre-tienda {
@@ -295,6 +300,14 @@
   margin-top: -0.3rem;
   padding-top: 0.4rem;
   padding-bottom: 0.2rem;
+}
+
+.header-web .dropdown-menu {
+  border: 2px solid black;
+  border-radius: 12px;
+  padding: 0.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.27);
+  background-color: #fff;
 }
 
 @media (min-width: 800px) {

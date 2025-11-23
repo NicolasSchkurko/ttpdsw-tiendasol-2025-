@@ -13,7 +13,7 @@ export default function ProductPage() {
     <div className="product-page-container">
       <ProductDetail />
       <button className="back-botton" onClick={handleClick}>
-        Volver
+        Atras
       </button>
     </div>
   );

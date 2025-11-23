@@ -23,7 +23,6 @@ export default function ProductDetail() {
     const cargarProductos = async () => {
       setLoading(true);
       try {
-        // El servicio ya trae el nombre del vendedor si hacía falta
         const productData = await getProductById(id);
         setProducto(productData);
       } catch (error) {
@@ -74,10 +73,8 @@ export default function ProductDetail() {
     "PESO_ARG": "ARS",
     "DOLAR_USA": "USD",
     "REALES": "BRL",
-    // Agrega más si tu DB tiene otros códigos raros
   };
 
-  // Intentamos traducir. Si no está en el mapa, usamos lo que venga. Si falla, fallback a ARS.
   const codigoMoneda = mapeoMonedas[producto.moneda] || producto.moneda || "ARS";
 
   let precioFormateado;
@@ -87,7 +84,6 @@ export default function ProductDetail() {
         currency: codigoMoneda,
       }).format(producto.precio);
   } catch (error) {
-      // Fallback de emergencia si el código sigue siendo inválido
       precioFormateado = `$ ${producto.precio}`; 
   }
   const hayStock = producto.disponible && producto.stock > 0;

@@ -11,15 +11,21 @@
   border: none;
   margin-top: 2rem;
   align-self: flex-start;
-  background-color: #858aa2;
-  color: white;
+  background: white;
+  color: black;
   border-radius: 1rem;
-  box-shadow: 0px 3px 5px rgba(0, 0, 0, 0.2);
+  border: 2px solid black;
+  box-shadow: 3px 3px 0 black;
   padding: 1rem 2rem;
   cursor: pointer;
   font-size: 1.5rem;
   font-weight: 600;
-  transition: background 0.2s ease;
+}
+
+.back-botton:hover{
+  background-color: #ffd600 !important;
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 black;
 }
 
 .product-page-wrapper {
