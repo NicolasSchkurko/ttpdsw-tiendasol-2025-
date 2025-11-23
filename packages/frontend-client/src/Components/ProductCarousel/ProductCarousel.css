@@ -1,8 +1,4 @@
-/* Eliminamos .carousel-title de aquí porque ya lo controlas en ProductsPage.css */
-
 .carousel-container {
-  /* Antes tenías max-width: 24cm que era muy rígido. 
-       Ahora dejamos que ocupe el 100% del espacio que le deje la sidebar */
   width: 100%;
   margin: 0 auto;
   padding: 1rem;
@@ -10,27 +6,21 @@
 }
 
 .carousel-wrapper {
-  /* Centrado simple */
   display: flex;
   justify-content: center;
   width: 100%;
 }
-
-
 
 .carousel-viewport {
   display: grid;
   gap: 1.5rem;
   width: 100%;
 
-  /* --- LA MAGIA DEL GRID --- */
-  /* Esto dice: "Crea tantas columnas como quepan, 
-       siempre que cada tarjeta mida al menos 240px de ancho" */
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
 
   justify-content: center;
   justify-items: center;
-}
 
-/* Ya no necesitamos todas esas @media queries complicadas.
-   El grid se adapta solo, tenga o no tenga sidebar al lado. */
+  max-width: calc(240px * 4 + 1.5rem * 3); /* 3 columnas + gaps */
+  margin: 0 auto;
+}

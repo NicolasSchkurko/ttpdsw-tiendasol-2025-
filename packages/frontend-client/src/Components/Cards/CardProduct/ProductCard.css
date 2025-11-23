@@ -16,7 +16,7 @@
   border: 2px solid #ffd600 !important;
 }
 .product-card:hover .image-frame {
-  border: 2px solid #ffd600; /* Borde amarillo para el marco de imagen */
+  border: 2px solid #ffd600;
 }
 
 .image-frame {
@@ -31,12 +31,14 @@
   border-radius: 1rem;
   box-sizing: border-box;
   margin-bottom: -0.5rem;
+  overflow: hidden;
 }
 
 .product-image {
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
+  border-radius: 1rem;
 }
 
 .product-body {
@@ -54,71 +56,16 @@
 
 .product-price-container {
   margin-top: auto;
+  width: 100%;
+  display: flex;
+  justify-content: center;
 }
 
 .product-price {
   font-weight: bold;
-  font-size: 2rem;
+  font-size: clamp(1rem, 2vw, 2rem);
   text-align: center;
   margin-bottom: 0;
-  color: #ff5fc7;
+  color: #ff5fc7!important;
 }
 
-@media (min-width: 375px) and (max-width: 767px) {
-  .product-card {
-    width: 10rem;
-    height: 18rem;
-  }
-
-  .product-image {
-    height: 8rem;
-  }
-
-  .product-title {
-    font-size: 0.8rem;
-  }
-
-  .product-price {
-    font-size: 1.1rem;
-  }
-}
-
-/* Muy pequeñas (menos de 375px): 1 card centrada */
-@media (max-width: 374px) {
-  .product-card {
-    width: 14rem;
-    height: 22rem;
-  }
-
-  .product-image {
-    height: 10rem;
-  }
-
-  .product-title {
-    font-size: 0.75rem;
-  }
-
-  .product-price {
-    font-size: 0.95rem;
-  }
-}
-
-/*TABLETS (768–1023px) → 3 cards por fila */
-@media (min-width: 768px) and (max-width: 1023px) {
-  .product-card {
-    width: 14rem;
-    height: 22rem;
-  }
-
-  .product-image {
-    height: 12rem;
-  }
-
-  .product-title {
-    font-size: 0.95rem;
-  }
-
-  .product-price {
-    font-size: 1.3rem;
-  }
-}

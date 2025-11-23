@@ -65,12 +65,10 @@
 .nombre-tienda:hover,
 .nombre-tienda:focus,
 .nombre-tienda:focus-visible {
-  background-color: rgba(
-    255,
-    255,
-    255,
-    0.468
-  );
+  background-color: rgba(255,
+      255,
+      255,
+      0.468);
   border-radius: 0.5rem;
   outline: none;
 }
@@ -79,9 +77,7 @@
   height: 40px;
   width: auto;
   object-fit: contain;
-  filter: drop-shadow(-1px 0 0 black) drop-shadow(1px 0 0 black)
-    drop-shadow(0 -1px 0 black)
-    drop-shadow(0 1px 0 black);
+  filter: drop-shadow(-1px 0 0 black) drop-shadow(1px 0 0 black) drop-shadow(0 -1px 0 black) drop-shadow(0 1px 0 black);
 }
 
 .logo-busqueda-group {
@@ -133,12 +129,6 @@
   flex-shrink: 1;
 }
 
-.logo-link img {
-  width: 3.5rem;
-  height: 3.5rem;
-  object-fit: contain;
-}
-
 .login-link,
 .login-link2 {
   background-color: #fff;
@@ -171,6 +161,7 @@
   border-radius: 1rem;
   font-size: 1rem;
 }
+
 .search-button {
   background: none;
   color: #000;
@@ -182,80 +173,13 @@
   cursor: pointer;
   font-family: "Inter", sans-serif;
 
-  display: flex; 
+  display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .search-button:hover svg {
   color: #ffd600;
-}
-
-.productos-button {
-  color: #fadd87;
-  font-weight: 700;
-  background: none;
-  border: none;
-}
-
-.dropdown {
-  position: relative;
-  display: inline-block;
-}
-
-.dropdown-list {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  background: white;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  padding: 0.5rem;
-  list-style: none;
-  z-index: 10;
-}
-
-.acciones-generales {
-  display: flex;
-  justify-content: left;
-  gap: 3rem;
-  padding: 0rem 0;
-}
-
-.nav-btn-light {
-  transform: scaleY(0.9);
-  letter-spacing: 1px;
-  font-family: "Bagel Fat One";
-  color: rgb(0, 0, 0);
-  border: none;
-}
-
-@media (min-width: 800px) {
-  .header-web {
-    flex-wrap: nowrap;
-    justify-content: space-between;
-  }
-
-  .logo-link {
-    order: 1;
-  }
-
-  .header-search-group {
-    order: 2;
-    flex-basis: auto;
-    width: 100%;
-    max-width: 450px;
-  }
-
-  .login-group {
-    order: 3;
-    flex-basis: auto;
-    justify-content: flex-start;
-  }
-
-  .user-actions {
-    order: 3;
-  }
 }
 
 .user-icon {
@@ -267,10 +191,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  background-color: black;
 }
 
 .user-icon:hover {
   border: 3px solid #ffd600;
+  background-color: #ffd600;
 }
 
 .user-icon img {
@@ -298,7 +224,7 @@
   top: 110%;
   right: 0;
   background-color: white;
-  border: 1px solid #ccc;
+  border: 2px solid #000000;
   border-radius: 8px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
   padding: 0.5rem;
@@ -315,7 +241,7 @@
   text-align: left;
   font-size: 1rem;
   cursor: pointer;
-  color: #252d4d;
+  color: #000000;
 }
 
 .user-dropdown button:hover {
@@ -341,7 +267,7 @@
   color: white;
 }
 
-.span{
+.span {
   font-size: 1.1rem;
   font-weight: 600;
   text-decoration: none;
@@ -354,7 +280,7 @@
 }
 
 .boton.dropdown-toggle:focus .span {
-  color: white!important;
+  color: white !important;
 }
 
 .opciones-cabecera {
@@ -369,4 +295,82 @@
   margin-top: -0.3rem;
   padding-top: 0.4rem;
   padding-bottom: 0.2rem;
+}
+
+@media (min-width: 800px) {
+  .header-web {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+  }
+
+  .header-search-group {
+    order: 2;
+    flex-basis: auto;
+    width: 100%;
+    max-width: 450px;
+  }
+
+  .login-group {
+    order: 3;
+    flex-basis: auto;
+    justify-content: flex-start;
+  }
+
+  .user-actions {
+    order: 3;
+  }
+}
+
+@media (max-width: 799px) {
+  .header-web {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+  }
+
+  .logo-busqueda-group {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .header-search-group {
+    width: 100%;
+    max-width: 350px;
+  }
+
+  .login-group {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .user-actions {
+    order: 3;
+    width: 100%;
+    display: flex;
+  }
+}
+
+@media (max-width: 443px) {
+  .opciones-cabecera {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .opciones-cabecera .boton {
+    flex: 1 1 100%;
+    text-align: center;
+    max-width: 200px;
+  }
+
+}
+
+@media (max-width: 345px) {
+  .barra-celeste {
+    height: 60px;
+    background-color: #00d0ff;
+    box-shadow: 0 3spx 0 black;
+    margin: -1rem -1rem 0 -1rem;
+  }
+
 }

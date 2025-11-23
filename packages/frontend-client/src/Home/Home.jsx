@@ -23,7 +23,6 @@ const Home = () => {
     return <Loading />;
   }
 
-  // Mostrar solo los primeros 8 productos
   const visibleProducts = allProducts.slice(0, 8);
 
   return (

@@ -45,10 +45,10 @@
   cursor: pointer !important;
 }
 .carousel-control-prev {
-  left: 80px !important;
+  left: 20px !important;
 }
 .carousel-control-next {
-  right: 80px !important;
+  right: 20px !important;
 }
 
 .carousel-control-prev:hover,
