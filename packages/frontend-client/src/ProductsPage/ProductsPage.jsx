@@ -13,7 +13,6 @@ const ProductsPage = ({ appliedFilter }) => {
   const [loading, setLoading] = useState(true);
   const itemsPerPage = 8;
 
-  // Leer parámetros de la URL
   const [searchParams] = useSearchParams();
   const categoriaURL = searchParams.get("categoria");
 
@@ -26,17 +25,14 @@ const ProductsPage = ({ appliedFilter }) => {
     cargarProductos();
   }, []);
 
-  // FILTRADO - Inicializar con categoría de URL si existe
   const [filtros, setFiltros] = useState({});
 
-  // Actualizar filtros cuando cambie la categoría en URL
   useEffect(() => {
     if (categoriaURL) {
       setFiltros({
         categoria: categoriaURL,
       });
     } else {
-      // Si no hay categoría en URL, limpiar el filtro de categoría
       setFiltros((prev) => {
         const { categoria, ...rest } = prev;
         return rest;
@@ -59,7 +55,6 @@ const ProductsPage = ({ appliedFilter }) => {
     });
   }, [allProducts, appliedFilter, filtros]);
 
-  // Si el filtro cambia, volvemos a la página 1
   useEffect(() => {
     setPage(0);
   }, [appliedFilter, filtros]);
@@ -68,20 +63,12 @@ const ProductsPage = ({ appliedFilter }) => {
     return <Loading />;
   }
 
-  // PAGINACIÓN (sobre lista FILTRADA)
   const startIndex = page * itemsPerPage;
   const endIndex = startIndex + itemsPerPage;
   const visibleProducts = filteredProducts.slice(startIndex, endIndex);
 
   return (
     <div className="products-page-wrapper">
-      {/* 1. TÍTULO: Arriba de todo, ocupando el ancho completo */}
-      <h1 className="carousel-title">
-        {appliedFilter
-          ? `Resultados para "${appliedFilter}"`
-          : "¡Nuestras sugerencias especiales!"}
-      </h1>
-
       {/* 2. CONTENEDOR FLEX: Divide el espacio restante en dos columnas */}
       <div className="home-container">
         {/* Columna Izquierda: Filtros */}
@@ -95,6 +82,13 @@ const ProductsPage = ({ appliedFilter }) => {
 
         {/* Columna Derecha: Productos y Paginación */}
         <main className="main-content">
+          {/* 1. TÍTULO: Arriba de todo, ocupando el ancho completo */}
+          <h1 className="carousel-title">
+            {appliedFilter
+              ? `Resultados para "${appliedFilter}"`
+              : "¡Nuestras sugerencias especiales!"}
+          </h1>
+
           <ProductCarousel productos={visibleProducts} />
 
           {/* Mensaje si no hay resultados */}

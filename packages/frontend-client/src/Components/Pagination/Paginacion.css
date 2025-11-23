@@ -19,6 +19,7 @@
   color: white;
   background-color: black;
   border-radius: 0.5rem;
+  border: 2px solid black;
 }
 
 .pagination-container .page-link {
