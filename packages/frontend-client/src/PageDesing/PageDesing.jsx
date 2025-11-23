@@ -14,7 +14,7 @@ export default function PageDesing({
       className="page-layout"
       style={{
         backgroundImage:
-          'url("/images/white-background-and-wallpaper-by-crumpled-paper-texture-free-photo.jpg")',
+          'url("/images/papel.jpg")',
       }}
     >
       <Header

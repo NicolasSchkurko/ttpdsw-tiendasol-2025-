@@ -7,7 +7,7 @@ import { LuSearch } from "react-icons/lu";
 import { LuShoppingCart } from "react-icons/lu";
 import NavDropdown from "react-bootstrap/NavDropdown";
 import Button from "react-bootstrap/Button";
-import { getProductsSlowly } from "../../Service/ProductosService"; // Importamos el servicio
+import { getProductsSlowly } from "../../Service/ProductosService";
 
 const Header = ({
   inputValue,
@@ -18,7 +18,6 @@ const Header = ({
   const { usuario, logout } = useUser();
   const [menuAbierto, setMenuAbierto] = useState(false);
   
-  // --- NUEVO: Estado para categorías dinámicas ---
   const [categorias, setCategorias] = useState([]);
   
   const menuRef = useRef();
@@ -35,17 +34,13 @@ const Header = ({
     };
   }, [menuAbierto]);
 
-  // --- NUEVO: Cargar categorías desde el Backend ---
   useEffect(() => {
     const fetchCategorias = async () => {
       try {
-        // 1. Pedimos todos los productos
         const productos = await getProductsSlowly();
         
-        // 2. Extraemos categorías únicas usando un Set
         const cats = new Set();
         productos.forEach((p) => {
-            // Soportamos tanto array de categorías como string simple
             if (Array.isArray(p.categorias)) {
                 p.categorias.forEach(c => cats.add(c));
             } else if (p.categoria) {
@@ -53,7 +48,6 @@ const Header = ({
             }
         });
         
-        // 3. Guardamos ordenadas alfabéticamente
         setCategorias(Array.from(cats).sort());
       } catch (error) {
         console.error("Error al cargar categorías en Header:", error);
@@ -77,14 +71,14 @@ const Header = ({
   return (
     <header className="header-web">
       <div className="barra-celeste">
-        <h1 className="texto-publicitario">¡Compra o el sol te matara!</h1>
+        <h1 className="texto-publicitario">¡Todo lo que quieras en un solo lugar!</h1>
       </div>
 
       <div className="header-content">
         <div className="logo-busqueda-group">
           <Link to="/" className="nombre-tienda">
             <img
-              src="/images/tienda sol.png"
+              src="/images/logo/tienda sol.png"
               alt="Tienda Sol"
               className="logo-tienda"
             />
@@ -108,7 +102,7 @@ const Header = ({
             </Link>
             <div className="user-menu-container">
               <div className="user-icon" onClick={toggleMenu}>
-                <img src="/images/jojo.png" alt="Usuario" />
+                <img src="/images/icons/DefaultUserIcon.png" alt="Usuario" />
               </div>
               {menuAbierto && (
                 <div className="user-dropdown" ref={menuRef}>
@@ -148,87 +142,29 @@ const Header = ({
         )}
       </div>
 
-      <div
-        className="d-flex align-items-center gap-0 border-0 rounded position-relative py-1 px-2"
-        style={{
-          backgroundColor: "#AF672C",
-          display: "flex",
-        }}
-      >
-        <div style={{ display: "flex", gap: "10px" }}>
-          <Button
-            as={Link}
-            to="/productos"
-            variant="light"
-            style={{
-              transform: "scaleY(.9)",
-              letterSpacing: "1px",
-              backgroundColor: "#AF672C",
-              fontFamily: "Bagel Fat One",
-              color: "white",
-              border: "none",
-            }}
-          >
-            Todo
-          </Button>
+      <div className="opciones-cabecera">
+          <Link to="/productos">
+              <button className="boton">Todo</button>
+          </Link>
 
-          <Button
-            as={Link}
-            to="/productos/ofertas"
-            variant="light"
-            style={{
-              transform: "scaleY(.9)",
-              letterSpacing: "1px",
-              backgroundColor: "#AF672C",
-              fontFamily: "Bagel Fat One",
-              color: "white",
-              border: "none",
-            }}
-          >
-            Ofertas
-          </Button>
+          <Link to="/productos/ofertas">
+              <button className="boton">Ofertas</button>
+          </Link>
 
-          <Button
-            as={Link}
-            to="/productos/nuevo"
-            variant="light"
-            style={{
-              transform: "scaleY(.9)",
-              letterSpacing: "1px",
-              backgroundColor: "#AF672C",
-              fontFamily: "Bagel Fat One",
-              color: "white",
-              border: "none",
-            }}
-          >
-            Nuevo
-          </Button>
+          <Link to="/productos/nuevo">
+              <button className="boton">Nuevo</button>
+          </Link>
 
-          {/* --- DROPDOWN DINÁMICO --- */}
           <NavDropdown
-            title={
-              <span style={{ color: "white", fontWeight: "600" }}>
-                Categorías
-              </span>
-            }
+            title={<span className="span">Categorías</span>}
             id="categorias-dropdown"
-            menuVariant="light"
-            style={{
-              transform: "scaleY(.9)",
-              letterSpacing: "1px",
-              backgroundColor: "#AF672C",
-              fontFamily: "Bagel Fat One",
-              color: "white",
-              border: "none",
-            }}
+            className="boton"
           >
-            {/* Renderizamos las categorías si existen */}
             {categorias.length > 0 ? (
               categorias.map((cat, index) => (
                 <NavDropdown.Item
                   key={index}
                   as={Link}
-                  // Esto navega a ProductsPage y activa el filtro automáticamente
                   to={`/productos?categoria=${encodeURIComponent(cat)}`}
                 >
                   {cat}
@@ -238,25 +174,6 @@ const Header = ({
               <NavDropdown.Item disabled>Cargando...</NavDropdown.Item>
             )}
           </NavDropdown>
-        </div>
-
-        <div style={{ marginLeft: "auto" }}>
-          <Button
-            as={Link}
-            to="/mi+tienda"
-            variant="light"
-            style={{
-              transform: "scaleY(.9)",
-              letterSpacing: "1px",
-              backgroundColor: "#AF672C",
-              fontFamily: "Bagel Fat One",
-              color: "white",
-              border: "none",
-            }}
-          >
-            Mis productos
-          </Button>
-        </div>
       </div>
     </header>
   );

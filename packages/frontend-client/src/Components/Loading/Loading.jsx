@@ -5,12 +5,12 @@ export default function Loading() {
     <div className="loading-screen">
       <div className="loading-sun-wrapper">
         <img
-          src="/images/sol_loadingA.png"
+          src="/images/loading/sol_loadingA.png"
           alt="Sol base"
           className="sol-base"
         />
         <img
-          src="/images/sol_loadingB.png"
+          src="/images/loading/sol_loadingB.png"
           alt="Sol girando"
           className="sol-girando"
         />

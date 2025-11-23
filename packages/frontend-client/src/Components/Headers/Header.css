@@ -55,11 +55,11 @@
   cursor: pointer;
   text-decoration: none;
 
-  display: flex; /* activa flexbox */
-  align-items: center; /* centra verticalmente */
-  justify-content: center; /* centra horizontalmente */
-  height: 2rem; /* igual que los íconos */
-  line-height: normal; /* evita conflictos con flex */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 2rem;
+  line-height: normal;
 }
 
 .nombre-tienda:hover,
@@ -70,28 +70,27 @@
     255,
     255,
     0.468
-  ); /* fondo blanquecino translúcido */
-  border-radius: 0.5rem; /* opcional: suaviza el borde */
-  outline: none; /* por si el navegador tiene una linea*/
+  );
+  border-radius: 0.5rem;
+  outline: none;
 }
 
 .logo-tienda {
-  height: 40px; /* ajustá según el diseño original */
-  width: auto; /* mantiene proporción */
+  height: 40px;
+  width: auto;
   object-fit: contain;
-  filter: drop-shadow(-1px 0 0 black) /* izquierda */ drop-shadow(1px 0 0 black)
-    /* derecha */ drop-shadow(0 -1px 0 black) /* arriba */
-    drop-shadow(0 1px 0 black); /* abajo */
+  filter: drop-shadow(-1px 0 0 black) drop-shadow(1px 0 0 black)
+    drop-shadow(0 -1px 0 black)
+    drop-shadow(0 1px 0 black);
 }
 
 .logo-busqueda-group {
   display: flex;
   align-items: center;
-  gap: 1rem; /* espacio entre logo y barra */
-  flex: 1 1 auto; /* permite que se adapte al ancho */
+  gap: 1rem;
+  flex: 1 1 auto;
 }
 
-/* Fila 1: Carrito (derecha) */
 .cart-link {
   order: 2;
   margin-left: auto;
@@ -102,7 +101,6 @@
   color: #ffd600;
 }
 
-/* Fila 2: Botones (centrados) */
 .login-group {
   order: 3;
 
@@ -111,7 +109,6 @@
   gap: 0.8rem;
 }
 
-/* Fila 3: Búsqueda */
 .header-search-group {
   background-color: rgb(255, 255, 255);
   display: flex;
@@ -185,9 +182,9 @@
   cursor: pointer;
   font-family: "Inter", sans-serif;
 
-  display: flex; /* activa flexbox */
-  align-items: center; /* centra verticalmente */
-  justify-content: center; /* centra horizontalmente */
+  display: flex; 
+  align-items: center;
+  justify-content: center;
 }
 
 .search-button:hover svg {
@@ -226,8 +223,8 @@
 }
 
 .nav-btn-light {
-  transform: scaleY(0.9); /* aplana verticalmente un poco */
-  letter-spacing: 1px; /* compensa la forma */
+  transform: scaleY(0.9);
+  letter-spacing: 1px;
   font-family: "Bagel Fat One";
   color: rgb(0, 0, 0);
   border: none;
@@ -239,12 +236,10 @@
     justify-content: space-between;
   }
 
-  /* 1. Logo (Izquierda) */
   .logo-link {
     order: 1;
   }
 
-  /* 2. Búsqueda (Medio) */
   .header-search-group {
     order: 2;
     flex-basis: auto;
@@ -252,7 +247,6 @@
     max-width: 450px;
   }
 
-  /* 3. Botones (Derecha) */
   .login-group {
     order: 3;
     flex-basis: auto;
@@ -269,7 +263,7 @@
   height: 40px;
   border-radius: 50%;
   overflow: hidden;
-  border: 3px solid #007bff;
+  border: 3px solid black;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -343,7 +337,24 @@
 }
 
 .boton:hover {
-  background-color: #ffffff;
+  background-color: #000000;
+  color: white;
+}
+
+.span{
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.boton.dropdown-toggle:hover,
+.boton.dropdown-toggle:focus {
+  background-color: black;
+  color: white;
+}
+
+.boton.dropdown-toggle:focus .span {
+  color: white!important;
 }
 
 .opciones-cabecera {

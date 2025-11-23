@@ -22,7 +22,7 @@ function ContentCarousel() {
         <Carousel.Item>
           <div className="carousel-image-container">
             <img
-              src="/images/sol publi.png"
+              src="/images/sol_publi_1.png"
               alt="Entrega de Paquete"
               className="carousel-image"
             />
@@ -32,7 +32,7 @@ function ContentCarousel() {
         <Carousel.Item>
           <div className="carousel-image-container">
             <img
-              src="/images/FunkyImages/FunkyVibes2.jpg"
+              src="/images/sol_publi_2.png"
               alt="Compra desde el celular"
               className="carousel-image"
             />
@@ -42,17 +42,7 @@ function ContentCarousel() {
         <Carousel.Item>
           <div className="carousel-image-container">
             <img
-              src="/images/FunkyImages/FunkyVibes3.jpg"
-              alt="Compra desde el celular"
-              className="carousel-image"
-            />
-          </div>
-        </Carousel.Item>
-
-        <Carousel.Item>
-          <div className="carousel-image-container">
-            <img
-              src="/images/FunkyImages/FunkyVibes4.jpg"
+              src="/images/sol_publi_3.png"
               alt="Compra desde el celular"
               className="carousel-image"
             />
