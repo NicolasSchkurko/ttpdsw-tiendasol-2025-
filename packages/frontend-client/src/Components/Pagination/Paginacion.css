@@ -1,0 +1,47 @@
+.pagination-container {
+  margin-top: 2rem;
+  display: flex;
+  justify-content: center;
+}
+
+.pagination-container .page-item {
+  border: none;
+  border-radius: 0.5rem;
+  margin: 0 0.2rem;
+  transition: all 0.2s ease;
+}
+
+.pagination-container .page-item.active {
+  background-color: black;
+}
+
+.pagination-container .page-item.active .page-link {
+  color: white;
+  background-color: black;
+  border-radius: 0.5rem;
+}
+
+.pagination-container .page-link {
+  color: black;
+  background-color: white;
+  font-weight: 600;
+  padding: 0.5rem 0.8rem;
+  border-radius: 0.5rem;
+  border: 2px solid black;
+}
+
+.pagination-container .page-item:not(.active):hover .page-link {
+  background-color: black;
+  color: white;
+  border-color: black;
+}
+
+.pagination-container .page-item:first-child .page-link,
+.pagination-container .page-item:last-child .page-link,
+.pagination-container .page-item:nth-child(2) .page-link,
+.pagination-container .page-item:nth-last-child(2) .page-link {
+  background-color: transparent;
+  border: none;
+  color: black;
+  font-weight: 600;
+}

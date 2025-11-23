@@ -1,4 +1,5 @@
 import Pagination from "react-bootstrap/Pagination";
+import "./Paginacion.css";
 
 export default function CustomPagination({
   currentPage,
@@ -72,7 +73,7 @@ export default function CustomPagination({
   }
 
   return (
-    <Pagination className="justify-content-center mt-4">
+    <Pagination className="pagination-container">
       <Pagination.First
         disabled={currentPage === 1}
         onClick={() => onPageChange(1)}
