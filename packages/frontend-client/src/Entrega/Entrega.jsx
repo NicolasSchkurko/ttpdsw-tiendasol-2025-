@@ -28,6 +28,7 @@ export default function Entrega({ carrito, usuario, limpiarCarrito }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    // Verificación de usuario
     if (!usuario || usuario.rol === TipoUsuario.INVITADO) {
       setMensajeError("Debes iniciar sesión para poder completar la entrega.");
       return;
@@ -35,14 +36,18 @@ export default function Entrega({ carrito, usuario, limpiarCarrito }) {
 
     const pedido = {
       compradorId: Number(usuario.id),
+      
       items: carrito.map((p) => ({
-        productoId: Number(p.id), //Por las dudas
+        productoId: Number(p.id),
         cantidad: p.cantidad,
         precioUnitario: p.precio,
         precioTotal: p.precio * p.cantidad,
       })),
+
       total: carrito.reduce((sum, p) => sum + p.precio * p.cantidad, 0),
-      moneda: "PESO_ARG",
+
+      moneda: "ARG", 
+
       direccionDeEntrega: {
         calle: formData.calle,
         altura: formData.altura,
@@ -67,7 +72,7 @@ export default function Entrega({ carrito, usuario, limpiarCarrito }) {
     } catch (error) {
       console.error("Error al crear el pedido:", error);
       setMensajeError(
-        "Ocurrió un error al guardar el pedido. Intentalo nuevamente.",
+        "Ocurrió un error al guardar el pedido. Intentalo nuevamente."
       );
     }
   };

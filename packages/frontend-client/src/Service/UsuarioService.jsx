@@ -1,15 +1,16 @@
 import axios from "axios";
-import usuarios from "../Mockdata/Usuarios.jsx";
+// ELIMINADO: import usuarios from "../Mockdata/Usuarios.jsx"; 
 
-const getUserById = (idUser) =>
-  new Promise((resolve) => {
-    setTimeout(() => {
-      const usuarioBuscado = usuarios.find(
-        (id) => parseInt(id) === parseInt(idUser),
-      );
-      resolve(usuarioBuscado);
-    }, 800);
-  });
+// 1. AHORA ESTA FUNCIÓN PIDE A LA API REAL
+const getUserById = async (idUser) => {
+  try {
+    const response = await axios.get(`http://localhost:3000/api/usuarios/${idUser}`);
+    return response.data;
+  } catch (error) {
+    console.error("Error al obtener usuario por ID:", error);
+    return null;
+  }
+};
 
 const getUsers = () =>
   new Promise((resolve, reject) => {
@@ -33,16 +34,15 @@ const loginUsuario = async (email, password) => {
       },
     );
 
-    return response.data; // usuario + token si lo implementas
+    return response.data; 
   } catch (error) {
-    return null; // o manejar errores específicos
+    return null; 
   }
 };
 
 const creacionUsuario = async (nombre, email, password, telefono, tipo) => {
   try {
-    await new Promise((resolve) => setTimeout(resolve, 800));
-
+    // Quitamos el setTimeout artificial si quieres que sea rápido
     const response = await axios.post("http://localhost:3000/api/usuarios", {
       nombre,
       password,
@@ -64,31 +64,29 @@ const creacionUsuario = async (nombre, email, password, telefono, tipo) => {
   }
 };
 
-/**
- * Verifica si ya existe un nombre de usuario
- */
 const usernameYaExistente = async (newUserName) => {
   const listaUsuarios = await getUsers();
+  // Asegúrate de que listaUsuarios sea un array antes de usar .some
+  if (!Array.isArray(listaUsuarios)) return false;
+  
   return listaUsuarios.some(
     (u) => u.nombre.toLowerCase() === newUserName.toLowerCase(),
   );
 };
 
-/**
- * Verifica si ya existe un email registrado
- */
 const emailYaExistente = async (newEmail) => {
   const listaUsuarios = await getUsers();
+  if (!Array.isArray(listaUsuarios)) return false;
+
   return listaUsuarios.some(
     (u) => u.email.toLowerCase() === newEmail.toLowerCase(),
   );
 };
 
-/**
- * Verifica si ya existe un teléfono registrado
- */
 const telefonoYaExistente = async (newTelefono) => {
   const listaUsuarios = await getUsers();
+  if (!Array.isArray(listaUsuarios)) return false;
+
   return listaUsuarios.some((u) => u.telefono === String(newTelefono));
 };
 

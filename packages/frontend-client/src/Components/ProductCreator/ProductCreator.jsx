@@ -57,40 +57,53 @@ export default function ProductCreator({ onCreado }) {
     formData.append("precioUnitario", producto.precio);
     formData.append("stock", producto.stock);
     formData.append("vendedorId", producto.vendedor);
-    formData.append("moneda", "PESO_ARG");
-    producto.imgFiles.forEach((file) => {
-      formData.append("imagenes", file);
-    });
+    
+    // CORRECCIÓN 1 y 2: Ajuste de moneda y agregado de disponible
+    formData.append("moneda", "ARG");
+    formData.append("disponible", "true"); 
+
+    // Verificamos que imgFiles exista antes de recorrerlo
+    if (producto.imgFiles) {
+        producto.imgFiles.forEach((file) => {
+            formData.append("imagenes", file);
+        });
+    }
 
     try {
-      const res = await fetch(
-        "http://localhost:3000/api/productos/con-imagenes",
-        {
-          method: "POST",
-          body: formData,
-        },
-      );
+        const res = await fetch(
+            "http://localhost:3000/api/productos/con-imagenes",
+            {
+                method: "POST",
+                body: formData,
+            },
+        );
 
-      if (res.ok) {
-        if (onCreado) onCreado();
-        setProducto({
-          name: "",
-          categoria: "",
-          imgFile: null,
-          precio: "",
-          descripcion: "",
-          stock: "",
-          vendedor: usuario.id,
-        });
-        setPreview(null);
-      } else {
-        // Opcional: mostrar error visual discreto
-        console.error("Error al crear el producto");
-      }
+        if (res.ok) {
+            if (onCreado) onCreado();
+            
+            // CORRECCIÓN 3: Reseteo correcto de las variables
+            setProducto({
+                name: "",
+                categoria: "",
+                imgFiles: [], // Importante: usar imgFiles (plural) y array vacío
+                precio: "",
+                descripcion: "",
+                stock: "",
+                vendedor: usuario.id,
+            });
+            setPreview(null);
+            
+            // Truco rápido para limpiar el input visual del archivo si no usas useRef
+            const fileInput = document.querySelector('input[type="file"]');
+            if (fileInput) fileInput.value = "";
+            
+        } else {
+            console.error("Error al crear el producto");
+        }
     } catch (err) {
-      console.error("Error al enviar el producto:", err);
+        console.error("Error al enviar el producto:", err);
     }
-  };
+};
 
   return (
     <Card className="p-4 shadow" style={{ maxWidth: "600px", margin: "auto" }}>
