@@ -64,7 +64,7 @@ const Tienda = () => {
                 >
                   <option value="pendiente">Pendientes</option>
                   <option value="entregado">Entregados</option>
-                  <option value="en_proceso">En procesos</option>
+                  <option value="en_proceso">En proceso</option>
                   <option value="cancelado">Cancelados</option>
                   <option value="enviado">Enviados</option>
                 </select>
