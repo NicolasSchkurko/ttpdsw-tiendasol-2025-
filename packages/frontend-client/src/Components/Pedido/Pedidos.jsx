@@ -2,11 +2,12 @@ import { useEffect, useState } from "react";
 import Container from "react-bootstrap/Container";
 import Accordion from "react-bootstrap/Accordion";
 import Spinner from "react-bootstrap/Spinner";
-import axios from "axios";
+
 import {
   buscarPedidosDeUsuario,
   buscarPedidosDeVendedor,
   getPedidoById,
+  actualizarEstadoPedido, 
 } from "../../Service/PedidosService";
 import "./Pedido.css";
 
@@ -21,39 +22,58 @@ export default function Pedidos({
 
   useEffect(() => {
     if (usuario?.id) {
-      const fetchPedidos = modoVendedor
-        ? buscarPedidosDeVendedor
-        : buscarPedidosDeUsuario;
-      fetchPedidos(usuario.id).then((data) => {
-        setPedidos(data);
-        setLoading(false);
-      });
+      cargarPedidos();
     }
   }, [usuario, modoVendedor]);
 
+  const cargarPedidos = () => {
+    setLoading(true);
+    const fetchPedidos = modoVendedor
+      ? buscarPedidosDeVendedor
+      : buscarPedidosDeUsuario;
+      
+    fetchPedidos(usuario.id)
+      .then((data) => {
+        setPedidos(data);
+        setLoading(false);
+      })
+      .catch((err) => {
+        console.error(err);
+        setLoading(false);
+      });
+  };
+
   const cargarDetalle = async (idPedido) => {
     if (!detalles[idPedido]) {
-      const detalle = await getPedidoById(idPedido);
-      setDetalles((prev) => ({ ...prev, [idPedido]: detalle }));
+      try {
+        const detalle = await getPedidoById(idPedido);
+        setDetalles((prev) => ({ ...prev, [idPedido]: detalle }));
+      } catch (error) {
+        console.error("Error cargando detalle", error);
+      }
     }
   };
 
+  // Lógica corregida usando el servicio
   const cambiarEstadoPedido = async (idPedido, accion, usuarioId) => {
     try {
-      await axios.post(
-        `http://localhost:3000/api/pedidos/${idPedido}/${accion}`,
-        {
-          usuarioId: Number(usuarioId),
-        },
-      );
-      const fetchPedidos = modoVendedor
-        ? buscarPedidosDeVendedor
-        : buscarPedidosDeUsuario;
-      const data = await fetchPedidos(usuario.id);
-      setPedidos(data);
+      // El servicio se encarga de convertir usuarioId a Number si es necesario
+      await actualizarEstadoPedido(idPedido, accion, usuarioId);
+      
+      // Recargamos los pedidos para reflejar el cambio de estado
+      cargarPedidos();
+      
     } catch (error) {
       console.error(`Error al cambiar estado del pedido ${idPedido}:`, error);
-      alert("No se pudo actualizar el estado del pedido.");
+      
+      // Manejo de error específico (si el estado no permite la transición)
+      const mensajeBack = error.response?.data?.message || error.message;
+      if (mensajeBack && mensajeBack.includes("No puede ser cambiado")) {
+         alert("El estado actual del pedido no permite realizar esta acción (posiblemente ya fue modificado). Se actualizará la lista.");
+         cargarPedidos();
+      } else {
+         alert("No se pudo actualizar el estado del pedido.");
+      }
     }
   };
 
@@ -117,32 +137,25 @@ export default function Pedidos({
                   </div>
                 </div>
 
-                {/* Botones de acción según estado */}
                 {modoVendedor && (
                   <div className="acciones-pedido-header">
                     {pedido.estadoPedido === "PENDIENTE" && (
                       <>
                         <button
                           className="btn btn-warning btn-sm me-2"
-                          onClick={() =>
-                            cambiarEstadoPedido(
-                              pedido.id,
-                              "aceptar",
-                              usuario.id,
-                            )
-                          }
+                          onClick={(e) => {
+                            e.stopPropagation(); // Evita abrir el acordeón
+                            cambiarEstadoPedido(pedido.id, "aceptar", usuario.id);
+                          }}
                         >
                           Marcar como En proceso
                         </button>
                         <button
                           className="btn btn-danger btn-sm"
-                          onClick={() =>
-                            cambiarEstadoPedido(
-                              pedido.id,
-                              "cancelar",
-                              usuario.id,
-                            )
-                          }
+                          onClick={(e) => {
+                             e.stopPropagation();
+                             cambiarEstadoPedido(pedido.id, "cancelar", usuario.id);
+                          }}
                         >
                           Cancelar
                         </button>
@@ -152,21 +165,19 @@ export default function Pedidos({
                       <>
                         <button
                           className="btn btn-primary btn-sm me-2"
-                          onClick={() =>
-                            cambiarEstadoPedido(pedido.id, "enviar", usuario.id)
-                          }
+                          onClick={(e) => {
+                             e.stopPropagation();
+                             cambiarEstadoPedido(pedido.id, "enviar", usuario.id);
+                          }}
                         >
                           Marcar como Enviado
                         </button>
                         <button
                           className="btn btn-danger btn-sm"
-                          onClick={() =>
-                            cambiarEstadoPedido(
-                              pedido.id,
-                              "cancelar",
-                              usuario.id,
-                            )
-                          }
+                          onClick={(e) => {
+                             e.stopPropagation();
+                             cambiarEstadoPedido(pedido.id, "cancelar", usuario.id);
+                          }}
                         >
                           Cancelar
                         </button>
@@ -179,9 +190,10 @@ export default function Pedidos({
                     {pedido.estadoPedido === "PENDIENTE" && (
                       <button
                         className="btn btn-danger btn-sm"
-                        onClick={() =>
-                          cambiarEstadoPedido(pedido.id, "cancelar", usuario.id)
-                        }
+                        onClick={(e) => {
+                           e.stopPropagation();
+                           cambiarEstadoPedido(pedido.id, "cancelar", usuario.id);
+                        }}
                       >
                         Cancelar
                       </button>
@@ -189,13 +201,10 @@ export default function Pedidos({
                     {pedido.estadoPedido === "ENVIADO" && (
                       <button
                         className="btn btn-success btn-sm"
-                        onClick={() =>
-                          cambiarEstadoPedido(
-                            pedido.id,
-                            "confirmar",
-                            usuario.id,
-                          )
-                        }
+                        onClick={(e) => {
+                           e.stopPropagation();
+                           cambiarEstadoPedido(pedido.id, "confirmar", usuario.id);
+                        }}
                       >
                         Confirmar recepción
                       </button>

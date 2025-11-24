@@ -1,9 +1,8 @@
 import { useState } from "react";
 import "./Entrega.css";
 import { useNavigate } from "react-router-dom";
-import { crearPedido } from "../Service/PedidosService";
-import { TipoUsuario } from "../utils/enums";
-import AlertError from "../Components/Alerts/ErrorAlert";
+import { crearPedido } from "../Service/PedidosService"; 
+import AlertError from "../Components/Alerts/ErrorAlert"; 
 
 export default function Entrega({ carrito, usuario, limpiarCarrito }) {
   const [mensajeError, setMensajeError] = useState("");
@@ -28,26 +27,21 @@ export default function Entrega({ carrito, usuario, limpiarCarrito }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    // Verificación de usuario
-    if (!usuario || usuario.rol === TipoUsuario.INVITADO) {
+    if (!usuario || !usuario.id) {
       setMensajeError("Debes iniciar sesión para poder completar la entrega.");
       return;
     }
 
     const pedido = {
-      compradorId: Number(usuario.id),
-      
+      compradorId: Number(usuario.id), 
       items: carrito.map((p) => ({
         productoId: Number(p.id),
-        cantidad: p.cantidad,
-        precioUnitario: p.precio,
-        precioTotal: p.precio * p.cantidad,
+        cantidad: Number(p.cantidad),
+        precioUnitario: Number(p.precio),
+        precioTotal: Number(p.precio) * Number(p.cantidad),
       })),
-
-      total: carrito.reduce((sum, p) => sum + p.precio * p.cantidad, 0),
-
-      moneda: "ARG", 
-
+      total: carrito.reduce((sum, p) => sum + Number(p.precio) * Number(p.cantidad), 0),
+      moneda: "PESO_ARG", 
       direccionDeEntrega: {
         calle: formData.calle,
         altura: formData.altura,
@@ -58,21 +52,19 @@ export default function Entrega({ carrito, usuario, limpiarCarrito }) {
         provincia: formData.provincia,
         pais: formData.pais,
       },
-      estadoPedido: "pendiente",
+      estadoPedido: "PENDIENTE", 
       fechaCreacion: new Date(),
     };
 
     try {
-      console.log("Pedido que se envía:", JSON.stringify(pedido, null, 2));
       const respuesta = await crearPedido(pedido);
-      console.log("✅ Pedido creado:", respuesta);
       alert(respuesta.message || "Pedido creado correctamente.");
       limpiarCarrito();
       navigate("/");
     } catch (error) {
       console.error("Error al crear el pedido:", error);
       setMensajeError(
-        "Ocurrió un error al guardar el pedido. Intentalo nuevamente."
+        error.message || "Ocurrió un error al guardar el pedido. Intentalo nuevamente."
       );
     }
   };
@@ -102,14 +94,7 @@ export default function Entrega({ carrito, usuario, limpiarCarrito }) {
               name={campo}
               value={formData[campo]}
               onChange={handleChange}
-              required={[
-                "calle",
-                "altura",
-                "codigoPostal",
-                "ciudad",
-                "provincia",
-                "pais",
-              ].includes(campo)}
+              required={!["piso", "departamento"].includes(campo)}
             />
           </div>
         ))}
@@ -117,7 +102,7 @@ export default function Entrega({ carrito, usuario, limpiarCarrito }) {
         {mensajeError && <AlertError tipoError={mensajeError} />}
 
         <button type="submit" className="entrega-button">
-          Guardar
+          Confirmar Compra
         </button>
       </form>
     </div>

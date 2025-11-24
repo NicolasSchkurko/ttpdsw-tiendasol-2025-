@@ -43,10 +43,13 @@ class Pedido {
     this.moneda = moneda;
     this.direccionDeEntrega = direccionDeEntrega;
     this.estadoPedido = estadoPedido;
-    this.settearEstado();
-    this.fechaCreacion = new Date();
+    
     this.cambiosEstadoPedido = [];
     this.notificaciones = [];
+    
+    this.settearEstado(); 
+    
+    this.fechaCreacion = new Date();
   }
 
   settearEstado() {
@@ -63,11 +66,15 @@ class Pedido {
       case TipoEstadoPedido.ENTREGADO:
         this.statePedido = StateEntregado.instancia;
         break;
-      case TipoEstadoPedido.EN_PREPARACION:
+      case TipoEstadoPedido.EN_PROCESO:
         this.statePedido = StateEnPreparacion.instancia;
         break;
       case TipoEstadoPedido.CONFIRMADO:
         this.statePedido = StateConfirmado.instancia;
+        break;
+      default:
+        console.warn(`Estado desconocido "${this.estadoPedido}", seteando PENDIENTE.`);
+        this.statePedido = StatePendiente.instancia;
         break;
     }
   }
@@ -98,6 +105,7 @@ class Pedido {
       motivo,
     );
     this.cambiosEstadoPedido.push(historialEstado);
+    this.settearEstado();
   }
 
   nuevaNotificacion(pedido) {
@@ -106,54 +114,46 @@ class Pedido {
     this.notificaciones.push(notificacion);
   }
 
+  // --- MÉTODOS CON VALIDACIÓN CORREGIDA (Uso de String()) ---
+
   marcarComoEnviado(vendedor) {
-    if (this.estadoPedido === "PENDIENTE") {
-      this.actualizarNuevoEstado("EN_PROCESO", vendedor);
-    } else if (this.estadoPedido === "EN_PROCESO") {
-      this.actualizarNuevoEstado("ENVIADO", vendedor);
-    } else {
-      throw new ErrorDeValidacionUser(
-        "No se puede enviar un pedido en este estado.",
-      );
+    // Validamos como String para evitar error si uno es '2' y el otro 2
+    if (String(vendedor.id) !== String(this.vendedorId)) {
+       throw new ErrorDeValidacionUser("Solo el vendedor puede marcar el pedido como enviado.");
     }
+    this.statePedido.marcarComoEnviado(this, vendedor);
   }
 
   marcarComoCancelado(usuario, motivo) {
-    const esComprador = usuario.id === this.compradorId;
-    const esVendedor = usuario.id === this.vendedorId;
+    const idUsuario = String(usuario.id);
+    const esComprador = idUsuario === String(this.compradorId);
+    const esVendedor = idUsuario === String(this.vendedorId);
 
     if (!esComprador && !esVendedor) {
       throw new ErrorDeValidacionUser(
         "Solo el comprador o vendedor pueden cancelar el pedido",
       );
     }
-
-    this.actualizarNuevoEstado("CANCELADO", usuario, motivo);
+    this.statePedido.marcarComoCancelado(this, usuario, motivo);
   }
 
   marcarComoAceptado(usuario) {
-    if (usuario.id !== this.compradorId) {
+    if (String(usuario.id) !== String(this.vendedorId)) {
+      console.log(`Fallo auth: Usuario ${usuario.id} vs Vendedor ${this.vendedorId}`); // Debug opcional
       throw new ErrorDeValidacionUser(
-        "Solo el comprador puede aceptar el pedido.",
+        "Solo el vendedor puede aceptar el pedido.",
       );
     }
     this.statePedido.marcarComoAceptado(this, usuario);
   }
 
   marcarComoEntregado(usuario) {
-    if (usuario.id !== this.compradorId) {
+    if (String(usuario.id) !== String(this.compradorId)) {
       throw new ErrorDeValidacionUser(
         "Solo el comprador puede confirmar la recepción.",
       );
     }
-
-    if (this.estadoPedido !== "ENVIADO") {
-      throw new ErrorDeValidacionUser(
-        "Solo se puede confirmar pedidos que estén enviados.",
-      );
-    }
-
-    this.actualizarNuevoEstado("ENTREGADO", usuario);
+    this.statePedido.marcarComoEntregado(this, usuario);
   }
 
   toJSON() {
@@ -166,7 +166,7 @@ class Pedido {
       moneda: this.moneda,
       direccionDeEntrega: this.direccionDeEntrega,
       estadoPedido: this.estadoPedido,
-      fechaCreacion: this.fechaCreacion.toISOString(),
+      fechaCreacion: this.fechaCreacion instanceof Date ? this.fechaCreacion.toISOString() : this.fechaCreacion,
     };
   }
 }

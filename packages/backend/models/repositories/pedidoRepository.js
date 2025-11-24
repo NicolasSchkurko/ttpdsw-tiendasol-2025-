@@ -1,13 +1,54 @@
 import { Pedido } from "../entities/Pedido.js";
-import { Usuario } from "../entities/Usuario.js";
 import { ItemPedido } from "../entities/ItemPedido.js";
 import { PedidoNoExiste } from "../../errors/PedidoNoExiste.js";
 import mongoose from "mongoose";
 import { pedidoSchema } from "../../schemas/pedidoSchemaMongo.js";
 
+const counterSchema = new mongoose.Schema({
+  _id: { type: String, required: true },
+  seq: { type: Number, default: 0 },
+});
+
+const CounterModel =
+  mongoose.models.Counter || mongoose.model("Counter", counterSchema);
+
 export class PedidoRepository {
   constructor() {
     this.PedidoModel = mongoose.model("Pedidos", pedidoSchema);
+  }
+
+  async crearID() {
+    const counterName = "pedido_id";
+
+    let counter = await CounterModel.findByIdAndUpdate(
+      counterName,
+      { $inc: { seq: 1 } },
+      { new: true }
+    );
+
+    if (!counter) {
+      const maxPedido = await this.PedidoModel.findOne().sort({ id: -1 });
+      const maxId = maxPedido ? maxPedido.id : 0;
+
+      try {
+        counter = await CounterModel.create({
+          _id: counterName,
+          seq: maxId + 1,
+        });
+      } catch (error) {
+        if (error.code === 11000) {
+          counter = await CounterModel.findByIdAndUpdate(
+            counterName,
+            { $inc: { seq: 1 } },
+            { new: true }
+          );
+        } else {
+          throw error;
+        }
+      }
+    }
+
+    return counter.seq;
   }
 
   crear(pedido) {
@@ -35,7 +76,7 @@ export class PedidoRepository {
 
   aceptarPedido(idPedido, usuario) {
     return this.buscarPedido(idPedido).then((pedidoEntity) => {
-      pedidoEntity.marcarComoAceptado(usuario); 
+      pedidoEntity.marcarComoAceptado(usuario);
       return this.PedidoModel.updateOne(
         { id: idPedido },
         { $set: pedidoEntity.toJSON() },
@@ -85,9 +126,7 @@ export class PedidoRepository {
       .skip(offset)
       .limit(limite);
     const totalPromise = this.PedidoModel.countDocuments(filtroDb);
-    const pedidosPromise = query
-      .lean()
-      .then((pedidos) => mapToPedidos(pedidos));
+    const pedidosPromise = query.lean().then((pedidos) => mapToPedidos(pedidos));
 
     return Promise.all([pedidosPromise, totalPromise]).then(
       ([pedidos, total]) => {
@@ -102,15 +141,6 @@ export class PedidoRepository {
       .then((pedidosUser) => mapToPedidos(pedidosUser));
   }
 
-  crearID() {
-    return this.PedidoModel.findOne()
-      .sort({ id: -1 })
-      .then((maxId) => {
-        const numberMaxId = maxId ? maxId.id + 1 : 1;
-        return numberMaxId;
-      });
-  }
-
   connectDB(uri) {
     return mongoose
       .connect(uri)
@@ -120,8 +150,6 @@ export class PedidoRepository {
       );
   }
 }
-
-
 
 function mapToPedidos(dataObjects) {
   return dataObjects.map(mapToPedido);
@@ -152,7 +180,7 @@ function mapToPedido(dataObject) {
   );
 
   pedido.fechaCreacion = new Date(dataObject.fechaCreacion);
-  pedido.settearEstado(); 
+  pedido.settearEstado();
 
   return pedido;
 }
