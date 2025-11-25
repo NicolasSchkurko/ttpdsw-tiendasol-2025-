@@ -16,28 +16,12 @@ const obtenerDatosVendedor = async (id) => {
 const adaptarProducto = (p) => {
   let imagen = "https://placehold.co/150x150?text=Sin+imagen";
 
-  const foto = p.fotos?.[0];
-  const base64 = foto?.datos;
-  const url = foto?.url;
+        const foto = p.fotos?.[0];
+        const base64 = foto?.datos;
 
-  if (foto?.tipoMime && base64) {
-    imagen = `data:${foto.tipoMime};base64,${base64}`;
-  } else if (url) {
-    imagen = url;
-  } else if (typeof p.fotos?.[0] === "string") {
-    imagen = p.fotos[0];
-  }
-
-  const isVendedorObject =
-    typeof p.vendedor === "object" && p.vendedor !== null;
-  const vendedorId = isVendedorObject
-    ? p.vendedor.id
-    : p.vendedorId || p.vendedor;
-
-  // Si es objeto, usamos el nombre. Si es ID, ponemos "Desconocido" para buscarlo dsp.
-  const nombreVendedor = isVendedorObject
-    ? p.vendedor.nombre || p.vendedor.email
-    : "Desconocido";
+        if (foto?.tipoMime && base64) {
+            imagen = `data:${foto.tipoMime};base64,${base64}`;
+        }
 
   return {
     id: p.id,
@@ -117,18 +101,14 @@ const getProductById = async (id) => {
 
 // 5. Crear Pedido
 const crearPedido = async (pedidoJson) => {
-  try {
-    const respuesta = await axios.post(
-      "http://localhost:3000/api/pedidos",
-      pedidoJson,
-      {
-        headers: { "Cache-Control": "no-cache" },
-      },
-    );
-    return "Datos de entrega guardados correctamente.";
-  } catch (error) {
-    return "Hubo un error al guardar el pedido: " + error.message;
-  }
+    try {
+        const respuesta = await axios.post('http://localhost:3000/api/pedidos', pedidoJson, {
+            headers: { 'Cache-Control': 'no-cache' }
+        });
+        return 'Datos de entrega guardados correctamente.';
+    } catch (error) {
+        return 'Hubo un error al guardar el pedido: ' + error.message;
+    }
 };
 
 // 6. Productos por Vendedor
