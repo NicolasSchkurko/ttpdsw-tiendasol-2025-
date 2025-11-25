@@ -34,8 +34,8 @@ const adaptarProducto = (p) => {
     disponible: p.disponible,
     categorias: p.categorias || [],
     categoria: p.categorias?.[0] || "Varios",
-    vendedor: nombreVendedor,
-    vendedorId: vendedorId,
+    vendedor: "Desconocido",
+    vendedorId: p.vendedor,
   };
 };
 
