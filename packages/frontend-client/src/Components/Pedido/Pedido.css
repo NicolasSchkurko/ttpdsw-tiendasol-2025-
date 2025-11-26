@@ -128,33 +128,48 @@
   color: #777;
 }
 
-/* Estado pendiente */
 .estado-pendiente {
-  color: #ffd600; /* naranja */
+  color: #ffd600;
   font-weight: 600;
 }
 
-/* Estado en proceso */
 .estado-en_proceso {
-  color: #00d0ff; /* celeste */
+  color: #00d0ff;
   font-weight: 600;
 }
 
-/* Estado enviado */
 .estado-enviado {
-  color: #ff5fc7; /* verde */
+  color: #ff5fc7;
   font-weight: 600;
 }
 
-/* Estado cancelado */
 .estado-cancelado {
-  color: #ff3f3f; /* rojo */
+  color: #ff3f3f;
   font-weight: 600;
   text-decoration: line-through;
 }
 
-/* Estado confirmado */
 .estado-entregado {
-  color: #3ed443; /* violeta */
+  color: #3ed443;
   font-weight: 600;
+}
+
+@media (max-width: 565px) {
+  .acciones-pedido-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    padding-left: 0
+  }
+
+
+  .btn-accion.btn-warning,
+  .btn-accion.btn-primary,
+  .btn-accion.btn-danger,
+  .btn-accion.btn-success {
+    width: 100% !important;
+    max-width: 300px;
+  }
+
 }
