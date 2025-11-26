@@ -11,7 +11,7 @@ const ProductsPage = ({ appliedFilter}) => {
   const [allProducts, setAllProducts] = useState([]);
   const [page, setPage] = useState(0);
   const [loading, setLoading] = useState(true);
-  const itemsPerPage = 8;
+  const itemsPerPage = 6;
 
   const [searchParams] = useSearchParams();
   const categoriaURL = searchParams.get("categoria");
