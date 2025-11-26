@@ -118,17 +118,16 @@
 
 @media (max-width: 604px) {
   .sidebar-wrapper {
-    position: static;          /* ya no sticky */
-    width: 100%;               /* ocupa todo el ancho disponible */
-    max-width: 100%;           /* no se limita a 80% */
-    min-width: auto;           /* elimina el mínimo de 250px */
-    margin-bottom: 1.5rem;     /* separa del contenido */
+    position: static;
+    width: 100%;
+    max-width: 100%;
+    min-width: auto;
+    margin-bottom: 1.5rem;
     padding-left: 0 !important;
     padding-right: 0 !important;
   }
 
   .home-container {
     flex-direction: column;
-    align-items: stretch;      /* hace que los hijos ocupen todo el ancho */
   }
 }

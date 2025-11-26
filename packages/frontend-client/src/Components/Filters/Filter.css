@@ -215,7 +215,8 @@
 @media (max-width: 460px) {
   .filters-sidebar {
     min-width: auto;
-    width: 100%;
-    padding: 1rem;        /* opcional: reduce padding lateral */
+    width: 90%;
+    margin:auto;
+    padding: 1rem;
   }
 }

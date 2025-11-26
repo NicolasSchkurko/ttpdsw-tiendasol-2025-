@@ -22,7 +22,7 @@
   font-weight: 600;
 }
 
-.back-botton:hover{
+.back-botton:hover {
   background-color: #ffd600 !important;
   transform: translate(2px, 2px);
   box-shadow: 1px 1px 0 black;
@@ -31,4 +31,10 @@
 .product-page-wrapper {
   align-items: center;
   position: relative;
+}
+
+@media (max-width: 1200px) {
+  .product-page-container {
+    padding: 0;
+  }
 }
