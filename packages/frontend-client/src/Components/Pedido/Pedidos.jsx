@@ -7,7 +7,7 @@ import {
   buscarPedidosDeUsuario,
   buscarPedidosDeVendedor,
   getPedidoById,
-  actualizarEstadoPedido, 
+  actualizarEstadoPedido,
 } from "../../Service/PedidosService";
 import "./Pedido.css";
 
@@ -31,7 +31,7 @@ export default function Pedidos({
     const fetchPedidos = modoVendedor
       ? buscarPedidosDeVendedor
       : buscarPedidosDeUsuario;
-      
+
     fetchPedidos(usuario.id)
       .then((data) => {
         setPedidos(data);
@@ -57,26 +57,26 @@ export default function Pedidos({
   const cambiarEstadoPedido = async (idPedido, accion, usuarioId) => {
     try {
       await actualizarEstadoPedido(idPedido, accion, usuarioId);
-      
       cargarPedidos();
-      
     } catch (error) {
       console.error(`Error al cambiar estado del pedido ${idPedido}:`, error);
-      
+
       const mensajeBack = error.response?.data?.message || error.message;
       if (mensajeBack && mensajeBack.includes("No puede ser cambiado")) {
-         alert("El estado actual del pedido no permite realizar esta acción (posiblemente ya fue modificado). Se actualizará la lista.");
-         cargarPedidos();
+        alert(
+          "El estado actual del pedido no permite realizar esta acción (posiblemente ya fue modificado). Se actualizará la lista."
+        );
+        cargarPedidos();
       } else {
-         alert("No se pudo actualizar el estado del pedido.");
+        alert("No se pudo actualizar el estado del pedido.");
       }
     }
   };
 
   const pedidosFiltrados = filtroEstado
     ? pedidos.filter(
-        (p) => p.estadoPedido.toLowerCase() === filtroEstado.toLowerCase(),
-      )
+      (p) => p.estadoPedido.toLowerCase() === filtroEstado.toLowerCase()
+    )
     : pedidos;
 
   if (loading) {
@@ -114,7 +114,9 @@ export default function Pedidos({
                   <div className="pedido-tabla-cell">
                     Fecha: {new Date(pedido.fechaCreacion).toLocaleDateString()}
                   </div>
-                  <div className="pedido-tabla-cell">
+                  <div
+                    className={`pedido-tabla-cell estado-${pedido.estadoPedido.toLowerCase().replace(" ", "_")}`}
+                  >
                     Estado: {pedido.estadoPedido}
                   </div>
                 </div>
@@ -125,9 +127,7 @@ export default function Pedidos({
                   <div className="pedido-tabla-cell">
                     Productos: {pedido.itemsPedidos?.length || "—"}
                   </div>
-                  <div className="pedido-tabla-cell">
-                    Total: ${pedido.total}
-                  </div>
+                  <div className="pedido-tabla-cell">Total: ${pedido.total}</div>
                   <div className="pedido-tabla-cell">
                     Moneda: {pedido.moneda}
                   </div>
@@ -138,19 +138,19 @@ export default function Pedidos({
                     {pedido.estadoPedido === "PENDIENTE" && (
                       <>
                         <button
-                          className="btn btn-warning btn-sm me-2"
+                          className="btn-accion btn-warning"
                           onClick={(e) => {
-                            e.stopPropagation(); // Evita abrir el acordeón
+                            e.stopPropagation();
                             cambiarEstadoPedido(pedido.id, "aceptar", usuario.id);
                           }}
                         >
                           Marcar como En proceso
                         </button>
                         <button
-                          className="btn btn-danger btn-sm"
+                          className="btn-accion btn-danger"
                           onClick={(e) => {
-                             e.stopPropagation();
-                             cambiarEstadoPedido(pedido.id, "cancelar", usuario.id);
+                            e.stopPropagation();
+                            cambiarEstadoPedido(pedido.id, "cancelar", usuario.id);
                           }}
                         >
                           Cancelar
@@ -160,19 +160,19 @@ export default function Pedidos({
                     {pedido.estadoPedido === "EN_PROCESO" && (
                       <>
                         <button
-                          className="btn btn-primary btn-sm me-2"
+                          className="btn-accion btn-primary"
                           onClick={(e) => {
-                             e.stopPropagation();
-                             cambiarEstadoPedido(pedido.id, "enviar", usuario.id);
+                            e.stopPropagation();
+                            cambiarEstadoPedido(pedido.id, "enviar", usuario.id);
                           }}
                         >
                           Marcar como Enviado
                         </button>
                         <button
-                          className="btn btn-danger btn-sm"
+                          className="btn-accion btn-danger"
                           onClick={(e) => {
-                             e.stopPropagation();
-                             cambiarEstadoPedido(pedido.id, "cancelar", usuario.id);
+                            e.stopPropagation();
+                            cambiarEstadoPedido(pedido.id, "cancelar", usuario.id);
                           }}
                         >
                           Cancelar
@@ -185,10 +185,10 @@ export default function Pedidos({
                   <div className="acciones-pedido-header">
                     {pedido.estadoPedido === "PENDIENTE" && (
                       <button
-                        className="btn btn-danger btn-sm"
+                        className="btn-accion btn-danger"
                         onClick={(e) => {
-                           e.stopPropagation();
-                           cambiarEstadoPedido(pedido.id, "cancelar", usuario.id);
+                          e.stopPropagation();
+                          cambiarEstadoPedido(pedido.id, "cancelar", usuario.id);
                         }}
                       >
                         Cancelar
@@ -196,10 +196,10 @@ export default function Pedidos({
                     )}
                     {pedido.estadoPedido === "ENVIADO" && (
                       <button
-                        className="btn btn-success btn-sm"
+                        className="btn-accion btn-success"
                         onClick={(e) => {
-                           e.stopPropagation();
-                           cambiarEstadoPedido(pedido.id, "confirmar", usuario.id);
+                          e.stopPropagation();
+                          cambiarEstadoPedido(pedido.id, "confirmar", usuario.id);
                         }}
                       >
                         Confirmar recepción
