@@ -323,12 +323,12 @@ export default function productoRoutes(productoController) {
 
   /**
    * @swagger
-   * /pedidos/{id}:
+   * /productos/{id}:
    *   put:
-   *     summary: Actualiza un pedido
-   *     tags: [Pedidos]
+   *     summary: Actualiza un producto
+   *     tags: [Productos]
    *     parameters:
-   *       - $ref: '#/components/parameters/pedidoId'
+   *       - $ref: '#/components/parameters/productoId'
    *     requestBody:
    *       required: true
    *       content:
