@@ -11,6 +11,21 @@ const pathProducto = "/productos";
  * @swagger
  * components:
  *   schemas:
+ *     Foto:
+ *       type: object
+ *       properties:
+ *         datos:
+ *           type: string
+ *           description: Codificacion base64 de la imagen.
+ *           Example: iVBORw0KGgoAAAANSUhEUgAAAqMAAAQ7CAYAAAC7eqd8AAAACXBIW...
+ *         tipoMime:
+ *           type: string
+ *           description: Formato del contenido.
+ *           Example: "image/png"
+ *         nombre:
+ *           type: string
+ *           description: Nombre de mi imagen.
+ *           Example: "imagen_2025-11-19_123733888.png"
  *     Producto:
  *       type: object
  *       properties:
@@ -45,9 +60,7 @@ const pathProducto = "/productos";
  *         fotos:
  *           type: array
  *           items:
- *             type: string
- *           description: Fotos ilustrativas del producto.
- *           example: ["https://example.com/foto1.jpg", "https://example.com/foto2.jpg"]
+ *             $ref: '#/components/schemas/Foto'
  *         disponible:
  *           type: boolean
  *           description: Disponibilidad del producto.
@@ -218,8 +231,7 @@ export default function productoRoutes(productoController) {
    *               fotos:
    *                 type: array
    *                 items:
-   *                   type: string
-   *                   format: url
+   *                   $ref: '#/components/schemas/Foto'
    *               disponible:
    *                 type: boolean
    *     responses:
@@ -266,7 +278,7 @@ export default function productoRoutes(productoController) {
           titulo,
           descripcion,
           precioUnitario: Number(precioUnitario),
-          categorias: categoriasParsed, // si viene como string
+          categorias: categoriasParsed,
           moneda,
           stock: Number(stock),
           disponible: disponible === "true",
@@ -285,12 +297,65 @@ export default function productoRoutes(productoController) {
       }
     },
   );
-    // Eliminar producto
-    router.delete(
-      `${pathProducto}/:id`,
-      productoController.eliminar.bind(productoController)
-    );
-  // Actualizar producto (precio, stock)
+
+  /**
+   * @swagger
+   * /productos/{id}:
+   *   delete:
+   *     summary: Elimina un producto por ID
+   *     tags: [Productos]
+   *     parameters:
+   *       - in: path
+   *         name: id
+   *         required: true
+   *         schema:
+   *           type: integer
+   *         description: ID del producto a eliminar
+   *     responses:
+   *       '200':
+   *         description: Producto eliminado exitosamente.
+   */
+  router.delete(
+    `${pathProducto}/:id`,
+    productoController.eliminar.bind(productoController)
+  );
+
+
+  /**
+   * @swagger
+   * /pedidos/{id}:
+   *   put:
+   *     summary: Actualiza un pedido
+   *     tags: [Pedidos]
+   *     parameters:
+   *       - $ref: '#/components/parameters/pedidoId'
+   *     requestBody:
+   *       required: true
+   *       content:
+   *         application/json:
+   *           schema:
+   *             type: object
+   *             properties:
+   *               precioUnitario:
+   *                 type: number
+   *                 description: Nuevo precio para el producto.
+   *               stock:
+   *                 type: number
+   *                 description: Nuevo stock.
+   *     responses:
+   *       '200':
+   *         description: Pedido actualizado exitosamente.
+   *         content:
+   *           application/json:
+   *             schema:
+   *               type: object
+   *               properties:
+   *                 message:
+   *                   type: string
+   *                   description: Producto actualizado correctamente.
+   *                 producto:
+   *                   $ref: '#/components/schemas/Producto'
+   */
   router.put(
     `${pathProducto}/:id`,
     productoController.actualizar.bind(productoController)

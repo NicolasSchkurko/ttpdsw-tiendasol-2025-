@@ -22,6 +22,10 @@ const pathUsuario = "/usuarios";
  *           type: string
  *           description: Correo electrónico del usuario.
  *           example: "juan.perez@example.com"
+ *         contraseña:
+ *           type: string
+ *           description: Contraseña del usuario.
+ *           example: "admin123"
  *         telefono:
  *           type: string
  *           description: Número de teléfono del usuario.
@@ -191,9 +195,11 @@ export default function usuarioRoutes(usuarioController) {
    *           schema:
    *             type: object
    *             properties:
+   *               email:
+   *                 type: string
    *               nombre:
    *                 type: string
-   *               email:
+   *               password:
    *                 type: string
    *               telefono:
    *                 type: string

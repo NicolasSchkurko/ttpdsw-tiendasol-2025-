@@ -42,14 +42,6 @@ const pathPedido = "/pedidos";
  *           type: string
  *           description: País de entrega.
  *           example: "Argentina"
- *         lat:
- *           type: string
- *           description: Latitud geográfica (opcional).
- *           example: "-34.6037"
- *         lon:
- *           type: string
- *           description: Longitud geográfica (opcional).
- *           example: "-58.3816"
  *     ItemPedido:
  *       type: object
  *       properties:
@@ -61,16 +53,29 @@ const pathPedido = "/pedidos";
  *           type: integer
  *           description: Cantidad del producto solicitado.
  *           example: 2
+ *         precioUnitario:
+ *           type: number
+ *           description: Precio unitario.
+ *           example: 2.2
+ *         precioTotal:
+ *           type: number
+ *           description: precio unitario x cantidad.
+ *           example: 4.4
  *     Pedido:
  *       type: object
  *       properties:
  *         id:
  *           type: string
  *           description: ID autogenerado del pedido.
- *           example: "101"
- *         comprador:
- *           type: object
- *           description: Objeto del usuario comprador.
+ *           example: 101
+ *         compradorId:
+ *           type: integer
+ *           description: Id del usuario comprador.
+ *           example: 101
+ *         vendedorId:
+ *           type: integer
+ *           description: Id del vendedor.
+ *           example: 102
  *         itemsPedidos:
  *           type: array
  *           items:
@@ -82,7 +87,7 @@ const pathPedido = "/pedidos";
  *         moneda:
  *           type: string
  *           description: Tipo de moneda usada como pago.
- *           example: ARG
+ *           example: PESO_ARG
  *         direccionDeEntrega:
  *           type: object
  *           $ref: '#/components/schemas/direccionSchema'
@@ -120,7 +125,7 @@ const pathPedido = "/pedidos";
  *     RespuestaPedidosPaginados:
  *       type: object
  *       properties:
- *         items:
+ *         pedidos:
  *           type: array
  *           items:
  *             $ref: '#/components/schemas/Pedido'
@@ -239,45 +244,66 @@ export default function pedidoRoutes(pedidoController) {
    *             properties:
    *               compradorId:
    *                 type: string
+   *               direccionDeEntrega:
+   *                 $ref: '#/components/schemas/direccionSchema'  
    *               items:
    *                 type: array
    *                 items:
    *                   $ref: '#/components/schemas/ItemPedido'
    *               moneda:
    *                 type: string
-   *               direccionDeEntrega:
-   *                 $ref: '#/components/schemas/direccionSchema'
-   *     responses:
-   *       '201':
-   *         description: Pedido creado exitosamente.
+   *               total:
+   *                 type: number
+ *     responses:
+ *       '200':
+ *         description: Pedido cancelado exitosamente.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   description: Pedido creado exitosamente.
    */
   router.post(pathPedido, pedidoController.crear.bind(pedidoController));
 
-  /**
-   * @swagger
-   * /pedidos/{id}/cancelar:
-   *   post:
-   *     summary: Cancela un pedido
-   *     tags: [Pedidos]
-   *     parameters:
-   *       - $ref: '#/components/parameters/pedidoId'
-   *     requestBody:
-   *       required: true
-   *       content:
-   *         application/json:
-   *           schema:
-   *             type: object
-   *             properties:
-   *               usuarioId:
-   *                 type: string
-   *                 description: ID del usuario que realiza la cancelación.
-   *               motivo:
-   *                 type: string
-   *                 description: Motivo de la cancelación.
-   *     responses:
-   *       '200':
-   *         description: Pedido cancelado exitosamente.
-   */
+/**
+ * @swagger
+ * /pedidos/{id}/cancelar:
+ *   post:
+ *     summary: Cancela un pedido
+ *     tags: [Pedidos]
+ *     parameters:
+ *       - $ref: '#/components/parameters/pedidoId'
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               usuarioId:
+ *                 type: string
+ *                 description: ID del usuario que realiza la cancelación.
+ *     responses:
+ *       '200':
+ *         description: Pedido cancelado exitosamente.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   description: Pedido cancelado exitosamente.
+ *                 pedidoID:
+ *                   type: integer
+ *                   example: 1
+ *                 nuevoEstado:
+ *                   type: string
+ *                   example: CANCELADO
+ */
   router.post(
     `${pathPedido}/:id/cancelar`,
     pedidoController.cancelar.bind(pedidoController),
@@ -304,17 +330,103 @@ export default function pedidoRoutes(pedidoController) {
    *     responses:
    *       '200':
    *         description: Pedido enviado exitosamente.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   description: Pedido enviado exitosamente.
+ *                 pedidoID:
+ *                   type: integer
+ *                   example: 1
+ *                 nuevoEstado:
+ *                   type: string
+ *                   example: ENVIADO
    */
   router.post(
     `${pathPedido}/:id/enviar`,
     pedidoController.enviar.bind(pedidoController),
   );
 
+    /**
+   * @swagger
+   * /pedidos/{id}/aceptar:
+   *   post:
+   *     summary: Marca un pedido como en proceso
+   *     tags: [Pedidos]
+   *     parameters:
+   *       - $ref: '#/components/parameters/pedidoId'
+   *     requestBody:
+   *       required: true
+   *       content:
+   *         application/json:
+   *           schema:
+   *             type: object
+   *             properties:
+   *               usuarioId:
+   *                 type: string
+   *                 description: ID del usuario (vendedor) que acepto el pedido.
+   *     responses:
+   *       '200':
+   *         description: Pedido aceptado exitosamente.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   description: Pedido aceptado exitosamente.
+ *                 pedidoID:
+ *                   type: integer
+ *                   example: 1
+ *                 nuevoEstado:
+ *                   type: string
+ *                   example: EN_PROCESO
+   */
   router.post(
     `${pathPedido}/:id/aceptar`,
     pedidoController.aceptar.bind(pedidoController),
   );
 
+    /**
+   * @swagger
+   * /pedidos/{id}/confirmar:
+   *   post:
+   *     summary: Marca un pedido como entregado
+   *     tags: [Pedidos]
+   *     parameters:
+   *       - $ref: '#/components/parameters/pedidoId'
+   *     requestBody:
+   *       required: true
+   *       content:
+   *         application/json:
+   *           schema:
+   *             type: object
+   *             properties:
+   *               usuarioId:
+   *                 type: string
+   *                 description: ID del usuario (comprador) que recibió la entrega.
+   *     responses:
+   *       '200':
+   *         description: Pedido confirmado exitosamente.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   description: Pedido confirmado exitosamente.
+ *                 pedidoID:
+ *                   type: integer
+ *                   example: 1
+ *                 nuevoEstado:
+ *                   type: string
+ *                   example: ENTREGADO
+   */
   router.post(
     `${pathPedido}/:id/confirmar`,
     pedidoController.confirmar.bind(pedidoController),
