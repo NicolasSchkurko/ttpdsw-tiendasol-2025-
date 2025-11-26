@@ -7,7 +7,7 @@ import Loading from "../Components/Loading/Loading";
 import Filter from "../Components/Filters/Filter";
 import CustomPagination from "../Components/Pagination/Paginacion";
 
-const ProductsPage = ({ appliedFilter }) => {
+const ProductsPage = ({ appliedFilter}) => {
   const [allProducts, setAllProducts] = useState([]);
   const [page, setPage] = useState(0);
   const [loading, setLoading] = useState(true);

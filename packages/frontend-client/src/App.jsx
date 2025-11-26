@@ -17,17 +17,13 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import ConfigurationProfile from "./Configuration/ConfigurationProfile";
 
 function App() {
-  // 1. ESTADOS DE BÚSQUEDA SEPARADOS
-  const [inputValue, setInputValue] = useState(""); // Lo que está en la caja de texto
-  const [appliedFilter, setAppliedFilter] = useState(""); // Lo que se buscó con "Enter"
+  const [inputValue, setInputValue] = useState("");
+  const [appliedFilter, setAppliedFilter] = useState("");
 
-  // 2. MANEJADORES
-  // Este actualiza la caja de texto mientras escribes
   const handleInputChange = (e) => {
     setInputValue(e.target.value);
   };
 
-  // Este se activa con "Enter" y fija el filtro
   const handleSearchSubmit = () => {
     setAppliedFilter(inputValue);
   };
@@ -57,11 +53,10 @@ function App() {
               <Route path="/login" element={<LoginPresentation />} />
               <Route path="/login/register" element={<LoginRegisterUser />} />
               <Route path="/bienvenida" element={<LoginPage />} />
-              <Route
-                path="productos"
-                element={<ProductsPage appliedFilter={appliedFilter} />}
-              />
+
+              <Route path="/productos" element={<ProductsPage appliedFilter={appliedFilter} />} />
               <Route path="/productos/:id" element={<ProductPage />} />
+
               <Route path="/checkout" element={<Checkout />} />
               <Route path="/configuracion" element={<ConfigurationProfile />} />
               <Route path="/mi+tienda" element={<Tienda />} />
