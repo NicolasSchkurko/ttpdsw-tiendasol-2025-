@@ -6,11 +6,10 @@ export default function CustomPagination({
   totalPages,
   onPageChange,
 }) {
-  if (totalPages <= 1) return null; // No mostrar si solo hay 1 página
+  if (totalPages <= 1) return null;
 
   const paginationItems = [];
 
-  // Mostrar un rango acotado de páginas (ej: 1 … 4 5 6 … 10)
   const maxVisible = 5;
   let startPage = Math.max(1, currentPage - Math.floor(maxVisible / 2));
   let endPage = startPage + maxVisible - 1;

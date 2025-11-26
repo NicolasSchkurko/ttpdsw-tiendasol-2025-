@@ -12,13 +12,14 @@
   position: relative;
   align-items: flex-start;
 }
+
 .sidebar-wrapper {
   max-width: 350px;
   min-width: 250px;
   position: sticky;
   height: fit-content;
   z-index: 50;
-  padding-left: 2.5rem!important;
+  padding-left: 2.5rem !important;
 }
 
 .main-content {
@@ -35,7 +36,7 @@
 .carousel-title {
   font-size: 4rem;
   margin-bottom: 2.5rem;
-  font-family:  "Bagel Fat One", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+  font-family: "Bagel Fat One", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
   text-align: center;
   color: #ff5fc7;
   margin-top: 0;
@@ -86,17 +87,19 @@
   margin-top: 1cm;
 }
 
-@media (max-width: 1160px) {
+@media (max-width: 1749px) {
   .home-container {
     flex-direction: column;
+    align-items: center;
   }
 
   .sidebar-wrapper {
     position: static;
     width: 100%;
-    max-width: 100%;
+    max-width: 80%;
     z-index: auto;
     margin-bottom: 2rem;
+    padding-left: 0px !important;
   }
 
   .main-content {
@@ -110,5 +113,21 @@
 
   .carousel-title {
     font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 604px) {
+  .sidebar-wrapper {
+    position: static;
+    width: 100%;
+    max-width: 100%;
+    min-width: auto;
+    margin-bottom: 1.5rem;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .home-container {
+    flex-direction: column;
   }
 }

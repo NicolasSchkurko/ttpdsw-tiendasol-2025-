@@ -17,7 +17,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 100vh;
+  min-height: 50vh;
 }
 
 .login-pres-card {
@@ -109,4 +109,49 @@
 
 .text-button:hover{
   color: #ff5fc7;
+}
+
+@media (max-width: 992px) {
+  .login-pres-card {
+    padding: 4rem 3rem;
+    width: 80%;
+  }
+
+  .login-title {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .login-pres-card {
+    padding: 3rem 2rem;
+    width: 90%;
+  }
+
+  .button {
+    padding: 1rem 2.5rem;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-pres-card {
+    width: 95%;
+    border-width: 1.5px;
+  }
+
+  .login-title {
+    font-size: 1.7rem;
+    text-align: center;
+  }
+
+  .form-group input {
+    font-size: 0.9rem;
+  }
+
+  .button {
+    max-width: 160px;
+    padding: 0.8rem 1.8rem;
+    font-size: 0.95rem;
+  }
 }

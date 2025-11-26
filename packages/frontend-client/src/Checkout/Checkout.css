@@ -205,8 +205,6 @@
   background-color: mediumseagreen;
 }
 
-/* === RESPONSIVE === */
-
 @media (max-width: 430px) {
 
   .checkout-table th:last-child,

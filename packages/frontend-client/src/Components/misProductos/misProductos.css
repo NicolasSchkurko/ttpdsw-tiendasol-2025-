@@ -65,7 +65,7 @@
   90% { opacity: 1; }
   100% { opacity: 0; }
 }
-/* Modal superpuesto para crear producto */
+
 .mis-productos-modal-overlay {
   position: fixed;
   top: 0;
@@ -100,7 +100,7 @@
   cursor: pointer;
   z-index: 10;
 }
-/* Estilo para el contenedor vacío y el botón de crear producto */
+
 .mis-productos-empty-container {
   display: flex;
   flex-direction: column;
@@ -149,4 +149,33 @@
   flex-wrap: wrap;
   gap: 24px;
   justify-content: center;
+}
+
+@media (max-width: 768px) {
+  .mis-productos-title {
+    font-size: 2.2rem;
+  }
+}
+
+@media (max-width: 450px) {
+  .mis-productos-title {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 350px) {
+  .mis-productos-title {
+    font-size: 1.5rem;
+  }
+
+  .mis-productos-list .card-vendedor {
+    width: 100%;
+    min-width: auto;
+    max-width: none;
+    height: auto;
+    min-height: auto;
+    max-height: none;
+    padding: rem;
+  }
+
 }

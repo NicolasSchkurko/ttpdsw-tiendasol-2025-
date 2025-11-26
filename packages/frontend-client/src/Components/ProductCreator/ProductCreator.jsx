@@ -5,7 +5,8 @@ import Card from "react-bootstrap/Card";
 import Col from "react-bootstrap/Col";
 import Row from "react-bootstrap/Row";
 import { useUser } from "../../Context/UserContext";
-import "./ProductCreator.css"; // Importamos el CSS
+import "./ProductCreator.css";
+import WarningAlert from "../Alerts/WarningAlert";
 
 export default function ProductCreator({ onCreado }) {
   const { usuario } = useUser();
@@ -19,6 +20,8 @@ export default function ProductCreator({ onCreado }) {
     vendedor: usuario ? usuario.id : "",
   });
   const [preview, setPreview] = useState(null);
+
+  const [mensajeWarning, setMensajeWarning] = useState("");
 
   if (!usuario) {
     return (
@@ -37,7 +40,7 @@ export default function ProductCreator({ onCreado }) {
       );
 
       if (validFiles.length !== files.length) {
-        alert("Una o más imágenes superan los 2MB");
+        setMensajeWarning("Una o más imágenes superan los 2MB");
         return;
       }
 
@@ -107,6 +110,11 @@ export default function ProductCreator({ onCreado }) {
 
   return (
     <Card className="productcreator-card">
+      
+      {mensajeWarning && (
+        <WarningAlert tipoMensaje={mensajeWarning} onClose={() => setMensajeWarning("")} />
+      )}
+
       <h3 className="productcreator-title">Crear Nuevo Producto</h3>
 
       <Form onSubmit={handleSubmit}>

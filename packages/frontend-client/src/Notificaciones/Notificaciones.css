@@ -22,3 +22,9 @@
 .leida {
   background-color: #b5b5b5;
 }
+
+@media (max-width: 575px) {
+  .notificaciones-container {
+    padding: 1rem!important;
+  }
+}

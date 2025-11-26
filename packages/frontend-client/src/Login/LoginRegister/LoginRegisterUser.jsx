@@ -125,8 +125,6 @@ export default function LoginRegister() {
           };
 
           login(usuarioNuevo);
-
-          alert("✅ Registro completado con éxito");
           navegate("/");
         } catch (error) {
           setError(error.message);

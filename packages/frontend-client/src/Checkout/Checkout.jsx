@@ -10,6 +10,7 @@ import WarningAlert from "../Components/Alerts/WarningAlert";
 
 export default function Checkout() {
   const [mensajeAlerta, setMensajeAlerta] = useState("");
+  
   const [mostrarAlerta, setMostrarAlerta] = useState(false);
 
   const [loading, setLoading] = useState(true);
@@ -50,7 +51,8 @@ export default function Checkout() {
 
   const handleConfirmar = () => {
     if (carrito.length === 0) {
-      alert("Tu carrito está vacío.");
+      setMensajeAlerta("Tu carrito está vacío.");
+      setMostrarAlerta(true)
       return;
     }
     setMostrarEntrega(true);

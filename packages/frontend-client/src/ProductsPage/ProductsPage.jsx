@@ -69,9 +69,7 @@ const ProductsPage = ({ appliedFilter}) => {
 
   return (
     <div className="products-page-wrapper">
-      {/* 2. CONTENEDOR FLEX: Divide el espacio restante en dos columnas */}
       <div className="home-container">
-        {/* Columna Izquierda: Filtros */}
         <aside className="sidebar-wrapper">
           <Filter
             productos={allProducts}
@@ -80,9 +78,7 @@ const ProductsPage = ({ appliedFilter}) => {
           />
         </aside>
 
-        {/* Columna Derecha: Productos y Paginación */}
         <main className="main-content">
-          {/* 1. TÍTULO: Arriba de todo, ocupando el ancho completo */}
           <h1 className="carousel-title">
             {appliedFilter
               ? `Resultados para "${appliedFilter}"`
@@ -91,14 +87,12 @@ const ProductsPage = ({ appliedFilter}) => {
 
           <ProductCarousel productos={visibleProducts} />
 
-          {/* Mensaje si no hay resultados */}
           {filteredProducts.length === 0 && !loading && (
             <p className="no-products-message">
               No se encontraron productos para tu búsqueda.
             </p>
           )}
 
-          {/* Paginación */}
           {filteredProducts.length > 0 && (
             <CustomPagination
               currentPage={page + 1}

@@ -21,6 +21,6 @@
   justify-content: center;
   justify-items: center;
 
-  max-width: calc(240px * 4 + 1.5rem * 3); /* 3 columnas + gaps */
+  max-width: calc(240px * 4 + 1.5rem * 3);
   margin: 0 auto;
 }

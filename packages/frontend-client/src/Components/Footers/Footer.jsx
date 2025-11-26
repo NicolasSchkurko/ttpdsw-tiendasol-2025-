@@ -12,7 +12,6 @@ const Footer = () => {
   return (
     <footer className="footer-model">
       <div className="footer-content">
-        {/* Sección de marca */}
         <div className="footer-section brand">
           <h2>Tienda Sol ☀️</h2>
           <p>
@@ -21,7 +20,6 @@ const Footer = () => {
           </p>
         </div>
 
-        {/* Sección de enlaces rápidos */}
         <div className="footer-section links">
           <h4>Enlaces útiles</h4>
           <ul>
@@ -40,7 +38,6 @@ const Footer = () => {
           </ul>
         </div>
 
-        {/* Sección de contacto */}
         <div className="footer-section contact">
           <h4>Contacto</h4>
           <p>
@@ -54,7 +51,6 @@ const Footer = () => {
           </p>
         </div>
 
-        {/* Redes sociales */}
         <div className="footer-section social">
           <h4>Seguinos</h4>
           <div className="social-icons">
