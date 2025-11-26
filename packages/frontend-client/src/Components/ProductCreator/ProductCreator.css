@@ -56,3 +56,9 @@
   transform: translate(2px, 2px);
   box-shadow: 1px 1px 0 black;
 }
+
+@media (max-width: 530px) {
+  .productcreator-card {
+    max-width: 90%;
+  }
+}
