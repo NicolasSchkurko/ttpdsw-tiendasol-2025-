@@ -1,5 +1,5 @@
 import axios from "axios";
-import { API_URL } from "../config"; // <--- Importamos la configuración segura
+import { API_URL } from "../config";
 
 const obtenerDatosVendedor = async (id) => {
   if (!id) return null;
@@ -13,13 +13,17 @@ const obtenerDatosVendedor = async (id) => {
 };
 
 const adaptarProducto = (p) => {
-  let imagen = "https://placehold.co/150x150?text=Sin+imagen";
+  let imagenes = [];
 
-  const foto = p.fotos?.[0];
-  const base64 = foto?.datos;
-
-  if (foto?.tipoMime && base64) {
-    imagen = `data:${foto.tipoMime};base64,${base64}`;
+  if (p.fotos && p.fotos.length > 0) {
+    imagenes = p.fotos.map(foto => {
+      if (foto?.tipoMime && foto?.datos) {
+        return `data:${foto.tipoMime};base64,${foto.datos}`;
+      }
+      return "https://placehold.co/150x150?text=Sin+imagen";
+    });
+  } else {
+    imagenes = ["https://placehold.co/150x150?text=Sin+imagen"];
   }
 
   return {
@@ -29,7 +33,8 @@ const adaptarProducto = (p) => {
     precio: p.precioUnitario,
     moneda: p.moneda,
     stock: p.stock,
-    img: imagen,
+    img: imagenes[0],
+    imagenes,
     disponible: p.disponible,
     categorias: p.categorias || [],
     categoria: p.categorias?.[0] || "Varios",

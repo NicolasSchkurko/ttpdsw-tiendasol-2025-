@@ -6,6 +6,8 @@ import { useCarrito } from "../../Context/CarritoContext";
 import { getProductById } from "../../Service/ProductosService";
 import ErrorLoading from "../ErrorLoading/ErrorLoading";
 import WarningAlert from "../Alerts/WarningAlert";
+import Carousel from "react-bootstrap/Carousel";
+import { SlControlPlay } from "react-icons/sl";
 
 const productoACarrito = (product, cantidad) => ({ ...product, cantidad });
 
@@ -79,12 +81,12 @@ export default function ProductDetail() {
 
   let precioFormateado;
   try {
-      precioFormateado = new Intl.NumberFormat("es-AR", {
-        style: "currency",
-        currency: codigoMoneda,
-      }).format(producto.precio);
+    precioFormateado = new Intl.NumberFormat("es-AR", {
+      style: "currency",
+      currency: codigoMoneda,
+    }).format(producto.precio);
   } catch (error) {
-      precioFormateado = `$ ${producto.precio}`; 
+    precioFormateado = `$ ${producto.precio}`;
   }
   const hayStock = producto.disponible && producto.stock > 0;
 
@@ -99,11 +101,38 @@ export default function ProductDetail() {
 
       <div className="product-detail-card">
         <div className="product-image-column">
-          <img
-            src={producto.img}
-            alt={`Producto ${producto.name}`}
-            className="product-detail-image"
-          />
+          {producto.imagenes && producto.imagenes.length > 1 ? (
+            <Carousel
+              controls={true}
+              indicators={false}
+              interval={5000}
+              pause="hover"
+              fade={false}
+              prevIcon={
+                <SlControlPlay
+                  className="custom-prev-icon"
+                  style={{ transform: "rotate(180deg)" }}
+                />
+              }
+              nextIcon={<SlControlPlay className="custom-next-icon" />}
+            >
+              {producto.imagenes.map((src, idx) => (
+                <Carousel.Item key={idx}>
+                  <img
+                    src={src}
+                    alt={`Producto ${producto.name} - imagen ${idx + 1}`}
+                    className="d-block w-100 product-detail-image"
+                  />
+                </Carousel.Item>
+              ))}
+            </Carousel>
+          ) : (
+            <img
+              src={producto.img}
+              alt={`Producto ${producto.name}`}
+              className="product-detail-image"
+            />
+          )}
         </div>
 
         <div className="product-info-column">
