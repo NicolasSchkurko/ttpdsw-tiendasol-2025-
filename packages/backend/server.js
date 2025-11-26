@@ -13,17 +13,21 @@ export class Server {
     this.app.use(express.json());
 
     this.app.use(morgan(":method :url :status - :response-time ms"));
+
+    // --- CORRECCIÓN CORS ---
+    // Usamos la variable de entorno de Railway. Si no existe, usamos "*" (permitir todo)
+    // para que no te bloquee mientras configuras.
     this.app.use(
       cors({
-        origin: "http://localhost:4000",
+        origin: process.env.FRONTEND_URL || "*", 
         methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
         credentials: true,
       }),
     );
 
-    app.use(express.static("public"));
+    this.app.use(express.static("public"));
 
-    // 2. Llamamos a las funciones para que configuren la app
+    // Configuración de HealthCheck y Swagger
     setupHealthCheck(this.app);
     setupSwagger(this.app);
   }
@@ -37,10 +41,13 @@ export class Server {
   }
 
   launch() {
-    this.app.listen(this.port, () => {
-      console.log(`Servidor corriendo en http://localhost:${this.port}`);
+    // --- CORRECCIÓN ERROR 502 (CRUCIAL) ---
+    // Agregamos "0.0.0.0" para abrir el servidor a internet.
+    // Sin esto, Railway rechaza la conexión.
+    this.app.listen(this.port, "0.0.0.0", () => {
+      console.log(`🚀 Servidor corriendo en puerto ${this.port}`);
       console.log(
-        `Documentación de API disponible en http://localhost:${this.port}/api-docs`,
+        `📄 Documentación disponible en http://localhost:${this.port}/api-docs`,
       );
     });
   }

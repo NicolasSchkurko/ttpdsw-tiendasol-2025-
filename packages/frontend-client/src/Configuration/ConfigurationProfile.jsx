@@ -8,7 +8,6 @@ import { useNavigate } from "react-router-dom";
 import { useEffect } from "react";
 import Spinner from "react-bootstrap/Spinner";
 import Pedidos from "../Components/Pedido/Pedidos";
-import ProductCreator from "../Components/ProductCreator/ProductCreator";
 
 export default function ConfigurationProfile() {
   const { usuario } = useUser();
@@ -38,13 +37,13 @@ export default function ConfigurationProfile() {
     <Container className="my-4">
       <div className="text-center mb-4">
         <Image
-          src="images/DefaultUserIcon.png"
+          src="images/Icons/DefaultUserIcon.png"
           roundedCircle
           style={{
             width: "8rem",
             height: "8rem",
             objectFit: "cover",
-            border: "5px solid #007bff",
+            border: "5px solid #ffd600",
           }}
           className="mb-3 shadow-sm"
         />
@@ -59,7 +58,8 @@ export default function ConfigurationProfile() {
         style={{
           backgroundColor: "white",
           borderRadius: "12px",
-          boxShadow: "0 4px 15px rgba(0, 0, 0, 0.3)",
+          border: "2px solid black",
+          boxShadow: "3px 3px 0px black",
         }}
       >
         <Tabs defaultActiveKey="pedido" id="fill-tab" className="mb-3" fill>
@@ -69,7 +69,7 @@ export default function ConfigurationProfile() {
             style={{
               backgroundColor: "white",
               borderRadius: "10px",
-              boxShadow: "0 4px 15px rgba(0, 0, 0, 0.12)",
+              border: "1px solid black",
             }}
           >
             <Pedidos usuario={usuario} />
@@ -78,7 +78,10 @@ export default function ConfigurationProfile() {
           <Tab
             eventKey="profile"
             title="Perfil"
-            style={{ backgroundColor: "white", borderRadius: "10px" }}
+            style={{
+              backgroundColor: "white",
+              borderRadius: "10px"
+            }}
           >
             <UserCard />
           </Tab>

@@ -13,7 +13,6 @@ const Tienda = () => {
 
   return (
     <div className="tienda-contenedor">
-      {/* Pestañas superiores */}
       <div className="ventas-tabs">
         <button
           className={pestañaActiva === "pedidos" ? "activo" : ""}
@@ -29,29 +28,26 @@ const Tienda = () => {
         </button>
       </div>
 
-      {/* Panel de contenido */}
       <div className="ventas-panel">
         {pestañaActiva === "pedidos" && (
           <div className="panel-pedidos">
-            {/* Panel lateral con leyenda y selector */}
             <aside className="tienda-sidebar">
               <h4>Pedidos</h4>
               <ul className="estado-leyenda">
                 <li>
-                  <span className="estado-dot pendiente"></span> pendientes
+                  <span className="estado-dot pendiente"></span> Pendientes
                 </li>
                 <li>
-                  <span className="estado-dot confirmados"></span> confirmados
+                  <span className="estado-dot en-preparacion"></span> En proceso
                 </li>
                 <li>
-                  <span className="estado-dot en-preparacion"></span> en
-                  preparación
+                  <span className="estado-dot confirmados"></span> Enviados
                 </li>
                 <li>
-                  <span className="estado-dot rechazado"></span> rechazados
+                  <span className="estado-dot rechazado"></span> Rechazados
                 </li>
                 <li>
-                  <span className="estado-dot realizado"></span> realizados
+                  <span className="estado-dot realizado"></span> Entregados
                 </li>
               </ul>
 
@@ -63,15 +59,15 @@ const Tienda = () => {
                   onChange={(e) => setFiltroEstado(e.target.value)}
                 >
                   <option value="pendiente">Pendientes</option>
-                  <option value="entregado">Entregados</option>
                   <option value="en_proceso">En proceso</option>
-                  <option value="cancelado">Cancelados</option>
                   <option value="enviado">Enviados</option>
+                  <option value="entregado">Entregados</option>
+                  <option value="cancelado">Cancelados</option>
+                  
                 </select>
               </div>
             </aside>
 
-            {/* Listado de pedidos */}
             <div className="panel-pedidos-listado">
               <Pedidos
                 usuario={usuario}
@@ -86,7 +82,9 @@ const Tienda = () => {
           <div className="panel-productos">
             <div className="productos-header">
               <h4>🛍️ Mis productos</h4>
-              <button onClick={() => setMostrarCreator(true)}>
+              <button 
+              className="boton"
+                onClick={() => setMostrarCreator(true)}>
                 Crear nuevo producto
               </button>
             </div>
@@ -97,12 +95,11 @@ const Tienda = () => {
                   onClick={() => setMostrarCreator(false)}
                   className="cerrar-modal"
                 >
-                  ✖
+                  ❌
                 </button>
                 <ProductCreator />
               </div>
             )}
-
             <MisProductos />
           </div>
         )}

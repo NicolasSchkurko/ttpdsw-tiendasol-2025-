@@ -1,10 +1,11 @@
 import axios from "axios";
+import { API_URL } from "../config"; // <--- Importamos la configuración segura
 
 // --- HELPER: Obtener datos del vendedor desde la API de Usuarios ---
 const obtenerDatosVendedor = async (id) => {
   if (!id) return null;
   try {
-    const res = await axios.get(`http://localhost:3000/api/usuarios/${id}`);
+    const res = await axios.get(`${API_URL}/usuarios/${id}`);
     return res.data;
   } catch (error) {
     console.warn(`No se pudo obtener info del vendedor ${id}`, error.message);
@@ -16,12 +17,12 @@ const obtenerDatosVendedor = async (id) => {
 const adaptarProducto = (p) => {
   let imagen = "https://placehold.co/150x150?text=Sin+imagen";
 
-        const foto = p.fotos?.[0];
-        const base64 = foto?.datos;
+  const foto = p.fotos?.[0];
+  const base64 = foto?.datos;
 
-        if (foto?.tipoMime && base64) {
-            imagen = `data:${foto.tipoMime};base64,${base64}`;
-        }
+  if (foto?.tipoMime && base64) {
+    imagen = `data:${foto.tipoMime};base64,${base64}`;
+  }
 
   return {
     id: p.id,
@@ -41,7 +42,6 @@ const adaptarProducto = (p) => {
 
 // --- HELPER: Enriquecedor ---
 const enriquecerConVendedor = async (prod) => {
-  // Solo buscamos si tenemos ID pero no tenemos Nombre
   if (prod.vendedorId && prod.vendedor === "Desconocido") {
     const vendedorData = await obtenerDatosVendedor(prod.vendedorId);
     if (vendedorData) {
@@ -53,35 +53,35 @@ const enriquecerConVendedor = async (prod) => {
 
 // --- FUNCIONES PRINCIPALES ---
 
-// 1. Actualizar producto (precio, stock)
+// 1. Actualizar producto
 const updateProducto = async (id, cambios) => {
-    try {
-        const res = await axios.put(`http://localhost:3000/api/productos/${id}`, cambios);
-        return res.data;
-    } catch (error) {
-        throw new Error('No se pudo actualizar el producto: ' + error.message);
-    }
+  try {
+    const res = await axios.put(`${API_URL}/productos/${id}`, cambios);
+    return res.data;
+  } catch (error) {
+    throw new Error("No se pudo actualizar el producto: " + error.message);
+  }
 };
 
 // 2. Eliminar producto
 const deleteProducto = async (id) => {
-    try {
-        await axios.delete(`http://localhost:3000/api/productos/${id}`);
-        return true;
-    } catch (error) {
-        throw new Error('No se pudo eliminar el producto: ' + error.message);
-    }
+  try {
+    await axios.delete(`${API_URL}/productos/${id}`);
+    return true;
+  } catch (error) {
+    throw new Error("No se pudo eliminar el producto: " + error.message);
+  }
 };
 
 // 3. GET ALL
 const getProductsSlowly = async () => {
   try {
-    const res = await axios.get("http://localhost:3000/api/productos");
+    const res = await axios.get(`${API_URL}/productos`);
     const data = res.data;
 
     const productosBasicos = data.items.map(adaptarProducto);
     const productosCompletos = await Promise.all(
-      productosBasicos.map(enriquecerConVendedor),
+      productosBasicos.map(enriquecerConVendedor)
     );
 
     return productosCompletos;
@@ -93,7 +93,7 @@ const getProductsSlowly = async () => {
 
 // 4. GET BY ID
 const getProductById = async (id) => {
-  const res = await axios.get(`http://localhost:3000/api/productos/${id}`);
+  const res = await axios.get(`${API_URL}/productos/${id}`);
   const p = res.data;
   const prodAdaptado = adaptarProducto(p);
   return await enriquecerConVendedor(prodAdaptado);
@@ -101,26 +101,26 @@ const getProductById = async (id) => {
 
 // 5. Crear Pedido
 const crearPedido = async (pedidoJson) => {
-    try {
-        const respuesta = await axios.post('http://localhost:3000/api/pedidos', pedidoJson, {
-            headers: { 'Cache-Control': 'no-cache' }
-        });
-        return 'Datos de entrega guardados correctamente.';
-    } catch (error) {
-        return 'Hubo un error al guardar el pedido: ' + error.message;
-    }
+  try {
+    const respuesta = await axios.post(`${API_URL}/pedidos`, pedidoJson, {
+      headers: { "Cache-Control": "no-cache" },
+    });
+    return "Datos de entrega guardados correctamente.";
+  } catch (error) {
+    return "Hubo un error al guardar el pedido: " + error.message;
+  }
 };
 
 // 6. Productos por Vendedor
 const getProductosPorVendedor = async (vendedorId) => {
   try {
     const res = await axios.get(
-      `http://localhost:3000/api/productos?vendedorId=${vendedorId}`,
+      `${API_URL}/productos?vendedorId=${vendedorId}`
     );
     const data = res.data;
     const productosBasicos = data.items.map(adaptarProducto);
     const productosCompletos = await Promise.all(
-      productosBasicos.map(enriquecerConVendedor),
+      productosBasicos.map(enriquecerConVendedor)
     );
     return productosCompletos;
   } catch (error) {
@@ -129,5 +129,11 @@ const getProductosPorVendedor = async (vendedorId) => {
   }
 };
 
-
-export { getProductsSlowly, getProductById, crearPedido, getProductosPorVendedor, updateProducto, deleteProducto };
+export {
+  getProductsSlowly,
+  getProductById,
+  crearPedido,
+  getProductosPorVendedor,
+  updateProducto,
+  deleteProducto,
+};

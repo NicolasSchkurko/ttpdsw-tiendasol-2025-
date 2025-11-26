@@ -15,8 +15,8 @@ export default function UserCard() {
           maxWidth: "400px",
           width: "100%",
           backgroundColor: "white",
-          boxShadow: "0 4px 15px rgba(0, 0, 0, 0.1)", // sombra suave
           borderRadius: "10px",
+          border: "1px solid black",
         }}
       >
         <Card.Body className="text-center">

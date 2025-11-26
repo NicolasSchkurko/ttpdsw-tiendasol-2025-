@@ -49,8 +49,8 @@
   top: 30px;
   left: 50%;
   transform: translateX(-50%);
-  background: #ffb347;
-  color: #fff;
+  background: white;
+  color: black;
   padding: 1rem 2rem;
   border-radius: 8px;
   box-shadow: 0 2px 8px rgba(0,0,0,0.15);
@@ -138,8 +138,8 @@
 
 .mis-productos-title {
   font-family: "Bagel Fat One", cursive;
-  font-size: 2.2rem;
-  color: #af672c;
+  font-size: 3rem;
+  color: #ff5fc7;
   margin-bottom: 24px;
   text-align: center;
 }
@@ -149,11 +149,4 @@
   flex-wrap: wrap;
   gap: 24px;
   justify-content: center;
-}
-
-.mis-productos-empty {
-  color: #af672c;
-  font-size: 1.2rem;
-  text-align: center;
-  margin-top: 32px;
 }

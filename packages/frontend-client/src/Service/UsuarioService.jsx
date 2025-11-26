@@ -1,10 +1,10 @@
 import axios from "axios";
-// ELIMINADO: import usuarios from "../Mockdata/Usuarios.jsx"; 
+import { API_URL } from "../config"; // <--- Importamos la configuración segura
 
 // 1. AHORA ESTA FUNCIÓN PIDE A LA API REAL
 const getUserById = async (idUser) => {
   try {
-    const response = await axios.get(`http://localhost:3000/api/usuarios/${idUser}`);
+    const response = await axios.get(`${API_URL}/usuarios/${idUser}`);
     return response.data;
   } catch (error) {
     console.error("Error al obtener usuario por ID:", error);
@@ -16,7 +16,7 @@ const getUsers = () =>
   new Promise((resolve, reject) => {
     setTimeout(async () => {
       try {
-        const response = await axios.get("http://localhost:3000/api/usuarios");
+        const response = await axios.get(`${API_URL}/usuarios`);
         resolve(response.data.items);
       } catch (error) {
         reject(error);
@@ -27,23 +27,22 @@ const getUsers = () =>
 const loginUsuario = async (email, password) => {
   try {
     const response = await axios.post(
-      "http://localhost:3000/api/usuarios/login",
+      `${API_URL}/usuarios/login`,
       {
         email,
         password,
-      },
+      }
     );
 
-    return response.data; 
+    return response.data;
   } catch (error) {
-    return null; 
+    return null;
   }
 };
 
 const creacionUsuario = async (nombre, email, password, telefono, tipo) => {
   try {
-    // Quitamos el setTimeout artificial si quieres que sea rápido
-    const response = await axios.post("http://localhost:3000/api/usuarios", {
+    const response = await axios.post(`${API_URL}/usuarios`, {
       nombre,
       password,
       email,
@@ -66,11 +65,10 @@ const creacionUsuario = async (nombre, email, password, telefono, tipo) => {
 
 const usernameYaExistente = async (newUserName) => {
   const listaUsuarios = await getUsers();
-  // Asegúrate de que listaUsuarios sea un array antes de usar .some
   if (!Array.isArray(listaUsuarios)) return false;
-  
+
   return listaUsuarios.some(
-    (u) => u.nombre.toLowerCase() === newUserName.toLowerCase(),
+    (u) => u.nombre.toLowerCase() === newUserName.toLowerCase()
   );
 };
 
@@ -79,7 +77,7 @@ const emailYaExistente = async (newEmail) => {
   if (!Array.isArray(listaUsuarios)) return false;
 
   return listaUsuarios.some(
-    (u) => u.email.toLowerCase() === newEmail.toLowerCase(),
+    (u) => u.email.toLowerCase() === newEmail.toLowerCase()
   );
 };
 

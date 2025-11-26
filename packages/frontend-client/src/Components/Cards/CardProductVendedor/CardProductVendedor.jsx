@@ -44,7 +44,7 @@ function CardProductVendedor({ item, onUpdate, onDelete }) {
         <div className="card-vendedor-modal-overlay">
           <div className="card-vendedor-modal card-vendedor-modal-center">
             <h3 className="card-vendedor-modal-title">¿Seguro que querés eliminar esta publicación?</h3>
-            <div className="card-vendedor-modal-btns">
+            <div className="card-vendedor-actions">
               <button onClick={handleCancelDelete} className="card-vendedor-modal-cancel">Cancelar</button>
               <button onClick={handleConfirmDelete} className="card-vendedor-modal-delete">Eliminar</button>
             </div>
