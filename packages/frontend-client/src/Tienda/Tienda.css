@@ -133,3 +133,55 @@
 .selector-estado select:hover{
   border-color: #ffd600;
 }
+
+.productos-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.productos-header h4 {
+  margin: 0;
+}
+
+.productos-header .boton {
+  margin-left: auto;
+}
+
+.modal-producto {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.modal-producto .productcreator-card {
+  position: relative;
+  z-index: 10000;
+}
+
+.cerrar-modal {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(0, 0, 0, 0.634);
+  border-radius: 3rem;
+  border: none;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #fff;
+  cursor: pointer;
+  z-index: 10001;
+}
+
+.cerrar-modal:hover {
+  color: #ffd600;
+}
+

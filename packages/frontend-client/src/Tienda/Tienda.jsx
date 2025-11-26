@@ -82,7 +82,9 @@ const Tienda = () => {
           <div className="panel-productos">
             <div className="productos-header">
               <h4>🛍️ Mis productos</h4>
-              <button onClick={() => setMostrarCreator(true)}>
+              <button 
+              className="boton"
+                onClick={() => setMostrarCreator(true)}>
                 Crear nuevo producto
               </button>
             </div>
@@ -93,12 +95,11 @@ const Tienda = () => {
                   onClick={() => setMostrarCreator(false)}
                   className="cerrar-modal"
                 >
-                  ✖
+                  ❌
                 </button>
                 <ProductCreator />
               </div>
             )}
-
             <MisProductos />
           </div>
         )}

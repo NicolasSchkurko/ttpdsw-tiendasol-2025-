@@ -5,6 +5,7 @@ import Card from "react-bootstrap/Card";
 import Col from "react-bootstrap/Col";
 import Row from "react-bootstrap/Row";
 import { useUser } from "../../Context/UserContext";
+import "./ProductCreator.css"; // Importamos el CSS
 
 export default function ProductCreator({ onCreado }) {
   const { usuario } = useUser();
@@ -20,7 +21,11 @@ export default function ProductCreator({ onCreado }) {
   const [preview, setPreview] = useState(null);
 
   if (!usuario) {
-    return <div style={{ padding: '2rem', textAlign: 'center', color: '#dc3545' }}>Debes estar logueado para crear productos.</div>;
+    return (
+      <div className="productcreator-error">
+        Debes estar logueado para crear productos.
+      </div>
+    );
   }
 
   const handleChange = (e) => {
@@ -28,7 +33,7 @@ export default function ProductCreator({ onCreado }) {
 
     if (name === "imagenes" && files && files.length > 0) {
       const validFiles = Array.from(files).filter(
-        (file) => file.size <= 2 * 1024 * 1024,
+        (file) => file.size <= 2 * 1024 * 1024
       );
 
       if (validFiles.length !== files.length) {
@@ -57,57 +62,52 @@ export default function ProductCreator({ onCreado }) {
     formData.append("precioUnitario", producto.precio);
     formData.append("stock", producto.stock);
     formData.append("vendedorId", producto.vendedor);
-    
-    // CORRECCIÓN 1 y 2: Ajuste de moneda y agregado de disponible
-    formData.append("moneda", "ARG");
-    formData.append("disponible", "true"); 
 
-    // Verificamos que imgFiles exista antes de recorrerlo
+    formData.append("moneda", "ARG");
+    formData.append("disponible", "true");
+
     if (producto.imgFiles) {
-        producto.imgFiles.forEach((file) => {
-            formData.append("imagenes", file);
-        });
+      producto.imgFiles.forEach((file) => {
+        formData.append("imagenes", file);
+      });
     }
 
     try {
-        const res = await fetch(
-            "http://localhost:3000/api/productos/con-imagenes",
-            {
-                method: "POST",
-                body: formData,
-            },
-        );
-
-        if (res.ok) {
-            if (onCreado) onCreado();
-            
-            // CORRECCIÓN 3: Reseteo correcto de las variables
-            setProducto({
-                name: "",
-                categoria: "",
-                imgFiles: [], // Importante: usar imgFiles (plural) y array vacío
-                precio: "",
-                descripcion: "",
-                stock: "",
-                vendedor: usuario.id,
-            });
-            setPreview(null);
-            
-            // Truco rápido para limpiar el input visual del archivo si no usas useRef
-            const fileInput = document.querySelector('input[type="file"]');
-            if (fileInput) fileInput.value = "";
-            
-        } else {
-            console.error("Error al crear el producto");
+      const res = await fetch(
+        "http://localhost:3000/api/productos/con-imagenes",
+        {
+          method: "POST",
+          body: formData,
         }
+      );
+
+      if (res.ok) {
+        if (onCreado) onCreado();
+
+        setProducto({
+          name: "",
+          categoria: "",
+          imgFiles: [],
+          precio: "",
+          descripcion: "",
+          stock: "",
+          vendedor: usuario.id,
+        });
+        setPreview(null);
+
+        const fileInput = document.querySelector('input[type="file"]');
+        if (fileInput) fileInput.value = "";
+      } else {
+        console.error("Error al crear el producto");
+      }
     } catch (err) {
-        console.error("Error al enviar el producto:", err);
+      console.error("Error al enviar el producto:", err);
     }
-};
+  };
 
   return (
-    <Card className="p-4 shadow" style={{ maxWidth: "600px", margin: "auto" }}>
-      <h3 className="text-center mb-4">Crear Nuevo Producto</h3>
+    <Card className="productcreator-card">
+      <h3 className="productcreator-title">Crear Nuevo Producto</h3>
 
       <Form onSubmit={handleSubmit}>
         <Form.Group className="mb-3">
@@ -192,26 +192,20 @@ export default function ProductCreator({ onCreado }) {
         </Form.Group>
 
         {preview && (
-          <div className="text-center mb-3 d-flex flex-wrap gap-2 justify-content-center">
+          <div className="productcreator-preview">
             {preview.map((src, idx) => (
               <img
                 key={idx}
                 src={src}
                 alt={`Vista previa ${idx + 1}`}
-                style={{
-                  width: "120px",
-                  height: "120px",
-                  objectFit: "cover",
-                  borderRadius: "8px",
-                  border: "2px solid #ddd",
-                }}
+                className="productcreator-preview-img"
               />
             ))}
           </div>
         )}
 
         <div className="text-center">
-          <Button type="submit" variant="primary">
+          <Button type="submit" className="productcreator-button">
             Crear producto
           </Button>
         </div>
