@@ -108,7 +108,25 @@ export default function Entrega({ carrito, usuario, limpiarCarrito }) {
           </div>
         ))}
 
+
         {mensajeError && <AlertError tipoError={mensajeError} />}
+        {mensajeExito && (
+          <div style={{
+            position: "fixed",
+            top: 20,
+            left: "50%",
+            transform: "translateX(-50%)",
+            background: "#4caf50",
+            color: "white",
+            padding: "12px 24px",
+            borderRadius: "8px",
+            fontWeight: 600,
+            zIndex: 9999,
+            boxShadow: "0 2px 8px rgba(0,0,0,0.15)"
+          }}>
+            {mensajeExito}
+          </div>
+        )}
 
         <button type="submit" className="entrega-button">
           Confirmar Compra
