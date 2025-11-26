@@ -1,4 +1,4 @@
-.pedido-container{
+.pedidos-container {
   padding: 1rem;
   margin: 2px auto;
 }
@@ -49,4 +49,111 @@
   gap: 1rem;
   margin-top: 1rem;
   padding-left: 1rem;
+}
+
+.btn-accion {
+  padding: 0.4rem 0.8rem;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 2px solid black;
+  box-shadow: 2px 2px 0 black;
+  transition: all 0.2s ease;
+}
+
+.btn-warning {
+  background-color: #ffd600;
+  color: black;
+}
+
+.btn-warning:hover {
+  background-color: #e6c200;
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 black;
+}
+
+.btn-danger {
+  background-color: #ff3f3f;
+  color: white;
+}
+
+.btn-danger:hover {
+  background-color: #e64a4a;
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 black;
+}
+
+.btn-primary {
+  background-color: #00d0ff;
+  color: black;
+}
+
+.btn-primary:hover {
+  background-color: #00a8cc;
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 black;
+}
+
+.btn-success {
+  background-color: #3ed443;
+  color: white;
+}
+
+.btn-success:hover {
+  background-color: #3e8e41;
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 black;
+}
+
+.pedido-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+}
+
+.pedido-vacio {
+  text-align: center;
+  padding: 2rem;
+  font-style: italic;
+  color: #555;
+}
+
+.pedido-cargando {
+  text-align: center;
+  padding: 1rem;
+  color: #777;
+}
+
+/* Estado pendiente */
+.estado-pendiente {
+  color: #ffd600; /* naranja */
+  font-weight: 600;
+}
+
+/* Estado en proceso */
+.estado-en_proceso {
+  color: #00d0ff; /* celeste */
+  font-weight: 600;
+}
+
+/* Estado enviado */
+.estado-enviado {
+  color: #ff5fc7; /* verde */
+  font-weight: 600;
+}
+
+/* Estado cancelado */
+.estado-cancelado {
+  color: #ff3f3f; /* rojo */
+  font-weight: 600;
+  text-decoration: line-through;
+}
+
+/* Estado confirmado */
+.estado-entregado {
+  color: #3ed443; /* violeta */
+  font-weight: 600;
 }

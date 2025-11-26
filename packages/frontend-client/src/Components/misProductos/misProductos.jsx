@@ -19,7 +19,6 @@ function MisProductos() {
   const [showSuccess, setShowSuccess] = useState(false);
   const [successMsg, setSuccessMsg] = useState("");
 
-  // Elimina producto en la DB y refresca la lista
   const handleDeleteProducto = async (id) => {
     try {
       await deleteProducto(id);
@@ -34,14 +33,14 @@ function MisProductos() {
       console.error('No se pudo eliminar el producto.', err);
     }
   };
-  // Actualiza producto en la DB y refresca la lista
+
   const handleUpdateProducto = async (productoEditado) => {
     try {
       await updateProducto(productoEditado.id, {
         precioUnitario: productoEditado.precio,
         stock: productoEditado.stock
       });
-      // Refresca la lista
+
       if (usuario && usuario.id) {
         const nuevos = await getProductosPorVendedor(usuario.id);
         setProductos(nuevos);
@@ -54,13 +53,12 @@ function MisProductos() {
     }
   };
 
-  // Mostrar mensaje superpuesto y cerrar modal
   const handleProductoCreado = () => {
     setShowCreator(false);
     setSuccessMsg("¡Publicación creada con éxito!");
     setShowSuccess(true);
     setTimeout(() => setShowSuccess(false), 2500);
-    // Opcional: refrescar productos
+
     if (usuario && usuario.id) {
       getProductosPorVendedor(usuario.id).then(setProductos);
     }
@@ -105,14 +103,6 @@ function MisProductos() {
                 />
               ))
             )}
-          </div>
-          <div style={{ display: 'flex', justifyContent: 'center', margin: '2rem 0 1.5rem 0' }}>
-            <button
-              className="mis-productos-nuevo-btn"
-              onClick={() => setShowCreator(true)}
-            >
-              Crear nueva publicación
-            </button>
           </div>
           <Paginacion
             currentPage={pagina}

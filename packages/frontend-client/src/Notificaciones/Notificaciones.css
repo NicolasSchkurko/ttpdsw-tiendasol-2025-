@@ -10,16 +10,15 @@
 
 .notificacion {
   border: 2px solid black;
-  background-color: rgb(235, 235, 235)!important;
   border-radius: 6px;
   padding: 1rem;
   margin-bottom: 1rem;
 }
 
 .no-leida {
-  background-color: #fff3cd;
+  background-color: #f1f1f1;
 }
 
 .leida {
-  background-color: #f8f9fa;
+  background-color: #b5b5b5;
 }
