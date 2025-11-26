@@ -6,20 +6,24 @@ import { TipoUsuario } from "../../utils/enums";
 import { Link } from "react-router-dom";
 import { loginUsuario } from "../../Service/UsuarioService";
 import Spinner from "react-bootstrap/Spinner";
+import WarningAlert from "../../Components/Alerts/WarningAlert";
 
 export default function LoginPresentation() {
+  const [errorMsg, setErrorMsg] = useState("");
   const navigate = useNavigate();
   const { login } = useUser();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const [showAlert, setShowAlert] = useState(false);
 
   const handleLogin = async (e) => {
     e.preventDefault();
 
     if (email.trim() === "" || password.trim() === "") {
-      alert("Por favor completá todos los campos.");
+      setErrorMsg("Por favor completá todos los campos.");
+      setShowAlert(true)
       return;
     }
 
@@ -31,7 +35,8 @@ export default function LoginPresentation() {
       const usuarioEncontrado = usuarioEncontradoDB.usuario;
 
       if (!usuarioEncontrado) {
-        alert("Email o contraseña incorrectos.");
+        setErrorMsg("Email o contraseña incorrectos.");
+        setShowAlert(true)
         setLoading(false);
         return;
       }
@@ -46,8 +51,8 @@ export default function LoginPresentation() {
 
       navigate("/");
     } catch (error) {
-      console.error("Error en el login:", error);
-      alert("Hubo un problema con el servidor. Intentalo más tarde.");
+      setErrorMsg("Hubo un problema con el servidor. Intentalo más tarde.");
+      setShowAlert(true)
     } finally {
       setLoading(false);
     }
@@ -57,6 +62,13 @@ export default function LoginPresentation() {
     <div className="login-pres-container">
       <div className="login-pres-card">
         <h2 className="login-title">Ingrese a su cuenta</h2>
+
+        {showAlert && (
+          <WarningAlert
+            tipoMensaje={errorMsg}
+            onClose={() => setShowAlert(false)}
+          />
+        )}
 
         {loading ? (
           <div className="spinner-fullscreen">
