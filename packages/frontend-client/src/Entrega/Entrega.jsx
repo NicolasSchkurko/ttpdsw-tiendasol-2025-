@@ -2,10 +2,12 @@ import { useState } from "react";
 import "./Entrega.css";
 import { useNavigate } from "react-router-dom";
 import { crearPedido } from "../Service/PedidosService"; 
-import AlertError from "../Components/Alerts/ErrorAlert"; 
+import AlertError from "../Components/Alerts/ErrorAlert";
+// Mensaje de éxito simple
 
 export default function Entrega({ carrito, usuario, limpiarCarrito }) {
   const [mensajeError, setMensajeError] = useState("");
+  const [mensajeExito, setMensajeExito] = useState("");
   const [formData, setFormData] = useState({
     calle: "",
     altura: "",
@@ -58,9 +60,12 @@ export default function Entrega({ carrito, usuario, limpiarCarrito }) {
 
     try {
       const respuesta = await crearPedido(pedido);
-      alert(respuesta.message || "Pedido creado correctamente.");
+      setMensajeExito(respuesta.message || "Pedido creado correctamente.");
       limpiarCarrito();
-      navigate("/");
+      setTimeout(() => {
+        setMensajeExito("");
+        navigate("/");
+      }, 2000);
     } catch (error) {
       console.error("Error al crear el pedido:", error);
       setMensajeError(
@@ -99,7 +104,25 @@ export default function Entrega({ carrito, usuario, limpiarCarrito }) {
           </div>
         ))}
 
+
         {mensajeError && <AlertError tipoError={mensajeError} />}
+        {mensajeExito && (
+          <div style={{
+            position: "fixed",
+            top: 20,
+            left: "50%",
+            transform: "translateX(-50%)",
+            background: "#4caf50",
+            color: "white",
+            padding: "12px 24px",
+            borderRadius: "8px",
+            fontWeight: 600,
+            zIndex: 9999,
+            boxShadow: "0 2px 8px rgba(0,0,0,0.15)"
+          }}>
+            {mensajeExito}
+          </div>
+        )}
 
         <button type="submit" className="entrega-button">
           Confirmar Compra
