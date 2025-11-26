@@ -3,6 +3,8 @@ import Container from "react-bootstrap/Container";
 import Accordion from "react-bootstrap/Accordion";
 import Spinner from "react-bootstrap/Spinner";
 
+import AlertError from "../../Components/Alerts/ErrorAlert";
+
 import {
   buscarPedidosDeUsuario,
   buscarPedidosDeVendedor,
@@ -20,6 +22,8 @@ export default function Pedidos({
   const [loading, setLoading] = useState(true);
   const [detalles, setDetalles] = useState({});
 
+  const [mensajeError, setMensajeError] = useState("");
+  
   useEffect(() => {
     if (usuario?.id) {
       cargarPedidos();
@@ -63,12 +67,12 @@ export default function Pedidos({
 
       const mensajeBack = error.response?.data?.message || error.message;
       if (mensajeBack && mensajeBack.includes("No puede ser cambiado")) {
-        alert(
+        setMensajeError(
           "El estado actual del pedido no permite realizar esta acción (posiblemente ya fue modificado). Se actualizará la lista."
         );
         cargarPedidos();
       } else {
-        alert("No se pudo actualizar el estado del pedido.");
+        setMensajeError("No se pudo actualizar el estado del pedido.");
       }
     }
   };
@@ -98,6 +102,11 @@ export default function Pedidos({
 
   return (
     <Container className="pedidos-container">
+      
+      {mensajeError && (
+        <AlertError tipoMensaje={mensajeError} onClose={() => setMensajeError("")} />
+      )}
+      
       <Accordion alwaysOpen>
         {pedidosFiltrados.map((pedido, index) => (
           <Accordion.Item

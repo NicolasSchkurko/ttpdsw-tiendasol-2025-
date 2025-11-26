@@ -3,9 +3,11 @@ import "./Entrega.css";
 import { useNavigate } from "react-router-dom";
 import { crearPedido } from "../Service/PedidosService"; 
 import AlertError from "../Components/Alerts/ErrorAlert"; 
+import SuccessAlert from "../Components/Alerts/AlertSuccess";
 
 export default function Entrega({ carrito, usuario, limpiarCarrito }) {
   const [mensajeError, setMensajeError] = useState("");
+  const [mensajeSuccess, setMensajeSuccess] = useState("");
   const [formData, setFormData] = useState({
     calle: "",
     altura: "",
@@ -58,9 +60,9 @@ export default function Entrega({ carrito, usuario, limpiarCarrito }) {
 
     try {
       const respuesta = await crearPedido(pedido);
-      alert(respuesta.message || "Pedido creado correctamente.");
+      setMensajeSuccess(respuesta.message || "Pedido creado correctamente.");
       limpiarCarrito();
-      navigate("/");
+      setTimeout(() => navigate("/"), 1500);
     } catch (error) {
       console.error("Error al crear el pedido:", error);
       setMensajeError(
@@ -72,6 +74,13 @@ export default function Entrega({ carrito, usuario, limpiarCarrito }) {
   return (
     <div className="entrega-container">
       <h2 className="entrega-title">Datos de Entrega</h2>
+
+      {mensajeSuccess && (
+        <SuccessAlert
+          tipoMensaje={mensajeSuccess}
+          onClose={() => setMensajeSuccess("")}
+        />
+      )}
 
       <form className="entrega-form" onSubmit={handleSubmit}>
         {[
