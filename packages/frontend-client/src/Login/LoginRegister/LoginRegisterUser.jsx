@@ -121,7 +121,7 @@ export default function LoginRegister() {
             nombre: username,
             email,
             telefono,
-            rol: "comprador",
+            rol,
           };
 
           login(usuarioNuevo);

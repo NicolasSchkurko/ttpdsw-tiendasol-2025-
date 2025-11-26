@@ -1,7 +1,5 @@
 import axios from "axios";
-// ELIMINADO: import usuarios from "../Mockdata/Usuarios.jsx"; 
 
-// 1. AHORA ESTA FUNCIÓN PIDE A LA API REAL
 const getUserById = async (idUser) => {
   try {
     const response = await axios.get(`http://localhost:3000/api/usuarios/${idUser}`);
@@ -42,7 +40,6 @@ const loginUsuario = async (email, password) => {
 
 const creacionUsuario = async (nombre, email, password, telefono, tipo) => {
   try {
-    // Quitamos el setTimeout artificial si quieres que sea rápido
     const response = await axios.post("http://localhost:3000/api/usuarios", {
       nombre,
       password,
@@ -66,7 +63,6 @@ const creacionUsuario = async (nombre, email, password, telefono, tipo) => {
 
 const usernameYaExistente = async (newUserName) => {
   const listaUsuarios = await getUsers();
-  // Asegúrate de que listaUsuarios sea un array antes de usar .some
   if (!Array.isArray(listaUsuarios)) return false;
   
   return listaUsuarios.some(
