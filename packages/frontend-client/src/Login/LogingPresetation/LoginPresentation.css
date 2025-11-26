@@ -111,8 +111,6 @@
   color: #ff5fc7;
 }
 
-/*===== Responsive para tablets y celulares =====*/
-
 @media (max-width: 992px) {
   .login-pres-card {
     padding: 4rem 3rem;

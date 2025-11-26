@@ -74,12 +74,12 @@
 
 @media (max-width: 1024px) {
   .carousel-wrapper {
-    margin-top: 1.5rem; /* ajustá según lo que se vea mejor */
+    margin-top: 1.5rem;
   }
 
   .home-container {
-    flex-direction: column; /* si querés que se apile verticalmente */
-    gap: 1rem;              /* reducir el espacio entre elementos */
-    padding: 0rem!important;        /* opcional: menos padding en pantallas medianas */
+    flex-direction: column;
+    gap: 1rem;
+    padding: 0rem!important;
   }
 }

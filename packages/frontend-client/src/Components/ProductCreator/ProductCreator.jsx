@@ -5,7 +5,7 @@ import Card from "react-bootstrap/Card";
 import Col from "react-bootstrap/Col";
 import Row from "react-bootstrap/Row";
 import { useUser } from "../../Context/UserContext";
-import "./ProductCreator.css"; // Importamos el CSS
+import "./ProductCreator.css";
 import WarningAlert from "../Alerts/WarningAlert";
 
 export default function ProductCreator({ onCreado }) {

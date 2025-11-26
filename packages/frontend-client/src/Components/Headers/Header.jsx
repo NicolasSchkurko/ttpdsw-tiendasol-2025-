@@ -16,9 +16,9 @@ const Header = ({
 }) => {
   const { usuario, logout } = useUser();
   const [menuAbierto, setMenuAbierto] = useState(false);
-  
+
   const [categorias, setCategorias] = useState([]);
-  
+
   const menuRef = useRef();
 
   useEffect(() => {
@@ -37,16 +37,16 @@ const Header = ({
     const fetchCategorias = async () => {
       try {
         const productos = await getProductsSlowly();
-        
+
         const cats = new Set();
         productos.forEach((p) => {
-            if (Array.isArray(p.categorias)) {
-                p.categorias.forEach(c => cats.add(c));
-            } else if (p.categoria) {
-                cats.add(p.categoria);
-            }
+          if (Array.isArray(p.categorias)) {
+            p.categorias.forEach(c => cats.add(c));
+          } else if (p.categoria) {
+            cats.add(p.categoria);
+          }
         });
-        
+
         setCategorias(Array.from(cats).sort());
       } catch (error) {
         console.error("Error al cargar categorías en Header:", error);
@@ -65,6 +65,13 @@ const Header = ({
 
   const toggleMenu = () => {
     setMenuAbierto((prev) => !prev);
+  };
+
+  const limpiarBusquedaYNavegar = (ruta) => {
+    if (onClearSearch) {
+      onClearSearch();
+    }
+    navigate(ruta);
   };
 
   return (
@@ -142,37 +149,38 @@ const Header = ({
       </div>
 
       <div className="opciones-cabecera">
-          <Link to="/productos">
-              <button className="boton">Todo</button>
-          </Link>
+        <button className="boton" onClick={() => limpiarBusquedaYNavegar("/productos")}>
+          Todo
+        </button>
 
-          <Link to="/productos?tipo=oferta">
-              <button className="boton">Ofertas</button>
-          </Link>
+        <Link to="/productos?tipo=oferta">
+          <button className="boton">Ofertas</button>
+        </Link>
 
-          <Link to="/productos?tipo=nuevo">
-              <button className="boton">Nuevo</button>
-          </Link>
+        <Link to="/productos?tipo=nuevo">
+          <button className="boton">Nuevo</button>
+        </Link>
 
-          <NavDropdown
-            title={<span className="span">Categorías</span>}
-            id="categorias-dropdown"
-            className="boton"
-          >
-            {categorias.length > 0 ? (
-              categorias.map((cat, index) => (
-                <NavDropdown.Item
-                  key={index}
-                  as={Link}
-                  to={`/productos?categoria=${encodeURIComponent(cat)}`}
-                >
-                  {cat}
-                </NavDropdown.Item>
-              ))
-            ) : (
-              <NavDropdown.Item disabled>Cargando...</NavDropdown.Item>
-            )}
-          </NavDropdown>
+        <NavDropdown
+          title={<span className="span">Categorías</span>}
+          id="categorias-dropdown"
+          className="boton"
+        >
+          {categorias.length > 0 ? (
+            categorias.map((cat, index) => (
+              <NavDropdown.Item
+                key={index}
+                as={Link}
+                onClick={() => limpiarBusquedaYNavegar(`/productos?categoria=${encodeURIComponent(cat)}`)}
+                to={`/productos?categoria=${encodeURIComponent(cat)}`}
+              >
+                {cat}
+              </NavDropdown.Item>
+            ))
+          ) : (
+            <NavDropdown.Item disabled>Cargando...</NavDropdown.Item>
+          )}
+        </NavDropdown>
       </div>
     </header>
   );

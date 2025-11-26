@@ -1,12 +1,7 @@
 import axios from "axios";
-import { API_URL as BASE_URL } from "../config"; // <--- Importamos y renombramos
+import { API_URL as BASE_URL } from "../config";
 
-// Concatenamos /pedidos a la base
 const API_URL = `${BASE_URL}/pedidos`;
-
-// =================================================================
-// --- GETTERS (Obtención de datos) ---
-// =================================================================
 
 const getPedidos = async () => {
   try {
@@ -49,10 +44,6 @@ const buscarPedidosDeVendedor = async (idVendedor) => {
     return [];
   }
 };
-
-// =================================================================
-// --- ACCIONES (Crear y Modificar) ---
-// =================================================================
 
 const crearPedido = async (pedidoDto) => {
   try {
