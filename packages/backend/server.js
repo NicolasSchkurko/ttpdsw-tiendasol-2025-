@@ -14,12 +14,12 @@ export class Server {
 
     this.app.use(morgan(":method :url :status - :response-time ms"));
 
-    // --- CORRECCIÓN CORS ---
-    // Usamos la variable de entorno de Railway. Si no existe, usamos "*" (permitir todo)
-    // para que no te bloquee mientras configuras.
+    // --- CORRECCIÓN CORS: ACEPTAR CUALQUIER IP ---
     this.app.use(
       cors({
-        origin: process.env.FRONTEND_URL || "*", 
+        // Al poner 'origin: true', le decimos a Express que acepte automáticamente
+        // cualquier origen que le haga una petición. Es ideal para evitar bloqueos.
+        origin: true,
         methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
         credentials: true,
       }),
@@ -41,9 +41,6 @@ export class Server {
   }
 
   launch() {
-    // --- CORRECCIÓN ERROR 502 (CRUCIAL) ---
-    // Agregamos "0.0.0.0" para abrir el servidor a internet.
-    // Sin esto, Railway rechaza la conexión.
     this.app.listen(this.port, "0.0.0.0", () => {
       console.log(`🚀 Servidor corriendo en puerto ${this.port}`);
       console.log(

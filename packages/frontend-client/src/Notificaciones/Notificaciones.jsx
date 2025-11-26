@@ -5,6 +5,7 @@ import "./Notificaciones.css";
 import Container from "react-bootstrap/Container";
 import Tabs from "react-bootstrap/Tabs";
 import Tab from "react-bootstrap/Tab";
+import { API_URL } from "../config"; // <--- Importamos la URL correcta
 
 export default function Notificaciones() {
   const { usuario } = useUser();
@@ -13,22 +14,27 @@ export default function Notificaciones() {
 
   useEffect(() => {
     if (usuario?.id) {
+      // CORREGIDO: Usamos API_URL en lugar de BASE_URL
       axios
-        .get(`http://localhost:3000/api/notificaciones/no-leidas?usuarioId=${usuario.id}`)
+        .get(`${API_URL}/notificaciones/no-leidas?usuarioId=${usuario.id}`)
         .then((res) => {
-          setNoLeidas(res.data.items);
-        });
+          setNoLeidas(res.data.items || []); // Agregamos fallback por seguridad
+        })
+        .catch((err) => console.error("Error cargando no leídas:", err));
+
       axios
-        .get(`http://localhost:3000/api/notificaciones/leidas?usuarioId=${usuario.id}`)
+        .get(`${API_URL}/notificaciones/leidas?usuarioId=${usuario.id}`)
         .then((res) => {
-          setLeidas(res.data.items);
-        });
+          setLeidas(res.data.items || []);
+        })
+        .catch((err) => console.error("Error cargando leídas:", err));
     }
   }, [usuario]);
 
   const marcarComoLeida = (id) => {
+    // CORREGIDO: Usamos API_URL
     axios
-      .patch(`http://localhost:3000/api/notificaciones/${id}/leida`)
+      .patch(`${API_URL}/notificaciones/${id}/leida`)
       .then(() => {
         setNoLeidas((prevNoLeidas) => {
           const noti = prevNoLeidas.find((n) => n.id === id);
@@ -41,14 +47,20 @@ export default function Notificaciones() {
 
           return prevNoLeidas.filter((n) => n.id !== id);
         });
-      });
+      })
+      .catch((err) => console.error("Error al marcar como leída:", err));
   };
 
   return (
     <Container className="my-4 notificaciones-container">
       <h2 className="mb-4">🔔 Notificaciones</h2>
 
-      <Tabs defaultActiveKey="no-leidas" id="notificaciones-tabs" className="mb-3" fill>
+      <Tabs
+        defaultActiveKey="no-leidas"
+        id="notificaciones-tabs"
+        className="mb-3"
+        fill
+      >
         <Tab eventKey="no-leidas" title="No leídas">
           {noLeidas.length === 0 ? (
             <p>No tenés notificaciones nuevas.</p>
@@ -59,7 +71,9 @@ export default function Notificaciones() {
                 <button
                   onClick={() => marcarComoLeida(n.id)}
                   className="boton"
-                >Marcar como leída</button>
+                >
+                  Marcar como leída
+                </button>
               </div>
             ))
           )}
@@ -72,7 +86,11 @@ export default function Notificaciones() {
             leidas.map((n) => (
               <div key={n.id} className="notificacion leida">
                 <p>{n.mensaje}</p>
-                <small>{new Date(n.fechaLeida).toLocaleString()}</small>
+                <small>
+                  {n.fechaLeida
+                    ? new Date(n.fechaLeida).toLocaleString()
+                    : "Fecha desconocida"}
+                </small>
               </div>
             ))
           )}
