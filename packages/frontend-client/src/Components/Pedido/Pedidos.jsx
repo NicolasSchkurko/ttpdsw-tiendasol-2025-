@@ -54,19 +54,15 @@ export default function Pedidos({
     }
   };
 
-  // Lógica corregida usando el servicio
   const cambiarEstadoPedido = async (idPedido, accion, usuarioId) => {
     try {
-      // El servicio se encarga de convertir usuarioId a Number si es necesario
       await actualizarEstadoPedido(idPedido, accion, usuarioId);
       
-      // Recargamos los pedidos para reflejar el cambio de estado
       cargarPedidos();
       
     } catch (error) {
       console.error(`Error al cambiar estado del pedido ${idPedido}:`, error);
       
-      // Manejo de error específico (si el estado no permite la transición)
       const mensajeBack = error.response?.data?.message || error.message;
       if (mensajeBack && mensajeBack.includes("No puede ser cambiado")) {
          alert("El estado actual del pedido no permite realizar esta acción (posiblemente ya fue modificado). Se actualizará la lista.");

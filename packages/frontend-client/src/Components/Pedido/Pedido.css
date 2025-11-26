@@ -1,9 +1,14 @@
-/* Estructura tipo tabla para resumen */
+.pedido-container{
+  padding: 1rem;
+  margin: 2px auto;
+}
+
 .pedido-tabla {
   border: 2px solid #ccc;
   border-collapse: collapse;
   width: 100%;
   margin-bottom: 1rem;
+  margin: 2px auto;
   background-color: #fff;
 }
 
