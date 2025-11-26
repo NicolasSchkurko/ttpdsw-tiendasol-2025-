@@ -76,7 +76,6 @@ const Header = ({
 
       <div className="header-content">
         <div className="logo-busqueda-group">
-          {/*Tienda Sol Boton*/}
           <Link to="/" className="nombre-tienda">
             <img
               src="/images/logo/tienda sol.png"
@@ -84,7 +83,6 @@ const Header = ({
               className="logo-tienda"
             />
           </Link>
-          {/*Barra de busqueda*/}
           <div className="header-search-group">
             <SearchBar
               placeHolder="Buscar productos..."

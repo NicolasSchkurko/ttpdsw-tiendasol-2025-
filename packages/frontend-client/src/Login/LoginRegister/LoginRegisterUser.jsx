@@ -16,6 +16,7 @@ import {
   creacionUsuario,
 } from "../../Service/UsuarioService";
 import { useUser } from "../../Context/UserContext";
+import Loading from "../../Components/Loading/Loading.jsx";
 
 export default function LoginRegister() {
   const [estadoCargando, setEstadoCargando] = useState(false);
@@ -168,15 +169,17 @@ export default function LoginRegister() {
             borderRadius: "10px",
           }}
         >
-          <Spinner animation="border" variant="primary" role="status" />
+          <Loading />
         </div>
       )}
 
-      <div className="progress-container mb-4">
-        <ProgressBar now={progreso} className="progress-line" />
+      <div className="progress-container">
+        <ProgressBar
+          now={progreso}
+          className="progress-line" />
       </div>
 
-      <Card className="p-4 shadow-sm text-center">
+      <Card className="register-container">
         {error && (
           <Alert variant="danger" className="text-start">
             {error}
@@ -186,24 +189,15 @@ export default function LoginRegister() {
         {/* === PASO 1 === */}
         {paso === 1 && (
           <>
-            <h4 className="mb-2">
+            <h4 className="texto-mensaje">
               ¡Bienvenido/a a <strong>Tienda Sol</strong>!
             </h4>
-            <p className="text-muted mb-4">
+            <p className="texto">
               Para comenzar, ingresa tu correo electrónico.
             </p>
 
-            <div className="d-flex justify-content-center mb-3">
-              <Image
-                src="/images/email.png"
-                style={{
-                  maxWidth: "100px",
-                  marginTop: "2rem",
-                  marginBottom: "2rem",
-                }}
-                roundedCircle
-                alt="Email icon"
-              />
+            <div className="imagen-contenedor">
+              <Image className="imagen-email" src="/images/Icons/email.png" />
             </div>
 
             <div className="text-start">
@@ -215,13 +209,13 @@ export default function LoginRegister() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="form-control mb-3"
+                className="barra-correo"
                 placeholder="ejemplo@correo.com"
               />
 
               <ul
-                className="text-muted small mt-2"
-                style={{ lineHeight: "1.2" }}
+                className="text-muted small mt-3"
+                style={{ lineHeight: "1.3" }}
               >
                 <li>
                   Debe comenzar con <strong>al menos 3 letras</strong>.
@@ -240,20 +234,16 @@ export default function LoginRegister() {
         {/* === PASO 2 === */}
         {paso === 2 && (
           <>
-            <h4 className="mb-2">
+            <h4 className="texto-mensaje">
               ¡Perfecto, su email ha sido registrado{" "}
               <strong>exitosamente</strong>!
             </h4>
-            <h5 className="mb-3">Continuemos con tu número de teléfono</h5>
+            <h5 className="texto">Continuemos con tu número de teléfono</h5>
 
-            <div className="d-flex justify-content-center mb-3">
+            <div className="imagen-contenedor">
               <Image
-                src="/images/phone.png"
-                style={{
-                  maxWidth: "100px",
-                  marginTop: "2rem",
-                  marginBottom: "2rem",
-                }}
+                src="/images/Icons/phone.png"
+                className="imagen-email"
                 roundedCircle
                 alt="Teléfono icon"
               />
@@ -268,7 +258,7 @@ export default function LoginRegister() {
                 type="tel"
                 value={telefono}
                 onChange={(e) => setTelefono(e.target.value)}
-                className="form-control mb-3"
+                className="barra-correo"
                 placeholder="1564667906"
               />
             </div>
@@ -278,19 +268,15 @@ export default function LoginRegister() {
         {/* === PASO 3 === */}
         {paso === 3 && (
           <>
-            <h4 className="mb-2">¡Listo, ya casi estamos por terminar!</h4>
-            <p className="text-muted mb-4">
+            <h4 className="texto-mensaje">¡Listo, ya casi estamos por terminar!</h4>
+            <p className="texto">
               Ahora crea tu nombre de perfil y contraseña.
             </p>
 
-            <div className="d-flex justify-content-center mb-3">
+            <div className="imagen-contenedor">
               <Image
-                src="/images/DefaultUserIcon.png"
-                style={{
-                  maxWidth: "100px",
-                  marginTop: "2rem",
-                  marginBottom: "2rem",
-                }}
+                src="/images/Icons/DefaultUserIcon.png"
+                className="imagen-email"
                 roundedCircle
                 alt="User icon"
               />
@@ -305,7 +291,7 @@ export default function LoginRegister() {
                 type="text"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
-                className="form-control mb-3"
+                className="barra-correo"
                 placeholder="PedritoPistolas"
               />
 
@@ -317,7 +303,7 @@ export default function LoginRegister() {
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="form-control mb-3"
+                className="barra-correo"
               />
 
               <Form.Group className="mb-3 text-start">
@@ -338,13 +324,18 @@ export default function LoginRegister() {
 
         <div className="d-flex justify-content-between mt-4">
           <Button
-            variant="secondary"
+            variant=""
+            className="boton"
             onClick={retroceder}
             disabled={paso === 1 || estadoCargando}
           >
             Atrás
           </Button>
-          <Button variant="primary" onClick={avanzar} disabled={estadoCargando}>
+          <Button
+            variant=""
+            className="boton"
+            onClick={avanzar}
+            disabled={estadoCargando}>
             {paso < 3 ? "Siguiente" : "Finalizar"}
           </Button>
         </div>

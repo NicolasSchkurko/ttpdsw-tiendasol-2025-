@@ -24,8 +24,3 @@
   z-index: 0;
   pointer-events: none;
 }
-
-.page-design {
-  flex: 1;
-  padding: 2rem 0;
-}

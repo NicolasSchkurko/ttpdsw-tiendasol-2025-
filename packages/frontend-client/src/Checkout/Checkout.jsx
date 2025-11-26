@@ -113,7 +113,7 @@ export default function Checkout() {
             <th>Precio</th>
             <th>Cantidad</th>
             <th>Subtotal</th>
-            <th>Acción</th>
+            <th>Eliminar</th>
           </tr>
         </thead>
         <tbody>

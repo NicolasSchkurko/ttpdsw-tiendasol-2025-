@@ -4,12 +4,12 @@
   padding: 1rem;
   box-shadow: 0 2px 0 black;
   box-sizing: border-box;
-
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
   margin-bottom: 0;
   padding-bottom: 0;
+  z-index: 1000;
 }
 
 .header-content {
@@ -24,7 +24,6 @@
 .barra-celeste {
   height: 30px;
   background-color: #00d0ff;
-  box-shadow: 0 3spx 0 black;
   margin: -1rem -1rem 0 -1rem;
 }
 
@@ -299,7 +298,7 @@
   margin: auto;
   margin-top: -0.3rem;
   padding-top: 0.4rem;
-  padding-bottom: 0.2rem;
+  padding-bottom: 0.4rem;
 }
 
 .header-web .dropdown-menu {
@@ -308,6 +307,8 @@
   padding: 0.5rem;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.27);
   background-color: #fff;
+  position: absolute;
+  z-index: 9999!important;
 }
 
 @media (min-width: 800px) {
@@ -382,7 +383,6 @@
   .barra-celeste {
     height: 60px;
     background-color: #00d0ff;
-    box-shadow: 0 3spx 0 black;
     margin: -1rem -1rem 0 -1rem;
   }
 

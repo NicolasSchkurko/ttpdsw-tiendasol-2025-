@@ -1,14 +1,74 @@
+.register-container {
+  max-width: 1000px;
+  margin: 1px auto;
+  padding: 20px;
+  border-radius: 1rem !important;
+  border: 2px solid black !important;
+  box-shadow: 3px 3px 0px black;
+  background-color: white;
+}
+
+.imagen-email {
+  max-width: 100px;
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+
+.imagen-contenedor{
+  display: flex;
+  justify-content: center;
+  margin-bottom: 3px;
+}
+
+.texto-mensaje{
+  margin-bottom: 2px;
+  text-align: center;
+}
+
+.texto{
+  color: rgb(46, 46, 46);
+  margin-bottom: 4px;
+  text-align: center;
+}
+
+.barra-correo{
+  display: block;
+  width: 100%;
+  padding: 0.375rem 0.75rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: black;
+  background-color: #fff;
+  background-clip: padding-box;
+  border: 2px solid black;
+  border-radius: 0.375rem;
+  transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+  margin-bottom: 3px;
+}
+
+.register-container input.barra-correo:focus,
+.register-container input.barra-correo:focus-visible,
+.register-container input.barra-correo:focus:invalid {
+  border-color: #ffd600 !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
 .progress-container {
   position: relative;
-  margin-top: 1rem;
+  margin-bottom: 15px;
 }
 
 .progress-line {
   height: 6px;
   border-radius: 5px;
-  background-color: #e0e0e0;
+  background-color: #00d0ff!important;
   margin-top: 25px;
   overflow: visible;
+}
+
+.progress-line .progress-bar {
+  background-color: #ff5fc7 !important;
 }
 
 .steps {
@@ -40,9 +100,11 @@
 .step:nth-child(1) {
   left: 30%;
 }
+
 .step:nth-child(2) {
   left: 63%;
 }
+
 .step:nth-child(3) {
   left: 97%;
 }
@@ -51,4 +113,33 @@
   background-color: #0d6efd;
   color: white;
   box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.3);
+}
+
+.boton{
+  background-color: white!important;
+  color: black!important;
+  border: 2px solid black!important;
+  box-shadow: 3px 3px 0 black;
+  border-radius: 1rem;
+  padding: 0rem 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.boton:hover{
+  background-color: #ffd600 !important;
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 black;
+}
+
+.form-control{
+  border: 2px solid black!important;
+}
+
+.register-container select.form-control:focus,
+.register-container select.form-control:focus-visible {
+  border-color: #ffd600 !important;
+  box-shadow: none !important;
+  outline: none !important;
 }

@@ -15,7 +15,6 @@ export default function Loading() {
           className="sol-girando"
         />
       </div>
-      <p>Cargando productos...</p>
     </div>
   );
 }
