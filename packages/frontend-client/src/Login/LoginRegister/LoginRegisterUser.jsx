@@ -4,7 +4,6 @@ import Card from "react-bootstrap/Card";
 import Button from "react-bootstrap/Button";
 import Image from "react-bootstrap/Image";
 import Alert from "react-bootstrap/Alert";
-import Spinner from "react-bootstrap/Spinner";
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import "./LoginRegisterUser.css";
@@ -25,7 +24,6 @@ export default function LoginRegister() {
   const [error, setError] = useState("");
   const { login } = useUser();
   const navegate = useNavigate();
-  // Campos
 
   const [rol, setRol] = useState("comprador");
   const [email, setEmail] = useState("");
@@ -51,7 +49,7 @@ export default function LoginRegister() {
         }
 
         try {
-          setEstadoCargando(true); // 🔹 Activamos el spinner
+          setEstadoCargando(true);
 
           const respuestaEmail = await emailYaExistente(email);
 
@@ -123,7 +121,7 @@ export default function LoginRegister() {
             nombre: username,
             email,
             telefono,
-            rol: "comprador",
+            rol,
           };
 
           login(usuarioNuevo);
@@ -154,7 +152,6 @@ export default function LoginRegister() {
       className="mt-5"
       style={{ maxWidth: "500px", position: "relative" }}
     >
-      {/* Spinner de carga */}
       {estadoCargando && (
         <div
           className="spinner-overlay"
@@ -186,7 +183,6 @@ export default function LoginRegister() {
           </Alert>
         )}
 
-        {/* === PASO 1 === */}
         {paso === 1 && (
           <>
             <h4 className="texto-mensaje">
@@ -231,7 +227,6 @@ export default function LoginRegister() {
           </>
         )}
 
-        {/* === PASO 2 === */}
         {paso === 2 && (
           <>
             <h4 className="texto-mensaje">
@@ -265,7 +260,6 @@ export default function LoginRegister() {
           </>
         )}
 
-        {/* === PASO 3 === */}
         {paso === 3 && (
           <>
             <h4 className="texto-mensaje">¡Listo, ya casi estamos por terminar!</h4>

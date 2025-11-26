@@ -65,15 +65,19 @@ function MisProductos() {
   };
 
   useEffect(() => {
-    if (usuario && usuario.id) {
-      setLoading(true);
-      getProductosPorVendedor(usuario.id)
-        .then(setProductos)
-        .finally(() => setLoading(false));
-    } else {
-      setLoading(false);
-    }
-  }, [usuario]);
+  if (usuario && usuario.id) {
+    setLoading(true);
+    getProductosPorVendedor(usuario.id)
+      .then((data) => {
+        const propios = data.filter(p => Number(p.vendedorId) === Number(usuario.id));
+        setProductos(propios);
+      })
+      .finally(() => setLoading(false));
+  } else {
+    setLoading(false);
+  }
+}, [usuario]);
+
 
   const totalPaginas = Math.ceil(productos.length / productosPorPagina);
   const productosPagina = productos.slice(
@@ -116,7 +120,7 @@ function MisProductos() {
                   className="mis-productos-modal-close"
                   onClick={() => setShowCreator(false)}
                 >
-                  &times;
+                  &times;F
                 </button>
                 <ProductCreator onCreado={handleProductoCreado} />
               </div>

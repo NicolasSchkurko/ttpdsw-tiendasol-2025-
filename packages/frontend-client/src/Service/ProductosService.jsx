@@ -1,7 +1,6 @@
 import axios from "axios";
 import { API_URL } from "../config"; // <--- Importamos la configuración segura
 
-// --- HELPER: Obtener datos del vendedor desde la API de Usuarios ---
 const obtenerDatosVendedor = async (id) => {
   if (!id) return null;
   try {
@@ -13,7 +12,6 @@ const obtenerDatosVendedor = async (id) => {
   }
 };
 
-// --- HELPER: Adaptador Base (Normaliza la estructura) ---
 const adaptarProducto = (p) => {
   let imagen = "https://placehold.co/150x150?text=Sin+imagen";
 
@@ -40,8 +38,8 @@ const adaptarProducto = (p) => {
   };
 };
 
-// --- HELPER: Enriquecedor ---
 const enriquecerConVendedor = async (prod) => {
+
   if (prod.vendedorId && prod.vendedor === "Desconocido") {
     const vendedorData = await obtenerDatosVendedor(prod.vendedorId);
     if (vendedorData) {
@@ -51,9 +49,6 @@ const enriquecerConVendedor = async (prod) => {
   return prod;
 };
 
-// --- FUNCIONES PRINCIPALES ---
-
-// 1. Actualizar producto
 const updateProducto = async (id, cambios) => {
   try {
     const res = await axios.put(`${API_URL}/productos/${id}`, cambios);
@@ -63,7 +58,6 @@ const updateProducto = async (id, cambios) => {
   }
 };
 
-// 2. Eliminar producto
 const deleteProducto = async (id) => {
   try {
     await axios.delete(`${API_URL}/productos/${id}`);
@@ -73,7 +67,6 @@ const deleteProducto = async (id) => {
   }
 };
 
-// 3. GET ALL
 const getProductsSlowly = async () => {
   try {
     const res = await axios.get(`${API_URL}/productos`);
@@ -91,7 +84,6 @@ const getProductsSlowly = async () => {
   }
 };
 
-// 4. GET BY ID
 const getProductById = async (id) => {
   const res = await axios.get(`${API_URL}/productos/${id}`);
   const p = res.data;
@@ -99,7 +91,6 @@ const getProductById = async (id) => {
   return await enriquecerConVendedor(prodAdaptado);
 };
 
-// 5. Crear Pedido
 const crearPedido = async (pedidoJson) => {
   try {
     const respuesta = await axios.post(`${API_URL}/pedidos`, pedidoJson, {
@@ -111,7 +102,6 @@ const crearPedido = async (pedidoJson) => {
   }
 };
 
-// 6. Productos por Vendedor
 const getProductosPorVendedor = async (vendedorId) => {
   try {
     const res = await axios.get(
@@ -129,11 +119,4 @@ const getProductosPorVendedor = async (vendedorId) => {
   }
 };
 
-export {
-  getProductsSlowly,
-  getProductById,
-  crearPedido,
-  getProductosPorVendedor,
-  updateProducto,
-  deleteProducto,
-};
+export { getProductsSlowly, getProductById, crearPedido, getProductosPorVendedor, updateProducto, deleteProducto };

@@ -6,7 +6,6 @@ import { useState, useRef, useEffect } from "react";
 import { LuSearch } from "react-icons/lu";
 import { LuShoppingCart } from "react-icons/lu";
 import NavDropdown from "react-bootstrap/NavDropdown";
-import Button from "react-bootstrap/Button";
 import { getProductsSlowly } from "../../Service/ProductosService";
 
 const Header = ({
@@ -147,11 +146,11 @@ const Header = ({
               <button className="boton">Todo</button>
           </Link>
 
-          <Link to="/productos/ofertas">
+          <Link to="/productos?tipo=oferta">
               <button className="boton">Ofertas</button>
           </Link>
 
-          <Link to="/productos/nuevo">
+          <Link to="/productos?tipo=nuevo">
               <button className="boton">Nuevo</button>
           </Link>
 

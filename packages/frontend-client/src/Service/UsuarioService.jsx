@@ -1,7 +1,6 @@
 import axios from "axios";
 import { API_URL } from "../config"; // <--- Importamos la configuración segura
 
-// 1. AHORA ESTA FUNCIÓN PIDE A LA API REAL
 const getUserById = async (idUser) => {
   try {
     const response = await axios.get(`${API_URL}/usuarios/${idUser}`);
