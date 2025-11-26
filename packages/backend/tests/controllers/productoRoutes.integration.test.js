@@ -9,6 +9,7 @@ describe("Producto routes (integration)", () => {
   let mockService;
 
   beforeEach(() => {
+    //mockeo service con los metodos
     mockService = {
       crear: jest.fn(),
       buscarPorId: jest.fn(),
@@ -26,6 +27,7 @@ describe("Producto routes (integration)", () => {
   });
 
   test("POST /api/productos — crea producto y responde 201", async () => {
+    //creo producto
     const productoDto = {
       vendedorId: 1,
       titulo: "Laptop Gamer",
@@ -37,7 +39,7 @@ describe("Producto routes (integration)", () => {
       fotos: [],
       disponible: true,
     };
-
+    //se lo paso al service pa q lo cree
     mockService.crear.mockResolvedValue({ id: "25", ...productoDto });
 
     const res = await request(app).post("/api/productos").send(productoDto);

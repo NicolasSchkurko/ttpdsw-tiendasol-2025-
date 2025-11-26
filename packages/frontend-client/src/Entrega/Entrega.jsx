@@ -3,7 +3,6 @@ import "./Entrega.css";
 import { useNavigate } from "react-router-dom";
 import { crearPedido } from "../Service/PedidosService"; 
 import AlertError from "../Components/Alerts/ErrorAlert";
-// Mensaje de éxito simple
 
 export default function Entrega({ carrito, usuario, limpiarCarrito }) {
   const [mensajeError, setMensajeError] = useState("");
@@ -65,7 +64,7 @@ export default function Entrega({ carrito, usuario, limpiarCarrito }) {
       setTimeout(() => {
         setMensajeExito("");
         navigate("/");
-      }, 2000);
+      }, 5000);
     } catch (error) {
       console.error("Error al crear el pedido:", error);
       setMensajeError(
