@@ -91,6 +91,33 @@ export class ProductoRepository {
       });
   }
 
+  obtenerCategoriasUnicas() {
+    return this.ProductoModel.distinct("categorias");
+  }
+
+    obtenerRangoPrecios() {
+    return this.ProductoModel.aggregate([
+      {
+        $group: {
+          _id: null, // Agrupa todos los documentos en un solo resultado global
+          min: { $min: "$precioUnitario" }, // Obtiene el valor mínimo
+          max: { $max: "$precioUnitario" }, // Obtiene el valor máximo
+        },
+      },
+    ]).then((resultado) => {
+      if (resultado.length === 0) {
+        return { min: 0, max: 0 };
+      }
+
+      const datos = resultado[0];
+
+      return { 
+        min: datos.min || 0, 
+        max: datos.max || 0 
+      };
+    });
+  }
+
   connectDB(uri) {
     return mongoose
       .connect(uri)

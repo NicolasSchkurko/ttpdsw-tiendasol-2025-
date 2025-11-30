@@ -7,20 +7,20 @@ import Row from "react-bootstrap/Row";
 import { useUser } from "../../Context/UserContext";
 import "./ProductCreator.css";
 import WarningAlert from "../Alerts/WarningAlert";
+import { crearProductoConImagen } from "../../Service/ProductosService"; 
 
 export default function ProductCreator({ onCreado }) {
   const { usuario } = useUser();
   const [producto, setProducto] = useState({
     name: "",
     categoria: "",
-    imgFile: [],
+    imgFiles: [], 
     precio: "",
     descripcion: "",
     stock: "",
     vendedor: usuario ? usuario.id : "",
   });
   const [preview, setPreview] = useState(null);
-
   const [mensajeWarning, setMensajeWarning] = useState("");
 
   if (!usuario) {
@@ -65,7 +65,6 @@ export default function ProductCreator({ onCreado }) {
     formData.append("precioUnitario", producto.precio);
     formData.append("stock", producto.stock);
     formData.append("vendedorId", producto.vendedor);
-
     formData.append("moneda", "ARG");
     formData.append("disponible", "true");
 
@@ -76,48 +75,44 @@ export default function ProductCreator({ onCreado }) {
     }
 
     try {
-      const res = await fetch(
-        "http://localhost:3000/api/productos/con-imagenes",
-        {
-          method: "POST",
-          body: formData,
-        }
-      );
+      await crearProductoConImagen(formData);
 
-      if (res.ok) {
-        if (onCreado) onCreado();
+      if (onCreado) onCreado();
 
-        setProducto({
-          name: "",
-          categoria: "",
-          imgFiles: [],
-          precio: "",
-          descripcion: "",
-          stock: "",
-          vendedor: usuario.id,
-        });
-        setPreview(null);
+      setProducto({
+        name: "",
+        categoria: "",
+        imgFiles: [],
+        precio: "",
+        descripcion: "",
+        stock: "",
+        vendedor: usuario.id,
+      });
+      setPreview(null);
 
-        const fileInput = document.querySelector('input[type="file"]');
-        if (fileInput) fileInput.value = "";
-      } else {
-        console.error("Error al crear el producto");
-      }
+      const fileInput = document.querySelector('input[type="file"]');
+      if (fileInput) fileInput.value = "";
+
     } catch (err) {
-      console.error("Error al enviar el producto:", err);
+      console.error("Falló la creación en el componente:", err);
+      setMensajeWarning("Hubo un error al crear el producto. Intente nuevamente.");
     }
   };
 
   return (
     <Card className="productcreator-card">
-      
       {mensajeWarning && (
-        <WarningAlert tipoMensaje={mensajeWarning} onClose={() => setMensajeWarning("")} />
+        <WarningAlert
+          tipoMensaje={mensajeWarning}
+          onClose={() => setMensajeWarning("")}
+        />
       )}
 
       <h3 className="productcreator-title">Crear Nuevo Producto</h3>
 
       <Form onSubmit={handleSubmit}>
+        {/* ... (El resto del JSX del formulario se mantiene igual) ... */}
+        
         <Form.Group className="mb-3">
           <Form.Label>Nombre del producto</Form.Label>
           <Form.Control

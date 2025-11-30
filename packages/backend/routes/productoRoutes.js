@@ -176,6 +176,56 @@ export default function productoRoutes(productoController) {
     productoController.buscarTodos.bind(productoController),
   );
 
+      /**
+   * @swagger
+   * /productos/categorias:
+   *  get:
+   *    summary: Devuelve la lista de categorías únicas de los productos
+   *    tags: [Productos]
+   *    responses:
+   *      '200':
+   *        description: Lista de categorías obtenida exitosamente.
+   *        content:
+   *          application/json:
+   *            schema:
+   *              type: array
+   *              items:
+   *                type: string
+   *                example: ["Tecnología", "Hogar", "Indumentaria"]
+   */
+  router.get(
+    `${pathProducto}/categorias`,
+    productoController.obtenerCategorias.bind(productoController)
+  );
+
+    /**
+   * @swagger
+   * /productos/precios/rango:
+   *  get:
+   *    summary: Devuelve el precio mínimo y máximo de todos los productos
+   *    tags: [Productos]
+   *    responses:
+   *      '200':
+   *        description: Rango de precios obtenido exitosamente.
+   *        content:
+   *          application/json:
+   *            schema:
+   *              type: object
+   *              properties:
+   *                min:
+   *                  type: number
+   *                  description: Precio mínimo encontrado.
+   *                  example: 100
+   *                max:
+   *                  type: number
+   *                  description: Precio máximo encontrado.
+   *                  example: 50000
+   */
+  router.get(
+    `${pathProducto}/precios/rango`,
+    productoController.obtenerRangoPrecios.bind(productoController)
+  );
+
   /**
    * @swagger
    * /productos/{id}:

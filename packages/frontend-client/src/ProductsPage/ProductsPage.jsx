@@ -1,37 +1,36 @@
 import "./ProductsPage.css";
 import ProductCarousel from "../Components/ProductCarousel/ProductCarousel";
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState } from "react"; 
 import { useSearchParams } from "react-router-dom";
 import { getProductsSlowly } from "../Service/ProductosService";
 import Loading from "../Components/Loading/Loading";
 import Filter from "../Components/Filters/Filter";
 import CustomPagination from "../Components/Pagination/Paginacion";
 
-const ProductsPage = ({ appliedFilter}) => {
-  const [allProducts, setAllProducts] = useState([]);
-  const [page, setPage] = useState(0);
-  const [loading, setLoading] = useState(true);
+const ProductsPage = () => {
+  // Estado para los productos
+  const [products, setProducts] = useState([]);
+  
+  // Paginación
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(0);
   const itemsPerPage = 6;
+  
+  const [loading, setLoading] = useState(true);
 
+  // Filtros y URL
   const [searchParams] = useSearchParams();
   const categoriaURL = searchParams.get("categoria");
-
-  useEffect(() => {
-    const cargarProductos = async () => {
-      const products = await getProductsSlowly();
-      setAllProducts(products);
-      setLoading(false);
-    };
-    cargarProductos();
-  }, []);
+  
+  // Aquí capturamos lo que viene del Header (?search=...)
+  const busquedaURL = searchParams.get("search"); 
 
   const [filtros, setFiltros] = useState({});
 
+  // 1. Manejo de filtros iniciales por URL (Categoría)
   useEffect(() => {
     if (categoriaURL) {
-      setFiltros({
-        categoria: categoriaURL,
-      });
+      setFiltros({ categoria: categoriaURL });
     } else {
       setFiltros((prev) => {
         const { categoria, ...rest } = prev;
@@ -40,39 +39,57 @@ const ProductsPage = ({ appliedFilter}) => {
     }
   }, [categoriaURL]);
 
-  const filteredProducts = useMemo(() => {
-    return allProducts.filter((product) => {
-      const cumpleTexto =
-        !appliedFilter ||
-        product.name.toLowerCase().includes(appliedFilter.toLowerCase());
-      const cumpleCategoria =
-        !filtros.categoria || product.categoria === filtros.categoria;
-      const cumpleMin =
-        !filtros.precioMin || product.precio >= filtros.precioMin;
-      const cumpleMax =
-        !filtros.precioMax || product.precio <= filtros.precioMax;
-      return cumpleTexto && cumpleCategoria && cumpleMin && cumpleMax;
-    });
-  }, [allProducts, appliedFilter, filtros]);
-
+  // 2. Resetear a página 1 si cambia la categoría o la búsqueda
   useEffect(() => {
-    setPage(0);
-  }, [appliedFilter, filtros]);
+    setPage(1);
+  }, [filtros, busquedaURL]);
 
-  if (loading) {
+  // 3. EFECTO PRINCIPAL: Cargar productos desde el Backend
+  useEffect(() => {
+    const fetchProducts = async () => {
+      setLoading(true);
+
+      const serviceFilters = {
+        ...filtros,
+        // Usamos la URL para filtrar por título en lugar del input directo
+        ...(busquedaURL && { titulo: busquedaURL }),
+        ...(filtros.precioMin && { precioMin: filtros.precioMin }),
+        ...(filtros.precioMax && { precioMax: filtros.precioMax }),
+      };
+
+      try {
+        const data = await getProductsSlowly(page, itemsPerPage, serviceFilters);
+
+        setProducts(data.items);
+        
+        const calculatedPages = Math.ceil(data.total / itemsPerPage);
+        setTotalPages(calculatedPages || 0);
+        
+      } catch (error) {
+        console.error("Error fetching paginated products:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchProducts();
+  }, [page, filtros, busquedaURL]);
+
+  const handlePageChange = (newPage) => {
+    setPage(newPage);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  if (loading && products.length === 0) {
     return <Loading />;
   }
-
-  const startIndex = page * itemsPerPage;
-  const endIndex = startIndex + itemsPerPage;
-  const visibleProducts = filteredProducts.slice(startIndex, endIndex);
 
   return (
     <div className="products-page-wrapper">
       <div className="home-container">
         <aside className="sidebar-wrapper">
           <Filter
-            productos={allProducts}
+            productos={products} 
             onFilterChange={setFiltros}
             categoriaInicial={categoriaURL || ""}
           />
@@ -80,25 +97,31 @@ const ProductsPage = ({ appliedFilter}) => {
 
         <main className="main-content">
           <h1 className="carousel-title">
-            {appliedFilter
-              ? `Resultados para "${appliedFilter}"`
+            {busquedaURL
+              ? `Resultados para "${busquedaURL}"`
               : "¡Nuestras sugerencias especiales!"}
           </h1>
 
-          <ProductCarousel productos={visibleProducts} />
+          {loading ? (
+             <Loading /> 
+          ) : (
+            <>
+              <ProductCarousel productos={products} />
 
-          {filteredProducts.length === 0 && !loading && (
-            <p className="no-products-message">
-              No se encontraron productos para tu búsqueda.
-            </p>
-          )}
+              {products.length === 0 && (
+                <p className="no-products-message">
+                  No se encontraron productos para tu búsqueda.
+                </p>
+              )}
 
-          {filteredProducts.length > 0 && (
-            <CustomPagination
-              currentPage={page + 1}
-              totalPages={Math.ceil(filteredProducts.length / itemsPerPage)}
-              onPageChange={(newPage) => setPage(newPage - 1)}
-            />
+              {products.length > 0 && (
+                <CustomPagination
+                  currentPage={page}
+                  totalPages={totalPages}
+                  onPageChange={handlePageChange}
+                />
+              )}
+            </>
           )}
         </main>
       </div>

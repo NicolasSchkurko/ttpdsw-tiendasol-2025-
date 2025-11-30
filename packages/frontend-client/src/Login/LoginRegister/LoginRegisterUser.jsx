@@ -117,7 +117,7 @@ export default function LoginRegister() {
           );
 
           const usuarioNuevo = {
-            id: respuesta.usuarioId,
+            id: respuesta.id,
             nombre: username,
             email,
             telefono,

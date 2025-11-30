@@ -26,6 +26,24 @@ export class ProductoController {
     this.productoService = productoService;
   }
 
+  obtenerCategorias(req, res, next) {
+    this.productoService
+      .obtenerCategorias()
+      .then((categorias) => {
+        res.status(200).json(categorias);
+      })
+      .catch(next);
+  }
+
+  obtenerRangoPrecios(req, res, next) {
+    this.productoService
+      .obtenerRangoPrecios()
+      .then((rango) => {
+        res.status(200).json(rango);
+      })
+      .catch(next);
+  }
+
   crear(req, res, next) {
     const result = crearProductoSchema.safeParse(req.body);
     console.log(result);

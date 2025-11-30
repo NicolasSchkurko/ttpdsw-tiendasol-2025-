@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import ProductCreator from "../ProductCreator/ProductCreator";
 import { useNavigate } from "react-router-dom";
 import CardProductVendedor from "../Cards/CardProductVendedor/CardProductVendedor";
@@ -11,24 +11,54 @@ import Loading from "../Loading/Loading";
 function MisProductos() {
   const navigate = useNavigate();
   const { usuario } = useUser();
+  
+  // Estados de datos
   const [productos, setProductos] = useState([]);
   const [pagina, setPagina] = useState(1);
+  const [totalPaginas, setTotalPaginas] = useState(0); // Nuevo estado
   const productosPorPagina = 8;
+  
   const [loading, setLoading] = useState(true);
   const [showCreator, setShowCreator] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
   const [successMsg, setSuccessMsg] = useState("");
 
+  // Función reutilizable para cargar productos
+  const fetchMisProductos = useCallback(async () => {
+    if (!usuario || !usuario.id) return;
+    
+    setLoading(true);
+    try {
+      // Llamamos al servicio con paginación
+      const data = await getProductosPorVendedor(usuario.id, pagina, productosPorPagina);
+      
+      setProductos(data.items);
+      
+      // Calculamos total de páginas basado en el total que devuelve el back
+      const calculatedPages = Math.ceil(data.total / productosPorPagina);
+      setTotalPaginas(calculatedPages || 0);
+
+    } catch (error) {
+      console.error("Error cargando mis productos:", error);
+    } finally {
+      setLoading(false);
+    }
+  }, [usuario, pagina]);
+
+  // Efecto principal: Cargar cuando cambia usuario o página
+  useEffect(() => {
+    fetchMisProductos();
+  }, [fetchMisProductos]);
+
   const handleDeleteProducto = async (id) => {
     try {
       await deleteProducto(id);
-      if (usuario && usuario.id) {
-        const nuevos = await getProductosPorVendedor(usuario.id);
-        setProductos(nuevos);
-      }
       setSuccessMsg("¡Producto eliminado con éxito!");
       setShowSuccess(true);
       setTimeout(() => setShowSuccess(false), 2500);
+      
+      // Recargamos la página actual
+      fetchMisProductos();
     } catch (err) {
       console.error('No se pudo eliminar el producto.', err);
     }
@@ -40,14 +70,13 @@ function MisProductos() {
         precioUnitario: productoEditado.precio,
         stock: productoEditado.stock
       });
-
-      if (usuario && usuario.id) {
-        const nuevos = await getProductosPorVendedor(usuario.id);
-        setProductos(nuevos);
-      }
+      
       setSuccessMsg("¡Producto actualizado con éxito!");
       setShowSuccess(true);
       setTimeout(() => setShowSuccess(false), 2500);
+      
+      // Recargamos la página actual para reflejar cambios
+      fetchMisProductos();
     } catch (err) {
       console.error('No se pudo actualizar el producto.', err);
     }
@@ -58,37 +87,22 @@ function MisProductos() {
     setSuccessMsg("¡Publicación creada con éxito!");
     setShowSuccess(true);
     setTimeout(() => setShowSuccess(false), 2500);
-
-    if (usuario && usuario.id) {
-      getProductosPorVendedor(usuario.id).then(setProductos);
+    
+    // Al crear, es buena práctica volver a la pagina 1 o recargar la actual
+    if (pagina === 1) {
+        fetchMisProductos();
+    } else {
+        setPagina(1); // Esto disparará el useEffect
     }
   };
 
-  useEffect(() => {
-  if (usuario && usuario.id) {
-    setLoading(true);
-    getProductosPorVendedor(usuario.id)
-      .then((data) => {
-        const propios = data.filter(p => Number(p.vendedorId) === Number(usuario.id));
-        setProductos(propios);
-      })
-      .finally(() => setLoading(false));
-  } else {
-    setLoading(false);
-  }
-}, [usuario]);
-
-
-  const totalPaginas = Math.ceil(productos.length / productosPorPagina);
-  const productosPagina = productos.slice(
-    (pagina - 1) * productosPorPagina,
-    pagina * productosPorPagina,
-  );
-
+  // NOTA: Ya no hacemos .slice() aquí porque el backend ya nos da los 8 productos de esta página
+  
   return (
     <div className="mis-productos-container">
       <h2 className="mis-productos-title">Mis Publicaciones</h2>
-      {loading ? (
+      
+      {loading && productos.length === 0 ? (
         <div className="mis-productos-list">
           <Loading />
         </div>
@@ -98,7 +112,8 @@ function MisProductos() {
             {productos.length === 0 ? (
               <p className="mis-productos-empty">No tenés publicaciones.</p>
             ) : (
-              productosPagina.map((producto) => (
+              // Mapeamos directamente 'productos' (ya vienen paginados)
+              productos.map((producto) => (
                 <CardProductVendedor
                   key={producto.id}
                   item={producto}
@@ -108,11 +123,15 @@ function MisProductos() {
               ))
             )}
           </div>
-          <Paginacion
-            currentPage={pagina}
-            totalPages={totalPaginas}
-            onPageChange={p => setPagina(Math.max(1, p))}
-          />
+          
+          {productos.length > 0 && (
+            <Paginacion
+              currentPage={pagina}
+              totalPages={totalPaginas}
+              onPageChange={p => setPagina(Math.max(1, p))}
+            />
+          )}
+
           {showCreator && (
             <div className="mis-productos-modal-overlay">
               <div className="mis-productos-modal">
@@ -120,7 +139,7 @@ function MisProductos() {
                   className="mis-productos-modal-close"
                   onClick={() => setShowCreator(false)}
                 >
-                  &times;F
+                  &times;
                 </button>
                 <ProductCreator onCreado={handleProductoCreado} />
               </div>
@@ -128,6 +147,7 @@ function MisProductos() {
           )}
         </>
       )}
+
       {showSuccess && (
         <div className="mis-productos-toast-exito">
           {successMsg}

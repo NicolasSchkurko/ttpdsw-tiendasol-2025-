@@ -47,17 +47,10 @@ const buscarPedidosDeVendedor = async (idVendedor) => {
 
 const crearPedido = async (pedidoDto) => {
   try {
-    console.log("📦 Enviando pedido al backend:", pedidoDto);
     const response = await axios.post(API_URL, pedidoDto);
     return response.data;
-  } catch (error) {
-    console.error(
-      "❌ Error al crear pedido:",
-      error.response?.data || error.message
-    );
-    throw new Error(
-      error.response?.data?.message || "Error al crear el pedido."
-    );
+  } finally {
+    console.info("Pedido enviado")
   }
 };
 

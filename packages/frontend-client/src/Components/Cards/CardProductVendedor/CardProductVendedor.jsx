@@ -28,11 +28,21 @@ function CardProductVendedor({ item, onUpdate, onDelete }) {
     setShowConfirm(false);
   };
 
+  // Función auxiliar para recortar texto
+  const truncateTitle = (title, maxLength) => {
+    if (!title) return "";
+    if (title.length > maxLength) {
+      return title.slice(0, maxLength) + "...";
+    }
+    return title;
+  };
+
   return (
     <div className="card-vendedor">
       <img src={item.img} alt={item.name} className="card-vendedor-img" />
       <div className="card-vendedor-info">
-        <h4>{item.name}</h4>
+        {/* Aquí aplicamos el recorte a 56 caracteres */}
+        <h6 title={item.name}>{truncateTitle(item.name, 64)}</h6>
         <p className="card-vendedor-precio">Precio: ${item.precio}</p>
         <p className="card-vendedor-stock">Stock: {item.stock}</p>
       </div>

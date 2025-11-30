@@ -2,7 +2,6 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from "./Home/Home";
 import ProductPage from "./Components/ProductPage/ProductPage";
 import ProductsPage from "./ProductsPage/ProductsPage";
-import LoginPage from "./Login/LoginPage.jsx/LoginPage";
 import LoginPresentation from "./Login/LogingPresetation/LoginPresetation";
 import { useState } from "react";
 import Checkout from "./Checkout/Checkout";
@@ -52,7 +51,6 @@ function App() {
               <Route index element={<Home />} />
               <Route path="/login" element={<LoginPresentation />} />
               <Route path="/login/register" element={<LoginRegisterUser />} />
-              <Route path="/bienvenida" element={<LoginPage />} />
 
               <Route path="/productos" element={<ProductsPage appliedFilter={appliedFilter} />} />
               <Route path="/productos/:id" element={<ProductPage />} />

@@ -7,6 +7,7 @@ import SuccessAlert from "../Components/Alerts/AlertSuccess";
 
 export default function Entrega({ carrito, usuario, limpiarCarrito }) {
   const [mensajeError, setMensajeError] = useState("");
+  const [mensajeExito] = useState(""); //No estaba definido
   const [mensajeSuccess, setMensajeSuccess] = useState("");
   const [formData, setFormData] = useState({
     calle: "",

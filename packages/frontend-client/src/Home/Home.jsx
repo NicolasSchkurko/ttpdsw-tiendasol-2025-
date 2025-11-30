@@ -6,15 +6,22 @@ import Loading from "../Components/Loading/Loading";
 import ContentCarousel from "../Carousel/ContentCarousel/ContentCarousel";
 
 const Home = () => {
-  const [allProducts, setAllProducts] = useState([]);
+  const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const cargarProductos = async () => {
-      const products = await getProductsSlowly();
-      console.log("Productos cargados en Home:", products);
-      setAllProducts(products);
-      setLoading(false);
+      try {
+        // Pedimos solo la página 1 con 8 productos al backend
+        const data = await getProductsSlowly(1, 8);
+        
+        // Ahora data tiene la estructura { items: [...], paginacion: ... }
+        setProducts(data.items || []);
+      } catch (error) {
+        console.error("Error al cargar productos en Home:", error);
+      } finally {
+        setLoading(false);
+      }
     };
     cargarProductos();
   }, []);
@@ -22,8 +29,6 @@ const Home = () => {
   if (loading) {
     return <Loading />;
   }
-
-  const visibleProducts = allProducts.slice(0, 8);
 
   return (
     <div className="home-container">
@@ -37,7 +42,7 @@ const Home = () => {
         </h1>
         <hr className="linea" />
 
-        <ProductCarousel productos={visibleProducts} />
+        <ProductCarousel productos={products} />
       </main>
     </div>
   );

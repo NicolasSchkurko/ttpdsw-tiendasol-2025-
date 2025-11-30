@@ -6,7 +6,7 @@ import { useState, useRef, useEffect } from "react";
 import { LuSearch } from "react-icons/lu";
 import { LuShoppingCart } from "react-icons/lu";
 import NavDropdown from "react-bootstrap/NavDropdown";
-import { getProductsSlowly } from "../../Service/ProductosService";
+import { getCategorias } from "../../Service/ProductosService";
 
 const Header = ({
   inputValue,
@@ -16,11 +16,11 @@ const Header = ({
 }) => {
   const { usuario, logout } = useUser();
   const [menuAbierto, setMenuAbierto] = useState(false);
-
   const [categorias, setCategorias] = useState([]);
-
   const menuRef = useRef();
+  const navigate = useNavigate();
 
+  // Cerrar menú al hacer clic fuera
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (menuRef.current && !menuRef.current.contains(event.target)) {
@@ -33,21 +33,12 @@ const Header = ({
     };
   }, [menuAbierto]);
 
+  // Cargar categorías
   useEffect(() => {
     const fetchCategorias = async () => {
       try {
-        const productos = await getProductsSlowly();
-
-        const cats = new Set();
-        productos.forEach((p) => {
-          if (Array.isArray(p.categorias)) {
-            p.categorias.forEach(c => cats.add(c));
-          } else if (p.categoria) {
-            cats.add(p.categoria);
-          }
-        });
-
-        setCategorias(Array.from(cats).sort());
+        const listaCategorias = await getCategorias();
+        setCategorias(listaCategorias.sort());
       } catch (error) {
         console.error("Error al cargar categorías en Header:", error);
       }
@@ -55,13 +46,27 @@ const Header = ({
     fetchCategorias();
   }, []);
 
-  const navigate = useNavigate();
-
+  // --- LÓGICA MODIFICADA AQUÍ ---
   const handleLocalSubmit = (e) => {
     e.preventDefault();
-    onSearchSubmit();
-    navigate("/productos");
+    
+    // 1. Capturamos el valor actual antes de borrarlo
+    const terminoBusqueda = inputValue ? inputValue.trim() : "";
+
+    // 2. Si hay texto, navegamos pasando el parámetro 'search' en la URL
+    if (terminoBusqueda) {
+      navigate(`/productos?search=${encodeURIComponent(terminoBusqueda)}`);
+    } else {
+      // Si estaba vacío y le dieron buscar, llevamos a productos sin filtros
+      navigate("/productos");
+    }
+
+    // 3. Ahora sí limpiamos la barra visualmente para que quede vacía
+    if (onClearSearch) {
+      onClearSearch();
+    }
   };
+  // ------------------------------
 
   const toggleMenu = () => {
     setMenuAbierto((prev) => !prev);
@@ -152,14 +157,6 @@ const Header = ({
         <button className="boton" onClick={() => limpiarBusquedaYNavegar("/productos")}>
           Todo
         </button>
-
-        <Link to="/productos?tipo=oferta">
-          <button className="boton">Ofertas</button>
-        </Link>
-
-        <Link to="/productos?tipo=nuevo">
-          <button className="boton">Nuevo</button>
-        </Link>
 
         <NavDropdown
           title={<span className="span">Categorías</span>}

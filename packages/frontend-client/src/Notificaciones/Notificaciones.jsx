@@ -1,11 +1,14 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
 import { useUser } from "../Context/UserContext";
 import "./Notificaciones.css";
 import Container from "react-bootstrap/Container";
 import Tabs from "react-bootstrap/Tabs";
 import Tab from "react-bootstrap/Tab";
-import { API_URL } from "../config"; // <--- Importamos la URL correcta
+import { 
+  obtenerNoLeidas, 
+  obtenerLeidas, 
+  marcarNotificacionLeida 
+} from "../Service/NotificacionService";
 
 export default function Notificaciones() {
   const { usuario } = useUser();
@@ -14,41 +17,38 @@ export default function Notificaciones() {
 
   useEffect(() => {
     if (usuario?.id) {
-      // CORREGIDO: Usamos API_URL en lugar de BASE_URL
-      axios
-        .get(`${API_URL}/notificaciones/no-leidas?usuarioId=${usuario.id}`)
-        .then((res) => {
-          setNoLeidas(res.data.items || []); // Agregamos fallback por seguridad
-        })
-        .catch((err) => console.error("Error cargando no leídas:", err));
+      const cargarNotificaciones = async () => {
+        const [listaNoLeidas, listaLeidas] = await Promise.all([
+          obtenerNoLeidas(usuario.id),
+          obtenerLeidas(usuario.id)
+        ]);
+        
+        setNoLeidas(listaNoLeidas);
+        setLeidas(listaLeidas);
+      };
 
-      axios
-        .get(`${API_URL}/notificaciones/leidas?usuarioId=${usuario.id}`)
-        .then((res) => {
-          setLeidas(res.data.items || []);
-        })
-        .catch((err) => console.error("Error cargando leídas:", err));
+      cargarNotificaciones();
     }
   }, [usuario]);
 
-  const marcarComoLeida = (id) => {
-    // CORREGIDO: Usamos API_URL
-    axios
-      .patch(`${API_URL}/notificaciones/${id}/leida`)
-      .then(() => {
-        setNoLeidas((prevNoLeidas) => {
-          const noti = prevNoLeidas.find((n) => n.id === id);
-          if (!noti) return prevNoLeidas;
+  const marcarComoLeida = async (id) => {
+    try {
+      await marcarNotificacionLeida(id);
 
-          setLeidas((prevLeidas) => [
-            ...prevLeidas,
-            { ...noti, leida: true, fechaLeida: new Date().toISOString() },
-          ]);
+      setNoLeidas((prevNoLeidas) => {
+        const noti = prevNoLeidas.find((n) => n.id === id);
+        if (!noti) return prevNoLeidas;
 
-          return prevNoLeidas.filter((n) => n.id !== id);
-        });
-      })
-      .catch((err) => console.error("Error al marcar como leída:", err));
+        setLeidas((prevLeidas) => [
+          ...prevLeidas,
+          { ...noti, leida: true, fechaLeida: new Date().toISOString() },
+        ]);
+        return prevNoLeidas.filter((n) => n.id !== id);
+      });
+
+    } catch (error) {
+      console.error("No se pudo actualizar el estado de la notificación");
+    }
   };
 
   return (

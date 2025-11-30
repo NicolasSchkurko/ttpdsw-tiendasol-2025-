@@ -1,6 +1,16 @@
 import axios from "axios";
 import { API_URL } from "../config";
 
+const crearProductoConImagen = async (formData) => {
+  try {
+    const response = await axios.post(`${API_URL}/productos/con-imagenes`, formData);
+    return response.data;
+  } catch (error) {
+    console.error("Error al crear producto con imagen:", error);
+    throw error;
+  }
+};
+
 const obtenerDatosVendedor = async (id) => {
   if (!id) return null;
   try {
@@ -44,7 +54,6 @@ const adaptarProducto = (p) => {
 };
 
 const enriquecerConVendedor = async (prod) => {
-
   if (prod.vendedorId && prod.vendedor === "Desconocido") {
     const vendedorData = await obtenerDatosVendedor(prod.vendedorId);
     if (vendedorData) {
@@ -72,20 +81,31 @@ const deleteProducto = async (id) => {
   }
 };
 
-const getProductsSlowly = async () => {
+const getProductsSlowly = async (page = 1, limit = 10, filters = {}) => {
   try {
-    const res = await axios.get(`${API_URL}/productos`);
+    const params = {
+      pagina: page,
+      limite: limit,
+      ...filters, 
+    };
+
+    const res = await axios.get(`${API_URL}/productos`, { params });
     const data = res.data;
 
     const productosBasicos = data.items.map(adaptarProducto);
+    
     const productosCompletos = await Promise.all(
       productosBasicos.map(enriquecerConVendedor)
     );
 
-    return productosCompletos;
+    return {
+      items: productosCompletos,
+      paginacion: data.paginacion,
+      total: data.paginacion?.total || 0,
+    };
   } catch (error) {
     console.error("Error al cargar lista de productos:", error.message);
-    return [];
+    return { items: [], paginacion: null, total: 0 };
   }
 };
 
@@ -96,32 +116,57 @@ const getProductById = async (id) => {
   return await enriquecerConVendedor(prodAdaptado);
 };
 
-const crearPedido = async (pedidoJson) => {
+// --- MODIFICADO: AHORA SOPORTA PAGINACIÓN ---
+const getProductosPorVendedor = async (vendedorId, page = 1, limit = 8) => {
   try {
-    const respuesta = await axios.post(`${API_URL}/pedidos`, pedidoJson, {
-      headers: { "Cache-Control": "no-cache" },
-    });
-    return "Datos de entrega guardados correctamente.";
-  } catch (error) {
-    return "Hubo un error al guardar el pedido: " + error.message;
-  }
-};
+    // Reutilizamos el endpoint principal pero filtrando por vendedor
+    const params = {
+        vendedor: vendedorId,
+        pagina: page,
+        limite: limit
+    };
 
-const getProductosPorVendedor = async (vendedorId) => {
-  try {
-    const res = await axios.get(
-      `${API_URL}/productos?vendedorId=${vendedorId}`
-    );
+    const res = await axios.get(`${API_URL}/productos`, { params });
     const data = res.data;
+
     const productosBasicos = data.items.map(adaptarProducto);
+    
     const productosCompletos = await Promise.all(
       productosBasicos.map(enriquecerConVendedor)
     );
-    return productosCompletos;
+
+    // Devolvemos la misma estructura que getProductsSlowly
+    return {
+        items: productosCompletos,
+        paginacion: data.paginacion,
+        total: data.paginacion?.total || 0,
+    };
+
   } catch (error) {
     console.error("Error al cargar productos del vendedor:", error.message);
+    // Devolver estructura vacía segura
+    return { items: [], paginacion: null, total: 0 };
+  }
+};
+
+const getCategorias = async () => {
+  try {
+    const res = await axios.get(`${API_URL}/productos/categorias`);
+    return res.data; 
+  } catch (error) {
+    console.error("Error al cargar categorías:", error);
     return [];
   }
 };
 
-export { getProductsSlowly, getProductById, crearPedido, getProductosPorVendedor, updateProducto, deleteProducto };
+const obtenerRangoPrecios = async () => {
+  try {
+    const res = await axios.get(`${API_URL}/productos/precios/rango`);
+    return res.data;
+  } catch (error) {
+    console.error("Error al cargar rango de precios:", error);
+    return { min: 0, max: 0 };
+  }
+};
+
+export { getProductsSlowly, getProductById, getProductosPorVendedor, updateProducto, deleteProducto, crearProductoConImagen,getCategorias,obtenerRangoPrecios };

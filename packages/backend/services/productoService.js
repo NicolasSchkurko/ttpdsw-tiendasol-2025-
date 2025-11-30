@@ -2,14 +2,14 @@ import { Producto } from "../models/entities/Producto.js";
 import { NoEsVendedor } from "../errors/NoEsVendedor.js";
 
 export class ProductoService {
-      // Eliminar producto
-      eliminar(id) {
-        return this.productoRepository.eliminar(id);
-      }
-    // Actualizar precio y stock
-    actualizar(id, cambios) {
-      return this.productoRepository.actualizar(id, cambios);
-    }
+  // Eliminar producto
+  eliminar(id) {
+    return this.productoRepository.eliminar(id);
+  }
+  // Actualizar precio y stock
+  actualizar(id, cambios) {
+    return this.productoRepository.actualizar(id, cambios);
+  }
   constructor(productoRepository, usuarioService) {
     this.productoRepository = productoRepository;
     this.usuarioService = usuarioService;
@@ -40,7 +40,7 @@ export class ProductoService {
           productoDto.moneda,
           productoDto.stock,
           productoDto.fotos,
-          productoDto.disponible,
+          productoDto.disponible
         );
 
         // Persist the product
@@ -48,13 +48,12 @@ export class ProductoService {
       });
   }
 
-  /**
+    /**
    * Devuelve los productos paginados y el total.
    * @param {object} filtros - Filtros y paginación desde el controlador.
    * @returns {Promise<{ items: Producto[], paginacion: object }>}
    */
   async buscarTodos(filtros = {}) {
-    // 1. Extraemos filtros, paginación y nuevos defaults de sorting
     const {
       titulo,
       categoria,
@@ -70,22 +69,30 @@ export class ProductoService {
 
     const filtroDb = {};
 
-    if (titulo) filtroDb["titulo"] = titulo;
+    // CORRECCIÓN IMPORTANTE: Usamos $regex para búsqueda parcial e insensible a mayúsculas
+    if (titulo) {
+      filtroDb["titulo"] = { $regex: titulo, $options: "i" };
+    }
+
     if (categoria) filtroDb.categorias = { $in: [categoria] };
-    if (descripcion) filtroDb["descripcion"] = descripcion;
+    
+    // También aplicamos regex a descripción si quisieras buscar ahí
+    if (descripcion) {
+      filtroDb["descripcion"] = { $regex: descripcion, $options: "i" };
+    }
+
     if (precioMin || precioMax) {
       filtroDb.precioUnitario = {};
       if (precioMin) filtroDb.precioUnitario.$gte = Number(precioMin);
       if (precioMax) filtroDb.precioUnitario.$lte = Number(precioMax);
     }
-    if (vendedor) filtroDb["vendedorId"] = vendedor;
+    
+    if (vendedor) filtroDb["vendedor"] = vendedor; 
 
-    // 2. Parseamos valores y calculamos offset
     const parsedPagina = Number(pagina) || 1;
     const parsedLimite = Number(limite) || 10;
     const offset = (parsedPagina - 1) * parsedLimite;
 
-    // 3. Preparamos opciones para el repositorio
     const opcionesRepo = {
       limite: parsedLimite,
       offset,
@@ -93,11 +100,9 @@ export class ProductoService {
       sortOrder,
     };
 
-    // 4. El repo devuelve { items, total }
     return await this.productoRepository
       .buscarTodos(filtroDb, opcionesRepo)
       .then(({ items, total }) => {
-        // 5. Estructuramos la respuesta final (igual que en Pedidos)
         return {
           items,
           paginacion: {
@@ -140,7 +145,7 @@ export class ProductoService {
         // Persistir los cambios en la base de datos
         return this.productoRepository.actualizarProducto(
           productoId,
-          producto.toJSON(),
+          producto.toJSON()
         );
       });
   }
@@ -187,6 +192,14 @@ export class ProductoService {
       });
   }
 
+  obtenerCategorias() {
+    return this.productoRepository.obtenerCategoriasUnicas();
+  }
+
+  obtenerRangoPrecios() {
+    return this.productoRepository.obtenerRangoPrecios();
+  }
+
   /**
    * Valida una lista de productos y prepara los datos para crear un pedido.
    * @param {Array<{ productoId: number, cantidad: number }>} itemsDto
@@ -195,7 +208,7 @@ export class ProductoService {
   validarYPrepararItems(itemsDto) {
     if (!Array.isArray(itemsDto) || itemsDto.length === 0) {
       return Promise.reject(
-        new Error("La lista de ítems está vacía o mal formada."),
+        new Error("La lista de ítems está vacía o mal formada.")
       );
     }
 
@@ -204,13 +217,13 @@ export class ProductoService {
     return this.productoRepository
       .buscarProducto(primerProductoId)
       .then((primerProducto) => {
-        const vendedorId = primerProducto.vendedor; 
+        const vendedorId = primerProducto.vendedor;
         const validaciones = itemsDto.map((item) =>
           this.validarProducto(item.productoId, vendedorId, item.cantidad).then(
             (esValido) => {
               if (!esValido) {
                 throw new Error(
-                  `Producto ${item.productoId} inválido o sin stock suficiente.`,
+                  `Producto ${item.productoId} inválido o sin stock suficiente.`
                 );
               }
               return this.getPrecioUnitario(item.productoId).then(
@@ -218,10 +231,10 @@ export class ProductoService {
                   productoId: item.productoId,
                   cantidad: item.cantidad,
                   precioUnitario,
-                }),
+                })
               );
-            },
-          ),
+            }
+          )
         );
 
         return Promise.all(validaciones).then((itemsValidados) => ({
