@@ -8,88 +8,89 @@ import Filter from "../Components/Filters/Filter";
 import CustomPagination from "../Components/Pagination/Paginacion";
 
 const ProductsPage = () => {
-  // Estado para los productos
+  // --- Estados de Datos ---
   const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
   
-  // Paginación
+  // --- Paginación ---
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(0);
   const itemsPerPage = 6;
-  
-  const [loading, setLoading] = useState(true);
 
-  // Filtros y URL
+  // --- URL y Filtros ---
   const [searchParams] = useSearchParams();
   const categoriaURL = searchParams.get("categoria");
-  
-  // Aquí capturamos lo que viene del Header (?search=...)
   const busquedaURL = searchParams.get("search"); 
 
-  const [filtros, setFiltros] = useState({});
+  // Inicializamos el estado DIRECTAMENTE con la URL para evitar parpadeos
+  const [filtros, setFiltros] = useState({
+    categoria: categoriaURL || undefined
+  });
 
-  // 1. Manejo de filtros iniciales por URL (Categoría)
+  // 1. Sincronización URL -> Estado (Cuando cambia el Header)
   useEffect(() => {
     if (categoriaURL) {
+      // Si la URL dicta una categoría, la imponemos y limpiamos precios
       setFiltros({ categoria: categoriaURL });
     } else {
+      // Si la URL no tiene categoría, quitamos la categoría del filtro actual
       setFiltros((prev) => {
         const { categoria, ...rest } = prev;
         return rest;
       });
     }
+    setPage(1); // Siempre volver a pág 1 al cambiar filtros globales
   }, [categoriaURL]);
 
-  // 2. Resetear a página 1 si cambia la categoría o la búsqueda
+  // 2. Reset página si cambia búsqueda
   useEffect(() => {
-    setPage(1);
-  }, [filtros, busquedaURL]);
+    if (busquedaURL) setPage(1);
+  }, [busquedaURL]);
 
-  // 3. EFECTO PRINCIPAL: Cargar productos desde el Backend
+  // 3. Carga de Productos (Backend)
   useEffect(() => {
     const fetchProducts = async () => {
       setLoading(true);
-
+      
+      // Construimos el objeto final de filtros para el servicio
       const serviceFilters = {
         ...filtros,
-        // Usamos la URL para filtrar por título en lugar del input directo
-        ...(busquedaURL && { titulo: busquedaURL }),
-        ...(filtros.precioMin && { precioMin: filtros.precioMin }),
-        ...(filtros.precioMax && { precioMax: filtros.precioMax }),
+        ...(busquedaURL && { titulo: busquedaURL })
       };
 
       try {
         const data = await getProductsSlowly(page, itemsPerPage, serviceFilters);
-
-        setProducts(data.items);
         
-        const calculatedPages = Math.ceil(data.total / itemsPerPage);
-        setTotalPages(calculatedPages || 0);
-        
+        if (data && Array.isArray(data.items)) {
+          setProducts(data.items);
+          setTotalPages(Math.ceil(data.total / itemsPerPage) || 0);
+        } else {
+          setProducts([]);
+        }
       } catch (error) {
-        console.error("Error fetching paginated products:", error);
+        console.error("Error fetching products:", error);
+        setProducts([]);
       } finally {
         setLoading(false);
       }
     };
 
     fetchProducts();
-  }, [page, filtros, busquedaURL]);
+  }, [page, filtros, busquedaURL]); // Se ejecuta cuando cambian estos valores
 
   const handlePageChange = (newPage) => {
     setPage(newPage);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  if (loading && products.length === 0) {
-    return <Loading />;
-  }
-
   return (
     <div className="products-page-wrapper">
       <div className="home-container">
         <aside className="sidebar-wrapper">
+          {/* Pasamos categoriaURL solo para que se pinte en el select visualmente.
+            El filtro NO ejecutará onFilterChange al cargar.
+          */}
           <Filter
-            productos={products} 
             onFilterChange={setFiltros}
             categoriaInicial={categoriaURL || ""}
           />
@@ -97,9 +98,11 @@ const ProductsPage = () => {
 
         <main className="main-content">
           <h1 className="carousel-title">
-            {busquedaURL
+            {busquedaURL 
               ? `Resultados para "${busquedaURL}"`
-              : "¡Nuestras sugerencias especiales!"}
+              : filtros.categoria 
+                ? `Categoría: ${filtros.categoria}`
+                : "Nuestros Productos"}
           </h1>
 
           {loading ? (
@@ -110,7 +113,7 @@ const ProductsPage = () => {
 
               {products.length === 0 && (
                 <p className="no-products-message">
-                  No se encontraron productos para tu búsqueda.
+                  No se encontraron productos.
                 </p>
               )}
 

@@ -74,6 +74,8 @@
   flex-shrink: 0;
 }
 
+/* --- ESTILOS DEL SLIDER --- */
+
 .range-slider {
   position: relative;
   width: 100%;
@@ -82,6 +84,7 @@
   margin-bottom: 1rem;
 }
 
+/* Fondo de la barra (Gris o Cyan segun tu diseño original) */
 .range-slider::before {
   content: "";
   position: absolute;
@@ -89,20 +92,21 @@
   left: 0;
   height: 100%;
   width: 100%;
-  background: #00d0ff;
+  background: #00d0ff; /* Color de fondo base */
   border: 1px solid black;
   box-shadow: 0 2px black;
   border-radius: 4px;
   z-index: 1;
 }
 
+/* Barra de progreso (Relleno Rosa) */
 .range-slider::after {
   content: "";
   position: absolute;
   top: 0;
   bottom: 0;
   height: 100%;
-  background: #ff5fc7;
+  background: #ff5fc7; /* Color de relleno activo */
   border: 1px solid black;
   box-shadow: 0 2px black;
   z-index: 2;
@@ -111,33 +115,47 @@
   border-radius: 4px;
 }
 
+/* INPUTS INVISIBLES (Lógica de interacción) */
 .range-slider input[type="range"] {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
   left: 0;
   width: 100%;
-  height: 18px;
-  background: none;
-  pointer-events: none;
+  height: 18px; /* Altura suficiente para capturar el dedo/mouse */
+  background: none; /* Totalmente transparente */
+  pointer-events: none; /* CLAVE: Deja pasar clics a través de la barra */
   -webkit-appearance: none;
-  appearance:inherit;
+  appearance: none;
   z-index: 3;
   margin: 0;
 }
 
-.range-slider input[type="range"]::-webkit-slider-runnable-track {
-  background: transparent;
-  border: none;
-}
-.range-slider input[type="range"]::-moz-range-track {
-  background: transparent;
-  border: none;
+/* --- CHROME / SAFARI / EDGE --- */
+.range-slider input[type="range"]::-webkit-slider-thumb {
+  pointer-events: auto; /* CLAVE: Reactiva clics solo en la bolita */
+  -webkit-appearance: none;
+  height: 18px;
+  width: 18px;
+  border-radius: 50%;
+  background: #ff5fc7;
+  cursor: pointer;
+  border: 1px solid black;
+  box-shadow: 0 2px black;
+  position: relative;
+  z-index: 10;
+  margin-top: -6px; /* A veces necesario en Chrome para centrar */
 }
 
-.range-slider input[type="range"]::-webkit-slider-thumb {
-  pointer-events: auto;
-  -webkit-appearance: none;
+.range-slider input[type="range"]::-webkit-slider-thumb:hover {
+  background: #ffd600;
+  transform: scale(1.1);
+}
+
+/* --- FIREFOX (La parte que faltaba) --- */
+.range-slider input[type="range"]::-moz-range-thumb {
+  pointer-events: auto; /* CLAVE: Reactiva clics solo en la bolita */
+  border: none; /* Reset necesario en FF */
   height: 18px;
   width: 18px;
   border-radius: 50%;
@@ -149,20 +167,25 @@
   z-index: 10;
 }
 
-.range-slider input[type="range"]::-webkit-slider-thumb:hover {
-  pointer-events: auto;
-  -webkit-appearance: none;
-  height: 18px;
-  width: 18px;
-  border-radius: 50%;
+.range-slider input[type="range"]::-moz-range-thumb:hover {
   background: #ffd600;
-  cursor: pointer;
-  border: 1px solid black;
-  box-shadow: 0 2px black;
-  position: relative;
-  z-index: 10;
+  transform: scale(1.1);
 }
 
+/* --- PISTAS (Tracks) --- */
+/* Las hacemos invisibles porque usas ::before y ::after para el diseño */
+.range-slider input[type="range"]::-webkit-slider-runnable-track {
+  background: transparent;
+  border: none;
+  height: 100%;
+}
+.range-slider input[type="range"]::-moz-range-track {
+  background: transparent;
+  border: none;
+  height: 100%;
+}
+
+/* --- BOTONES --- */
 .filter-buttons {
   display: flex;
   gap: 1rem;
