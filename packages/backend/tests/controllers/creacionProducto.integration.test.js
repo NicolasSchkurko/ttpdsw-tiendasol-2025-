@@ -3,31 +3,38 @@ import request from "supertest";
 import productoRoutes from "../../routes/productoRoutes.js";
 import { ProductoController } from "../../controllers/productoController.js";
 import { comercioErrorHandler } from "../../middlewares/resourceErrorHandler.js";
+import { ProductoService } from "../../services/productoService.js";
+import { UsuarioService } from "../../services/usuarioService.js";
 
 describe("Producto routes (integration)", () => {
   let app;
-  let mockService;
+  let mockProductoRepository;
+  let mockUsuarioRepository;
+  let usuarioService;
+  let productoService;
 
   beforeEach(() => {
-    //mockeo service con los metodos
-    mockService = {
+    mockProductoRepository = {
       crear: jest.fn(),
-      buscarPorId: jest.fn(),
+      buscarProducto: jest.fn(),
       buscarTodos: jest.fn(),
       eliminar: jest.fn(),
       actualizar: jest.fn(),
     };
-
-    const controller = new ProductoController(mockService);
+    mockUsuarioRepository = {
+      buscarUsuario: jest.fn(),
+    };
+    usuarioService = new UsuarioService(mockUsuarioRepository);
+    productoService = new ProductoService(mockProductoRepository, usuarioService);
+    const productoController = new ProductoController(productoService);
 
     app = express();
     app.use(express.json());
-    app.use("/api", productoRoutes(controller));
-    app.use(comercioErrorHandler); 
+    app.use("/api", productoRoutes(productoController));
+    app.use(comercioErrorHandler);
   });
 
   test("POST /api/productos — crea producto y responde 201", async () => {
-    //creo producto
     const productoDto = {
       vendedorId: 1,
       titulo: "Laptop Gamer",
@@ -39,13 +46,13 @@ describe("Producto routes (integration)", () => {
       fotos: [],
       disponible: true,
     };
-    //se lo paso al service pa q lo cree
-    mockService.crear.mockResolvedValue({ id: "25", ...productoDto });
+    mockProductoRepository.crear.mockResolvedValue({ id: "25", ...productoDto });
+    mockUsuarioRepository.buscarUsuario.mockResolvedValue({ id: 1, nombre: "Vendedor Test", tipo: "vendedor"});
 
     const res = await request(app).post("/api/productos").send(productoDto);
 
-    expect(mockService.crear).toHaveBeenCalledWith(
-      expect.objectContaining({ titulo: "Laptop Gamer" }),
+    expect(mockProductoRepository.crear).toHaveBeenCalledWith(
+      expect.objectContaining({ titulo: "Laptop Gamer" })
     );
     expect(res.status).toBe(201);
     expect(res.body).toEqual({
