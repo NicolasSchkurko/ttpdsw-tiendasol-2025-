@@ -1,24 +1,29 @@
 .filters-sidebar {
   flex-basis: 300px;
-  min-width: 300px; /* Reducido para que no sea tan ancho por defecto */
+  min-width: 460px; /* Restaurado a tu ancho original */
   padding: 1.5rem;
   border-radius: 12px;
   background-color: white;
   border: 2px solid black;
-  box-shadow: 4px 4px 0 black; /* Sombra un poco más pronunciada */
+  box-shadow: 3px 3px 0 black;
   height: fit-content;
   min-height: 300px;
   position: sticky;
   top: 2rem;
-  transition: all 0.2s ease;
+  transition: height 0.2s ease;
+}
+
+.filter-group label {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #000;
 }
 
 .filters-title {
   font-size: 1.5rem;
-  font-weight: 700; /* Más negrita */
+  font-weight: 600;
   margin-bottom: 1.5rem;
   color: black;
-  text-transform: uppercase; /* Estilo más marcado */
 }
 
 .filter-group {
@@ -28,67 +33,55 @@
   margin-bottom: 1.5rem;
 }
 
-.filter-group label {
-  font-weight: 700;
-  font-size: 0.95rem;
-  color: #000;
-}
-
-/* ESTILOS DEL SELECT CORREGIDOS PARA CHROME */
 .filter-group select {
-  width: 100%;
   border: 2px solid black;
-  border-radius: 8px; /* Bordes más redondeados */
-  padding: 0.6rem 0.8rem; /* Más padding para que respire */
+  border-radius: 0.5rem;
+  padding: 0.4rem;
   font-size: 1rem;
-  font-weight: 500;
-  background-color: white !important;
-  color: black !important;
-  cursor: pointer;
-  /* Eliminar apariencia nativa para estilizar */
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
-  /* Añadir flecha personalizada */
-  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23000000%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
-  background-repeat: no-repeat;
-  background-position: right 0.7rem top 50%;
-  background-size: 0.65rem auto;
-  box-shadow: 2px 2px 0 black; /* Sombra dura más sutil */
-  transition: all 0.2s ease;
+  background-color: white!important;
+  color: black!important;
 }
 
-.filter-group select:hover,
-.filter-group select:focus {
+.filter-group select:hover {
   border-color: #ffd600;
-  box-shadow: 3px 3px 0 black; /* Sombra crece al hover */
-  outline: none;
 }
 
 .price-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: nowrap;
   font-size: 0.9rem;
   font-weight: bold;
   margin-bottom: 0.8rem;
+  gap: 8px;
+  min-height: 1.5rem;
 }
 
 .price-header span {
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: inline-block;
+  max-width: 85px; /* Restaurado el límite de ancho */
+  vertical-align: middle;
 }
 
-/* --- ESTILOS DEL SLIDER --- */
+.price-header .separator {
+  color: #999;
+  font-weight: normal;
+  flex-shrink: 0;
+}
 
 .range-slider {
   position: relative;
   width: 100%;
-  height: 8px; /* Un poco más alto */
+  height: 6px;
   margin-top: 1rem;
   margin-bottom: 1rem;
 }
 
-/* Fondo de la barra */
 .range-slider::before {
   content: "";
   position: absolute;
@@ -96,132 +89,135 @@
   left: 0;
   height: 100%;
   width: 100%;
-  background: #e0e0e0; /* Gris claro para el fondo inactivo */
-  border: 2px solid black;
+  background: #00d0ff;
+  border: 1px solid black;
+  box-shadow: 0 2px black;
   border-radius: 4px;
   z-index: 1;
 }
 
-/* Barra de progreso activa */
 .range-slider::after {
   content: "";
   position: absolute;
   top: 0;
   bottom: 0;
   height: 100%;
-  background: #ffd600; /* Amarillo para la parte activa */
-  border: 2px solid black;
+  background: #ff5fc7;
+  border: 1px solid black;
+  box-shadow: 0 2px black;
   z-index: 2;
   left: var(--left-pos, 0%);
   right: var(--right-pos, 0%);
   border-radius: 4px;
 }
 
-/* INPUTS INVISIBLES */
+/* INPUTS INVISIBLES (Con la corrección de pointer-events) */
 .range-slider input[type="range"] {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
   left: 0;
   width: 100%;
-  height: 24px; /* Altura mayor para capturar mejor el clic */
+  height: 18px;
   background: none;
-  pointer-events: none;
+  
+  /* --- CORRECCIÓN IMPORTANTE --- */
+  pointer-events: none; /* Permite clickear a través de la barra */
+  /* ----------------------------- */
+  
   -webkit-appearance: none;
-  appearance: none;
+  appearance: inherit;
   z-index: 3;
   margin: 0;
 }
 
-/* --- THUMB (CHROME / SAFARI / EDGE) --- */
+.range-slider input[type="range"]::-webkit-slider-runnable-track {
+  background: transparent;
+  border: none;
+}
+.range-slider input[type="range"]::-moz-range-track {
+  background: transparent;
+  border: none;
+}
+
+/* THUMB CHROME / SAFARI */
 .range-slider input[type="range"]::-webkit-slider-thumb {
-  pointer-events: auto;
+  /* --- CORRECCIÓN IMPORTANTE --- */
+  pointer-events: auto; /* Reactiva el click solo en la bolita */
+  /* ----------------------------- */
+  
   -webkit-appearance: none;
-  height: 20px;
-  width: 20px;
+  height: 18px;
+  width: 18px;
   border-radius: 50%;
-  background: white; /* Blanco por dentro */
+  background: #ff5fc7;
   cursor: pointer;
-  border: 3px solid black; /* Borde negro grueso */
-  box-shadow: 2px 2px 0 black; /* Sombra dura */
+  border: 1px solid black;
+  box-shadow: 0 2px black;
   position: relative;
   z-index: 10;
-  transition: all 0.2s ease;
 }
 
 .range-slider input[type="range"]::-webkit-slider-thumb:hover {
-  background: #ffd600; /* Amarillo al hover */
-  transform: scale(1.1);
+  background: #ffd600;
 }
 
-/* --- THUMB (FIREFOX) --- */
+/* THUMB FIREFOX (Esto faltaba en tu original) */
 .range-slider input[type="range"]::-moz-range-thumb {
-  pointer-events: auto;
+  pointer-events: auto; /* Reactiva el click */
   border: none;
-  height: 20px;
-  width: 20px;
+  height: 18px;
+  width: 18px;
   border-radius: 50%;
-  background: white;
+  background: #ff5fc7;
   cursor: pointer;
-  border: 3px solid black;
-  box-shadow: 2px 2px 0 black;
+  border: 1px solid black;
+  box-shadow: 0 2px black;
   position: relative;
   z-index: 10;
-  transition: all 0.2s ease;
 }
 
 .range-slider input[type="range"]::-moz-range-thumb:hover {
   background: #ffd600;
-  transform: scale(1.1);
 }
 
-/* --- PISTAS INVISIBLES --- */
-.range-slider input[type="range"]::-webkit-slider-runnable-track,
-.range-slider input[type="range"]::-moz-range-track {
-  background: transparent;
-  border: none;
-  height: 100%;
-}
-
-/* --- BOTONES --- */
 .filter-buttons {
   display: flex;
-  gap: 0.8rem;
-  margin-top: 1.5rem;
+  gap: 1rem;
+  margin-top: 1rem;
 }
 
 .btn-aplicar,
 .btn-limpiar {
   flex: 1;
-  padding: 0.8rem;
-  border: 2px solid black;
-  border-radius: 8px;
+  padding: 0.75rem;
+  border: none;
+  border-radius: 6px;
   cursor: pointer;
-  font-weight: 700;
-  font-size: 0.95rem;
-  text-transform: uppercase;
-  transition: all 0.2s ease;
-  box-shadow: 3px 3px 0 black;
+  font-weight: bold;
+  font-size: 0.9rem;
 }
 
 .btn-aplicar {
-  background-color: #ffd600; /* Amarillo principal */
+  background-color: white;
   color: black;
+  border: 2px solid black;
+  box-shadow: 3px 3px 0 black;
 }
-
 .btn-aplicar:hover {
-  background-color: #ffea70;
+  background-color: #ffd600 !important;
   transform: translate(2px, 2px);
   box-shadow: 1px 1px 0 black;
 }
 
 .btn-limpiar {
-  background-color: white;
+  background-color: #6c757d;
   color: black;
+  border: 2px solid black;
+  box-shadow: 3px 3px 0 black;
 }
-
 .btn-limpiar:hover {
-  background-color: #f0f0f0;
+  background-color: #ffd600 !important;
   transform: translate(2px, 2px);
   box-shadow: 1px 1px 0 black;
 }
@@ -231,15 +227,14 @@
     position: static;
     width: 100%;
     flex-basis: auto;
-    min-width: auto;
-    box-shadow: none;
-    border: none;
-    padding: 1rem 0;
   }
-  .filters-title {
-    font-size: 1.3rem;
-    margin-bottom: 1rem;
-    border-bottom: 2px solid black;
-    padding-bottom: 0.5rem;
+}
+
+@media (max-width: 460px) {
+  .filters-sidebar {
+    min-width: auto;
+    width: 90%;
+    margin:auto;
+    padding: 1rem;
   }
 }

@@ -8,13 +8,13 @@ function Filter({ onFilterChange, categoriaInicial, onClearSearch }) {
   const [precioMin, setPrecioMin] = useState("");
   const [precioMax, setPrecioMax] = useState("");
 
-  // --- Datos de Referencia (Base de datos) ---
+  // --- Datos de Referencia ---
   const [categoriasDisponibles, setCategoriasDisponibles] = useState([]);
   const [minGlobal, setMinGlobal] = useState(0);
   const [maxGlobal, setMaxGlobal] = useState(10000); 
   const [cargandoDatos, setCargandoDatos] = useState(true);
 
-  // 1. Cargar datos globales (Solo una vez al montar)
+  // 1. Cargar datos globales
   useEffect(() => {
     const cargarDatos = async () => {
       try {
@@ -22,11 +22,18 @@ function Filter({ onFilterChange, categoriaInicial, onClearSearch }) {
         setCategoriasDisponibles(Array.isArray(cats) ? cats.sort() : []);
 
         const rango = await obtenerRangoPrecios();
-        const globalMin = (rango && typeof rango.min === 'number') ? rango.min : 0;
-        const globalMax = (rango && typeof rango.max === 'number') ? rango.max : 10000;
+        const rawMin = (rango && typeof rango.min === 'number') ? rango.min : 0;
+        const rawMax = (rango && typeof rango.max === 'number') ? rango.max : 10000;
 
-        setMinGlobal(globalMin);
-        setMaxGlobal(globalMax);
+        // --- LÓGICA DE REDONDEO (MILES) ---
+        // Mínimo: Hacia ABAJO al mil más cercano (Ej: 1500 -> 1000)
+        const minRedondeado = Math.floor(rawMin / 1000) * 1000; 
+        
+        // Máximo: Hacia ARRIBA al mil más cercano (Ej: 19400 -> 20000)
+        const maxRedondeado = Math.ceil(rawMax / 1000) * 1000; 
+
+        setMinGlobal(rawMin < 0 ? 0 : minRedondeado);
+        setMaxGlobal(maxRedondeado);
         setCargandoDatos(false);
       } catch (error) {
         console.error("Error filter data:", error);
@@ -36,10 +43,8 @@ function Filter({ onFilterChange, categoriaInicial, onClearSearch }) {
   }, []);
 
   // 2. Escuchar cambios del Header (URL)
-  // Si cambia la URL, actualizamos SOLO lo visual, sin disparar fetch
   useEffect(() => {
     setCategoria(categoriaInicial || "");
-    // Si viene una nueva categoría del header, limpiamos los precios visuales
     setPrecioMin("");
     setPrecioMax("");
   }, [categoriaInicial]);
@@ -48,7 +53,6 @@ function Filter({ onFilterChange, categoriaInicial, onClearSearch }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // AQUI es el único lugar donde el Filtro tiene permiso de actualizar la página
     onFilterChange({
       categoria: categoria || undefined,
       precioMin: precioMin !== "" ? Number(precioMin) : undefined,
@@ -60,7 +64,7 @@ function Filter({ onFilterChange, categoriaInicial, onClearSearch }) {
     setCategoria("");
     setPrecioMin("");
     setPrecioMax("");
-    onFilterChange({}); // Limpia todo en el padre
+    onFilterChange({});
     if (onClearSearch) onClearSearch();
   };
 
@@ -68,12 +72,23 @@ function Filter({ onFilterChange, categoriaInicial, onClearSearch }) {
 
   if (cargandoDatos) return <div className="filters-sidebar"><p>Cargando...</p></div>;
 
-  // Valores seguros para los inputs (Evita que se traben)
   const valMin = precioMin !== "" ? precioMin : minGlobal;
   const valMax = precioMax !== "" ? precioMax : maxGlobal;
 
-  // Cálculo simple de porcentaje para la barra de color
-  const getPercent = (v) => Math.round(((v - minGlobal) / (maxGlobal - minGlobal)) * 100);
+  const getPercent = (v) => {
+    if (maxGlobal === minGlobal) return 0;
+    return Math.round(((v - minGlobal) / (maxGlobal - minGlobal)) * 100);
+  };
+
+  const formatPrice = (amount) => {
+    return new Intl.NumberFormat("es-AR", {
+      style: "currency",
+      currency: "ARS",
+      minimumFractionDigits: 0, 
+      maximumFractionDigits: 0,
+      useGrouping: false, // Sin puntos de miles
+    }).format(amount);
+  };
 
   return (
     <aside className="filters-sidebar">
@@ -96,7 +111,12 @@ function Filter({ onFilterChange, categoriaInicial, onClearSearch }) {
 
         {/* Sliders de Precio */}
         <div className="filter-group">
-          <label>Precio: ${valMin} - ${valMax}</label>
+          <label>Precio</label>
+          <div className="price-header">
+            <span>{formatPrice(valMin)}</span>
+            <span className="separator">-</span>
+            <span>{formatPrice(valMax)}</span>
+          </div>
           
           <div className="range-slider" style={{
             "--left-pos": `${getPercent(valMin)}%`,
@@ -108,7 +128,7 @@ function Filter({ onFilterChange, categoriaInicial, onClearSearch }) {
               value={valMin}
               onChange={(e) => {
                 const val = Number(e.target.value);
-                if (val < valMax) setPrecioMin(val); // Evita cruzar
+                if (val < valMax - 100) setPrecioMin(val); 
               }}
             />
             <input 
@@ -117,10 +137,17 @@ function Filter({ onFilterChange, categoriaInicial, onClearSearch }) {
               value={valMax}
               onChange={(e) => {
                 const val = Number(e.target.value);
-                if (val > valMin) setPrecioMax(val); // Evita cruzar
+                if (val > valMin + 100) setPrecioMax(val); 
               }}
             />
           </div>
+          
+          {/* Límites totales */}
+          <div className="price-header" style={{ fontSize: '0.75rem', color: '#888', marginTop: '5px' }}>
+             <span>{formatPrice(minGlobal)}</span>
+             <span>{formatPrice(maxGlobal)}</span>
+          </div>
+
         </div>
 
         {/* Botones */}
