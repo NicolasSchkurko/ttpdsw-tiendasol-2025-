@@ -301,6 +301,7 @@
   padding-bottom: 0.4rem;
 }
 
+/* --- ESTILOS DEL MENÚ DESPLEGABLE CON SCROLL --- */
 .header-web .dropdown-menu {
   border: 2px solid black;
   border-radius: 12px;
@@ -308,8 +309,51 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.27);
   background-color: #fff;
   position: absolute;
-  z-index: 9999!important;
+  z-index: 9999 !important;
+
+  /* Lógica de Scroll */
+  max-height: 300px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 4px;
+
+  /* Soporte Firefox (Todo Rosa) */
+  scrollbar-width: auto;
+  scrollbar-color: #ff5fc7 transparent;
 }
+
+/* --- PERSONALIZACIÓN PARA CHROME, EDGE Y SAFARI --- */
+
+/* 1. Ancho de la barra */
+.header-web .dropdown-menu::-webkit-scrollbar {
+  width: 20px;
+}
+
+/* 2. Fondo de la barra (Track) */
+.header-web .dropdown-menu::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 10px 0; 
+}
+
+/* 3. La "bolita" (Thumb) - TODO ROSA */
+.header-web .dropdown-menu::-webkit-scrollbar-thumb {
+  background-color: #ff5fc7; /* Rosa */
+  border: 3px solid #ff5fc7; /* Borde Rosa */
+  border-radius: 20px;       /* Redondeado */
+}
+
+/* 4. Efecto Hover */
+.header-web .dropdown-menu::-webkit-scrollbar-thumb:hover {
+  background-color: #ffd600; /* Amarillo al hover */
+  border-color: #ffd600;
+}
+
+/* 5. Esquina */
+.header-web .dropdown-menu::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* ------------------------------------------ */
 
 @media (min-width: 800px) {
   .header-web {

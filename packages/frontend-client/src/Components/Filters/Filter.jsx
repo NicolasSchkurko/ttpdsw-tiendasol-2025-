@@ -1,12 +1,17 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import "./Filter.css";
 import { getCategorias, obtenerRangoPrecios } from "../../Service/ProductosService";
+import { LuChevronDown, LuChevronUp } from "react-icons/lu"; // Si tienes react-icons, sino usa texto "v"
 
 function Filter({ onFilterChange, categoriaInicial, onClearSearch }) {
-  // --- Estados Locales del Formulario ---
+  // --- Estados Locales ---
   const [categoria, setCategoria] = useState("");
   const [precioMin, setPrecioMin] = useState("");
   const [precioMax, setPrecioMax] = useState("");
+  
+  // Estado para el menú desplegable
+  const [menuAbierto, setMenuAbierto] = useState(false);
+  const dropdownRef = useRef(null); // Referencia para detectar clics fuera
 
   // --- Datos de Referencia ---
   const [categoriasDisponibles, setCategoriasDisponibles] = useState([]);
@@ -25,11 +30,7 @@ function Filter({ onFilterChange, categoriaInicial, onClearSearch }) {
         const rawMin = (rango && typeof rango.min === 'number') ? rango.min : 0;
         const rawMax = (rango && typeof rango.max === 'number') ? rango.max : 10000;
 
-        // --- LÓGICA DE REDONDEO (MILES) ---
-        // Mínimo: Hacia ABAJO al mil más cercano (Ej: 1500 -> 1000)
         const minRedondeado = Math.floor(rawMin / 1000) * 1000; 
-        
-        // Máximo: Hacia ARRIBA al mil más cercano (Ej: 19400 -> 20000)
         const maxRedondeado = Math.ceil(rawMax / 1000) * 1000; 
 
         setMinGlobal(rawMin < 0 ? 0 : minRedondeado);
@@ -49,10 +50,26 @@ function Filter({ onFilterChange, categoriaInicial, onClearSearch }) {
     setPrecioMax("");
   }, [categoriaInicial]);
 
-  // --- Manejadores ---
+  // 3. Cerrar el menú si se hace clic fuera
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setMenuAbierto(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [menuAbierto]);
 
+  // --- Manejadores ---
   const handleSubmit = (e) => {
     e.preventDefault();
+    aplicarFiltros();
+  };
+
+  const aplicarFiltros = () => {
     onFilterChange({
       categoria: categoria || undefined,
       precioMin: precioMin !== "" ? Number(precioMin) : undefined,
@@ -68,8 +85,14 @@ function Filter({ onFilterChange, categoriaInicial, onClearSearch }) {
     if (onClearSearch) onClearSearch();
   };
 
-  // --- Renderizado ---
+  const handleCategoriaClick = (cat) => {
+    // Si clickeas la misma, se deselecciona. Si es distinta, se selecciona.
+    const nuevaCategoria = cat === categoria ? "" : cat;
+    setCategoria(nuevaCategoria);
+    setMenuAbierto(false); // Cerramos el menú al seleccionar
+  };
 
+  // --- Renderizado ---
   if (cargandoDatos) return <div className="filters-sidebar"><p>Cargando...</p></div>;
 
   const valMin = precioMin !== "" ? precioMin : minGlobal;
@@ -86,7 +109,7 @@ function Filter({ onFilterChange, categoriaInicial, onClearSearch }) {
       currency: "ARS",
       minimumFractionDigits: 0, 
       maximumFractionDigits: 0,
-      useGrouping: false, // Sin puntos de miles
+      useGrouping: false,
     }).format(amount);
   };
 
@@ -95,18 +118,45 @@ function Filter({ onFilterChange, categoriaInicial, onClearSearch }) {
       <h3 className="filters-title">Filtros</h3>
       <form onSubmit={handleSubmit}>
         
-        {/* Selector de Categoría */}
-        <div className="filter-group">
+        {/* --- NUEVO BOTÓN DESPLEGABLE DE CATEGORÍA --- */}
+        <div className="filter-group" ref={dropdownRef}>
           <label>Categoría</label>
-          <select 
-            value={categoria} 
-            onChange={(e) => setCategoria(e.target.value)}
-          >
-            <option value="">Todas</option>
-            {categoriasDisponibles.map((c) => (
-              <option key={c} value={c}>{c}</option>
-            ))}
-          </select>
+          
+          <div className="custom-dropdown-wrapper">
+            {/* El Botón que abre/cierra */}
+            <button 
+              type="button" 
+              className="category-dropdown-btn"
+              onClick={() => setMenuAbierto(!menuAbierto)}
+            >
+              <span>
+                {categoria ? `Categoría: ${categoria}` : "Seleccionar Categoría"}
+              </span>
+              {/* Flechita simple con texto si no usas iconos */}
+              <span className="arrow-icon">{menuAbierto ? "▲" : "▼"}</span>
+            </button>
+
+            {/* La Lista Desplegable (Solo se ve si menuAbierto es true) */}
+            {menuAbierto && (
+              <div className="category-list-container floating-list">
+                <div 
+                  className={`category-item ${categoria === "" ? "selected" : ""}`}
+                  onClick={() => handleCategoriaClick("")}
+                >
+                  Todas
+                </div>
+                {categoriasDisponibles.map((c) => (
+                  <div 
+                    key={c} 
+                    className={`category-item ${categoria === c ? "selected" : ""}`}
+                    onClick={() => handleCategoriaClick(c)}
+                  >
+                    {c}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Sliders de Precio */}
@@ -142,15 +192,12 @@ function Filter({ onFilterChange, categoriaInicial, onClearSearch }) {
             />
           </div>
           
-          {/* Límites totales */}
           <div className="price-header" style={{ fontSize: '0.75rem', color: '#888', marginTop: '5px' }}>
              <span>{formatPrice(minGlobal)}</span>
              <span>{formatPrice(maxGlobal)}</span>
           </div>
-
         </div>
 
-        {/* Botones */}
         <div className="filter-buttons">
           <button type="button" className="btn-limpiar" onClick={handleLimpiar}>
             Limpiar

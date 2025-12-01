@@ -1,6 +1,6 @@
 .filters-sidebar {
   flex-basis: 300px;
-  min-width: 460px; /* Restaurado a tu ancho original */
+  min-width: 300px;
   padding: 1.5rem;
   border-radius: 12px;
   background-color: white;
@@ -11,12 +11,7 @@
   position: sticky;
   top: 2rem;
   transition: height 0.2s ease;
-}
-
-.filter-group label {
-  font-weight: 700;
-  font-size: 1rem;
-  color: #000;
+  z-index: 50; /* Z-index base para que el dropdown flote bien */
 }
 
 .filters-title {
@@ -31,20 +26,108 @@
   flex-direction: column;
   gap: 0.5rem;
   margin-bottom: 1.5rem;
+  position: relative; /* Necesario para posicionar el dropdown */
 }
 
-.filter-group select {
+.filter-group label {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #000;
+}
+
+/* --- ESTILOS DEL NUEVO BOTÓN DESPLEGABLE --- */
+.custom-dropdown-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.category-dropdown-btn {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: white;
   border: 2px solid black;
   border-radius: 0.5rem;
-  padding: 0.4rem;
+  padding: 0.6rem;
   font-size: 1rem;
-  background-color: white!important;
-  color: black!important;
+  font-weight: 500;
+  color: black;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
 }
 
-.filter-group select:hover {
+.category-dropdown-btn:hover {
+  border-color: #ffd600;
+  background-color: #fffff0;
+}
+
+.arrow-icon {
+  font-size: 0.8rem;
+  color: #ff5fc7; /* Flechita rosa */
+}
+
+/* --- LISTA FLOTANTE CON SCROLL ROSA --- */
+.category-list-container.floating-list {
+  position: absolute;
+  top: 105%; /* Justo debajo del botón */
+  left: 0;
+  width: 100%;
+  border: 2px solid black;
+  border-radius: 0.5rem;
+  background-color: white;
+  max-height: 200px; /* Altura máxima */
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0.2rem;
+  z-index: 100; /* Para que flote por encima del slider de precio */
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  
+  /* Soporte Firefox (Scroll Rosa) */
+  scrollbar-width: auto;
+  scrollbar-color: #ff5fc7 transparent;
+}
+
+.category-item {
+  padding: 0.5rem;
+  cursor: pointer;
+  border-radius: 4px;
+  font-weight: 500;
+  transition: background 0.2s;
+  margin-bottom: 2px;
+}
+
+.category-item:hover {
+  background-color: #ffd600;
+  color: black;
+}
+
+.category-item.selected {
+  background-color: #ff5fc7;
+  color: white;
+  font-weight: 700;
+  border: 2px solid black;
+}
+
+/* --- BARRA DE SCROLL DE CATEGORÍAS (Estilo Píldora Rosa) --- */
+.category-list-container::-webkit-scrollbar {
+  width: 20px;
+}
+.category-list-container::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 5px 0;
+}
+.category-list-container::-webkit-scrollbar-thumb {
+  background-color: #ff5fc7; /* ROSA */
+  border: 3px solid #ff5fc7; /* Borde Rosa */
+  border-radius: 20px;
+}
+.category-list-container::-webkit-scrollbar-thumb:hover {
+  background-color: #ffd600;
   border-color: #ffd600;
 }
+/* ---------------------------------------------------- */
 
 .price-header {
   display: flex;
@@ -64,7 +147,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   display: inline-block;
-  max-width: 85px; /* Restaurado el límite de ancho */
+  max-width: 85px;
   vertical-align: middle;
 }
 
@@ -74,10 +157,11 @@
   flex-shrink: 0;
 }
 
+/* --- SLIDER DE PRECIOS (Todo Rosa) --- */
 .range-slider {
   position: relative;
   width: 100%;
-  height: 6px;
+  height: 8px;
   margin-top: 1rem;
   margin-bottom: 1rem;
 }
@@ -89,11 +173,12 @@
   left: 0;
   height: 100%;
   width: 100%;
-  background: #00d0ff;
+  background: #ff5fc7;
   border: 1px solid black;
   box-shadow: 0 2px black;
   border-radius: 4px;
   z-index: 1;
+  opacity: 0.5;
 }
 
 .range-slider::after {
@@ -111,44 +196,32 @@
   border-radius: 4px;
 }
 
-/* INPUTS INVISIBLES (Con la corrección de pointer-events) */
 .range-slider input[type="range"] {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
   left: 0;
   width: 100%;
-  height: 18px;
+  height: 20px;
   background: none;
-  
-  /* --- CORRECCIÓN IMPORTANTE --- */
-  pointer-events: none; /* Permite clickear a través de la barra */
-  /* ----------------------------- */
-  
+  pointer-events: none;
   -webkit-appearance: none;
   appearance: inherit;
   z-index: 3;
   margin: 0;
 }
 
-.range-slider input[type="range"]::-webkit-slider-runnable-track {
-  background: transparent;
-  border: none;
-}
+.range-slider input[type="range"]::-webkit-slider-runnable-track,
 .range-slider input[type="range"]::-moz-range-track {
   background: transparent;
   border: none;
 }
 
-/* THUMB CHROME / SAFARI */
 .range-slider input[type="range"]::-webkit-slider-thumb {
-  /* --- CORRECCIÓN IMPORTANTE --- */
-  pointer-events: auto; /* Reactiva el click solo en la bolita */
-  /* ----------------------------- */
-  
+  pointer-events: auto;
   -webkit-appearance: none;
-  height: 18px;
-  width: 18px;
+  height: 20px;
+  width: 20px;
   border-radius: 50%;
   background: #ff5fc7;
   cursor: pointer;
@@ -157,17 +230,16 @@
   position: relative;
   z-index: 10;
 }
-
 .range-slider input[type="range"]::-webkit-slider-thumb:hover {
   background: #ffd600;
+  transform: scale(1.1);
 }
 
-/* THUMB FIREFOX (Esto faltaba en tu original) */
 .range-slider input[type="range"]::-moz-range-thumb {
-  pointer-events: auto; /* Reactiva el click */
+  pointer-events: auto;
   border: none;
-  height: 18px;
-  width: 18px;
+  height: 20px;
+  width: 20px;
   border-radius: 50%;
   background: #ff5fc7;
   cursor: pointer;
@@ -176,9 +248,9 @@
   position: relative;
   z-index: 10;
 }
-
 .range-slider input[type="range"]::-moz-range-thumb:hover {
   background: #ffd600;
+  transform: scale(1.1);
 }
 
 .filter-buttons {
