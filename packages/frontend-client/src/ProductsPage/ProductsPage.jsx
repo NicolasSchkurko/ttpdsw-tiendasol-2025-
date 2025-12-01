@@ -15,7 +15,7 @@ const ProductsPage = () => {
   // --- Paginación ---
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(0);
-  const itemsPerPage = 6;
+  const itemsPerPage = 8;
 
   // --- URL y Filtros ---
   const [searchParams] = useSearchParams();
