@@ -7,6 +7,8 @@ import { getProductosPorVendedor, updateProducto, deleteProducto } from "../../S
 import { useUser } from "../../Context/UserContext";
 import "./misProductos.css";
 import Loading from "../Loading/Loading";
+// 1. IMPORTAR TU MODAL DE ÉXITO
+import SuccessOrderModal from "../Modals/SuccessOrderModal";
 
 function MisProductos() {
   const navigate = useNavigate();
@@ -15,29 +17,23 @@ function MisProductos() {
   // Estados de datos
   const [productos, setProductos] = useState([]);
   const [pagina, setPagina] = useState(1);
-  const [totalPaginas, setTotalPaginas] = useState(0); // Nuevo estado
+  const [totalPaginas, setTotalPaginas] = useState(0);
   const productosPorPagina = 8;
   
   const [loading, setLoading] = useState(true);
-  const [showCreator, setShowCreator] = useState(false);
-  const [showSuccess, setShowSuccess] = useState(false);
+  const [showCreator, setShowCreator] = useState(false); // Controla el formulario de crear
+  const [showSuccess, setShowSuccess] = useState(false); // Controla el modal de éxito
   const [successMsg, setSuccessMsg] = useState("");
 
-  // Función reutilizable para cargar productos
   const fetchMisProductos = useCallback(async () => {
     if (!usuario || !usuario.id) return;
     
     setLoading(true);
     try {
-      // Llamamos al servicio con paginación
       const data = await getProductosPorVendedor(usuario.id, pagina, productosPorPagina);
-      
       setProductos(data.items);
-      
-      // Calculamos total de páginas basado en el total que devuelve el back
       const calculatedPages = Math.ceil(data.total / productosPorPagina);
       setTotalPaginas(calculatedPages || 0);
-
     } catch (error) {
       console.error("Error cargando mis productos:", error);
     } finally {
@@ -45,7 +41,6 @@ function MisProductos() {
     }
   }, [usuario, pagina]);
 
-  // Efecto principal: Cargar cuando cambia usuario o página
   useEffect(() => {
     fetchMisProductos();
   }, [fetchMisProductos]);
@@ -53,11 +48,9 @@ function MisProductos() {
   const handleDeleteProducto = async (id) => {
     try {
       await deleteProducto(id);
-      setSuccessMsg("¡Producto eliminado con éxito!");
+      setSuccessMsg("El producto fue eliminado correctamente.");
       setShowSuccess(true);
-      setTimeout(() => setShowSuccess(false), 2500);
-      
-      // Recargamos la página actual
+      setTimeout(() => setShowSuccess(false), 2000);
       fetchMisProductos();
     } catch (err) {
       console.error('No se pudo eliminar el producto.', err);
@@ -70,37 +63,56 @@ function MisProductos() {
         precioUnitario: productoEditado.precio,
         stock: productoEditado.stock
       });
-      
       setSuccessMsg("¡Producto actualizado con éxito!");
       setShowSuccess(true);
-      setTimeout(() => setShowSuccess(false), 2500);
-      
-      // Recargamos la página actual para reflejar cambios
+      setTimeout(() => setShowSuccess(false), 2000);
       fetchMisProductos();
     } catch (err) {
       console.error('No se pudo actualizar el producto.', err);
     }
   };
 
+  // --- ESTA ES LA FUNCIÓN CLAVE ---
   const handleProductoCreado = () => {
-    setShowCreator(false);
-    setSuccessMsg("¡Publicación creada con éxito!");
-    setShowSuccess(true);
-    setTimeout(() => setShowSuccess(false), 2500);
+    // 1. Cerrar el modal de creación (El formulario)
+    setShowCreator(false); 
     
-    // Al crear, es buena práctica volver a la pagina 1 o recargar la actual
+    // 2. Configurar y mostrar el modal de Éxito
+    setSuccessMsg("Tu publicación ha sido creada exitosamente.");
+    setShowSuccess(true);
+    
+    // 3. Cerrar el modal de éxito automáticamente a los 2 segundos
+    setTimeout(() => {
+        setShowSuccess(false);
+    }, 2000);
+    
+    // 4. Recargar la lista de productos
     if (pagina === 1) {
         fetchMisProductos();
     } else {
-        setPagina(1); // Esto disparará el useEffect
+        setPagina(1);
     }
   };
 
-  // NOTA: Ya no hacemos .slice() aquí porque el backend ya nos da los 8 productos de esta página
-  
   return (
     <div className="mis-productos-container">
-      <h2 className="mis-productos-title">Mis Publicaciones</h2>
+      {/* 2. AQUÍ RENDERIZAMOS EL MODAL DE ÉXITO */}
+      {showSuccess && (
+        <SuccessOrderModal 
+            title="¡Operación Exitosa!" 
+            message={successMsg} 
+        />
+      )}
+
+      <div className="mis-productos-header">
+        <h2 className="mis-productos-title">Mis Publicaciones</h2>
+        <button 
+          className="btn-crear-producto" 
+          onClick={() => setShowCreator(true)}
+        >
+          + Nueva Publicación
+        </button>
+      </div>
       
       {loading && productos.length === 0 ? (
         <div className="mis-productos-list">
@@ -110,9 +122,8 @@ function MisProductos() {
         <>
           <div className={productos.length === 0 ? "mis-productos-empty-container" : "mis-productos-list"}>
             {productos.length === 0 ? (
-              <p className="mis-productos-empty">No tenés publicaciones.</p>
+              <p className="mis-productos-empty">No tenés publicaciones activas.</p>
             ) : (
-              // Mapeamos directamente 'productos' (ya vienen paginados)
               productos.map((producto) => (
                 <CardProductVendedor
                   key={producto.id}
@@ -146,12 +157,6 @@ function MisProductos() {
             </div>
           )}
         </>
-      )}
-
-      {showSuccess && (
-        <div className="mis-productos-toast-exito">
-          {successMsg}
-        </div>
       )}
     </div>
   );

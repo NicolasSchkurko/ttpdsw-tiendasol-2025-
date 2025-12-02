@@ -3,13 +3,11 @@ import "./Tienda.css";
 import Pedidos from "../Components/Pedido/Pedidos";
 import { useUser } from "../Context/UserContext";
 import MisProductos from "../Components/misProductos/misProductos";
-import ProductCreator from "../Components/ProductCreator/ProductCreator";
 
 const Tienda = () => {
   const { usuario } = useUser();
   const [pestañaActiva, setPestañaActiva] = useState("pedidos");
   const [filtroEstado, setFiltroEstado] = useState("pendiente");
-  const [mostrarCreator, setMostrarCreator] = useState(false);
 
   return (
     <div className="tienda-contenedor">
@@ -63,7 +61,6 @@ const Tienda = () => {
                   <option value="enviado">Enviados</option>
                   <option value="entregado">Entregados</option>
                   <option value="cancelado">Cancelados</option>
-                  
                 </select>
               </div>
             </aside>
@@ -80,26 +77,7 @@ const Tienda = () => {
 
         {pestañaActiva === "productos" && (
           <div className="panel-productos">
-            <div className="productos-header">
-              <h4>🛍️ Mis productos</h4>
-              <button 
-              className="boton"
-                onClick={() => setMostrarCreator(true)}>
-                Crear nuevo producto
-              </button>
-            </div>
-
-            {mostrarCreator && (
-              <div className="modal-producto">
-                <button
-                  onClick={() => setMostrarCreator(false)}
-                  className="cerrar-modal"
-                >
-                  ❌
-                </button>
-                <ProductCreator />
-              </div>
-            )}
+            {/* Ahora MisProductos se encarga de todo (título, botón y lista) */}
             <MisProductos />
           </div>
         )}

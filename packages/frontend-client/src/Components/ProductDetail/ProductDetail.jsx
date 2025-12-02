@@ -5,10 +5,10 @@ import Loading from "../Loading/Loading";
 import { useCarrito } from "../../Context/CarritoContext";
 import { getProductById } from "../../Service/ProductosService";
 import ErrorLoading from "../ErrorLoading/ErrorLoading";
-import WarningAlert from "../Alerts/WarningAlert";
+// 1. ELIMINAMOS WARNINGALERT Y TRAEMOS EL ERRORMODAL
+import ErrorModal from "../Modals/ErrorModal";
 import Carousel from "react-bootstrap/Carousel";
 import { SlControlPlay } from "react-icons/sl";
-// 1. IMPORTAR EL MODAL
 import SuccessOrderModal from "../Modals/SuccessOrderModal"; 
 
 const productoACarrito = (product, cantidad) => ({ ...product, cantidad });
@@ -23,7 +23,6 @@ export default function ProductDetail() {
   const [producto, setProducto] = useState(null);
   const [loading, setLoading] = useState(true);
   
-  // Estado para controlar el modal
   const [mensajeExito, setMensajeExito] = useState(""); 
 
   useEffect(() => {
@@ -72,13 +71,11 @@ export default function ProductDetail() {
 
     if (cantidad > 0) {
       actualizarCarrito(productoACarrito(producto, cantidad));
-      
-      // 2. MOSTRAR EL MODAL Y CERRARLO AUTOMÁTICAMENTE
       setMensajeExito(`¡"${producto.name}" se agregó al carrito!`);
       
       setTimeout(() => {
-        setMensajeExito(""); // Cierra el modal
-        navigate("/checkout"); // Redirige al checkout (opcional, si quieres que vaya directo)
+        setMensajeExito("");
+        navigate("/checkout");
       }, 1500);
     }
   };
@@ -104,17 +101,16 @@ export default function ProductDetail() {
 
   return (
     <div>
-      {/* ALERTAS Y MODALES */}
+      {/* 2. USAMOS EL ERRORMODAL EN LUGAR DE WARNINGALERT */}
       {mostrarAdvertencia && (
-        <WarningAlert
-          tipoMensaje={`El producto "${producto.name}" ya está en el carrito.`}
+        <ErrorModal
+          message={`El producto "${producto.name}" ya está en el carrito.`}
           onClose={() => setMostrarAdvertencia(false)}
         />
       )}
       
-      {/* 3. RENDERIZAR EL MODAL SI HAY MENSAJE */}
       {mensajeExito && (
-        <SuccessOrderModal message={mensajeExito} />
+        <SuccessOrderModal title={"¡Producto agregado al carrito!"} message={mensajeExito} />
       )}
 
       <div className="product-detail-wrapper">
