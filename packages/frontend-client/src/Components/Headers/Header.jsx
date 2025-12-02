@@ -7,6 +7,7 @@ import { LuSearch } from "react-icons/lu";
 import { LuShoppingCart } from "react-icons/lu";
 import NavDropdown from "react-bootstrap/NavDropdown";
 import { getCategorias } from "../../Service/ProductosService";
+import { useCarrito } from "../../Context/CarritoContext";
 
 const Header = ({
   inputValue,
@@ -19,6 +20,8 @@ const Header = ({
   const [categorias, setCategorias] = useState([]);
   const menuRef = useRef();
   const navigate = useNavigate();
+
+  const { limpiarCarrito } = useCarrito();
 
   // Cerrar menú al hacer clic fuera
   useEffect(() => {
@@ -131,6 +134,7 @@ const Header = ({
                   <button
                     onClick={() => {
                       logout();
+                      limpiarCarrito();
                       setMenuAbierto(false);
                       navigate("/");
                     }}
