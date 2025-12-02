@@ -28,6 +28,8 @@ export default function ProductDetail() {
   const [mensajeError, setMensajeError] = useState("");
   const [mensajeExito, setMensajeExito] = useState(""); 
 
+  const [mostrarMas, setMostrarMas] = useState(false);
+
   useEffect(() => {
     const cargarProductos = async () => {
       setLoading(true);
@@ -115,120 +117,144 @@ export default function ProductDetail() {
   const hayStock = producto.disponible && producto.stock > 0;
 
   return (
-    <div>
-      {mostrarAdvertencia && (
-        <ErrorModal
-          message={mensajeError}
-          onClose={() => setMostrarAdvertencia(false)}
-        />
-      )}
-      
-      {mensajeExito && (
-        <SuccessOrderModal title={"¡Producto agregado al carrito!"} message={mensajeExito} />
-      )}
+  <div>
+    {mostrarAdvertencia && (
+      <ErrorModal
+        message={mensajeError}
+        onClose={() => setMostrarAdvertencia(false)}
+      />
+    )}
 
-      <div className="product-detail-wrapper">
-        <div className="product-detail-card">
-          <div className="product-image-column">
-            {producto.imagenes && producto.imagenes.length > 1 ? (
-              <Carousel
-                controls={true}
-                indicators={false}
-                interval={5000}
-                pause="hover"
-                fade={false}
-                prevIcon={
-                  <SlControlPlay
-                    className="custom-prev-icon"
-                    style={{ transform: "rotate(180deg)" }}
+    {mensajeExito && (
+      <SuccessOrderModal
+        title={"¡Producto agregado al carrito!"}
+        message={mensajeExito}
+      />
+    )}
+
+    <div className="product-detail-wrapper">
+      <div className="product-detail-card">
+        {/* Columna de imagen */}
+        <div className="product-image-column">
+          {producto.imagenes && producto.imagenes.length > 1 ? (
+            <Carousel
+              controls={true}
+              indicators={false}
+              interval={5000}
+              pause="hover"
+              fade={false}
+              prevIcon={
+                <SlControlPlay
+                  className="custom-prev-icon"
+                  style={{ transform: "rotate(180deg)" }}
+                />
+              }
+              nextIcon={<SlControlPlay className="custom-next-icon" />}
+            >
+              {producto.imagenes.map((src, idx) => (
+                <Carousel.Item key={idx}>
+                  <img
+                    src={src}
+                    alt={`Producto ${producto.name} - imagen ${idx + 1}`}
+                    className="d-block w-100 product-detail-image"
                   />
-                }
-                nextIcon={<SlControlPlay className="custom-next-icon" />}
-              >
-                {producto.imagenes.map((src, idx) => (
-                  <Carousel.Item key={idx}>
-                    <img
-                      src={src}
-                      alt={`Producto ${producto.name} - imagen ${idx + 1}`}
-                      className="d-block w-100 product-detail-image"
-                    />
-                  </Carousel.Item>
-                ))}
-              </Carousel>
-            ) : (
-              <img
-                src={producto.img}
-                alt={`Producto ${producto.name}`}
-                className="product-detail-image"
-              />
-            )}
+                </Carousel.Item>
+              ))}
+            </Carousel>
+          ) : (
+            <img
+              src={producto.img}
+              alt={`Producto ${producto.name}`}
+              className="product-detail-image"
+            />
+          )}
+        </div>
+
+        {/* Columna de información */}
+        <div className="product-info-column">
+          <h2 className="product-detail-name">{producto.name}</h2>
+
+          <div className="product-meta">
+            <p className="product-price">{precioFormateado}</p>
+
+            <div className="product-specs">
+              <div className="spec-item">
+                <span className="spec-label">Vendedor:</span>
+                <span className="spec-value">{producto.vendedor}</span>
+              </div>
+              <div className="spec-item">
+                <span className="spec-label">Categorías:</span>
+                <span className="spec-value">
+                  {producto.categorias && producto.categorias.length > 0
+                    ? producto.categorias.join(", ")
+                    : producto.categoria}
+                </span>
+              </div>
+              <div className="spec-item">
+                <span className="spec-label">Stock:</span>
+                <span
+                  className={`spec-value ${
+                    hayStock ? "stock-ok" : "stock-error"
+                  }`}
+                >
+                  {hayStock ? `${producto.stock} unidades` : "Sin Stock"}
+                </span>
+              </div>
+            </div>
+
+            {/* Descripción con mostrar más */}
+            <div className="product-description">
+              <h3>Descripción</h3>
+              <p className={mostrarMas ? "expandido" : ""}>
+                {producto.descripcion}
+              </p>
+              {producto.descripcion.length > 120 && (
+                <button
+                  className="show-more-btn"
+                  onClick={() => setMostrarMas(!mostrarMas)}
+                >
+                  {mostrarMas ? "Mostrar menos" : "Mostrar más"}
+                </button>
+              )}
+            </div>
           </div>
 
-          <div className="product-info-column">
-            <h2 className="product-detail-name">{producto.name}</h2>
-
-            <div className="product-meta">
-              <p className="product-price">{precioFormateado}</p>
-
-              <div className="product-specs">
-                <div className="spec-item">
-                  <span className="spec-label">Vendedor:</span>
-                  <span className="spec-value">{producto.vendedor}</span>
-                </div>
-                <div className="spec-item">
-                  <span className="spec-label">Categorías:</span>
-                  <span className="spec-value">
-                    {producto.categorias && producto.categorias.length > 0
-                      ? producto.categorias.join(", ")
-                      : producto.categoria}
-                  </span>
-                </div>
-                <div className="spec-item">
-                  <span className="spec-label">Stock:</span>
-                  <span
-                    className={`spec-value ${hayStock ? "stock-ok" : "stock-error"}`}
-                  >
-                    {hayStock ? `${producto.stock} unidades` : "Sin Stock"}
-                  </span>
-                </div>
-              </div>
-
-              <div className="product-description">
-                <h3>Descripción</h3>
-                <p>{producto.descripcion}</p>
-              </div>
-            </div>
-
-            <div className="purchase-controls">
-              <div className="quantity-selector">
-                <button
-                  onClick={disminuirCantidad}
-                  disabled={cantidad <= 1 || !hayStock}
-                  className="qty-btn"
-                >
-                  -
-                </button>
-                <span className="qty-display">{hayStock ? cantidad : 0}</span>
-                <button
-                  onClick={aumentarCantidad}
-                  disabled={cantidad >= producto.stock || !hayStock}
-                  className="qty-btn"
-                >
-                  +
-                </button>
-              </div>
-
+          {/* Controles de compra */}
+          <div className="purchase-controls">
+            <div className="quantity-selector">
               <button
-                className={`add-to-cart-btn ${!hayStock ? "disabled" : ""}`}
-                onClick={agregarACarrito}
-                disabled={!hayStock}
+                onClick={disminuirCantidad}
+                disabled={cantidad <= 1 || !hayStock}
+                className="qty-btn"
+                aria-label="Disminuir cantidad"
               >
-                {hayStock ? "Agregar al Carrito" : "No Disponible"}
+                -
+              </button>
+              <span className="qty-display">
+                {hayStock ? cantidad : 0}
+              </span>
+              <button
+                onClick={aumentarCantidad}
+                disabled={cantidad >= producto.stock || !hayStock}
+                className="qty-btn"
+                aria-label="Aumentar cantidad"
+              >
+                +
               </button>
             </div>
+
+            <button
+              className={`add-to-cart-btn ${!hayStock ? "disabled" : ""}`}
+              onClick={agregarACarrito}
+              disabled={!hayStock}
+              aria-label="Agregar producto al carrito"
+            >
+              {hayStock ? "Agregar al Carrito" : "No Disponible"}
+            </button>
           </div>
         </div>
       </div>
     </div>
-  );
+  </div>
+);
 }
