@@ -113,7 +113,7 @@ export default function Entrega({ carrito, usuario, limpiarCarrito }) {
   return (
     <div className="entrega-container">
       {mensajeSuccess && (
-        <SuccessOrderModal message={mensajeSuccess} />
+        <SuccessOrderModal title={"¡Pedido creado con exito!"} message={mensajeSuccess} />
       )}
 
       <h2 className="entrega-title">Datos de Entrega</h2>

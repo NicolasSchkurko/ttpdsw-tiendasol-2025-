@@ -72,10 +72,9 @@ export default function LoginPresentation() {
     <div className="login-pres-container">
       {/* MODAL DE ÉXITO */}
       {loginSuccessMsg && (
-        <SuccessOrderModal message={loginSuccessMsg} />
+        <SuccessOrderModal title={"¡Sesion iniciada!"}message={loginSuccessMsg} />
       )}
 
-      {/* 2. MODAL DE ERROR (Reemplaza a WarningAlert) */}
       {showAlert && (
         <ErrorModal 
           message={errorMsg} 
@@ -86,7 +85,6 @@ export default function LoginPresentation() {
       <div className="login-pres-card">
         <h2 className="login-title">Ingrese a su cuenta</h2>
 
-        {/* Ya no necesitamos WarningAlert aquí dentro */}
 
         {loading ? (
           <div className="spinner-fullscreen">

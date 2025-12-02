@@ -7,7 +7,6 @@ export default function ErrorModal({ message, onClose }) {
     <div className="modal-overlay">
       <div className="modal-content-error">
         <span className="modal-icon-error">
-          {/* CAMBIO AQUÍ TAMBIÉN */}
           <LuCircleAlert />
         </span>
         <h2 className="modal-title-error">¡Ups! Algo salió mal</h2>
