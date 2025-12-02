@@ -186,7 +186,7 @@ function PedidoDetalle({ detalle }) {
       {detalle.itemsPedidos.map((item, i) => (
         <div key={i} className="detalle-card">
           <div className="detalle-item">
-            <span className="dt-titulo">{item.productoId}</span>
+            <span className="dt-titulo">Producto id: {item.productoId}</span>
             <span>Cantidad: {item.cantidad}</span>
             <span>Precio/u: ${item.precioUnitario}</span>
             <span>Total: ${item.precioTotal}</span>
