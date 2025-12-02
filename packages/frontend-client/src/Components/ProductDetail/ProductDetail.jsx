@@ -8,6 +8,7 @@ import ErrorLoading from "../ErrorLoading/ErrorLoading";
 import WarningAlert from "../Alerts/WarningAlert";
 import Carousel from "react-bootstrap/Carousel";
 import { SlControlPlay } from "react-icons/sl";
+import SuccessAlert from "../Alerts/AlertSuccess";
 
 const productoACarrito = (product, cantidad) => ({ ...product, cantidad });
 
@@ -20,6 +21,7 @@ export default function ProductDetail() {
   const [cantidad, setCantidad] = useState(1);
   const [producto, setProducto] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [mostrarExito, setMostrarExito] = useState(false);
 
   useEffect(() => {
     const cargarProductos = async () => {
@@ -67,9 +69,9 @@ export default function ProductDetail() {
 
     if (cantidad > 0) {
       actualizarCarrito(productoACarrito(producto, cantidad));
-      navigate("/checkout");
-    }
+      setMostrarExito(true);
   };
+  }
 
   const mapeoMonedas = {
     "PESO_ARG": "ARS",
@@ -91,14 +93,20 @@ export default function ProductDetail() {
   const hayStock = producto.disponible && producto.stock > 0;
 
   return (
-    <div className="product-detail-wrapper">
+    <div>
       {mostrarAdvertencia && (
         <WarningAlert
           tipoMensaje={`El producto "${producto.name}" ya está en el carrito.`}
           onClose={() => setMostrarAdvertencia(false)}
         />
       )}
-
+      {mostrarExito && (
+        <SuccessAlert
+          tipoMensaje={`"${producto.name}" fue agregado al carrito.`}
+          onClose={() => setMostrarExito(false)}
+        />
+      )}
+    <div className="product-detail-wrapper">
       <div className="product-detail-card">
         <div className="product-image-column">
           {producto.imagenes && producto.imagenes.length > 1 ? (
@@ -200,5 +208,6 @@ export default function ProductDetail() {
         </div>
       </div>
     </div>
+  </div>
   );
 }
