@@ -7,6 +7,7 @@ import { LuSearch } from "react-icons/lu";
 import { LuShoppingCart } from "react-icons/lu";
 import NavDropdown from "react-bootstrap/NavDropdown";
 import { getCategorias } from "../../Service/ProductosService";
+import { useCarrito } from "../../Context/CarritoContext";
 
 const Header = ({
   inputValue,
@@ -19,6 +20,8 @@ const Header = ({
   const [categorias, setCategorias] = useState([]);
   const menuRef = useRef();
   const navigate = useNavigate();
+
+  const { limpiarCarrito } = useCarrito();
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -46,7 +49,6 @@ const Header = ({
 
   const handleLocalSubmit = (e) => {
     e.preventDefault();
-    
     const terminoBusqueda = inputValue ? inputValue.trim() : "";
 
     if (terminoBusqueda) {
@@ -59,7 +61,6 @@ const Header = ({
       onClearSearch();
     }
   };
-  // ------------------------------
 
   const toggleMenu = () => {
     setMenuAbierto((prev) => !prev);
@@ -75,55 +76,95 @@ const Header = ({
   return (
     <header className="header-web">
       <div className="barra-celeste">
-        <h1 className="texto-publicitario">¡Todo lo que quieras en un solo lugar!</h1>
+        <h1 className="texto-publicitario">
+          ¡Todo lo que quieras en un solo lugar!
+        </h1>
       </div>
 
       <div className="header-content">
         <div className="logo-busqueda-group">
-          <Link to="/" className="nombre-tienda">
+
+          {/* LOGO */}
+          <Link
+            to="/"
+            className="nombre-tienda"
+            aria-label="Ir al inicio de la tienda"
+          >
             <img
               src="/images/logo/tienda sol.png"
-              alt="Tienda Sol"
+              alt="Logo Tienda Sol"
               className="logo-tienda"
             />
           </Link>
-          <div className="header-search-group">
+
+          {/* BUSCADOR */}
+          <div
+            className="header-search-group"
+            role="search"
+            aria-label="Buscador de productos"
+          >
             <SearchBar
               placeHolder="Buscar productos..."
               value={inputValue || ""}
               onChange={onInputChange}
               onSubmit={handleLocalSubmit}
+              aria-label="Buscar productos"
             />
-            <button className="search-button" onClick={handleLocalSubmit}>
+            <button
+              className="search-button"
+              onClick={handleLocalSubmit}
+              aria-label="Ejecutar búsqueda"
+            >
               <LuSearch size={28} strokeWidth={3} />
             </button>
           </div>
         </div>
+
+        {/* USUARIO LOGUEADO */}
         {usuario ? (
-          <div className="user-actions">
-            <Link to="/checkout" className="cart-link">
+          <div className="user-actions" aria-label="Acciones de usuario">
+            <Link
+              to="/checkout"
+              className="cart-link"
+              aria-label="Abrir carrito"
+            >
               <LuShoppingCart size={30} strokeWidth={3} />
             </Link>
-            <div className="user-menu-container">
-              <div className="user-icon" onClick={toggleMenu}>
+
+            {/* MENÚ DE USUARIO */}
+            <div className="user-menu-container" ref={menuRef}>
+              <button
+                className="user-icon"
+                onClick={toggleMenu}
+                aria-haspopup="menu"
+                aria-expanded={menuAbierto}
+                aria-label="Abrir menú de usuario"
+              >
                 <img src="/images/icons/DefaultUserIcon.png" alt="Usuario" />
-              </div>
+              </button>
+
               {menuAbierto && (
-                <div className="user-dropdown" ref={menuRef}>
-                  <button onClick={() => navigate("/configuracion")}>
+                <div
+                  className="user-dropdown"
+                  role="menu"
+                  aria-label="Opciones del usuario"
+                >
+                  <button role="menuitem" onClick={() => navigate("/configuracion")}>
                     Configuración
                   </button>
-                  <button onClick={() => navigate("/notificaciones")}>
+                  <button role="menuitem" onClick={() => navigate("/notificaciones")}>
                     Notificaciones
                   </button>
                   {usuario?.rol === "vendedor" && (
-                    <button onClick={() => navigate("/mi+tienda")}>
+                    <button role="menuitem" onClick={() => navigate("/mi+tienda")}>
                       Mi tienda
                     </button>
                   )}
                   <button
+                    role="menuitem"
                     onClick={() => {
                       logout();
+                      limpiarCarrito();
                       setMenuAbierto(false);
                       navigate("/");
                     }}
@@ -135,34 +176,51 @@ const Header = ({
             </div>
           </div>
         ) : (
-          <div className="login-group">
+          /* USUARIO NO LOGUEADO */
+          <div className="login-group" aria-label="Opciones de ingreso">
             <Link to="/login/register">
-              <button className="login-link2">Registrarse</button>
+              <button className="login-link2" aria-label="Registrarse">
+                Registrarse
+              </button>
             </Link>
             <Link to="/login">
-              <button className="login-link">Iniciar Sesión</button>
+              <button className="login-link" aria-label="Iniciar sesión">
+                Iniciar Sesión
+              </button>
             </Link>
           </div>
         )}
       </div>
 
-      <div className="opciones-cabecera">
-        <button className="boton" onClick={() => limpiarBusquedaYNavegar("/productos")}>
+      {/* OPCIONES PRINCIPALES */}
+      <nav className="opciones-cabecera" role="navigation" aria-label="Opciones principales">
+        <button
+          className="boton"
+          aria-label="Ver todos los productos"
+          onClick={() => limpiarBusquedaYNavegar("/productos")}
+        >
           Todo
         </button>
 
+        {/* DROPDOWN DE CATEGORÍAS */}
         <NavDropdown
           title={<span className="span">Categorías</span>}
           id="categorias-dropdown"
           className="boton"
+          aria-label="Menú de categorías"
         >
           {categorias.length > 0 ? (
             categorias.map((cat, index) => (
               <NavDropdown.Item
                 key={index}
                 as={Link}
-                onClick={() => limpiarBusquedaYNavegar(`/productos?categoria=${encodeURIComponent(cat)}`)}
                 to={`/productos?categoria=${encodeURIComponent(cat)}`}
+                onClick={() =>
+                  limpiarBusquedaYNavegar(
+                    `/productos?categoria=${encodeURIComponent(cat)}`
+                  )
+                }
+                aria-label={`Filtrar por categoría ${cat}`}
               >
                 {cat}
               </NavDropdown.Item>
@@ -171,7 +229,7 @@ const Header = ({
             <NavDropdown.Item disabled>Cargando...</NavDropdown.Item>
           )}
         </NavDropdown>
-      </div>
+      </nav>
     </header>
   );
 };

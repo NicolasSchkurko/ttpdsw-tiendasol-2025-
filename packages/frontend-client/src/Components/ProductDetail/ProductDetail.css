@@ -169,6 +169,13 @@
   cursor: not-allowed;
 }
 
+@media (max-width: 940px) {
+  .add-to-cart-btn {
+    font-size: 100%;
+    padding: 0 1rem;
+  }
+}
+
 @media (max-width: 768px) {
   .product-detail-wrapper {
     width: 100%;

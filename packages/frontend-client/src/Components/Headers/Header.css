@@ -307,7 +307,7 @@
   border-radius: 12px;
   padding: 0.5rem;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.27);
-  background-color: #fff;
+  background-color: #fff !important;
   position: absolute;
   z-index: 9999 !important;
 
@@ -319,7 +319,7 @@
 
   /* Soporte Firefox (Todo Rosa) */
   scrollbar-width: auto;
-  scrollbar-color: #ff5fc7 transparent;
+  scrollbar-color: #ff5fc7 white;
 }
 
 /* --- PERSONALIZACIÓN PARA CHROME, EDGE Y SAFARI --- */
