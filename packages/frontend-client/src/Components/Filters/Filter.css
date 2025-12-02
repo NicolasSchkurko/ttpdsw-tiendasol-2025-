@@ -11,7 +11,7 @@
   position: sticky;
   top: 2rem;
   transition: height 0.2s ease;
-  z-index: 50; /* Z-index base para que el dropdown flote bien */
+  z-index: 50; 
 }
 
 .filters-title {
@@ -26,7 +26,7 @@
   flex-direction: column;
   gap: 0.5rem;
   margin-bottom: 1.5rem;
-  position: relative; /* Necesario para posicionar el dropdown */
+  position: relative; 
 }
 
 .filter-group label {
@@ -65,23 +65,23 @@
 
 .arrow-icon {
   font-size: 0.8rem;
-  color: #ff5fc7; /* Flechita rosa */
+  color: #ff5fc7; 
 }
 
 /* --- LISTA FLOTANTE CON SCROLL ROSA --- */
 .category-list-container.floating-list {
   position: absolute;
-  top: 105%; /* Justo debajo del botón */
+  top: 105%; 
   left: 0;
   width: 100%;
   border: 2px solid black;
   border-radius: 0.5rem;
   background-color: white;
-  max-height: 200px; /* Altura máxima */
+  max-height: 200px; 
   overflow-y: auto;
   overflow-x: hidden;
   padding: 0.2rem;
-  z-index: 100; /* Para que flote por encima del slider de precio */
+  z-index: 100; 
   box-shadow: 0 4px 8px rgba(0,0,0,0.15);
   
   /* Soporte Firefox (Scroll Rosa) */
@@ -114,10 +114,13 @@
 .category-list-container::-webkit-scrollbar {
   width: 20px;
 }
+
+/* AQUI ESTÁ EL CAMBIO: FONDO BLANCO */
 .category-list-container::-webkit-scrollbar-track {
-  background: transparent;
+  background: white; /* Blanco opaco para evitar transparencia */
   margin: 5px 0;
 }
+
 .category-list-container::-webkit-scrollbar-thumb {
   background-color: #ff5fc7; /* ROSA */
   border: 3px solid #ff5fc7; /* Borde Rosa */
