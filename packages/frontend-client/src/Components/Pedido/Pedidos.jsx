@@ -1,8 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import Container from "react-bootstrap/Container";
 import Accordion from "react-bootstrap/Accordion";
 import Spinner from "react-bootstrap/Spinner";
-
 import AlertError from "../../Components/Alerts/ErrorAlert";
 
 import {
@@ -11,82 +10,55 @@ import {
   getPedidoById,
   actualizarEstadoPedido,
 } from "../../Service/PedidosService";
+
 import "./Pedido.css";
 
-export default function Pedidos({
-  usuario,
-  modoVendedor = false,
-  filtroEstado = "",
-}) {
+export default function Pedidos({ usuario, modoVendedor = false, filtroEstado = "" }) {
   const [pedidos, setPedidos] = useState([]);
   const [loading, setLoading] = useState(true);
   const [detalles, setDetalles] = useState({});
-
   const [mensajeError, setMensajeError] = useState("");
-  
-  useEffect(() => {
-    if (usuario?.id) {
-      cargarPedidos();
-    }
+
+  const cargarPedidos = useCallback(() => {
+    if (!usuario?.id) return;
+    setLoading(true);
+    const fetcher = modoVendedor ? buscarPedidosDeVendedor : buscarPedidosDeUsuario;
+    fetcher(usuario.id)
+      .then(setPedidos)
+      .finally(() => setLoading(false));
   }, [usuario, modoVendedor]);
 
-  const cargarPedidos = () => {
-    setLoading(true);
-    const fetchPedidos = modoVendedor
-      ? buscarPedidosDeVendedor
-      : buscarPedidosDeUsuario;
-
-    fetchPedidos(usuario.id)
-      .then((data) => {
-        setPedidos(data);
-        setLoading(false);
-      })
-      .catch((err) => {
-        console.error(err);
-        setLoading(false);
-      });
-  };
+  useEffect(() => {
+    cargarPedidos();
+  }, [cargarPedidos]);
 
   const cargarDetalle = async (idPedido) => {
-    if (!detalles[idPedido]) {
-      try {
-        const detalle = await getPedidoById(idPedido);
-        setDetalles((prev) => ({ ...prev, [idPedido]: detalle }));
-      } catch (error) {
-        console.error("Error cargando detalle", error);
-      }
-    }
+    if (detalles[idPedido]) return;
+    const detalle = await getPedidoById(idPedido);
+    setDetalles((p) => ({ ...p, [idPedido]: detalle }));
   };
 
-  const cambiarEstadoPedido = async (idPedido, accion, usuarioId) => {
+  const cambiarEstadoPedido = async (idPedido, accion) => {
     try {
-      await actualizarEstadoPedido(idPedido, accion, usuarioId);
+      await actualizarEstadoPedido(idPedido, accion, usuario.id);
       cargarPedidos();
     } catch (error) {
-      console.error(`Error al cambiar estado del pedido ${idPedido}:`, error);
-
-      const mensajeBack = error.response?.data?.message || error.message;
-      if (mensajeBack && mensajeBack.includes("No puede ser cambiado")) {
-        setMensajeError(
-          "El estado actual del pedido no permite realizar esta acción (posiblemente ya fue modificado). Se actualizará la lista."
-        );
+      const mensajeBack = error.response?.data?.message;
+      if (mensajeBack?.includes("No puede ser cambiado")) {
+        setMensajeError("El estado actual del pedido no permite realizar esta acción.");
         cargarPedidos();
-      } else {
-        setMensajeError("No se pudo actualizar el estado del pedido.");
-      }
+      } else setMensajeError("No se pudo actualizar el estado del pedido.");
     }
   };
 
   const pedidosFiltrados = filtroEstado
-    ? pedidos.filter(
-      (p) => p.estadoPedido.toLowerCase() === filtroEstado.toLowerCase()
-    )
+    ? pedidos.filter((p) => p.estadoPedido.toLowerCase() === filtroEstado.toLowerCase())
     : pedidos;
 
   if (loading) {
     return (
       <Container className="pedido-spinner">
-        <Spinner animation="border" variant="primary" />
+        <Spinner animation="border" />
         <p className="text-muted mt-3">Cargando pedidos...</p>
       </Container>
     );
@@ -102,11 +74,10 @@ export default function Pedidos({
 
   return (
     <Container className="pedidos-container">
-      
       {mensajeError && (
         <AlertError tipoMensaje={mensajeError} onClose={() => setMensajeError("")} />
       )}
-      
+
       <Accordion alwaysOpen>
         {pedidosFiltrados.map((pedido, index) => (
           <Accordion.Item
@@ -115,124 +86,17 @@ export default function Pedidos({
             onClick={() => cargarDetalle(pedido.id)}
           >
             <Accordion.Header>
-              <div className="pedido-tabla">
-                <div className="pedido-tabla-row">
-                  <div className="pedido-tabla-cell">
-                    <strong>Pedido #{pedido.id}</strong>
-                  </div>
-                  <div className="pedido-tabla-cell">
-                    Fecha: {new Date(pedido.fechaCreacion).toLocaleDateString()}
-                  </div>
-                  <div
-                    className={`pedido-tabla-cell estado-${pedido.estadoPedido.toLowerCase().replace(" ", "_")}`}
-                  >
-                    Estado: {pedido.estadoPedido}
-                  </div>
-                </div>
-                <div className="pedido-tabla-row vertical">
-                  <div className="pedido-tabla-cell">
-                    Vendedor: {pedido.vendedorId}
-                  </div>
-                  <div className="pedido-tabla-cell">
-                    Productos: {pedido.itemsPedidos?.length || "—"}
-                  </div>
-                  <div className="pedido-tabla-cell">Total: ${pedido.total}</div>
-                  <div className="pedido-tabla-cell">
-                    Moneda: {pedido.moneda}
-                  </div>
-                </div>
-
-                {modoVendedor && (
-                  <div className="acciones-pedido-header">
-                    {pedido.estadoPedido === "PENDIENTE" && (
-                      <>
-                        <button
-                          className="btn-accion btn-warning"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            cambiarEstadoPedido(pedido.id, "aceptar", usuario.id);
-                          }}
-                        >
-                          Marcar como En proceso
-                        </button>
-                        <button
-                          className="btn-accion btn-danger"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            cambiarEstadoPedido(pedido.id, "cancelar", usuario.id);
-                          }}
-                        >
-                          Cancelar
-                        </button>
-                      </>
-                    )}
-                    {pedido.estadoPedido === "EN_PROCESO" && (
-                      <>
-                        <button
-                          className="btn-accion btn-primary"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            cambiarEstadoPedido(pedido.id, "enviar", usuario.id);
-                          }}
-                        >
-                          Marcar como Enviado
-                        </button>
-                        <button
-                          className="btn-accion btn-danger"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            cambiarEstadoPedido(pedido.id, "cancelar", usuario.id);
-                          }}
-                        >
-                          Cancelar
-                        </button>
-                      </>
-                    )}
-                  </div>
-                )}
-                {!modoVendedor && (
-                  <div className="acciones-pedido-header">
-                    {pedido.estadoPedido === "PENDIENTE" && (
-                      <button
-                        className="btn-accion btn-danger"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          cambiarEstadoPedido(pedido.id, "cancelar", usuario.id);
-                        }}
-                      >
-                        Cancelar
-                      </button>
-                    )}
-                    {pedido.estadoPedido === "ENVIADO" && (
-                      <button
-                        className="btn-accion btn-success"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          cambiarEstadoPedido(pedido.id, "confirmar", usuario.id);
-                        }}
-                      >
-                        Confirmar recepción
-                      </button>
-                    )}
-                  </div>
-                )}
-              </div>
+              <PedidoHeader
+                pedido={pedido}
+                modoVendedor={modoVendedor}
+                onAccion={cambiarEstadoPedido}
+                usuario={usuario}
+              />
             </Accordion.Header>
 
             <Accordion.Body>
               {detalles[pedido.id] ? (
-                <div className="pedido-productos">
-                  {detalles[pedido.id].itemsPedidos.map((item, i) => (
-                    <div key={i} className="pedido-producto-item">
-                      <div>
-                        <strong>Producto:</strong> {item.productoId}
-                      </div>
-                      <div> Cantidad: {item.cantidad}</div>
-                      <div> Precio/u: ${item.precioUnitario}</div>
-                      <div> Precio/t: ${item.precioTotal}</div>
-                    </div>
-                  ))}
-                </div>
+                <PedidoDetalle detalle={detalles[pedido.id]} />
               ) : (
                 <div className="pedido-cargando">Cargando detalles...</div>
               )}
@@ -241,5 +105,94 @@ export default function Pedidos({
         ))}
       </Accordion>
     </Container>
+  );
+}
+
+function PedidoHeader({ pedido, modoVendedor, onAccion, usuario }) {
+  const estado = pedido.estadoPedido;
+
+  return (
+    <div className="pedido-header-card">
+      <div className="ph-left">
+        <h5 className="ph-id">Pedido #{pedido.id}</h5>
+        <p className="ph-date">{new Date(pedido.fechaCreacion).toLocaleDateString()}</p>
+        <span className={`ph-badge estado-${estado.toLowerCase().replace(" ", "_")}`}>
+          {estado}
+        </span>
+      </div>
+
+      <div className="ph-info">
+        <p><strong>{pedido.itemsPedidos?.length ?? 0}</strong> productos</p>
+        <p>Total: <strong>${pedido.total}</strong></p>
+        <p>{pedido.moneda}</p>
+        <p>Vendedor: {pedido.vendedorId}</p>
+      </div>
+
+      <div className="ph-actions">
+        <AccionesPedido
+          estado={estado}
+          modoVendedor={modoVendedor}
+          onAccion={onAccion}
+          pedidoId={pedido.id}
+          usuarioId={usuario.id}
+        />
+      </div>
+    </div>
+  );
+}
+
+function AccionesPedido({ estado, modoVendedor, onAccion, pedidoId, usuarioId }) {
+  const b = (label, accion, clase) => (
+    <button
+      className={`btn-accion ${clase}`}
+      onClick={(e) => {
+        e.stopPropagation();
+        onAccion(pedidoId, accion, usuarioId);
+      }}
+    >
+      {label}
+    </button>
+  );
+
+  if (modoVendedor) {
+    if (estado === "PENDIENTE")
+      return (
+        <>
+          {b("En proceso", "aceptar", "btn-warning")}
+          {b("Cancelar", "cancelar", "btn-danger")}
+        </>
+      );
+
+    if (estado === "EN_PROCESO")
+      return (
+        <>
+          {b("Enviar", "enviar", "btn-primary")}
+          {b("Cancelar", "cancelar", "btn-danger")}
+        </>
+      );
+  }
+
+  if (!modoVendedor) {
+    if (estado === "PENDIENTE") return b("Cancelar", "cancelar", "btn-danger");
+    if (estado === "ENVIADO") return b("Confirmar", "confirmar", "btn-success");
+  }
+
+  return null;
+}
+
+function PedidoDetalle({ detalle }) {
+  return (
+    <div className="pedido-detalle">
+      {detalle.itemsPedidos.map((item, i) => (
+        <div key={i} className="detalle-card">
+          <div className="detalle-item">
+            <span className="dt-titulo">{item.productoId}</span>
+            <span>Cantidad: {item.cantidad}</span>
+            <span>Precio/u: ${item.precioUnitario}</span>
+            <span>Total: ${item.precioTotal}</span>
+          </div>
+        </div>
+      ))}
+    </div>
   );
 }
