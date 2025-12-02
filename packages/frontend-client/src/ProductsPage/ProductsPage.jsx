@@ -11,13 +11,11 @@ const ProductsPage = () => {
   // --- Estados de Datos ---
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
-  
-  // --- Paginación ---
+
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(0);
   const itemsPerPage = 8;
 
-  // --- URL y Filtros ---
   const [searchParams] = useSearchParams();
   const categoriaURL = searchParams.get("categoria");
   const busquedaURL = searchParams.get("search"); 
