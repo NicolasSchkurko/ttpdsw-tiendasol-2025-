@@ -2,6 +2,7 @@ import { Pedido } from "../models/entities/Pedido.js";
 import { ItemPedido } from "../models/entities/ItemPedido.js";
 import { notificacionTemplates } from "../utils/notificacionTemplates.js";
 import { Notificacion } from "../models/entities/Notificacion.js";
+import { ErrorDeValidacion } from "../errors/ErrorDeValidacion.js";
 
 export class PedidoService {
   constructor(
@@ -17,6 +18,7 @@ export class PedidoService {
   }
 
   crear(pedidoDto) {
+
     const compradorPromise = this.usuarioService.buscarUsuarioPorId(
       pedidoDto.compradorId,
     );
@@ -30,6 +32,13 @@ export class PedidoService {
         const vendedor =
           await this.usuarioService.buscarUsuarioPorId(vendedorId);
 
+        console.log(vendedor.id, comprador.id);
+
+        if (String(vendedor.id) === String(comprador.id)) {
+          throw new ErrorDeValidacion(
+            "body",
+          )
+        }
         const nuevoPedido = new Pedido(
           null,
           comprador.id,
