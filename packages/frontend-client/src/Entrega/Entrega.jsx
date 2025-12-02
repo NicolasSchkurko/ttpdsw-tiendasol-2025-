@@ -7,7 +7,7 @@ import SuccessAlert from "../Components/Alerts/AlertSuccess";
 
 export default function Entrega({ carrito, usuario, limpiarCarrito }) {
   const [mensajeError, setMensajeError] = useState("");
-  const [mensajeExito] = useState(""); //No estaba definido
+  const [mensajeExito, setMensajeExito] = useState(""); 
   const [mensajeSuccess, setMensajeSuccess] = useState("");
   const [formData, setFormData] = useState({
     calle: "",
@@ -35,39 +35,76 @@ export default function Entrega({ carrito, usuario, limpiarCarrito }) {
       return;
     }
 
-    const pedido = {
-      compradorId: Number(usuario.id), 
-      items: carrito.map((p) => ({
-        productoId: Number(p.id),
-        cantidad: Number(p.cantidad),
-        precioUnitario: Number(p.precio),
-        precioTotal: Number(p.precio) * Number(p.cantidad),
-      })),
-      total: carrito.reduce((sum, p) => sum + Number(p.precio) * Number(p.cantidad), 0),
-      moneda: "PESO_ARG", 
-      direccionDeEntrega: {
-        calle: formData.calle,
-        altura: formData.altura,
-        piso: formData.piso || "",
-        departamento: formData.departamento || "",
-        codigoPostal: formData.codigoPostal,
-        ciudad: formData.ciudad,
-        provincia: formData.provincia,
-        pais: formData.pais,
-      },
-      estadoPedido: "PENDIENTE", 
-      fechaCreacion: new Date(),
-    };
+    // --- PASO 1: AGRUPAR PRODUCTOS POR VENDEDOR ---
+    const gruposPorVendedor = carrito.reduce((grupos, producto) => {
+      // Usamos el vendedorId que viene desde ProductosService -> Carrito
+      const idVendedor = producto.vendedorId; 
+      
+      if (!grupos[idVendedor]) {
+        grupos[idVendedor] = [];
+      }
+      grupos[idVendedor].push(producto);
+      return grupos;
+    }, {});
+
+    // --- PASO 2: CREAR UN PEDIDO POR CADA GRUPO ---
+    const promesasDePedidos = Object.entries(gruposPorVendedor).map(async ([vendedorId, productosDelGrupo]) => {
+      
+      // Calculamos el total EXCLUSIVO para este sub-pedido
+      const totalGrupo = productosDelGrupo.reduce(
+        (sum, p) => sum + Number(p.precio) * Number(p.cantidad),
+        0
+      );
+
+      // Armamos el objeto DTO para la API
+      const pedidoDto = {
+        compradorId: Number(usuario.id),
+        vendedorId: Number(vendedorId), // Importante para que el vendedor vea SU pedido
+        items: productosDelGrupo.map((p) => ({
+          productoId: Number(p.id),
+          cantidad: Number(p.cantidad),
+          precioUnitario: Number(p.precio),
+          precioTotal: Number(p.precio) * Number(p.cantidad),
+        })),
+        total: totalGrupo,
+        moneda: "PESO_ARG",
+        direccionDeEntrega: {
+          calle: formData.calle,
+          altura: formData.altura,
+          piso: formData.piso || "",
+          departamento: formData.departamento || "",
+          codigoPostal: formData.codigoPostal,
+          ciudad: formData.ciudad,
+          provincia: formData.provincia,
+          pais: formData.pais,
+        },
+        estadoPedido: "PENDIENTE",
+        fechaCreacion: new Date(),
+      };
+
+      // Retornamos la promesa de la llamada a la API
+      return crearPedido(pedidoDto);
+    });
 
     try {
-      const respuesta = await crearPedido(pedido);
-      setMensajeSuccess(respuesta.message || "Pedido creado correctamente.");
+      // --- PASO 3: ENVIAR TODOS LOS PEDIDOS JUNTOS ---
+      // Esperamos a que se creen TODOS los pedidos
+      await Promise.all(promesasDePedidos);
+
+      const cantidadPedidos = promesasDePedidos.length;
+      setMensajeSuccess(
+        cantidadPedidos > 1 
+          ? `¡Éxito! Se han generado ${cantidadPedidos} pedidos.`
+          : "Pedido creado correctamente."
+      );
+      
       limpiarCarrito();
-      setTimeout(() => navigate("/"), 1500);
+      setTimeout(() => navigate("/"), 2500); // Damos un poco más de tiempo para leer el mensaje
+
     } catch (error) {
-      console.error("Error al crear el pedido:", error);
+      console.error("Error al crear los pedidos:", error);
       setMensajeError(
-        error.message || "Ocurrió un error al guardar el pedido. Intentalo nuevamente."
+        error.message || "Ocurrió un error al procesar tu compra. Intentalo nuevamente."
       );
     }
   };

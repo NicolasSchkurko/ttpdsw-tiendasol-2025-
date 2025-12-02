@@ -12,15 +12,22 @@ import { NoEsVendedor } from "../errors/NoEsVendedor.js";
 
 import { StockInsuficiente } from "../errors/StockInsuficiente.js";
 
+// --- ESTE ERA EL QUE FALTABA ---
 import { ErrorItems } from "../errors/ErrorItems.js";
+// ------------------------------
+
+import { CredencialesInvalidas } from "../errors/CredencialesInvalidas.js";
 
 export function comercioErrorHandler(err, _req, res, _next) {
-  console.error(err); // Es buena práctica loguear el error
+  console.error(err); 
 
   switch (true) {
     case err instanceof ErrorDeValidacion:
     case err instanceof ErrorItems:
       return res.status(400).json({ message: err.message });
+
+    case err instanceof CredencialesInvalidas:
+      return res.status(401).json({ message: err.message });
 
     case err instanceof ProductoNoExiste:
     case err instanceof PedidoNoExiste:

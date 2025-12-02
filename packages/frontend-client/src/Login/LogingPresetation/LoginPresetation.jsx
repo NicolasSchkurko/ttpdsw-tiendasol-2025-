@@ -23,23 +23,16 @@ export default function LoginPresentation() {
 
     if (email.trim() === "" || password.trim() === "") {
       setErrorMsg("Por favor completá todos los campos.");
-      setShowAlert(true)
+      setShowAlert(true);
       return;
     }
 
     setLoading(true);
 
     try {
+      // Ahora si esto falla (401), salta directo al catch
       const usuarioEncontradoDB = await loginUsuario(email, password);
-
       const usuarioEncontrado = usuarioEncontradoDB.usuario;
-
-      if (!usuarioEncontrado) {
-        setErrorMsg("Email o contraseña incorrectos.");
-        setShowAlert(true)
-        setLoading(false);
-        return;
-      }
 
       login({
         id: usuarioEncontrado.id,
@@ -51,8 +44,21 @@ export default function LoginPresentation() {
 
       navigate("/");
     } catch (error) {
-      setErrorMsg("Hubo un problema con el servidor. Intentalo más tarde.");
-      setShowAlert(true)
+      // --- LÓGICA DE CAPTURA DE ERROR ---
+      let mensajeParaMostrar = "Hubo un problema con el servidor. Intentalo más tarde.";
+
+      // 1. Si el backend respondió con un error (ej: 401 Credenciales Inválidas)
+      if (error.response && error.response.data && error.response.data.message) {
+        mensajeParaMostrar = error.response.data.message;
+      } 
+      // 2. Si es un error de red o similar
+      else if (error.message) {
+        mensajeParaMostrar = error.message;
+      }
+
+      setErrorMsg(mensajeParaMostrar);
+      setShowAlert(true);
+      // ----------------------------------
     } finally {
       setLoading(false);
     }
