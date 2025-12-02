@@ -5,7 +5,6 @@ import Loading from "../Loading/Loading";
 import { useCarrito } from "../../Context/CarritoContext";
 import { getProductById } from "../../Service/ProductosService";
 import ErrorLoading from "../ErrorLoading/ErrorLoading";
-// 1. ELIMINAMOS WARNINGALERT Y TRAEMOS EL ERRORMODAL
 import ErrorModal from "../Modals/ErrorModal";
 import Carousel from "react-bootstrap/Carousel";
 import { SlControlPlay } from "react-icons/sl";
@@ -101,7 +100,6 @@ export default function ProductDetail() {
 
   return (
     <div>
-      {/* 2. USAMOS EL ERRORMODAL EN LUGAR DE WARNINGALERT */}
       {mostrarAdvertencia && (
         <ErrorModal
           message={`El producto "${producto.name}" ya está en el carrito.`}

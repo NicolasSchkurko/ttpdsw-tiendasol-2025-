@@ -20,7 +20,6 @@ const Header = ({
   const menuRef = useRef();
   const navigate = useNavigate();
 
-  // Cerrar menú al hacer clic fuera
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (menuRef.current && !menuRef.current.contains(event.target)) {
@@ -33,7 +32,6 @@ const Header = ({
     };
   }, [menuAbierto]);
 
-  // Cargar categorías
   useEffect(() => {
     const fetchCategorias = async () => {
       try {
@@ -46,22 +44,17 @@ const Header = ({
     fetchCategorias();
   }, []);
 
-  // --- LÓGICA MODIFICADA AQUÍ ---
   const handleLocalSubmit = (e) => {
     e.preventDefault();
     
-    // 1. Capturamos el valor actual antes de borrarlo
     const terminoBusqueda = inputValue ? inputValue.trim() : "";
 
-    // 2. Si hay texto, navegamos pasando el parámetro 'search' en la URL
     if (terminoBusqueda) {
       navigate(`/productos?search=${encodeURIComponent(terminoBusqueda)}`);
     } else {
-      // Si estaba vacío y le dieron buscar, llevamos a productos sin filtros
       navigate("/productos");
     }
 
-    // 3. Ahora sí limpiamos la barra visualmente para que quede vacía
     if (onClearSearch) {
       onClearSearch();
     }

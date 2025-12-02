@@ -6,7 +6,6 @@ import { TipoUsuario } from "../../utils/enums";
 import { Link } from "react-router-dom";
 import { loginUsuario } from "../../Service/UsuarioService";
 import Spinner from "react-bootstrap/Spinner";
-// 1. IMPORTAR AMBOS MODALES
 import SuccessOrderModal from "../../Components/Modals/SuccessOrderModal";
 import ErrorModal from "../../Components/Modals/ErrorModal";
 
@@ -70,7 +69,6 @@ export default function LoginPresentation() {
 
   return (
     <div className="login-pres-container">
-      {/* MODAL DE ÉXITO */}
       {loginSuccessMsg && (
         <SuccessOrderModal title={"¡Sesion iniciada!"}message={loginSuccessMsg} />
       )}

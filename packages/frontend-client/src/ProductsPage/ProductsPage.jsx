@@ -8,7 +8,6 @@ import Filter from "../Components/Filters/Filter";
 import CustomPagination from "../Components/Pagination/Paginacion";
 
 const ProductsPage = () => {
-  // --- Estados de Datos ---
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -20,37 +19,31 @@ const ProductsPage = () => {
   const categoriaURL = searchParams.get("categoria");
   const busquedaURL = searchParams.get("search"); 
 
-  // Inicializamos el estado DIRECTAMENTE con la URL para evitar parpadeos
+
   const [filtros, setFiltros] = useState({
     categoria: categoriaURL || undefined
   });
 
-  // 1. Sincronización URL -> Estado (Cuando cambia el Header)
   useEffect(() => {
     if (categoriaURL) {
-      // Si la URL dicta una categoría, la imponemos y limpiamos precios
       setFiltros({ categoria: categoriaURL });
     } else {
-      // Si la URL no tiene categoría, quitamos la categoría del filtro actual
       setFiltros((prev) => {
         const { categoria, ...rest } = prev;
         return rest;
       });
     }
-    setPage(1); // Siempre volver a pág 1 al cambiar filtros globales
+    setPage(1); 
   }, [categoriaURL]);
 
-  // 2. Reset página si cambia búsqueda
   useEffect(() => {
     if (busquedaURL) setPage(1);
   }, [busquedaURL]);
 
-  // 3. Carga de Productos (Backend)
   useEffect(() => {
     const fetchProducts = async () => {
       setLoading(true);
       
-      // Construimos el objeto final de filtros para el servicio
       const serviceFilters = {
         ...filtros,
         ...(busquedaURL && { titulo: busquedaURL })
@@ -74,7 +67,7 @@ const ProductsPage = () => {
     };
 
     fetchProducts();
-  }, [page, filtros, busquedaURL]); // Se ejecuta cuando cambian estos valores
+  }, [page, filtros, busquedaURL]); 
 
   const handlePageChange = (newPage) => {
     setPage(newPage);
@@ -85,9 +78,6 @@ const ProductsPage = () => {
     <div className="products-page-wrapper">
       <div className="home-container">
         <aside className="sidebar-wrapper">
-          {/* Pasamos categoriaURL solo para que se pinte en el select visualmente.
-            El filtro NO ejecutará onFilterChange al cargar.
-          */}
           <Filter
             onFilterChange={setFiltros}
             categoriaInicial={categoriaURL || ""}

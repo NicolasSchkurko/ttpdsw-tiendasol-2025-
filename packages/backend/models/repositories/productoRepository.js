@@ -6,24 +6,19 @@ import { productoSchema2 } from "../../schemas/pedidoSchemaMongo.js";
 export class ProductoRepository {
   constructor() {
     this.ProductoModel = mongoose.model("Productos", productoSchema2);
-    this.crearIndices(); // Crear índices al inicializar
+    this.crearIndices();
   }
 
-  // Crear índices (funciona aunque ya tengas datos)
   async crearIndices() {
     try {
-      // Índice por ID
       await this.ProductoModel.collection.createIndex({ id: 1 }, { unique: true });
       
-      // Índices para ordenamiento
       await this.ProductoModel.collection.createIndex({ precioUnitario: 1 });
       await this.ProductoModel.collection.createIndex({ titulo: 1 });
       await this.ProductoModel.collection.createIndex({ stock: 1 });
       
-      // Índices para categorías
       await this.ProductoModel.collection.createIndex({ categorias: 1 });
       
-      // Índice compuesto (categoría + precio)
       await this.ProductoModel.collection.createIndex({ 
         categorias: 1, 
         precioUnitario: 1 
