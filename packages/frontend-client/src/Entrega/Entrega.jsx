@@ -3,12 +3,14 @@ import "./Entrega.css";
 import { useNavigate } from "react-router-dom";
 import { crearPedido } from "../Service/PedidosService"; 
 import AlertError from "../Components/Alerts/ErrorAlert"; 
-import SuccessAlert from "../Components/Alerts/AlertSuccess";
+import SuccessOrderModal from "../Components/Modals/SuccessOrderModal"; 
 
 export default function Entrega({ carrito, usuario, limpiarCarrito }) {
   const [mensajeError, setMensajeError] = useState("");
-  const [mensajeExito, setMensajeExito] = useState(""); 
   const [mensajeSuccess, setMensajeSuccess] = useState("");
+  // 1. NUEVO ESTADO DE CARGA
+  const [isSubmitting, setIsSubmitting] = useState(false); 
+  
   const [formData, setFormData] = useState({
     calle: "",
     altura: "",
@@ -35,11 +37,12 @@ export default function Entrega({ carrito, usuario, limpiarCarrito }) {
       return;
     }
 
-    // --- PASO 1: AGRUPAR PRODUCTOS POR VENDEDOR ---
+    // ACTIVAMOS EL MODO CARGANDO (Bloquea el botón)
+    setIsSubmitting(true);
+    setMensajeError(""); // Limpiamos errores previos
+
     const gruposPorVendedor = carrito.reduce((grupos, producto) => {
-      // Usamos el vendedorId que viene desde ProductosService -> Carrito
       const idVendedor = producto.vendedorId; 
-      
       if (!grupos[idVendedor]) {
         grupos[idVendedor] = [];
       }
@@ -47,19 +50,15 @@ export default function Entrega({ carrito, usuario, limpiarCarrito }) {
       return grupos;
     }, {});
 
-    // --- PASO 2: CREAR UN PEDIDO POR CADA GRUPO ---
     const promesasDePedidos = Object.entries(gruposPorVendedor).map(async ([vendedorId, productosDelGrupo]) => {
-      
-      // Calculamos el total EXCLUSIVO para este sub-pedido
       const totalGrupo = productosDelGrupo.reduce(
         (sum, p) => sum + Number(p.precio) * Number(p.cantidad),
         0
       );
 
-      // Armamos el objeto DTO para la API
       const pedidoDto = {
         compradorId: Number(usuario.id),
-        vendedorId: Number(vendedorId), // Importante para que el vendedor vea SU pedido
+        vendedorId: Number(vendedorId),
         items: productosDelGrupo.map((p) => ({
           productoId: Number(p.id),
           cantidad: Number(p.cantidad),
@@ -82,43 +81,42 @@ export default function Entrega({ carrito, usuario, limpiarCarrito }) {
         fechaCreacion: new Date(),
       };
 
-      // Retornamos la promesa de la llamada a la API
       return crearPedido(pedidoDto);
     });
 
     try {
-      // --- PASO 3: ENVIAR TODOS LOS PEDIDOS JUNTOS ---
-      // Esperamos a que se creen TODOS los pedidos
       await Promise.all(promesasDePedidos);
 
       const cantidadPedidos = promesasDePedidos.length;
+      
       setMensajeSuccess(
         cantidadPedidos > 1 
-          ? `¡Éxito! Se han generado ${cantidadPedidos} pedidos.`
-          : "Pedido creado correctamente."
+          ? `¡Listo! Se generaron ${cantidadPedidos} pedidos correctamente.`
+          : "¡Tu pedido fue creado con éxito!"
       );
       
       limpiarCarrito();
-      setTimeout(() => navigate("/"), 2500); // Damos un poco más de tiempo para leer el mensaje
+      
+      // 2. REDUCIMOS EL TIEMPO A 2 SEGUNDOS (Es suficiente para leer "Éxito")
+      setTimeout(() => navigate("/"), 2000); 
 
     } catch (error) {
       console.error("Error al crear los pedidos:", error);
       setMensajeError(
         error.message || "Ocurrió un error al procesar tu compra. Intentalo nuevamente."
       );
+      // Solo desactivamos el loading si hubo error (si hubo éxito, dejamos que navegue)
+      setIsSubmitting(false);
     }
   };
 
   return (
     <div className="entrega-container">
-      <h2 className="entrega-title">Datos de Entrega</h2>
-
       {mensajeSuccess && (
-        <SuccessAlert
-          tipoMensaje={mensajeSuccess}
-          onClose={() => setMensajeSuccess("")}
-        />
+        <SuccessOrderModal message={mensajeSuccess} />
       )}
+
+      <h2 className="entrega-title">Datos de Entrega</h2>
 
       <form className="entrega-form" onSubmit={handleSubmit}>
         {[
@@ -141,33 +139,23 @@ export default function Entrega({ carrito, usuario, limpiarCarrito }) {
               name={campo}
               value={formData[campo]}
               onChange={handleChange}
+              // Deshabilitamos inputs mientras se envía para evitar cambios de último momento
+              disabled={isSubmitting} 
               required={!["piso", "departamento"].includes(campo)}
             />
           </div>
         ))}
 
-
         {mensajeError && <AlertError tipoError={mensajeError} />}
-        {mensajeExito && (
-          <div style={{
-            position: "fixed",
-            top: 20,
-            left: "50%",
-            transform: "translateX(-50%)",
-            background: "#4caf50",
-            color: "white",
-            padding: "12px 24px",
-            borderRadius: "8px",
-            fontWeight: 600,
-            zIndex: 9999,
-            boxShadow: "0 2px 8px rgba(0,0,0,0.15)"
-          }}>
-            {mensajeExito}
-          </div>
-        )}
-
-        <button type="submit" className="entrega-button">
-          Confirmar Compra
+        
+        {/* BOTÓN CON ESTADO DE CARGA */}
+        <button 
+          type="submit" 
+          className="entrega-button" 
+          disabled={isSubmitting}
+          style={{ opacity: isSubmitting ? 0.7 : 1, cursor: isSubmitting ? 'wait' : 'pointer' }}
+        >
+          {isSubmitting ? "Procesando pedido..." : "Confirmar Compra"}
         </button>
       </form>
     </div>
