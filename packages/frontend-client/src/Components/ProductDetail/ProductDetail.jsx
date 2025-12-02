@@ -1,5 +1,5 @@
 import "./ProductDetail.css";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { useState, useEffect } from "react";
 import Loading from "../Loading/Loading";
 import { useCarrito } from "../../Context/CarritoContext";
@@ -18,7 +18,6 @@ const productoACarrito = (product, cantidad) => ({ ...product, cantidad });
 export default function ProductDetail() {
   const { usuario } = useUser();
   const [mostrarAdvertencia, setMostrarAdvertencia] = useState(false);
-  const navigate = useNavigate();
   const { carrito, actualizarCarrito } = useCarrito();
   const { id } = useParams();
 

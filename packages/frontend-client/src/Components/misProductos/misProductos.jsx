@@ -1,6 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
 import ProductCreator from "../ProductCreator/ProductCreator";
-import { useNavigate } from "react-router-dom";
 import CardProductVendedor from "../Cards/CardProductVendedor/CardProductVendedor";
 import Paginacion from "../Pagination/Paginacion";
 import { getProductosPorVendedor, updateProducto, deleteProducto } from "../../Service/ProductosService";
@@ -11,7 +10,6 @@ import Loading from "../Loading/Loading";
 import SuccessOrderModal from "../Modals/SuccessOrderModal";
 
 function MisProductos() {
-  const navigate = useNavigate();
   const { usuario } = useUser();
   
   // Estados de datos
