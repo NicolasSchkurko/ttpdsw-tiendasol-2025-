@@ -1,25 +1,21 @@
 import React, { useState, useEffect, useRef } from "react";
 import "./Filter.css";
 import { getCategorias, obtenerRangoPrecios } from "../../Service/ProductosService";
-import { LuChevronDown, LuChevronUp } from "react-icons/lu"; // Si tienes react-icons, sino usa texto "v"
 
 function Filter({ onFilterChange, categoriaInicial, onClearSearch }) {
-  // --- Estados Locales ---
+
   const [categoria, setCategoria] = useState("");
   const [precioMin, setPrecioMin] = useState("");
   const [precioMax, setPrecioMax] = useState("");
-  
-  // Estado para el menú desplegable
-  const [menuAbierto, setMenuAbierto] = useState(false);
-  const dropdownRef = useRef(null); // Referencia para detectar clics fuera
 
-  // --- Datos de Referencia ---
+  const [menuAbierto, setMenuAbierto] = useState(false);
+  const dropdownRef = useRef(null); 
+
   const [categoriasDisponibles, setCategoriasDisponibles] = useState([]);
   const [minGlobal, setMinGlobal] = useState(0);
   const [maxGlobal, setMaxGlobal] = useState(10000); 
   const [cargandoDatos, setCargandoDatos] = useState(true);
 
-  // 1. Cargar datos globales
   useEffect(() => {
     const cargarDatos = async () => {
       try {
@@ -43,14 +39,12 @@ function Filter({ onFilterChange, categoriaInicial, onClearSearch }) {
     cargarDatos();
   }, []);
 
-  // 2. Escuchar cambios del Header (URL)
   useEffect(() => {
     setCategoria(categoriaInicial || "");
     setPrecioMin("");
     setPrecioMax("");
   }, [categoriaInicial]);
 
-  // 3. Cerrar el menú si se hace clic fuera
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
@@ -63,7 +57,6 @@ function Filter({ onFilterChange, categoriaInicial, onClearSearch }) {
     };
   }, [menuAbierto]);
 
-  // --- Manejadores ---
   const handleSubmit = (e) => {
     e.preventDefault();
     aplicarFiltros();
@@ -86,13 +79,11 @@ function Filter({ onFilterChange, categoriaInicial, onClearSearch }) {
   };
 
   const handleCategoriaClick = (cat) => {
-    // Si clickeas la misma, se deselecciona. Si es distinta, se selecciona.
     const nuevaCategoria = cat === categoria ? "" : cat;
     setCategoria(nuevaCategoria);
-    setMenuAbierto(false); // Cerramos el menú al seleccionar
+    setMenuAbierto(false); 
   };
 
-  // --- Renderizado ---
   if (cargandoDatos) return <div className="filters-sidebar"><p>Cargando...</p></div>;
 
   const valMin = precioMin !== "" ? precioMin : minGlobal;
@@ -118,12 +109,10 @@ function Filter({ onFilterChange, categoriaInicial, onClearSearch }) {
       <h3 className="filters-title">Filtros</h3>
       <form onSubmit={handleSubmit}>
         
-        {/* --- NUEVO BOTÓN DESPLEGABLE DE CATEGORÍA --- */}
         <div className="filter-group" ref={dropdownRef}>
           <label>Categoría</label>
           
           <div className="custom-dropdown-wrapper">
-            {/* El Botón que abre/cierra */}
             <button 
               type="button" 
               className="category-dropdown-btn"
@@ -132,11 +121,9 @@ function Filter({ onFilterChange, categoriaInicial, onClearSearch }) {
               <span>
                 {categoria ? `Categoría: ${categoria}` : "Seleccionar Categoría"}
               </span>
-              {/* Flechita simple con texto si no usas iconos */}
               <span className="arrow-icon">{menuAbierto ? "▲" : "▼"}</span>
             </button>
 
-            {/* La Lista Desplegable (Solo se ve si menuAbierto es true) */}
             {menuAbierto && (
               <div className="category-list-container floating-list">
                 <div 
@@ -159,7 +146,6 @@ function Filter({ onFilterChange, categoriaInicial, onClearSearch }) {
           </div>
         </div>
 
-        {/* Sliders de Precio */}
         <div className="filter-group">
           <label>Precio</label>
           <div className="price-header">

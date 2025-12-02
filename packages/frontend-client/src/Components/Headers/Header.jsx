@@ -84,7 +84,6 @@ const Header = ({
       <div className="header-content">
         <div className="logo-busqueda-group">
 
-          {/* LOGO */}
           <Link
             to="/"
             className="nombre-tienda"
@@ -97,7 +96,6 @@ const Header = ({
             />
           </Link>
 
-          {/* BUSCADOR */}
           <div
             className="header-search-group"
             role="search"
@@ -120,7 +118,6 @@ const Header = ({
           </div>
         </div>
 
-        {/* USUARIO LOGUEADO */}
         {usuario ? (
           <div className="user-actions" aria-label="Acciones de usuario">
             <Link
@@ -131,7 +128,6 @@ const Header = ({
               <LuShoppingCart size={30} strokeWidth={3} />
             </Link>
 
-            {/* MENÚ DE USUARIO */}
             <div className="user-menu-container" ref={menuRef}>
               <button
                 className="user-icon"
@@ -140,7 +136,7 @@ const Header = ({
                 aria-expanded={menuAbierto}
                 aria-label="Abrir menú de usuario"
               >
-                <img src="/images/icons/DefaultUserIcon.png" alt="Usuario" />
+                <img src="/images/Icons/DefaultUserIcon.png" alt="Usuario" />
               </button>
 
               {menuAbierto && (
@@ -192,7 +188,6 @@ const Header = ({
         )}
       </div>
 
-      {/* OPCIONES PRINCIPALES */}
       <nav className="opciones-cabecera" role="navigation" aria-label="Opciones principales">
         <button
           className="boton"
@@ -202,7 +197,6 @@ const Header = ({
           Todo
         </button>
 
-        {/* DROPDOWN DE CATEGORÍAS */}
         <NavDropdown
           title={<span className="span">Categorías</span>}
           id="categorias-dropdown"

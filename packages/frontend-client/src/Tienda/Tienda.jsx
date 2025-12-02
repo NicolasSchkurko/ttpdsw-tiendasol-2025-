@@ -77,7 +77,6 @@ const Tienda = () => {
 
         {pestañaActiva === "productos" && (
           <div className="panel-productos">
-            {/* Ahora MisProductos se encarga de todo (título, botón y lista) */}
             <MisProductos />
           </div>
         )}
