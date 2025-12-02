@@ -8,7 +8,8 @@ import ErrorLoading from "../ErrorLoading/ErrorLoading";
 import WarningAlert from "../Alerts/WarningAlert";
 import Carousel from "react-bootstrap/Carousel";
 import { SlControlPlay } from "react-icons/sl";
-import SuccessAlert from "../Alerts/AlertSuccess";
+// 1. IMPORTAR EL MODAL
+import SuccessOrderModal from "../Modals/SuccessOrderModal"; 
 
 const productoACarrito = (product, cantidad) => ({ ...product, cantidad });
 
@@ -21,7 +22,9 @@ export default function ProductDetail() {
   const [cantidad, setCantidad] = useState(1);
   const [producto, setProducto] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [mostrarExito, setMostrarExito] = useState(false);
+  
+  // Estado para controlar el modal
+  const [mensajeExito, setMensajeExito] = useState(""); 
 
   useEffect(() => {
     const cargarProductos = async () => {
@@ -69,9 +72,16 @@ export default function ProductDetail() {
 
     if (cantidad > 0) {
       actualizarCarrito(productoACarrito(producto, cantidad));
-      setMostrarExito(true);
+      
+      // 2. MOSTRAR EL MODAL Y CERRARLO AUTOMÁTICAMENTE
+      setMensajeExito(`¡"${producto.name}" se agregó al carrito!`);
+      
+      setTimeout(() => {
+        setMensajeExito(""); // Cierra el modal
+        navigate("/checkout"); // Redirige al checkout (opcional, si quieres que vaya directo)
+      }, 1500);
+    }
   };
-  }
 
   const mapeoMonedas = {
     "PESO_ARG": "ARS",
@@ -94,120 +104,121 @@ export default function ProductDetail() {
 
   return (
     <div>
+      {/* ALERTAS Y MODALES */}
       {mostrarAdvertencia && (
         <WarningAlert
           tipoMensaje={`El producto "${producto.name}" ya está en el carrito.`}
           onClose={() => setMostrarAdvertencia(false)}
         />
       )}
-      {mostrarExito && (
-        <SuccessAlert
-          tipoMensaje={`"${producto.name}" fue agregado al carrito.`}
-          onClose={() => setMostrarExito(false)}
-        />
+      
+      {/* 3. RENDERIZAR EL MODAL SI HAY MENSAJE */}
+      {mensajeExito && (
+        <SuccessOrderModal message={mensajeExito} />
       )}
-    <div className="product-detail-wrapper">
-      <div className="product-detail-card">
-        <div className="product-image-column">
-          {producto.imagenes && producto.imagenes.length > 1 ? (
-            <Carousel
-              controls={true}
-              indicators={false}
-              interval={5000}
-              pause="hover"
-              fade={false}
-              prevIcon={
-                <SlControlPlay
-                  className="custom-prev-icon"
-                  style={{ transform: "rotate(180deg)" }}
-                />
-              }
-              nextIcon={<SlControlPlay className="custom-next-icon" />}
-            >
-              {producto.imagenes.map((src, idx) => (
-                <Carousel.Item key={idx}>
-                  <img
-                    src={src}
-                    alt={`Producto ${producto.name} - imagen ${idx + 1}`}
-                    className="d-block w-100 product-detail-image"
+
+      <div className="product-detail-wrapper">
+        <div className="product-detail-card">
+          <div className="product-image-column">
+            {producto.imagenes && producto.imagenes.length > 1 ? (
+              <Carousel
+                controls={true}
+                indicators={false}
+                interval={5000}
+                pause="hover"
+                fade={false}
+                prevIcon={
+                  <SlControlPlay
+                    className="custom-prev-icon"
+                    style={{ transform: "rotate(180deg)" }}
                   />
-                </Carousel.Item>
-              ))}
-            </Carousel>
-          ) : (
-            <img
-              src={producto.img}
-              alt={`Producto ${producto.name}`}
-              className="product-detail-image"
-            />
-          )}
-        </div>
-
-        <div className="product-info-column">
-          <h2 className="product-detail-name">{producto.name}</h2>
-
-          <div className="product-meta">
-            <p className="product-price">{precioFormateado}</p>
-
-            <div className="product-specs">
-              <div className="spec-item">
-                <span className="spec-label">Vendedor:</span>
-                <span className="spec-value">{producto.vendedor}</span>
-              </div>
-              <div className="spec-item">
-                <span className="spec-label">Categorías:</span>
-                <span className="spec-value">
-                  {producto.categorias && producto.categorias.length > 0
-                    ? producto.categorias.join(", ")
-                    : producto.categoria}
-                </span>
-              </div>
-              <div className="spec-item">
-                <span className="spec-label">Stock:</span>
-                <span
-                  className={`spec-value ${hayStock ? "stock-ok" : "stock-error"}`}
-                >
-                  {hayStock ? `${producto.stock} unidades` : "Sin Stock"}
-                </span>
-              </div>
-            </div>
-
-            <div className="product-description">
-              <h3>Descripción</h3>
-              <p>{producto.descripcion}</p>
-            </div>
+                }
+                nextIcon={<SlControlPlay className="custom-next-icon" />}
+              >
+                {producto.imagenes.map((src, idx) => (
+                  <Carousel.Item key={idx}>
+                    <img
+                      src={src}
+                      alt={`Producto ${producto.name} - imagen ${idx + 1}`}
+                      className="d-block w-100 product-detail-image"
+                    />
+                  </Carousel.Item>
+                ))}
+              </Carousel>
+            ) : (
+              <img
+                src={producto.img}
+                alt={`Producto ${producto.name}`}
+                className="product-detail-image"
+              />
+            )}
           </div>
 
-          <div className="purchase-controls">
-            <div className="quantity-selector">
-              <button
-                onClick={disminuirCantidad}
-                disabled={cantidad <= 1 || !hayStock}
-                className="qty-btn"
-              >
-                -
-              </button>
-              <span className="qty-display">{hayStock ? cantidad : 0}</span>
-              <button
-                onClick={aumentarCantidad}
-                disabled={cantidad >= producto.stock || !hayStock}
-                className="qty-btn"
-              >
-                +
-              </button>
+          <div className="product-info-column">
+            <h2 className="product-detail-name">{producto.name}</h2>
+
+            <div className="product-meta">
+              <p className="product-price">{precioFormateado}</p>
+
+              <div className="product-specs">
+                <div className="spec-item">
+                  <span className="spec-label">Vendedor:</span>
+                  <span className="spec-value">{producto.vendedor}</span>
+                </div>
+                <div className="spec-item">
+                  <span className="spec-label">Categorías:</span>
+                  <span className="spec-value">
+                    {producto.categorias && producto.categorias.length > 0
+                      ? producto.categorias.join(", ")
+                      : producto.categoria}
+                  </span>
+                </div>
+                <div className="spec-item">
+                  <span className="spec-label">Stock:</span>
+                  <span
+                    className={`spec-value ${hayStock ? "stock-ok" : "stock-error"}`}
+                  >
+                    {hayStock ? `${producto.stock} unidades` : "Sin Stock"}
+                  </span>
+                </div>
+              </div>
+
+              <div className="product-description">
+                <h3>Descripción</h3>
+                <p>{producto.descripcion}</p>
+              </div>
             </div>
 
-            <button
-              className={`add-to-cart-btn ${!hayStock ? "disabled" : ""}`}
-              onClick={agregarACarrito}
-              disabled={!hayStock}
-            >
-              {hayStock ? "Agregar al Carrito" : "No Disponible"}
-            </button>
+            <div className="purchase-controls">
+              <div className="quantity-selector">
+                <button
+                  onClick={disminuirCantidad}
+                  disabled={cantidad <= 1 || !hayStock}
+                  className="qty-btn"
+                >
+                  -
+                </button>
+                <span className="qty-display">{hayStock ? cantidad : 0}</span>
+                <button
+                  onClick={aumentarCantidad}
+                  disabled={cantidad >= producto.stock || !hayStock}
+                  className="qty-btn"
+                >
+                  +
+                </button>
+              </div>
+
+              <button
+                className={`add-to-cart-btn ${!hayStock ? "disabled" : ""}`}
+                onClick={agregarACarrito}
+                disabled={!hayStock}
+              >
+                {hayStock ? "Agregar al Carrito" : "No Disponible"}
+              </button>
+            </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
   );
 }

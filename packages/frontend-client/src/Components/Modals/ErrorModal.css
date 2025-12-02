@@ -1,0 +1,77 @@
+/* Reutilizamos el overlay para consistencia */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.modal-content-error {
+  background-color: white;
+  padding: 2rem;
+  border-radius: 16px;
+  border: 3px solid black;
+  box-shadow: 8px 8px 0 black;
+  text-align: center;
+  max-width: 90%;
+  width: 400px;
+  animation: scaleUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.modal-icon-error {
+  font-size: 4rem;
+  color: #ff4d4d; /* Rojo Error */
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.modal-title-error {
+  font-family: "Bagel Fat One", system-ui;
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  color: black;
+}
+
+.modal-message-error {
+  font-size: 1.1rem;
+  color: #555;
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+/* Botón para cerrar el modal manualmente */
+.modal-close-btn {
+  background-color: #ff4d4d;
+  color: white;
+  border: 2px solid black;
+  padding: 0.6rem 1.5rem;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 black;
+  transition: all 0.1s ease;
+}
+
+.modal-close-btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 black;
+  background-color: #ff3333;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleUp {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}

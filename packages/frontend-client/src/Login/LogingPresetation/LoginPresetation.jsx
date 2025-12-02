@@ -6,7 +6,9 @@ import { TipoUsuario } from "../../utils/enums";
 import { Link } from "react-router-dom";
 import { loginUsuario } from "../../Service/UsuarioService";
 import Spinner from "react-bootstrap/Spinner";
-import WarningAlert from "../../Components/Alerts/WarningAlert";
+// 1. IMPORTAR AMBOS MODALES
+import SuccessOrderModal from "../../Components/Modals/SuccessOrderModal";
+import ErrorModal from "../../Components/Modals/ErrorModal";
 
 export default function LoginPresentation() {
   const [errorMsg, setErrorMsg] = useState("");
@@ -17,6 +19,7 @@ export default function LoginPresentation() {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [showAlert, setShowAlert] = useState(false);
+  const [loginSuccessMsg, setLoginSuccessMsg] = useState("");
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -30,7 +33,6 @@ export default function LoginPresentation() {
     setLoading(true);
 
     try {
-      // Ahora si esto falla (401), salta directo al catch
       const usuarioEncontradoDB = await loginUsuario(email, password);
       const usuarioEncontrado = usuarioEncontradoDB.usuario;
 
@@ -42,23 +44,25 @@ export default function LoginPresentation() {
         rol: usuarioEncontrado.tipo || TipoUsuario.COMPRADOR,
       });
 
-      navigate("/");
+      setLoginSuccessMsg(`¡Bienvenido de nuevo, ${usuarioEncontrado.nombre}!`);
+
+      setTimeout(() => {
+        setLoginSuccessMsg("");
+        navigate("/");
+      }, 2000);
+
     } catch (error) {
-      // --- LÓGICA DE CAPTURA DE ERROR ---
       let mensajeParaMostrar = "Hubo un problema con el servidor. Intentalo más tarde.";
 
-      // 1. Si el backend respondió con un error (ej: 401 Credenciales Inválidas)
       if (error.response && error.response.data && error.response.data.message) {
         mensajeParaMostrar = error.response.data.message;
       } 
-      // 2. Si es un error de red o similar
       else if (error.message) {
         mensajeParaMostrar = error.message;
       }
 
       setErrorMsg(mensajeParaMostrar);
       setShowAlert(true);
-      // ----------------------------------
     } finally {
       setLoading(false);
     }
@@ -66,15 +70,23 @@ export default function LoginPresentation() {
 
   return (
     <div className="login-pres-container">
+      {/* MODAL DE ÉXITO */}
+      {loginSuccessMsg && (
+        <SuccessOrderModal message={loginSuccessMsg} />
+      )}
+
+      {/* 2. MODAL DE ERROR (Reemplaza a WarningAlert) */}
+      {showAlert && (
+        <ErrorModal 
+          message={errorMsg} 
+          onClose={() => setShowAlert(false)} 
+        />
+      )}
+
       <div className="login-pres-card">
         <h2 className="login-title">Ingrese a su cuenta</h2>
 
-        {showAlert && (
-          <WarningAlert
-            tipoMensaje={errorMsg}
-            onClose={() => setShowAlert(false)}
-          />
-        )}
+        {/* Ya no necesitamos WarningAlert aquí dentro */}
 
         {loading ? (
           <div className="spinner-fullscreen">
