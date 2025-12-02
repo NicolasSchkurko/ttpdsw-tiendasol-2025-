@@ -1,15 +1,15 @@
-/* Overlay: El fondo oscuro que tapa la pantalla */
+
 .modal-overlay {
   position: fixed;
   top: 0;
   left: 0;
   width: 100vw;
   height: 100vh;
-  background-color: rgba(0, 0, 0, 0.6); /* Negro al 60% de opacidad */
+  background-color: rgba(0, 0, 0, 0.6); 
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 10000; /* Por encima de todo, incluso del header */
+  z-index: 10000; 
   animation: fadeIn 0.3s ease-out;
 }
 
@@ -28,7 +28,7 @@
 
 .modal-icon {
   font-size: 4rem;
-  color: #4caf50; /* Verde éxito */
+  color: #4caf50; 
   margin-bottom: 1rem;
   display: block;
 }

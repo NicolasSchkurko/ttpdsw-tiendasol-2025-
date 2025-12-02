@@ -6,21 +6,19 @@ import { getProductosPorVendedor, updateProducto, deleteProducto } from "../../S
 import { useUser } from "../../Context/UserContext";
 import "./misProductos.css";
 import Loading from "../Loading/Loading";
-// 1. IMPORTAR TU MODAL DE ÉXITO
 import SuccessOrderModal from "../Modals/SuccessOrderModal";
 
 function MisProductos() {
   const { usuario } = useUser();
-  
-  // Estados de datos
+
   const [productos, setProductos] = useState([]);
   const [pagina, setPagina] = useState(1);
   const [totalPaginas, setTotalPaginas] = useState(0);
   const productosPorPagina = 8;
   
   const [loading, setLoading] = useState(true);
-  const [showCreator, setShowCreator] = useState(false); // Controla el formulario de crear
-  const [showSuccess, setShowSuccess] = useState(false); // Controla el modal de éxito
+  const [showCreator, setShowCreator] = useState(false); 
+  const [showSuccess, setShowSuccess] = useState(false); 
   const [successMsg, setSuccessMsg] = useState("");
 
   const fetchMisProductos = useCallback(async () => {
@@ -70,21 +68,17 @@ function MisProductos() {
     }
   };
 
-  // --- ESTA ES LA FUNCIÓN CLAVE ---
   const handleProductoCreado = () => {
-    // 1. Cerrar el modal de creación (El formulario)
     setShowCreator(false); 
     
-    // 2. Configurar y mostrar el modal de Éxito
     setSuccessMsg("Tu publicación ha sido creada exitosamente.");
     setShowSuccess(true);
     
-    // 3. Cerrar el modal de éxito automáticamente a los 2 segundos
+    // Cerrar el modal de exito a los 2 segundos
     setTimeout(() => {
         setShowSuccess(false);
     }, 2000);
     
-    // 4. Recargar la lista de productos
     if (pagina === 1) {
         fetchMisProductos();
     } else {
@@ -94,7 +88,6 @@ function MisProductos() {
 
   return (
     <div className="mis-productos-container">
-      {/* 2. AQUÍ RENDERIZAMOS EL MODAL DE ÉXITO */}
       {showSuccess && (
         <SuccessOrderModal 
             title="¡Operación Exitosa!" 
