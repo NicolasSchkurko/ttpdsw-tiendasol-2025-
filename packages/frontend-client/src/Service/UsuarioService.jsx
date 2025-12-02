@@ -23,6 +23,7 @@ const getUsers = () =>
     }, 1000);
   });
 
+// --- MODIFICADO: AHORA LANZA EL ERROR SI FALLA ---
 const loginUsuario = async (email, password) => {
   try {
     const response = await axios.post(
@@ -32,12 +33,13 @@ const loginUsuario = async (email, password) => {
         password,
       }
     );
-
     return response.data;
   } catch (error) {
-    return null;
+    // IMPORTANTE: Lanzamos el error para que el componente pueda leer el mensaje del backend (401)
+    throw error;
   }
 };
+// ------------------------------------------------
 
 const creacionUsuario = async (nombre, email, password, telefono, tipo) => {
   try {
