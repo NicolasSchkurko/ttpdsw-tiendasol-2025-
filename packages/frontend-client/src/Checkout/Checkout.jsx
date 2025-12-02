@@ -26,7 +26,8 @@ export default function Checkout() {
   useEffect(() => {
     const cargarProductos = async () => {
       const prods = await getProductsSlowly();
-      setProductos(prods);
+      console.log("Productos:", prods);
+      setProductos(prods.items);
       setLoading(false);
     };
     cargarProductos();
@@ -59,37 +60,46 @@ export default function Checkout() {
   };
 
   const aumentarCantidad = (idProducto) => {
-    const nuevoCarrito = carrito.map((p) => {
-      if (p.id === idProducto) {
-        const producto = getProductoPorId(p.id);
-        if (!producto) return p;
+    const item = carrito.find((p) => p.id === idProducto);
+    if (!item) return;
 
-        if (p.cantidad < producto.stock) {
-          return { ...p, cantidad: p.cantidad + 1 };
-        } else {
-          setMensajeAlerta(`No hay más stock disponible de ${p.name}`);
-          setMostrarAlerta(true);
-        }
-      }
-      return p;
-    });
+    const producto = getProductoPorId(idProducto);
+    if (!producto) return;
+
+    if (item.cantidad >= producto.stock) {
+      setMensajeAlerta(`No hay más stock disponible de ${item.name}`);
+      setMostrarAlerta(true);
+      return; 
+    }
+
+    const nuevoCarrito = carrito.map((p) =>
+      p.id === idProducto
+        ? { ...p, cantidad: p.cantidad + 1 }
+        : p
+    );
 
     actualizarNuevoCarrito(nuevoCarrito);
   };
+
 
   const disminuirCantidad = (idProducto) => {
-    const nuevoCarrito = carrito.map((p) => {
-      if (p.id === idProducto) {
-        if (p.cantidad > 1) {
-          return { ...p, cantidad: p.cantidad - 1 };
-        } else {
-          eliminarProducto(idProducto);
-        }
-      }
-      return p;
-    });
+    const item = carrito.find((p) => p.id === idProducto);
+    if (!item) return;
+
+    if (item.cantidad === 1) {
+      eliminarProducto(idProducto);
+      return;
+    }
+
+    const nuevoCarrito = carrito.map((p) =>
+      p.id === idProducto
+        ? { ...p, cantidad: p.cantidad - 1 }
+        : p
+    );
+
     actualizarNuevoCarrito(nuevoCarrito);
   };
+
 
   const contarTotalAPagar = () => {
     return carrito.reduce((total, p) => total + p.precio * p.cantidad, 0);
