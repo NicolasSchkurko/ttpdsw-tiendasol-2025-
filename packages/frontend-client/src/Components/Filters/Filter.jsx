@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import "./Filter.css";
 import { getCategorias, obtenerRangoPrecios } from "../../Service/ProductosService";
+import Loading from "../Loading/Loading"; 
 
 function Filter({ onFilterChange, categoriaInicial, onClearSearch }) {
 
@@ -84,7 +85,15 @@ function Filter({ onFilterChange, categoriaInicial, onClearSearch }) {
     setMenuAbierto(false); 
   };
 
-  if (cargandoDatos) return <div className="filters-sidebar"><p>Cargando...</p></div>;
+  if (cargandoDatos) {
+    return (
+      <aside className="filters-sidebar">
+         <div style={{ minHeight: '300px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <Loading />
+         </div>
+      </aside>
+    );
+  }
 
   const valMin = precioMin !== "" ? precioMin : minGlobal;
   const valMax = precioMax !== "" ? precioMax : maxGlobal;
