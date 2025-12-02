@@ -1,175 +1,152 @@
 .pedidos-container {
-  padding: 1rem;
-  margin: 2px auto;
+  padding-top: 20px;
 }
 
-.pedido-tabla {
-  border: 2px solid #ccc;
-  border-collapse: collapse;
-  width: 100%;
-  margin-bottom: 1rem;
-  margin: 2px auto;
-  background-color: #fff;
-}
-
-.pedido-tabla-row {
-  display: flex;
-  flex-wrap: wrap;
-  border-top: 2px solid #ccc;
-  padding: 0.5rem 0;
-}
-
-.pedido-tabla-row:first-child {
-  border-top: none;
-}
-
-.pedido-tabla-cell {
-  flex: 1 1 33%;
-  padding: 0.5rem;
-  border-right: 1px solid #ccc;
-}
-
-.pedido-tabla-row.vertical {
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.pedido-tabla-cell:last-child {
-  border-right: none;
-}
-
-.pedido-producto-item {
-  border-top: 1px solid #ccc;
-  padding: 0.5rem 1rem;
-  background-color: #f9f9f9;
-}
-
-.acciones-pedido-header {
-  display: flex;
-  gap: 1rem;
-  margin-top: 1rem;
-  padding-left: 1rem;
-}
-
-.btn-accion {
-  padding: 0.4rem 0.8rem;
-  border-radius: 0.5rem;
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
-  border: 2px solid black;
-  box-shadow: 2px 2px 0 black;
-  transition: all 0.2s ease;
-  margin-bottom: 6px;
-}
-
-.btn-warning {
-  background-color: #ffd600;
-  color: black;
-}
-
-.btn-warning:hover {
-  background-color: #e6c200;
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 black;
-}
-
-.btn-danger {
-  background-color: #ff3f3f;
-  color: white;
-}
-
-.btn-danger:hover {
-  background-color: #e64a4a;
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 black;
-}
-
-.btn-primary {
-  background-color: #00d0ff;
-  color: black;
-}
-
-.btn-primary:hover {
-  background-color: #00a8cc;
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 black;
-}
-
-.btn-success {
-  background-color: #3ed443;
-  color: white;
-}
-
-.btn-success:hover {
-  background-color: #3e8e41;
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 black;
-}
-
-.pedido-spinner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  height: 200px;
-}
-
+.pedido-spinner,
 .pedido-vacio {
   text-align: center;
-  padding: 2rem;
-  font-style: italic;
-  color: #555;
+  padding: 40px 0;
 }
 
-.pedido-cargando {
-  text-align: center;
-  padding: 1rem;
-  color: #777;
+.pedido-header-card {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px;
+  background: #f8f9fa;
+  border-radius: 12px;
+  border: 1px solid #e1e1e1;
 }
 
-.estado-pendiente {
-  color: #ffd600;
+.ph-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ph-id {
+  margin: 0;
+  font-weight: 700;
+}
+
+.ph-date {
+  font-size: 0.85rem;
+  color: #6c757d;
+}
+
+.ph-info p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #495057;
+}
+
+.ph-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ph-badge {
+  padding: 4px 10px;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 0.8rem;
+  width: fit-content;
+}
+
+.estado-pendiente { background-color: #ffc107; }
+.estado-en_proceso { background-color: #0d6efd; }
+.estado-enviado { background-color: #198754; }
+.estado-cancelado { background-color: #dc3545; }
+
+.btn-accion {
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  color: white;
+  transition: 0.2s;
+}
+
+.btn-warning { background-color: #f0ad4e; }
+.btn-primary { background-color: #0275d8; }
+.btn-danger  { background-color: #d9534f; }
+.btn-success { background-color: #5cb85c; }
+
+.btn-accion:hover {
+  opacity: 0.85;
+}
+
+.pedido-detalle {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.detalle-card {
+  background: #ffffff;
+  padding: 12px 15px;
+  border-radius: 10px;
+  border: 1px solid #ededed;
+}
+
+.detalle-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dt-titulo {
   font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 5px;
 }
 
-.estado-en_proceso {
-  color: #00d0ff;
-  font-weight: 600;
-}
+/* ======================================
+   RESPONSIVE MOBILE
+   ====================================== */
+@media (max-width: 768px) {
+  .pedido-header-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
 
-.estado-enviado {
-  color: #ff5fc7;
-  font-weight: 600;
-}
+  .ph-actions {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
 
-.estado-cancelado {
-  color: #ff3f3f;
-  font-weight: 600;
-  text-decoration: line-through;
-}
+  .btn-accion {
+    width: 100%;
+    text-align: center;
+  }
 
-.estado-entregado {
-  color: #3ed443;
-  font-weight: 600;
-}
-
-@media (max-width: 565px) {
-  .acciones-pedido-header {
+  .ph-info {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 0.75rem;
-    padding-left: 0
+    gap: 2px;
+  }
+}
+
+@media (max-width: 480px) {
+  .pedido-header-card {
+    padding: 12px;
   }
 
-
-  .btn-accion.btn-warning,
-  .btn-accion.btn-primary,
-  .btn-accion.btn-danger,
-  .btn-accion.btn-success {
-    width: 100% !important;
-    max-width: 300px;
+  .ph-id {
+    font-size: 1rem;
   }
 
+  .ph-actions {
+    gap: 6px;
+  }
+
+  .btn-accion {
+    padding: 8px;
+    font-size: 0.85rem;
+  }
 }
