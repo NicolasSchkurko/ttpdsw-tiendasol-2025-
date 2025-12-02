@@ -82,22 +82,22 @@ export default function Checkout() {
   };
 
 
-  const disminuirCantidad = (idProducto) => {
-    const item = carrito.find((p) => p.id === idProducto);
-    if (!item) return;
+const disminuirCantidad = (idProducto) => {
+    const producto = carrito.find((p) => p.id === idProducto);
 
-    if (item.cantidad === 1) {
+    if (!producto) return;
+
+    if (producto.cantidad === 1) {
       eliminarProducto(idProducto);
-      return;
+    } else {
+      const nuevoCarrito = carrito.map((p) => {
+        if (p.id === idProducto) {
+          return { ...p, cantidad: p.cantidad - 1 };
+        }
+        return p;
+      });
+      actualizarNuevoCarrito(nuevoCarrito);
     }
-
-    const nuevoCarrito = carrito.map((p) =>
-      p.id === idProducto
-        ? { ...p, cantidad: p.cantidad - 1 }
-        : p
-    );
-
-    actualizarNuevoCarrito(nuevoCarrito);
   };
 
 

@@ -331,7 +331,7 @@
 
 /* 2. Fondo de la barra (Track) */
 .header-web .dropdown-menu::-webkit-scrollbar-track {
-  background: transparent;
+  background: white; /* AHORA ES BLANCO EN LUGAR DE TRANSPARENT */
   margin: 10px 0; 
 }
 
