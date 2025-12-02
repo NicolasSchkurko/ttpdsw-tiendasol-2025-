@@ -5,15 +5,18 @@ import Loading from "../Loading/Loading";
 import { useCarrito } from "../../Context/CarritoContext";
 import { getProductById } from "../../Service/ProductosService";
 import ErrorLoading from "../ErrorLoading/ErrorLoading";
-// 1. ELIMINAMOS WARNINGALERT Y TRAEMOS EL ERRORMODAL
+
 import ErrorModal from "../Modals/ErrorModal";
 import Carousel from "react-bootstrap/Carousel";
 import { SlControlPlay } from "react-icons/sl";
 import SuccessOrderModal from "../Modals/SuccessOrderModal"; 
 
+import { useUser } from "../../Context/UserContext";
+
 const productoACarrito = (product, cantidad) => ({ ...product, cantidad });
 
 export default function ProductDetail() {
+  const { usuario } = useUser();
   const [mostrarAdvertencia, setMostrarAdvertencia] = useState(false);
   const navigate = useNavigate();
   const { carrito, actualizarCarrito } = useCarrito();
@@ -23,6 +26,7 @@ export default function ProductDetail() {
   const [producto, setProducto] = useState(null);
   const [loading, setLoading] = useState(true);
   
+  const [mensajeError, setMensajeError] = useState("");
   const [mensajeExito, setMensajeExito] = useState(""); 
 
   useEffect(() => {
@@ -62,10 +66,22 @@ export default function ProductDetail() {
   };
 
   const agregarACarrito = () => {
+    if(usuario != null){
+      if(usuario.id === producto.vendedorId){
+        setMostrarAdvertencia(true);
+        setMensajeError("No puedes agregar a tu carrito un producto que vendes tú mismo.");
+        return;
+      }else{
+        setMostrarAdvertencia(false);
+        setMensajeError("");
+      }
+    }
+    
     const productoYaEnCarrito = carrito.some((item) => item.id === producto.id);
 
     if (productoYaEnCarrito) {
       setMostrarAdvertencia(true);
+      setMensajeError(`El producto "${producto.name}" ya está en el carrito.`);
       return;
     }
 
@@ -75,7 +91,7 @@ export default function ProductDetail() {
       
       setTimeout(() => {
         setMensajeExito("");
-        navigate("/checkout");
+        //navigate("/checkout");
       }, 1500);
     }
   };
@@ -101,10 +117,9 @@ export default function ProductDetail() {
 
   return (
     <div>
-      {/* 2. USAMOS EL ERRORMODAL EN LUGAR DE WARNINGALERT */}
       {mostrarAdvertencia && (
         <ErrorModal
-          message={`El producto "${producto.name}" ya está en el carrito.`}
+          message={mensajeError}
           onClose={() => setMostrarAdvertencia(false)}
         />
       )}
