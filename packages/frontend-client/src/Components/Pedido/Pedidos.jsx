@@ -3,39 +3,83 @@ import Container from "react-bootstrap/Container";
 import Accordion from "react-bootstrap/Accordion";
 import Spinner from "react-bootstrap/Spinner";
 import AlertError from "../../Components/Alerts/ErrorAlert";
-
+import { getProductById } from "../../Service/ProductosService";
+import { getUserById } from "../../Service/UsuarioService";
 import {
   buscarPedidosDeUsuario,
   buscarPedidosDeVendedor,
   getPedidoById,
   actualizarEstadoPedido,
 } from "../../Service/PedidosService";
-
 import "./Pedido.css";
 
 export default function Pedidos({ usuario, modoVendedor = false, filtroEstado = "" }) {
   const [pedidos, setPedidos] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [detalles, setDetalles] = useState({});
+  const [detallesExtendidos, setDetallesExtendidos] = useState({});
+  const [nombresUsuarios, setNombresUsuarios] = useState({});
   const [mensajeError, setMensajeError] = useState("");
 
   const cargarPedidos = useCallback(() => {
     if (!usuario?.id) return;
     setLoading(true);
     const fetcher = modoVendedor ? buscarPedidosDeVendedor : buscarPedidosDeUsuario;
+    
     fetcher(usuario.id)
-      .then(setPedidos)
+      .then(async (listaPedidos) => {
+        const pedidosConNombres = await Promise.all(listaPedidos.map(async (p) => {
+            const idInteres = modoVendedor ? p.compradorId : p.vendedorId;
+            let nombreExtra = "Desconocido";
+            
+            if (nombresUsuarios[idInteres]) {
+                nombreExtra = nombresUsuarios[idInteres];
+            } else {
+                try {
+                    const u = await getUserById(idInteres);
+                    if (u) {
+                      const rawName = u.nombre || u.email;
+                      nombreExtra = rawName.length > 100 ? rawName.substring(0, 100) + "..." : rawName;
+                    }
+                } catch (e) { console.error(e); }
+            }
+            return { ...p, nombreContraparte: nombreExtra };
+        }));
+        setPedidos(pedidosConNombres);
+      })
       .finally(() => setLoading(false));
-  }, [usuario, modoVendedor]);
+  }, [usuario, modoVendedor, nombresUsuarios]);
 
   useEffect(() => {
     cargarPedidos();
   }, [cargarPedidos]);
 
-  const cargarDetalle = async (idPedido) => {
-    if (detalles[idPedido]) return;
-    const detalle = await getPedidoById(idPedido);
-    setDetalles((p) => ({ ...p, [idPedido]: detalle }));
+  const cargarDetalleExtendido = async (idPedido) => {
+    if (detallesExtendidos[idPedido]) return;
+
+    try {
+      const detalleBase = await getPedidoById(idPedido);
+      
+      const itemsConNombre = await Promise.all(
+        detalleBase.itemsPedidos.map(async (item) => {
+          try {
+            const prodData = await getProductById(item.productoId);
+            const rawProdName = prodData.name;
+            const finalName = rawProdName.length > 120 ? rawProdName.substring(0, 120) + "..." : rawProdName;
+            return { ...item, nombreProducto: finalName };
+          } catch (err) {
+            return { ...item, nombreProducto: `Producto #${item.productoId}` };
+          }
+        })
+      );
+
+      setDetallesExtendidos((prev) => ({
+        ...prev,
+        [idPedido]: { ...detalleBase, itemsPedidos: itemsConNombre },
+      }));
+
+    } catch (error) {
+      console.error(error);
+    }
   };
 
   const cambiarEstadoPedido = async (idPedido, accion) => {
@@ -67,7 +111,14 @@ export default function Pedidos({ usuario, modoVendedor = false, filtroEstado = 
   if (!pedidosFiltrados.length) {
     return (
       <Container className="pedido-vacio">
-        <p>No hay pedidos con estado "{filtroEstado}"</p>
+        {filtroEstado ? (
+          <p>No se encontraron pedidos con el estado <strong>"{filtroEstado}"</strong>.</p>
+        ) : (
+          <div className="mensaje-vacio-general">
+            <p className="texto-grande">📦</p>
+            <p>{modoVendedor ? "Aún no tienes ventas registradas." : "Aún no has realizado ningún pedido."}</p>
+          </div>
+        )}
       </Container>
     );
   }
@@ -83,7 +134,7 @@ export default function Pedidos({ usuario, modoVendedor = false, filtroEstado = 
           <Accordion.Item
             eventKey={String(index)}
             key={pedido.id}
-            onClick={() => cargarDetalle(pedido.id)}
+            onClick={() => cargarDetalleExtendido(pedido.id)}
           >
             <Accordion.Header>
               <PedidoHeader
@@ -95,10 +146,12 @@ export default function Pedidos({ usuario, modoVendedor = false, filtroEstado = 
             </Accordion.Header>
 
             <Accordion.Body>
-              {detalles[pedido.id] ? (
-                <PedidoDetalle detalle={detalles[pedido.id]} />
+              {detallesExtendidos[pedido.id] ? (
+                <PedidoDetalle detalle={detallesExtendidos[pedido.id]} />
               ) : (
-                <div className="pedido-cargando">Cargando detalles...</div>
+                <div className="pedido-cargando">
+                    <Spinner animation="border" size="sm" /> Cargando detalles...
+                </div>
               )}
             </Accordion.Body>
           </Accordion.Item>
@@ -125,7 +178,10 @@ function PedidoHeader({ pedido, modoVendedor, onAccion, usuario }) {
         <p><strong>{pedido.itemsPedidos?.length ?? 0}</strong> productos</p>
         <p>Total: <strong>${pedido.total}</strong></p>
         <p>{pedido.moneda}</p>
-        <p>Vendedor: {pedido.vendedorId}</p>
+        <p>
+            {modoVendedor ? "Comprador: " : "Vendedor: "} 
+            <strong>{pedido.nombreContraparte || "Cargando..."}</strong>
+        </p>
       </div>
 
       <div className="ph-actions">
@@ -186,13 +242,19 @@ function PedidoDetalle({ detalle }) {
       {detalle.itemsPedidos.map((item, i) => (
         <div key={i} className="detalle-card">
           <div className="detalle-item">
-            <span className="dt-titulo">Producto id: {item.productoId}</span>
+            <span className="dt-titulo">{item.nombreProducto}</span>
             <span>Cantidad: {item.cantidad}</span>
             <span>Precio/u: ${item.precioUnitario}</span>
-            <span>Total: ${item.precioTotal}</span>
+            <span className="dt-total">Total: ${item.precioTotal}</span>
           </div>
         </div>
       ))}
+      
+      {detalle.direccionDeEntrega && (
+          <div className="detalle-direccion">
+              <strong>Envío a:</strong> {detalle.direccionDeEntrega.calle} {detalle.direccionDeEntrega.altura}, {detalle.direccionDeEntrega.ciudad}
+          </div>
+      )}
     </div>
   );
 }
