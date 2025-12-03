@@ -92,6 +92,7 @@ export default function ProductDetail() {
       
       setTimeout(() => {
         setMensajeExito("");
+        //navigate("/checkout");
       }, 1500);
     }
   };
