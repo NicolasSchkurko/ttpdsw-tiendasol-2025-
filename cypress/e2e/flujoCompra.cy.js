@@ -15,7 +15,7 @@ describe('Flujo completo: login, agregar producto al carrito y comprar', () => {
 
     // 4. Click en la primera card de producto, aumentar la cantidad y agregar al carrito
     cy.wait(2000);
-    cy.get('.product-card.card, .card-producto, .card-product').first().should('be.visible').click();
+    cy.get('.product-card.card, .card-producto, .card-product').eq(0).should('be.visible').click();
     cy.get('#root button[aria-label="Aumentar cantidad"]').click();
     cy.wait(2000);
     cy.contains(/agregar al carrito/i).scrollIntoView({ block: "center" }).click();
@@ -25,7 +25,7 @@ describe('Flujo completo: login, agregar producto al carrito y comprar', () => {
 
     //7.Abrir otro producto y agregar al carrito
     cy.wait(2000);
-    cy.get('#root div:nth-child(2) > div.image-frame > img.card-img-top').click();
+    cy.get('.product-card.card, .card-producto, .card-product').eq(1).should('be.visible').click();
     cy.wait(2000);
     cy.contains(/agregar al carrito/i).scrollIntoView({ block: "center" }).click();
 
