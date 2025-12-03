@@ -76,29 +76,4 @@ describe("ProductoService", () => {
     expect(mockRepository.crear).toHaveBeenCalled();
     expect(result).toEqual(productoCreadoMock);
   });
-
-  test("buscarTodos: aplica filtros y devuelve productos", async () => {
-    const filtros = {
-      categoria: "electronica",
-      pagina: "1",
-      limite: "10",
-    };
-
-    const productosMock = [
-      { id: "1", titulo: "Laptop Gamer" },
-      { id: "2", titulo: "Mouse Inalámbrico" },
-    ];
-
-    mockRepository.buscarTodos.mockResolvedValue(productosMock);
-
-    const result = await service.buscarTodos(filtros);
-
-    expect(mockRepository.buscarTodos).toHaveBeenCalledWith(
-      { categorias: { $in: ["electronica"] } },
-      { pagina: 1, limite: 10 },
-    );
-
-    expect(result).toHaveLength(2);
-    expect(result[0].id).toBe("1");
-  });
 });

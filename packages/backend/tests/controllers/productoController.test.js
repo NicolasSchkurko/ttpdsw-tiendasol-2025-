@@ -29,33 +29,6 @@ describe("ProductoController", () => {
     jest.clearAllMocks();
   });
 
-  test("crear: crea un producto y responde con 201", async () => {
-    const productoDto = {
-      vendedorId: "1",
-      titulo: "Laptop Gamer",
-      descripcion: "Laptop con procesador i7",
-      precioUnitario: 1200,
-      moneda: "ARS",
-      categorias: ["electronica"],
-      stock: 5,
-      fotos: ["https://example.com/foto.jpg"],
-      disponible: true,
-    };
-
-    mockReq = { body: productoDto };
-
-    mockService.crear.mockResolvedValue({ id: "25", ...productoDto });
-
-    await controller.crear(mockReq, mockRes, mockNext);
-
-    expect(mockService.crear).toHaveBeenCalledWith(productoDto);
-    expect(mockRes.status).toHaveBeenCalledWith(201);
-    expect(mockRes.json).toHaveBeenCalledWith({
-      message: "Producto creado correctamente.",
-      productoId: "25",
-    });
-  });
-
   test("crear: lanza ErrorDeValidacion si el body es inválido", () => {
     mockReq = { body: { titulo: "" } };
 

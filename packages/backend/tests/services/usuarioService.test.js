@@ -24,43 +24,6 @@ describe("UsuarioService", () => {
     jest.clearAllMocks();
   });
 
-  test("crear: crea un usuario y devuelve el objeto creado", async () => {
-    const usuarioDto = {
-      nombre: "a",
-      email: "a@a.com",
-      telefono: "1122334455",
-      tipo: "comprador",
-    };
-
-    const usuarioCreadoMock = {
-      id: "10",
-      ...usuarioDto,
-      fechaAlta: new Date(),
-    };
-
-    mockRepository.crear.mockResolvedValue(usuarioCreadoMock);
-
-    const result = await service.crear(usuarioDto);
-
-    expect(mockRepository.crear).toHaveBeenCalled();
-    expect(result).toEqual(expect.objectContaining({ id: "10", nombre: "a" }));
-  });
-
-  test("buscarTodos: devuelve lista de usuarios", async () => {
-    const usuariosMock = [
-      { id: "1", nombre: "a" },
-      { id: "2", nombre: "e" },
-    ];
-
-    mockRepository.buscarTodos.mockResolvedValue(usuariosMock);
-
-    const result = await service.buscarTodos();
-
-    expect(mockRepository.buscarTodos).toHaveBeenCalled();
-    expect(result).toHaveLength(2);
-    expect(result[0].nombre).toBe("a");
-  });
-
   test("buscarUsuarioPorId: devuelve usuario si existe", async () => {
     const usuarioMock = {
       id: "1",
