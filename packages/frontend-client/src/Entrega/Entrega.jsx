@@ -8,7 +8,6 @@ import SuccessOrderModal from "../Components/Modals/SuccessOrderModal";
 export default function Entrega({ carrito, usuario, limpiarCarrito }) {
   const [mensajeError, setMensajeError] = useState("");
   const [mensajeSuccess, setMensajeSuccess] = useState("");
-  // 1. NUEVO ESTADO DE CARGA
   const [isSubmitting, setIsSubmitting] = useState(false); 
   
   const [formData, setFormData] = useState({
@@ -37,9 +36,8 @@ export default function Entrega({ carrito, usuario, limpiarCarrito }) {
       return;
     }
 
-    // ACTIVAMOS EL MODO CARGANDO (Bloquea el botón)
     setIsSubmitting(true);
-    setMensajeError(""); // Limpiamos errores previos
+    setMensajeError("");
 
     const gruposPorVendedor = carrito.reduce((grupos, producto) => {
       const idVendedor = producto.vendedorId; 
@@ -97,7 +95,7 @@ export default function Entrega({ carrito, usuario, limpiarCarrito }) {
       
       limpiarCarrito();
       
-      // 2. REDUCIMOS EL TIEMPO A 2 SEGUNDOS (Es suficiente para leer "Éxito")
+
       setTimeout(() => navigate("/"), 2000); 
 
     } catch (error) {
@@ -105,7 +103,6 @@ export default function Entrega({ carrito, usuario, limpiarCarrito }) {
       setMensajeError(
         error.message || "Ocurrió un error al procesar tu compra. Intentalo nuevamente."
       );
-      // Solo desactivamos el loading si hubo error (si hubo éxito, dejamos que navegue)
       setIsSubmitting(false);
     }
   };
@@ -139,7 +136,6 @@ export default function Entrega({ carrito, usuario, limpiarCarrito }) {
               name={campo}
               value={formData[campo]}
               onChange={handleChange}
-              // Deshabilitamos inputs mientras se envía para evitar cambios de último momento
               disabled={isSubmitting} 
               required={!["piso", "departamento"].includes(campo)}
             />
@@ -148,7 +144,6 @@ export default function Entrega({ carrito, usuario, limpiarCarrito }) {
 
         {mensajeError && <AlertError tipoError={mensajeError} />}
         
-        {/* BOTÓN CON ESTADO DE CARGA */}
         <button 
           type="submit" 
           className="entrega-button" 

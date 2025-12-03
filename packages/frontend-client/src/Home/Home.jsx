@@ -12,10 +12,8 @@ const Home = () => {
   useEffect(() => {
     const cargarProductos = async () => {
       try {
-        // Pedimos solo la página 1 con 8 productos al backend
         const data = await getProductsSlowly(1, 8);
         
-        // Ahora data tiene la estructura { items: [...], paginacion: ... }
         setProducts(data.items || []);
       } catch (error) {
         console.error("Error al cargar productos en Home:", error);
