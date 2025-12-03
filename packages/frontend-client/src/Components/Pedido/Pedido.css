@@ -1,152 +1,287 @@
 .pedidos-container {
   padding-top: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+  padding-bottom: 40px;
+  width: 95%;
 }
 
+/* --- MENSAJES DE CARGA Y VACÍO --- */
 .pedido-spinner,
 .pedido-vacio {
   text-align: center;
-  padding: 40px 0;
+  padding: 60px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
 }
 
+.texto-grande {
+  font-size: 4rem;
+  margin: 0;
+  filter: drop-shadow(2px 2px 0 black);
+}
+
+.pedido-vacio p {
+  font-size: 1.2rem;
+  color: #555;
+  font-weight: 500;
+  text-align: center;
+  max-width: 100%;
+}
+
+/* --- TARJETA DE CABECERA (Escritorio) --- */
 .pedido-header-card {
   width: 100%;
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  padding: 14px;
-  background: #f8f9fa;
-  border-radius: 12px;
-  border: 1px solid #e1e1e1;
+  gap: 1.5rem;
+  padding: 0.5rem;
+  background-color: transparent;
 }
 
+/* SECCIÓN IZQUIERDA: ID, FECHA Y BADGE */
 .ph-left {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 0.5rem;
+  min-width: 140px;
+  flex-shrink: 0; 
 }
 
 .ph-id {
   margin: 0;
-  font-weight: 700;
+  font-weight: 900;
+  font-size: 1.1rem;
+  color: black;
+  font-family: "Inter", sans-serif;
+  word-break: break-all; /* Rompe el ID largo si es necesario */
 }
 
 .ph-date {
   font-size: 0.85rem;
-  color: #6c757d;
+  color: #666;
+  margin: 0;
+  font-weight: 600;
+}
+
+/* --- BADGES DE ESTADO --- */
+.ph-badge {
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  text-align: center;
+  border: 2px solid black;
+  box-shadow: 2px 2px 0 black;
+  display: inline-block;
+  white-space: normal; /* Permite que el texto baje si es largo */
+  line-height: 1.2;
+  max-width: 100%; /* Que no exceda su contenedor */
+}
+
+/* COLORES */
+.estado-pendiente { background-color: #ffd600; color: black; }
+.estado-en_proceso { background-color: #00d0ff; color: black; }
+.estado-enviado { background-color: #ff5fc7; color: white; text-shadow: 1px 1px 0 black; }
+.estado-entregado { background-color: #3ed443; color: black; }
+.estado-cancelado, .estado-rechazado { background-color: #ff3f3f; color: white; text-shadow: 1px 1px 0 black; }
+
+/* SECCIÓN CENTRAL */
+.ph-info {
+  flex: 1; 
+  display: flex;
+  flex-wrap: wrap; 
+  gap: 1rem;
+  align-items: center;
+  font-size: 0.95rem;
+  color: #333;
+  border-left: 3px solid black;
+  padding-left: 1.5rem;
 }
 
 .ph-info p {
   margin: 0;
-  font-size: 0.9rem;
-  color: #495057;
+  word-break: break-word; 
+  overflow-wrap: anywhere;
 }
 
+/* SECCIÓN DERECHA */
 .ph-actions {
   display: flex;
-  align-items: center;
-  gap: 8px;
+  gap: 10px;
+  flex-shrink: 0; 
 }
 
-.ph-badge {
-  padding: 4px 10px;
-  border-radius: 8px;
-  color: #fff;
-  font-size: 0.8rem;
-  width: fit-content;
-}
-
-.estado-pendiente { background-color: #ffc107; }
-.estado-en_proceso { background-color: #0d6efd; }
-.estado-enviado { background-color: #198754; }
-.estado-cancelado { background-color: #dc3545; }
-
+/* --- BOTONES DE ACCIÓN --- */
 .btn-accion {
-  padding: 6px 12px;
-  font-size: 0.8rem;
+  padding: 0.6rem 1.2rem;
+  font-size: 0.9rem;
   border-radius: 8px;
-  border: none;
+  border: 2px solid black;
   cursor: pointer;
-  color: white;
-  transition: 0.2s;
+  font-weight: 700;
+  text-transform: uppercase;
+  transition: transform 0.1s, box-shadow 0.1s;
+  box-shadow: 3px 3px 0 black;
+  white-space: normal; 
+  text-align: center;
+  line-height: 1.1;
 }
-
-.btn-warning { background-color: #f0ad4e; }
-.btn-primary { background-color: #0275d8; }
-.btn-danger  { background-color: #d9534f; }
-.btn-success { background-color: #5cb85c; }
 
 .btn-accion:hover {
-  opacity: 0.85;
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 black;
+  filter: brightness(1.1);
 }
 
+.btn-accion:active {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+.btn-accion.amarillo { background-color: #ffd600; color: black; }
+.btn-accion.azul     { background-color: #00d0ff; color: black; }
+.btn-accion.rosa     { background-color: #ff5fc7; color: white; text-shadow: 1px 1px 0 black; }
+.btn-accion.verde    { background-color: #3ed443; color: black; }
+.btn-accion.rojo     { background-color: #ff3f3f; color: white; text-shadow: 1px 1px 0 black; }
+
+/* --- DETALLE --- */
 .pedido-detalle {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 1rem;
+  padding-top: 0.5rem;
 }
 
 .detalle-card {
-  background: #ffffff;
-  padding: 12px 15px;
-  border-radius: 10px;
-  border: 1px solid #ededed;
+  background: white;
+  padding: 1rem;
+  border-radius: 12px;
+  border: 2px solid black;
+  box-shadow: 4px 4px 0 #eee;
+  overflow: hidden; 
 }
 
 .detalle-item {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 10px;
+  align-items: center;
+  font-weight: 500;
 }
 
 .dt-titulo {
+  font-weight: 800;
+  color: black;
+  word-break: break-word; 
+}
+
+.dt-total {
+  text-align: right;
+  font-weight: 800;
+  color: #00d0ff;
+  text-shadow: 1px 1px 0 black;
+  font-size: 1.1rem;
+}
+
+.detalle-direccion {
+  margin-top: 1rem;
+  padding: 1rem;
+  background-color: #fff8c5;
+  border: 2px solid black;
+  border-radius: 8px;
+  color: black;
   font-weight: 600;
-  font-size: 1rem;
-  margin-bottom: 5px;
+  display: flex;
+  flex-wrap: wrap; 
+  align-items: center;
+  gap: 0.5rem;
+  word-break: break-word;
 }
 
 /* ======================================
-   RESPONSIVE MOBILE
+   RESPONSIVE MÓVIL (CORRECCIÓN FINAL)
    ====================================== */
 @media (max-width: 768px) {
+  /* Todo en columna vertical */
   .pedido-header-card {
     flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
+    align-items: stretch; /* Estirar al ancho total */
+    gap: 1rem;
+    padding: 0;
   }
 
+  /* La parte izquierda (ID, Fecha, Badge) ahora se apila verticalmente */
+  .ph-left {
+    width: 100%;
+    min-width: auto;
+    
+    /* CAMBIO CLAVE: Columna en lugar de fila */
+    flex-direction: column; 
+    align-items: flex-start; /* Todo alineado a la izquierda */
+    
+    border-bottom: 2px dashed #ccc;
+    padding-bottom: 0.8rem;
+    gap: 8px; /* Espacio entre el ID, la fecha y el badge */
+  }
+
+  /* El badge toma su propio espacio abajo, imposible que se salga */
+  .ph-badge {
+    align-self: flex-start; /* Se pega a la izquierda */
+    max-width: 100%; /* Nunca más ancho que la pantalla */
+    margin: 0;
+  }
+
+  /* Info central */
+  .ph-info {
+    width: 100%;
+    border-left: none;
+    padding: 1rem;
+    background-color: #f8f9fa;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  /* Botones full width */
   .ph-actions {
     width: 100%;
-    flex-wrap: wrap;
-    justify-content: flex-start;
+    flex-direction: column;
+    gap: 0.8rem;
   }
 
   .btn-accion {
     width: 100%;
-    text-align: center;
-  }
-
-  .ph-info {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-}
-
-@media (max-width: 480px) {
-  .pedido-header-card {
-    padding: 12px;
-  }
-
-  .ph-id {
+    padding: 0.8rem;
     font-size: 1rem;
   }
 
-  .ph-actions {
-    gap: 6px;
+  /* Detalle interno */
+  .detalle-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  
+  .dt-titulo {
+    width: 100%;
+    font-size: 1rem;
+    margin-bottom: 0.3rem;
   }
 
-  .btn-accion {
-    padding: 8px;
-    font-size: 0.85rem;
+  .dt-total {
+    text-align: left;
+    width: 100%;
+    margin-top: 0.5rem;
+    border-top: 2px dashed black;
+    padding-top: 0.5rem;
   }
 }

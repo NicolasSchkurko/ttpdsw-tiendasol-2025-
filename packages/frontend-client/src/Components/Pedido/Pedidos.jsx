@@ -2,7 +2,9 @@ import { useEffect, useState, useCallback } from "react";
 import Container from "react-bootstrap/Container";
 import Accordion from "react-bootstrap/Accordion";
 import Spinner from "react-bootstrap/Spinner";
-import AlertError from "../../Components/Alerts/ErrorAlert";
+import AlertError from "../../Components/Alerts/ErrorAlert"; // Opcional, si lo usas
+import ErrorModal from "../../Components/Modals/ErrorModal";
+import SuccessOrderModal from "../../Components/Modals/SuccessOrderModal";
 import { getProductById } from "../../Service/ProductosService";
 import { getUserById } from "../../Service/UsuarioService";
 import {
@@ -18,7 +20,9 @@ export default function Pedidos({ usuario, modoVendedor = false, filtroEstado = 
   const [loading, setLoading] = useState(true);
   const [detallesExtendidos, setDetallesExtendidos] = useState({});
   const [nombresUsuarios, setNombresUsuarios] = useState({});
-  const [mensajeError, setMensajeError] = useState("");
+  
+  const [modalSuccess, setModalSuccess] = useState("");
+  const [modalError, setModalError] = useState("");
 
   const cargarPedidos = useCallback(() => {
     if (!usuario?.id) return;
@@ -38,7 +42,7 @@ export default function Pedidos({ usuario, modoVendedor = false, filtroEstado = 
                     const u = await getUserById(idInteres);
                     if (u) {
                       const rawName = u.nombre || u.email;
-                      nombreExtra = rawName.length > 100 ? rawName.substring(0, 100) + "..." : rawName;
+                      nombreExtra = rawName.length > 56 ? rawName.substring(0, 56) + "..." : rawName;
                     }
                 } catch (e) { console.error(e); }
             }
@@ -64,7 +68,7 @@ export default function Pedidos({ usuario, modoVendedor = false, filtroEstado = 
           try {
             const prodData = await getProductById(item.productoId);
             const rawProdName = prodData.name;
-            const finalName = rawProdName.length > 120 ? rawProdName.substring(0, 120) + "..." : rawProdName;
+            const finalName = rawProdName.length > 56 ? rawProdName.substring(0, 56) + "..." : rawProdName;
             return { ...item, nombreProducto: finalName };
           } catch (err) {
             return { ...item, nombreProducto: `Producto #${item.productoId}` };
@@ -85,13 +89,20 @@ export default function Pedidos({ usuario, modoVendedor = false, filtroEstado = 
   const cambiarEstadoPedido = async (idPedido, accion) => {
     try {
       await actualizarEstadoPedido(idPedido, accion, usuario.id);
+      setModalSuccess("¡El estado del pedido se actualizó correctamente!");
       cargarPedidos();
+      setTimeout(() => setModalSuccess(""), 2000);
     } catch (error) {
       const mensajeBack = error.response?.data?.message;
+      let mensajeFinal = "No se pudo actualizar el estado del pedido.";
+
       if (mensajeBack?.includes("No puede ser cambiado")) {
-        setMensajeError("El estado actual del pedido no permite realizar esta acción.");
-        cargarPedidos();
-      } else setMensajeError("No se pudo actualizar el estado del pedido.");
+        mensajeFinal = "El estado actual no permite esta acción.";
+        cargarPedidos(); 
+      } else if (mensajeBack) {
+        mensajeFinal = mensajeBack;
+      }
+      setModalError(mensajeFinal);
     }
   };
 
@@ -112,7 +123,7 @@ export default function Pedidos({ usuario, modoVendedor = false, filtroEstado = 
     return (
       <Container className="pedido-vacio">
         {filtroEstado ? (
-          <p>No se encontraron pedidos con el estado <strong>"{filtroEstado}"</strong>.</p>
+          <p>No hay pedidos con estado <strong>"{filtroEstado}"</strong>.</p>
         ) : (
           <div className="mensaje-vacio-general">
             <p className="texto-grande">📦</p>
@@ -125,8 +136,18 @@ export default function Pedidos({ usuario, modoVendedor = false, filtroEstado = 
 
   return (
     <Container className="pedidos-container">
-      {mensajeError && (
-        <AlertError tipoMensaje={mensajeError} onClose={() => setMensajeError("")} />
+      {modalSuccess && (
+        <SuccessOrderModal 
+            title="¡Actualizado!" 
+            message={modalSuccess} 
+        />
+      )}
+
+      {modalError && (
+        <ErrorModal 
+            message={modalError} 
+            onClose={() => setModalError("")} 
+        />
       )}
 
       <Accordion alwaysOpen>
@@ -198,9 +219,9 @@ function PedidoHeader({ pedido, modoVendedor, onAccion, usuario }) {
 }
 
 function AccionesPedido({ estado, modoVendedor, onAccion, pedidoId, usuarioId }) {
-  const b = (label, accion, clase) => (
+  const btn = (label, accion, colorClass) => (
     <button
-      className={`btn-accion ${clase}`}
+      className={`btn-accion ${colorClass}`}
       onClick={(e) => {
         e.stopPropagation();
         onAccion(pedidoId, accion, usuarioId);
@@ -210,27 +231,33 @@ function AccionesPedido({ estado, modoVendedor, onAccion, pedidoId, usuarioId })
     </button>
   );
 
+  // --- LÓGICA DE COLORES DE BOTONES (SEGÚN ESTADO DESTINO) ---
+  
   if (modoVendedor) {
-    if (estado === "PENDIENTE")
+    if (estado === "PENDIENTE") {
       return (
         <>
-          {b("En proceso", "aceptar", "btn-warning")}
-          {b("Cancelar", "cancelar", "btn-danger")}
+          {/* Aceptar -> Pasa a EN PROCESO (Azul) */}
+          {btn("Procesar", "aceptar", "azul")} 
+          {/* Cancelar -> Pasa a CANCELADO (Rojo) */}
+          {btn("Cancelar", "cancelar", "rojo")}
         </>
       );
-
-    if (estado === "EN_PROCESO")
+    }
+    if (estado === "EN_PROCESO") {
       return (
         <>
-          {b("Enviar", "enviar", "btn-primary")}
-          {b("Cancelar", "cancelar", "btn-danger")}
+          {/* Enviar -> Pasa a ENVIADO (Rosa) */}
+          {btn("Enviar", "enviar", "rosa")} 
+          {btn("Cancelar", "cancelar", "rojo")}
         </>
       );
-  }
-
-  if (!modoVendedor) {
-    if (estado === "PENDIENTE") return b("Cancelar", "cancelar", "btn-danger");
-    if (estado === "ENVIADO") return b("Confirmar", "confirmar", "btn-success");
+    }
+  } else {
+    // Modo Comprador
+    if (estado === "PENDIENTE") return btn("Cancelar", "cancelar", "rojo");
+    // Confirmar -> Pasa a ENTREGADO/REALIZADO (Verde)
+    if (estado === "ENVIADO") return btn("Recibido", "confirmar", "verde"); 
   }
 
   return null;
