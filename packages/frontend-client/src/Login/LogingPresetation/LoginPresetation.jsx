@@ -6,7 +6,8 @@ import { TipoUsuario } from "../../utils/enums";
 import { Link } from "react-router-dom";
 import { loginUsuario } from "../../Service/UsuarioService";
 import Spinner from "react-bootstrap/Spinner";
-import WarningAlert from "../../Components/Alerts/WarningAlert";
+import SuccessOrderModal from "../../Components/Modals/SuccessOrderModal";
+import ErrorModal from "../../Components/Modals/ErrorModal";
 
 export default function LoginPresentation() {
   const [errorMsg, setErrorMsg] = useState("");
@@ -17,13 +18,14 @@ export default function LoginPresentation() {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [showAlert, setShowAlert] = useState(false);
+  const [loginSuccessMsg, setLoginSuccessMsg] = useState("");
 
   const handleLogin = async (e) => {
     e.preventDefault();
 
     if (email.trim() === "" || password.trim() === "") {
       setErrorMsg("Por favor completá todos los campos.");
-      setShowAlert(true)
+      setShowAlert(true);
       return;
     }
 
@@ -31,15 +33,7 @@ export default function LoginPresentation() {
 
     try {
       const usuarioEncontradoDB = await loginUsuario(email, password);
-
       const usuarioEncontrado = usuarioEncontradoDB.usuario;
-
-      if (!usuarioEncontrado) {
-        setErrorMsg("Email o contraseña incorrectos.");
-        setShowAlert(true)
-        setLoading(false);
-        return;
-      }
 
       login({
         id: usuarioEncontrado.id,
@@ -49,10 +43,25 @@ export default function LoginPresentation() {
         rol: usuarioEncontrado.tipo || TipoUsuario.COMPRADOR,
       });
 
-      navigate("/");
+      setLoginSuccessMsg(`¡Bienvenido de nuevo, ${usuarioEncontrado.nombre}!`);
+
+      setTimeout(() => {
+        setLoginSuccessMsg("");
+        navigate("/");
+      }, 2000);
+
     } catch (error) {
-      setErrorMsg("Hubo un problema con el servidor. Intentalo más tarde.");
-      setShowAlert(true)
+      let mensajeParaMostrar = "Hubo un problema con el servidor. Intentalo más tarde.";
+
+      if (error.response && error.response.data && error.response.data.message) {
+        mensajeParaMostrar = error.response.data.message;
+      } 
+      else if (error.message) {
+        mensajeParaMostrar = error.message;
+      }
+
+      setErrorMsg(mensajeParaMostrar);
+      setShowAlert(true);
     } finally {
       setLoading(false);
     }
@@ -60,15 +69,20 @@ export default function LoginPresentation() {
 
   return (
     <div className="login-pres-container">
+      {loginSuccessMsg && (
+        <SuccessOrderModal title={"¡Sesion iniciada!"}message={loginSuccessMsg} />
+      )}
+
+      {showAlert && (
+        <ErrorModal 
+          message={errorMsg} 
+          onClose={() => setShowAlert(false)} 
+        />
+      )}
+
       <div className="login-pres-card">
         <h2 className="login-title">Ingrese a su cuenta</h2>
 
-        {showAlert && (
-          <WarningAlert
-            tipoMensaje={errorMsg}
-            onClose={() => setShowAlert(false)}
-          />
-        )}
 
         {loading ? (
           <div className="spinner-fullscreen">

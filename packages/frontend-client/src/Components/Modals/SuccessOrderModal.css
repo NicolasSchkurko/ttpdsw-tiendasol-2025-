@@ -1,0 +1,59 @@
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.6); 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000; 
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* La tarjeta del mensaje */
+.modal-content-success {
+  background-color: white;
+  padding: 2.5rem;
+  border-radius: 16px;
+  border: 3px solid black;
+  box-shadow: 8px 8px 0 black;
+  text-align: center;
+  max-width: 90%;
+  width: 400px;
+  animation: scaleUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.modal-icon {
+  font-size: 4rem;
+  color: #4caf50; 
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.modal-title {
+  font-family: "Bagel Fat One", system-ui;
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  color: black;
+}
+
+.modal-message {
+  font-size: 1.1rem;
+  color: #555;
+  margin-bottom: 0;
+  line-height: 1.5;
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleUp {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}

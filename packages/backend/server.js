@@ -14,12 +14,13 @@ export class Server {
 
     this.app.use(morgan(":method :url :status - :response-time ms"));
 
-    // --- CORRECCIÓN CORS: ACEPTAR CUALQUIER IP ---
+    const envOrigins = process.env.FRONTEND_URL || "";
+
+    const allowedOrigins = envOrigins.split(",").map((url) => url.trim());
+
     this.app.use(
       cors({
-        // Al poner 'origin: true', le decimos a Express que acepte automáticamente
-        // cualquier origen que le haga una petición. Es ideal para evitar bloqueos.
-        origin: true,
+        origin: allowedOrigins,
         methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
         credentials: true,
       }),
@@ -27,7 +28,6 @@ export class Server {
 
     this.app.use(express.static("public"));
 
-    // Configuración de HealthCheck y Swagger
     setupHealthCheck(this.app);
     setupSwagger(this.app);
   }
@@ -43,6 +43,7 @@ export class Server {
   launch() {
     this.app.listen(this.port, "0.0.0.0", () => {
       console.log(`🚀 Servidor corriendo en puerto ${this.port}`);
+      console.log(`🔒 CORS habilitado para: ${process.env.FRONTEND_URL}`);
       console.log(
         `📄 Documentación disponible en http://localhost:${this.port}/api-docs`,
       );

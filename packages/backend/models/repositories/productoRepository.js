@@ -4,31 +4,30 @@ import mongoose from "mongoose";
 import { productoSchema2 } from "../../schemas/pedidoSchemaMongo.js";
 
 export class ProductoRepository {
-      // Eliminar producto
-      eliminar(id) {
-        return this.ProductoModel.deleteOne({ id: Number(id) })
-          .then((result) => {
-            if (result.deletedCount === 0) throw new ProductoNoExiste(id);
-            return true;
-          });
-      }
-    // Actualizar precio y stock
-    actualizar(id, cambios) {
-      return this.ProductoModel.findOneAndUpdate(
-        { id: Number(id) },
-        {
-          ...(cambios.precioUnitario !== undefined && { precioUnitario: cambios.precioUnitario }),
-          ...(cambios.stock !== undefined && { stock: cambios.stock })
-        },
-        { new: true }
-      ).lean()
-      .then((productoActualizado) => {
-        if (!productoActualizado) throw new ProductoNoExiste(id);
-        return mapToProducto(productoActualizado);
-      });
-    }
   constructor() {
     this.ProductoModel = mongoose.model("Productos", productoSchema2);
+    this.crearIndices();
+  }
+
+  async crearIndices() {
+    try {
+      await this.ProductoModel.collection.createIndex({ id: 1 }, { unique: true });
+      
+      await this.ProductoModel.collection.createIndex({ precioUnitario: 1 });
+      await this.ProductoModel.collection.createIndex({ titulo: 1 });
+      await this.ProductoModel.collection.createIndex({ stock: 1 });
+      
+      await this.ProductoModel.collection.createIndex({ categorias: 1 });
+      
+      await this.ProductoModel.collection.createIndex({ 
+        categorias: 1, 
+        precioUnitario: 1 
+      });
+      
+      console.log("Indices de productos creados correctamente");
+    } catch (error) {
+      console.error("Error creando índices:", error);
+    }
   }
 
   crear(producto) {
@@ -65,6 +64,7 @@ export class ProductoRepository {
       .sort(sort)
       .skip(offset)
       .limit(limite)
+      .allowDiskUse(true) 
       .lean()
       .then((productos) => mapToProductos(productos));
 
@@ -91,17 +91,42 @@ export class ProductoRepository {
       });
   }
 
+  // Eliminar producto
+  eliminar(id) {
+    return this.ProductoModel.deleteOne({ id: Number(id) })
+      .then((result) => {
+        if (result.deletedCount === 0) throw new ProductoNoExiste(id);
+        return true;
+      });
+  }
+
+  // Actualizar precio y stock
+  actualizar(id, cambios) {
+    return this.ProductoModel.findOneAndUpdate(
+      { id: Number(id) },
+      {
+        ...(cambios.precioUnitario !== undefined && { precioUnitario: cambios.precioUnitario }),
+        ...(cambios.stock !== undefined && { stock: cambios.stock })
+      },
+      { new: true }
+    ).lean()
+    .then((productoActualizado) => {
+      if (!productoActualizado) throw new ProductoNoExiste(id);
+      return mapToProducto(productoActualizado);
+    });
+  }
+
   obtenerCategoriasUnicas() {
     return this.ProductoModel.distinct("categorias");
   }
 
-    obtenerRangoPrecios() {
+  obtenerRangoPrecios() {
     return this.ProductoModel.aggregate([
       {
         $group: {
-          _id: null, // Agrupa todos los documentos en un solo resultado global
-          min: { $min: "$precioUnitario" }, // Obtiene el valor mínimo
-          max: { $max: "$precioUnitario" }, // Obtiene el valor máximo
+          _id: null,
+          min: { $min: "$precioUnitario" },
+          max: { $max: "$precioUnitario" },
         },
       },
     ]).then((resultado) => {

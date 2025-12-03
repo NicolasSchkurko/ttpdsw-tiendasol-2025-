@@ -1,19 +1,24 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Home from "./Home/Home";
-import ProductPage from "./Components/ProductPage/ProductPage";
-import ProductsPage from "./ProductsPage/ProductsPage";
-import LoginPresentation from "./Login/LogingPresetation/LoginPresetation";
 import { useState } from "react";
-import Checkout from "./Checkout/Checkout";
+import "bootstrap/dist/css/bootstrap.min.css";
+
+// Contextos
 import { UserProvider } from "./Context/UserContext";
-import PageDesing from "./PageDesing/PageDesing";
-import LoginRegisterUser from "./Login/LoginRegister/LoginRegisterUser";
 import { CarritoProvider } from "./Context/CarritoContext";
+
+// Componentes y Páginas
+import PageDesing from "./PageDesing/PageDesing";
+import Home from "./Home/Home";
+import LoginPresentation from "./Login/LogingPresetation/LoginPresetation";
+import LoginRegisterUser from "./Login/LoginRegister/LoginRegisterUser";
+import ProductsPage from "./ProductsPage/ProductsPage";
+import ProductPage from "./Components/ProductPage/ProductPage";
+import AboutUs from "./AboutUs/AboutUs";
+import Checkout from "./Checkout/Checkout";
+import ConfigurationProfile from "./Configuration/ConfigurationProfile";
 import Tienda from "./Tienda/Tienda";
 import Notificaciones from "./Notificaciones/Notificaciones";
-
-import "bootstrap/dist/css/bootstrap.min.css";
-import ConfigurationProfile from "./Configuration/ConfigurationProfile";
+import NotFound from "./PaginaError/NotFound";
 
 function App() {
   const [inputValue, setInputValue] = useState("");
@@ -54,11 +59,17 @@ function App() {
 
               <Route path="/productos" element={<ProductsPage appliedFilter={appliedFilter} />} />
               <Route path="/productos/:id" element={<ProductPage />} />
+              
+              <Route path="/about" element={<AboutUs />} />
 
               <Route path="/checkout" element={<Checkout />} />
               <Route path="/configuracion" element={<ConfigurationProfile />} />
               <Route path="/mi+tienda" element={<Tienda />} />
               <Route path="/notificaciones" element={<Notificaciones />} />
+
+
+              <Route path="*" element={<NotFound />} />
+              
             </Route>
           </Routes>
         </BrowserRouter>

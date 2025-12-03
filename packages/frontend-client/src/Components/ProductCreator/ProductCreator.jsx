@@ -22,6 +22,7 @@ export default function ProductCreator({ onCreado }) {
   });
   const [preview, setPreview] = useState(null);
   const [mensajeWarning, setMensajeWarning] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false); // Estado para bloquear botón
 
   if (!usuario) {
     return (
@@ -57,6 +58,7 @@ export default function ProductCreator({ onCreado }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setIsSubmitting(true);
 
     const formData = new FormData();
     formData.append("titulo", producto.name);
@@ -65,7 +67,7 @@ export default function ProductCreator({ onCreado }) {
     formData.append("precioUnitario", producto.precio);
     formData.append("stock", producto.stock);
     formData.append("vendedorId", producto.vendedor);
-    formData.append("moneda", "ARG");
+    formData.append("moneda", "PESO_ARG"); // Asegúrate que coincida con tu backend
     formData.append("disponible", "true");
 
     if (producto.imgFiles) {
@@ -75,10 +77,21 @@ export default function ProductCreator({ onCreado }) {
     }
 
     try {
+      console.log("Enviando producto al backend...");
       await crearProductoConImagen(formData);
+      console.log("Producto creado exitosamente en backend.");
 
-      if (onCreado) onCreado();
+      // --- AQUÍ ESTÁ LA CLAVE ---
+      console.log("Intentando cerrar modal. ¿Existe onCreado?:", !!onCreado);
+      
+      if (onCreado && typeof onCreado === 'function') {
+        onCreado(); // ESTO DEBE CERRAR EL MODAL EN EL PADRE
+      } else {
+        console.error("ERROR: No se recibió la función onCreado desde el padre.");
+      }
 
+      // No hace falta limpiar el formulario si el modal se va a cerrar (desmontar),
+      // pero lo dejamos por si se usa fuera de un modal.
       setProducto({
         name: "",
         categoria: "",
@@ -89,13 +102,14 @@ export default function ProductCreator({ onCreado }) {
         vendedor: usuario.id,
       });
       setPreview(null);
-
       const fileInput = document.querySelector('input[type="file"]');
       if (fileInput) fileInput.value = "";
 
     } catch (err) {
       console.error("Falló la creación en el componente:", err);
       setMensajeWarning("Hubo un error al crear el producto. Intente nuevamente.");
+    } finally {
+        setIsSubmitting(false);
     }
   };
 
@@ -111,8 +125,6 @@ export default function ProductCreator({ onCreado }) {
       <h3 className="productcreator-title">Crear Nuevo Producto</h3>
 
       <Form onSubmit={handleSubmit}>
-        {/* ... (El resto del JSX del formulario se mantiene igual) ... */}
-        
         <Form.Group className="mb-3">
           <Form.Label>Nombre del producto</Form.Label>
           <Form.Control
@@ -208,8 +220,12 @@ export default function ProductCreator({ onCreado }) {
         )}
 
         <div className="text-center">
-          <Button type="submit" className="productcreator-button">
-            Crear producto
+          <Button 
+            type="submit" 
+            className="productcreator-button"
+            disabled={isSubmitting} // Deshabilitar mientras envía
+          >
+            {isSubmitting ? "Creando..." : "Crear producto"}
           </Button>
         </div>
       </Form>

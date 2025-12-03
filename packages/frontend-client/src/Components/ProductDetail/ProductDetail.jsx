@@ -1,25 +1,34 @@
 import "./ProductDetail.css";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { useState, useEffect } from "react";
 import Loading from "../Loading/Loading";
 import { useCarrito } from "../../Context/CarritoContext";
 import { getProductById } from "../../Service/ProductosService";
 import ErrorLoading from "../ErrorLoading/ErrorLoading";
-import WarningAlert from "../Alerts/WarningAlert";
+
+import ErrorModal from "../Modals/ErrorModal";
 import Carousel from "react-bootstrap/Carousel";
 import { SlControlPlay } from "react-icons/sl";
+import SuccessOrderModal from "../Modals/SuccessOrderModal"; 
+
+import { useUser } from "../../Context/UserContext";
 
 const productoACarrito = (product, cantidad) => ({ ...product, cantidad });
 
 export default function ProductDetail() {
+  const { usuario } = useUser();
   const [mostrarAdvertencia, setMostrarAdvertencia] = useState(false);
-  const navigate = useNavigate();
   const { carrito, actualizarCarrito } = useCarrito();
   const { id } = useParams();
 
   const [cantidad, setCantidad] = useState(1);
   const [producto, setProducto] = useState(null);
   const [loading, setLoading] = useState(true);
+  
+  const [mensajeError, setMensajeError] = useState("");
+  const [mensajeExito, setMensajeExito] = useState(""); 
+
+  const [mostrarMas, setMostrarMas] = useState(false);
 
   useEffect(() => {
     const cargarProductos = async () => {
@@ -58,16 +67,33 @@ export default function ProductDetail() {
   };
 
   const agregarACarrito = () => {
+    if(usuario != null){
+      if(usuario.id === producto.vendedorId){
+        setMostrarAdvertencia(true);
+        setMensajeError("No puedes agregar a tu carrito un producto que vendes tú mismo.");
+        return;
+      }else{
+        setMostrarAdvertencia(false);
+        setMensajeError("");
+      }
+    }
+    
     const productoYaEnCarrito = carrito.some((item) => item.id === producto.id);
 
     if (productoYaEnCarrito) {
       setMostrarAdvertencia(true);
+      setMensajeError(`El producto "${producto.name}" ya está en el carrito.`);
       return;
     }
 
     if (cantidad > 0) {
       actualizarCarrito(productoACarrito(producto, cantidad));
-      navigate("/checkout");
+      setMensajeExito(`¡"${producto.name}" se agregó al carrito!`);
+      
+      setTimeout(() => {
+        setMensajeExito("");
+        //navigate("/checkout");
+      }, 1500);
     }
   };
 
@@ -91,15 +117,24 @@ export default function ProductDetail() {
   const hayStock = producto.disponible && producto.stock > 0;
 
   return (
-    <div className="product-detail-wrapper">
-      {mostrarAdvertencia && (
-        <WarningAlert
-          tipoMensaje={`El producto "${producto.name}" ya está en el carrito.`}
-          onClose={() => setMostrarAdvertencia(false)}
-        />
-      )}
+  <div>
+    {mostrarAdvertencia && (
+      <ErrorModal
+        message={mensajeError}
+        onClose={() => setMostrarAdvertencia(false)}
+      />
+    )}
 
+    {mensajeExito && (
+      <SuccessOrderModal
+        title={"¡Producto agregado al carrito!"}
+        message={mensajeExito}
+      />
+    )}
+
+    <div className="product-detail-wrapper">
       <div className="product-detail-card">
+        {/* Columna de imagen */}
         <div className="product-image-column">
           {producto.imagenes && producto.imagenes.length > 1 ? (
             <Carousel
@@ -135,6 +170,7 @@ export default function ProductDetail() {
           )}
         </div>
 
+        {/* Columna de información */}
         <div className="product-info-column">
           <h2 className="product-detail-name">{producto.name}</h2>
 
@@ -157,33 +193,51 @@ export default function ProductDetail() {
               <div className="spec-item">
                 <span className="spec-label">Stock:</span>
                 <span
-                  className={`spec-value ${hayStock ? "stock-ok" : "stock-error"}`}
+                  className={`spec-value ${
+                    hayStock ? "stock-ok" : "stock-error"
+                  }`}
                 >
                   {hayStock ? `${producto.stock} unidades` : "Sin Stock"}
                 </span>
               </div>
             </div>
 
+            {/* Descripción con mostrar más */}
             <div className="product-description">
               <h3>Descripción</h3>
-              <p>{producto.descripcion}</p>
+              <p className={mostrarMas ? "expandido" : ""}>
+                {producto.descripcion}
+              </p>
+              {producto.descripcion.length > 120 && (
+                <button
+                  className="show-more-btn"
+                  onClick={() => setMostrarMas(!mostrarMas)}
+                >
+                  {mostrarMas ? "Mostrar menos" : "Mostrar más"}
+                </button>
+              )}
             </div>
           </div>
 
+          {/* Controles de compra */}
           <div className="purchase-controls">
             <div className="quantity-selector">
               <button
                 onClick={disminuirCantidad}
                 disabled={cantidad <= 1 || !hayStock}
                 className="qty-btn"
+                aria-label="Disminuir cantidad"
               >
                 -
               </button>
-              <span className="qty-display">{hayStock ? cantidad : 0}</span>
+              <span className="qty-display">
+                {hayStock ? cantidad : 0}
+              </span>
               <button
                 onClick={aumentarCantidad}
                 disabled={cantidad >= producto.stock || !hayStock}
                 className="qty-btn"
+                aria-label="Aumentar cantidad"
               >
                 +
               </button>
@@ -193,6 +247,7 @@ export default function ProductDetail() {
               className={`add-to-cart-btn ${!hayStock ? "disabled" : ""}`}
               onClick={agregarACarrito}
               disabled={!hayStock}
+              aria-label="Agregar producto al carrito"
             >
               {hayStock ? "Agregar al Carrito" : "No Disponible"}
             </button>
@@ -200,5 +255,6 @@ export default function ProductDetail() {
         </div>
       </div>
     </div>
-  );
+  </div>
+);
 }
