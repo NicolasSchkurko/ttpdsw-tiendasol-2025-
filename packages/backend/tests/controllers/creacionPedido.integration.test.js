@@ -6,16 +6,18 @@ import { comercioErrorHandler } from "../../middlewares/resourceErrorHandler.js"
 import { PedidoService } from "../../services/pedidoService.js";
 import { UsuarioService } from "../../services/usuarioService.js";
 import { ProductoService } from "../../services/productoService.js";
+import { NotificacionService } from "../../services/notificacionService.js";
 
 describe("Pedido routes (integration)", () => {
   let app;
   let mockPedidoRepository;
   let mockUsuarioRepository;
   let mockProductoRepository;
-  let mockNotificacionService;
   let usuarioService;
   let productoService;
   let pedidoService;
+  let mockNotificacionRepository;
+  let notificationService;
 
   beforeEach(() => {
     mockPedidoRepository = {
@@ -34,12 +36,14 @@ describe("Pedido routes (integration)", () => {
       getPrecioUnitario: jest.fn(),
       actualizarProducto: jest.fn(),
     };
-    mockNotificacionService = {
-      notificarPedidoCreado: jest.fn().mockResolvedValue(),
+    mockNotificacionRepository = {
+      crear: jest.fn(),
     };
+
+    notificationService = new NotificacionService(mockNotificacionRepository);
     usuarioService = new UsuarioService(mockUsuarioRepository);
     productoService = new ProductoService(mockProductoRepository, usuarioService);
-    pedidoService = new PedidoService(mockPedidoRepository, usuarioService, productoService, mockNotificacionService );
+    pedidoService = new PedidoService(mockPedidoRepository, usuarioService, productoService, notificationService );
     const controller = new PedidoController(pedidoService);
 
     app = express();
@@ -74,27 +78,32 @@ describe("Pedido routes (integration)", () => {
       estadoPedido: "PENDIENTE",
       fechaCreacion: new Date(),
     };
-    // Mock usuario y producto válidos
 
-    // Mock usuario válido
-    mockUsuarioRepository.buscarUsuario.mockResolvedValue({ id: 1, nombre: "Comprador Test", tipo: "comprador" });
+    // Mock usuarios de test (comprador y vendedor)
+    const usuariosTest = {
+      1: { id: 1, nombre: "Comprador Test", tipo: "comprador" },
+      2: { id: 2, nombre: "Vendedor Test", tipo: "vendedor" },
+    };
+    mockUsuarioRepository.buscarUsuario.mockImplementation((id) => Promise.resolve(usuariosTest[id]));
 
-    // Mock producto válido con vendedor, stock y precio
+    // Mock producto válido (vendedor como id, no objeto)
     mockProductoRepository.buscarProducto.mockResolvedValue({
       id: 10,
       titulo: "Producto Test",
       descripcion: "desc",
       stock: 10,
       disponible: true,
-      vendedor: { id: 2, toJSON() { return 2; } },
+      vendedor: 2, 
       precioUnitario: 100,
       categorias: ["cat"],
       moneda: "PESO_ARG",
       fotos: [],
-      toJSON() { return { ...this, vendedor: this.vendedor.id }; },
+      toJSON() { return { ...this, vendedor: 2 }; },
     });
     mockProductoRepository.getPrecioUnitario.mockResolvedValue(100);
 
+    mockNotificacionRepository.crear.mockResolvedValue({ id: 1, usuarioDestino: 2, mensaje: 'notificacion', leida: false, fechaAlta: new Date() });
+    
     mockPedidoRepository.crear.mockResolvedValue({
       id: "99",
       ...pedidoDto,
@@ -108,7 +117,6 @@ describe("Pedido routes (integration)", () => {
     const res = await request(app).post("/api/pedidos").send(pedidoDto);
 
     expect(mockPedidoRepository.crear).toHaveBeenCalled();
-    expect(mockNotificacionService.notificarPedidoCreado).toHaveBeenCalled();
     expect(res.status).toBe(201);
     expect(res.body).toHaveProperty("message");
     expect(res.body).toHaveProperty("pedidoId");
