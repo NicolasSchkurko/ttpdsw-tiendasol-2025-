@@ -15,6 +15,8 @@ import Notificaciones from "./Notificaciones/Notificaciones";
 import "bootstrap/dist/css/bootstrap.min.css";
 import ConfigurationProfile from "./Configuration/ConfigurationProfile";
 
+import AboutUs from "./AboutUs/AboutUs";
+
 function App() {
   const [inputValue, setInputValue] = useState("");
   const [appliedFilter, setAppliedFilter] = useState("");
@@ -54,6 +56,8 @@ function App() {
 
               <Route path="/productos" element={<ProductsPage appliedFilter={appliedFilter} />} />
               <Route path="/productos/:id" element={<ProductPage />} />
+              
+              <Route path="/about" element={<AboutUs />} />
 
               <Route path="/checkout" element={<Checkout />} />
               <Route path="/configuracion" element={<ConfigurationProfile />} />
