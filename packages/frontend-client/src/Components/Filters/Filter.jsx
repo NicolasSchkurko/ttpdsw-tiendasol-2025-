@@ -13,7 +13,7 @@ function Filter({ onFilterChange, categoriaInicial, onClearSearch }) {
   const dropdownRef = useRef(null); 
 
   const [categoriasDisponibles, setCategoriasDisponibles] = useState([]);
-  const [minGlobal, setMinGlobal] = useState(0);
+  const [minGlobal, setMinGlobal] = useState(1); // Iniciamos en 1 para evitar log(0)
   const [maxGlobal, setMaxGlobal] = useState(10000); 
   const [cargandoDatos, setCargandoDatos] = useState(true);
 
@@ -27,10 +27,12 @@ function Filter({ onFilterChange, categoriaInicial, onClearSearch }) {
         const rawMin = (rango && typeof rango.min === 'number') ? rango.min : 0;
         const rawMax = (rango && typeof rango.max === 'number') ? rango.max : 10000;
 
-        const minRedondeado = Math.floor(rawMin / 1000) * 1000; 
+        const minRedondeado = Math.floor(rawMin / 100) * 100; 
         const maxRedondeado = Math.ceil(rawMax / 1000) * 1000; 
 
-        setMinGlobal(rawMin < 0 ? 0 : minRedondeado);
+        // --- CORRECCIÓN AQUÍ: MÍNIMO SIEMPRE 1 ---
+        // Si el mínimo es 0, lo pasamos a 1 para que el logaritmo funcione bien
+        setMinGlobal(minRedondeado < 1 ? 1 : minRedondeado);
         setMaxGlobal(maxRedondeado);
         setCargandoDatos(false);
       } catch (error) {
@@ -95,12 +97,39 @@ function Filter({ onFilterChange, categoriaInicial, onClearSearch }) {
     );
   }
 
-  const valMin = precioMin !== "" ? precioMin : minGlobal;
-  const valMax = precioMax !== "" ? precioMax : maxGlobal;
+  // --- LÓGICA LOGARÍTMICA CORREGIDA (Base 1) ---
 
-  const getPercent = (v) => {
-    if (maxGlobal === minGlobal) return 0;
-    return Math.round(((v - minGlobal) / (maxGlobal - minGlobal)) * 100);
+  const valMin = precioMin !== "" ? Number(precioMin) : minGlobal;
+  const valMax = precioMax !== "" ? Number(precioMax) : maxGlobal;
+
+  // Aseguramos que minLog se base en al menos 1
+  const minLog = Math.log(Math.max(1, minGlobal));
+  const maxLog = Math.log(Math.max(10, maxGlobal));
+
+  const toLog = (value) => {
+    // Si el valor es menor o igual a 1, devolvemos el log mínimo
+    if (value <= 1) return minLog;
+    return Math.log(value);
+  };
+
+  const fromLog = (logValue) => {
+    const val = Math.exp(logValue);
+    // Redondeo inteligente según la magnitud
+    if (val > 1000) return Math.round(val / 100) * 100; 
+    if (val > 100) return Math.round(val / 10) * 10;
+    // Forzamos que nunca devuelva menos de 1
+    return Math.max(1, Math.round(val));
+  };
+
+  const getPercent = (value) => {
+    // Protección: valor mínimo visual es 1
+    const safeValue = value < 1 ? 1 : value;
+    const currentLog = Math.log(safeValue);
+    
+    if (maxLog === minLog) return 0;
+
+    const percent = ((currentLog - minLog) / (maxLog - minLog)) * 100;
+    return Math.min(Math.max(percent, 0), 100);
   };
 
   const formatPrice = (amount) => {
@@ -120,7 +149,6 @@ function Filter({ onFilterChange, categoriaInicial, onClearSearch }) {
         
         <div className="filter-group" ref={dropdownRef}>
           <label>Categoría</label>
-          
           <div className="custom-dropdown-wrapper">
             <button 
               type="button" 
@@ -169,20 +197,24 @@ function Filter({ onFilterChange, categoriaInicial, onClearSearch }) {
           }}>
             <input 
               type="range"
-              min={minGlobal} max={maxGlobal}
-              value={valMin}
+              min={minLog} 
+              max={maxLog} 
+              step="0.01"
+              value={toLog(valMin)}
               onChange={(e) => {
-                const val = Number(e.target.value);
-                if (val < valMax - 100) setPrecioMin(val); 
+                const newVal = fromLog(parseFloat(e.target.value));
+                if (newVal < valMax) setPrecioMin(newVal); 
               }}
             />
             <input 
               type="range"
-              min={minGlobal} max={maxGlobal}
-              value={valMax}
+              min={minLog} 
+              max={maxLog} 
+              step="0.01"
+              value={toLog(valMax)}
               onChange={(e) => {
-                const val = Number(e.target.value);
-                if (val > valMin + 100) setPrecioMax(val); 
+                const newVal = fromLog(parseFloat(e.target.value));
+                if (newVal > valMin) setPrecioMax(newVal); 
               }}
             />
           </div>
