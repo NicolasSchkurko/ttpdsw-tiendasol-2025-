@@ -1,4 +1,6 @@
 import "./Footer.css";
+// 1. IMPORTAR LINK
+import { Link } from "react-router-dom"; 
 import {
   FaInstagram,
   FaFacebook,
@@ -24,10 +26,10 @@ const Footer = () => {
           <h4>Enlaces útiles</h4>
           <ul>
             <li>
-              <a href="/about">Sobre nosotros</a>
+              <Link to="/about">Sobre nosotros</Link>
             </li>
             <li>
-              <a href="/products">Productos</a>
+              <Link to="/productos">Productos</Link>
             </li>
           </ul>
         </div>
