@@ -3,6 +3,7 @@
   max-width: 900px;
   margin: 0 auto;
   padding-bottom: 40px;
+  width: 95%;
 }
 
 /* --- MENSAJES DE CARGA Y VACÍO --- */
@@ -26,15 +27,16 @@
   font-size: 1.2rem;
   color: #555;
   font-weight: 500;
+  text-align: center;
+  max-width: 100%;
 }
 
-/* --- TARJETA DE CABECERA (Header del Acordeón) --- */
+/* --- TARJETA DE CABECERA (Escritorio) --- */
 .pedido-header-card {
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: nowrap;
   gap: 1.5rem;
   padding: 0.5rem;
   background-color: transparent;
@@ -46,14 +48,16 @@
   flex-direction: column;
   gap: 0.5rem;
   min-width: 140px;
+  flex-shrink: 0; 
 }
 
 .ph-id {
   margin: 0;
   font-weight: 900;
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   color: black;
   font-family: "Inter", sans-serif;
+  word-break: break-all; /* Rompe el ID largo si es necesario */
 }
 
 .ph-date {
@@ -67,17 +71,19 @@
 .ph-badge {
   padding: 6px 12px;
   border-radius: 6px;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   font-weight: 800;
   text-transform: uppercase;
   text-align: center;
   border: 2px solid black;
   box-shadow: 2px 2px 0 black;
   display: inline-block;
-  white-space: nowrap;
-  flex-shrink: 0; /* Evita que se aplaste */
+  white-space: normal; /* Permite que el texto baje si es largo */
+  line-height: 1.2;
+  max-width: 100%; /* Que no exceda su contenedor */
 }
 
+/* COLORES */
 .estado-pendiente { background-color: #ffd600; color: black; }
 .estado-en_proceso { background-color: #00d0ff; color: black; }
 .estado-enviado { background-color: #ff5fc7; color: white; text-shadow: 1px 1px 0 black; }
@@ -86,9 +92,9 @@
 
 /* SECCIÓN CENTRAL */
 .ph-info {
-  flex: 1;
+  flex: 1; 
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: wrap; 
   gap: 1rem;
   align-items: center;
   font-size: 0.95rem;
@@ -99,13 +105,15 @@
 
 .ph-info p {
   margin: 0;
-  white-space: nowrap;
+  word-break: break-word; 
+  overflow-wrap: anywhere;
 }
 
 /* SECCIÓN DERECHA */
 .ph-actions {
   display: flex;
   gap: 10px;
+  flex-shrink: 0; 
 }
 
 /* --- BOTONES DE ACCIÓN --- */
@@ -119,7 +127,9 @@
   text-transform: uppercase;
   transition: transform 0.1s, box-shadow 0.1s;
   box-shadow: 3px 3px 0 black;
-  white-space: nowrap;
+  white-space: normal; 
+  text-align: center;
+  line-height: 1.1;
 }
 
 .btn-accion:hover {
@@ -153,6 +163,7 @@
   border-radius: 12px;
   border: 2px solid black;
   box-shadow: 4px 4px 0 #eee;
+  overflow: hidden; 
 }
 
 .detalle-item {
@@ -166,6 +177,7 @@
 .dt-titulo {
   font-weight: 800;
   color: black;
+  word-break: break-word; 
 }
 
 .dt-total {
@@ -185,42 +197,46 @@
   color: black;
   font-weight: 600;
   display: flex;
+  flex-wrap: wrap; 
   align-items: center;
   gap: 0.5rem;
+  word-break: break-word;
 }
 
 /* ======================================
-   RESPONSIVE MOBILE (CORREGIDO)
+   RESPONSIVE MÓVIL (CORRECCIÓN FINAL)
    ====================================== */
 @media (max-width: 768px) {
+  /* Todo en columna vertical */
   .pedido-header-card {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch; /* Estirar al ancho total */
     gap: 1rem;
     padding: 0;
   }
 
-  /* CORRECCIÓN AQUÍ: PERMITIR WRAP */
+  /* La parte izquierda (ID, Fecha, Badge) ahora se apila verticalmente */
   .ph-left {
     width: 100%;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
+    min-width: auto;
+    
+    /* CAMBIO CLAVE: Columna en lugar de fila */
+    flex-direction: column; 
+    align-items: flex-start; /* Todo alineado a la izquierda */
+    
     border-bottom: 2px dashed #ccc;
     padding-bottom: 0.8rem;
-    
-    /* ESTO HACE QUE BAJE SI NO ENTRA */
-    flex-wrap: wrap; 
-    gap: 10px; 
+    gap: 8px; /* Espacio entre el ID, la fecha y el badge */
   }
 
-  /* Ajuste de fuente para badges en móvil */
+  /* El badge toma su propio espacio abajo, imposible que se salga */
   .ph-badge {
-    font-size: 0.75rem;
-    padding: 4px 8px;
-    margin-left: auto; /* Empuja el badge a la derecha si hay espacio */
+    align-self: flex-start; /* Se pega a la izquierda */
+    max-width: 100%; /* Nunca más ancho que la pantalla */
+    margin: 0;
   }
 
+  /* Info central */
   .ph-info {
     width: 100%;
     border-left: none;
@@ -228,11 +244,13 @@
     background-color: #f8f9fa;
     border: 2px solid #e9ecef;
     border-radius: 8px;
+    
     flex-direction: column;
     align-items: flex-start;
     gap: 0.5rem;
   }
 
+  /* Botones full width */
   .ph-actions {
     width: 100%;
     flex-direction: column;
@@ -241,18 +259,24 @@
 
   .btn-accion {
     width: 100%;
-    text-align: center;
     padding: 0.8rem;
     font-size: 1rem;
   }
 
+  /* Detalle interno */
   .detalle-item {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.3rem;
+    gap: 0.5rem;
   }
   
+  .dt-titulo {
+    width: 100%;
+    font-size: 1rem;
+    margin-bottom: 0.3rem;
+  }
+
   .dt-total {
     text-align: left;
     width: 100%;
