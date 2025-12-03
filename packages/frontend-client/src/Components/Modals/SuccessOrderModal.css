@@ -1,4 +1,3 @@
-
 .modal-overlay {
   position: fixed;
   top: 0;
@@ -11,6 +10,7 @@
   align-items: center;
   z-index: 10000; 
   animation: fadeIn 0.3s ease-out;
+  padding: 1rem; /* Margen de seguridad para móviles */
 }
 
 /* La tarjeta del mensaje */
@@ -23,6 +23,7 @@
   text-align: center;
   max-width: 90%;
   width: 400px;
+  box-sizing: border-box; /* Importante para que el padding no desborde */
   animation: scaleUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
@@ -38,6 +39,7 @@
   font-size: 1.8rem;
   margin-bottom: 1rem;
   color: black;
+  line-height: 1.2;
 }
 
 .modal-message {
@@ -45,6 +47,7 @@
   color: #555;
   margin-bottom: 0;
   line-height: 1.5;
+  word-wrap: break-word;
 }
 
 /* Animaciones */
@@ -56,4 +59,17 @@
 @keyframes scaleUp {
   from { transform: scale(0.8); opacity: 0; }
   to { transform: scale(1); opacity: 1; }
+}
+
+/* --- RESPONSIVE PARA MÓVILES --- */
+@media (max-width: 480px) {
+  .modal-content-success {
+    padding: 1.5rem; /* Menos padding */
+    width: 95%;      /* Ocupar casi todo el ancho */
+    box-shadow: 5px 5px 0 black; /* Sombra más chica */
+  }
+
+  .modal-title {
+    font-size: 1.5rem; /* Título un poco más chico */
+  }
 }

@@ -1,5 +1,5 @@
 import "./ProductDetail.css";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import Loading from "../Loading/Loading";
 import { useCarrito } from "../../Context/CarritoContext";
@@ -67,33 +67,42 @@ export default function ProductDetail() {
   };
 
   const agregarACarrito = () => {
-    if(usuario != null){
-      if(usuario.id === producto.vendedorId){
-        setMostrarAdvertencia(true);
-        setMensajeError("No puedes agregar a tu carrito un producto que vendes tú mismo.");
-        return;
-      }else{
-        setMostrarAdvertencia(false);
-        setMensajeError("");
-      }
+    // 1. VALIDACIÓN DE VENDEDOR (Solo si está logueado)
+    if (usuario && usuario.id === producto.vendedorId) {
+      setMensajeError("No puedes agregar a tu carrito un producto que vendes tú mismo.");
+      setMostrarAdvertencia(true);
+      return;
     }
     
+    // 2. VALIDACIÓN DE PRODUCTO YA EN CARRITO
     const productoYaEnCarrito = carrito.some((item) => item.id === producto.id);
 
     if (productoYaEnCarrito) {
-      setMostrarAdvertencia(true);
       setMensajeError(`El producto "${producto.name}" ya está en el carrito.`);
+      setMostrarAdvertencia(true);
       return;
     }
 
+    // 3. AGREGAR AL CARRITO (Lógica del mensaje)
     if (cantidad > 0) {
       actualizarCarrito(productoACarrito(producto, cantidad));
-      setMensajeExito(`¡"${producto.name}" se agregó al carrito!`);
       
+      // --- LÓGICA DEL MENSAJE DINÁMICO ---
+      let mensajeFinal = `¡"${producto.name}" se agregó al carrito!`;
+      
+      if (!usuario) {
+        // Si NO está logueado, le avisamos
+        mensajeFinal = `¡Agregado! (Deberás iniciar sesión para finalizar la compra)`;
+      }
+      
+      setMensajeExito(mensajeFinal);
+      
+      // Tiempo un poco más largo si el mensaje es largo (no logueado)
+      const tiempoEspera = !usuario ? 3000 : 1500;
+
       setTimeout(() => {
         setMensajeExito("");
-        //navigate("/checkout");
-      }, 1500);
+      }, tiempoEspera);
     }
   };
 
@@ -118,6 +127,7 @@ export default function ProductDetail() {
 
   return (
   <div>
+    {/* Advertencias de error */}
     {mostrarAdvertencia && (
       <ErrorModal
         message={mensajeError}
@@ -125,9 +135,10 @@ export default function ProductDetail() {
       />
     )}
 
+    {/* Modal de Éxito con mensaje dinámico */}
     {mensajeExito && (
       <SuccessOrderModal
-        title={"¡Producto agregado al carrito!"}
+        title={"¡Producto agregado!"}
         message={mensajeExito}
       />
     )}
@@ -256,5 +267,5 @@ export default function ProductDetail() {
       </div>
     </div>
   </div>
-);
+  );
 }

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useUser } from "../Context/UserContext";
 import "./Notificaciones.css";
 import Container from "react-bootstrap/Container";
@@ -12,8 +13,15 @@ import {
 
 export default function Notificaciones() {
   const { usuario } = useUser();
+  const navigate = useNavigate();
   const [noLeidas, setNoLeidas] = useState([]);
   const [leidas, setLeidas] = useState([]);
+
+  useEffect(() => {
+    if (!usuario) {
+      navigate("/");
+    }
+  }, [usuario, navigate]);
 
   useEffect(() => {
     if (usuario?.id) {
@@ -50,6 +58,8 @@ export default function Notificaciones() {
       console.error("No se pudo actualizar el estado de la notificación");
     }
   };
+
+  if (!usuario) return null;
 
   return (
     <Container className="my-4 notificaciones-container">

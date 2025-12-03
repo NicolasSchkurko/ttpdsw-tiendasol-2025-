@@ -83,7 +83,7 @@ const Header = ({
 
       <div className="header-content">
         <div className="logo-busqueda-group">
-
+          {/* LOGO */}
           <Link
             to="/"
             className="nombre-tienda"
@@ -96,6 +96,7 @@ const Header = ({
             />
           </Link>
 
+          {/* BUSCADOR */}
           <div
             className="header-search-group"
             role="search"
@@ -118,16 +119,21 @@ const Header = ({
           </div>
         </div>
 
-        {usuario ? (
-          <div className="user-actions" aria-label="Acciones de usuario">
-            <Link
-              to="/checkout"
-              className="cart-link"
-              aria-label="Abrir carrito"
-            >
-              <LuShoppingCart size={30} strokeWidth={3} />
-            </Link>
+        {/* --- SECCIÓN DERECHA (Carrito + Usuario/Login) --- */}
+        <div className="user-actions" aria-label="Acciones de usuario">
+          
+          {/* 1. EL CARRITO AHORA ESTÁ FUERA DEL CONDICIONAL (Siempre visible) */}
+          <Link
+            to="/checkout"
+            className="cart-link"
+            aria-label="Abrir carrito"
+          >
+            <LuShoppingCart size={30} strokeWidth={3} />
+          </Link>
 
+          {/* 2. CONDICIONAL: ¿Usuario Logueado o Botones de Login? */}
+          {usuario ? (
+            // === ESTADO: LOGUEADO ===
             <div className="user-menu-container" ref={menuRef}>
               <button
                 className="user-icon"
@@ -170,24 +176,25 @@ const Header = ({
                 </div>
               )}
             </div>
-          </div>
-        ) : (
-          /* USUARIO NO LOGUEADO */
-          <div className="login-group" aria-label="Opciones de ingreso">
-            <Link to="/login/register">
-              <button className="login-link2" aria-label="Registrarse">
-                Registrarse
-              </button>
-            </Link>
-            <Link to="/login">
-              <button className="login-link" aria-label="Iniciar sesión">
-                Iniciar Sesión
-              </button>
-            </Link>
-          </div>
-        )}
+          ) : (
+            // === ESTADO: NO LOGUEADO ===
+            <div className="login-group" aria-label="Opciones de ingreso">
+              <Link to="/login/register">
+                <button className="login-link2" aria-label="Registrarse">
+                  Registrarse
+                </button>
+              </Link>
+              <Link to="/login">
+                <button className="login-link" aria-label="Iniciar sesión">
+                  Iniciar Sesión
+                </button>
+              </Link>
+            </div>
+          )}
+        </div>
       </div>
 
+      {/* OPCIONES PRINCIPALES */}
       <nav className="opciones-cabecera" role="navigation" aria-label="Opciones principales">
         <button
           className="boton"
@@ -197,6 +204,7 @@ const Header = ({
           Todo
         </button>
 
+        {/* DROPDOWN DE CATEGORÍAS */}
         <NavDropdown
           title={<span className="span">Categorías</span>}
           id="categorias-dropdown"

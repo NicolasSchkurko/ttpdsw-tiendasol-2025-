@@ -2,20 +2,21 @@ import Container from "react-bootstrap/Container";
 import Tab from "react-bootstrap/Tab";
 import Tabs from "react-bootstrap/Tabs";
 import Image from "react-bootstrap/Image";
+import Spinner from "react-bootstrap/Spinner";
+import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { useUser } from "../Context/UserContext";
 import UserCard from "../Components/Cards/UserCard/UserCard";
-import { useNavigate } from "react-router-dom";
-import { useEffect } from "react";
-import Spinner from "react-bootstrap/Spinner";
 import Pedidos from "../Components/Pedido/Pedidos";
 
 export default function ConfigurationProfile() {
   const { usuario } = useUser();
   const navigate = useNavigate();
 
+  // Protección de ruta: Si no hay usuario, volver al Home
   useEffect(() => {
-    if (usuario === null) {
-      navigate("/login");
+    if (!usuario) {
+      navigate("/");
     }
   }, [usuario, navigate]);
 
@@ -27,7 +28,7 @@ export default function ConfigurationProfile() {
       >
         <div className="text-center">
           <Spinner animation="border" variant="primary" className="mb-3" />
-          <p className="text-muted">Redirigiendo al login...</p>
+          <p className="text-muted">Cargando perfil...</p>
         </div>
       </Container>
     );
@@ -37,7 +38,7 @@ export default function ConfigurationProfile() {
     <Container className="my-4">
       <div className="text-center mb-4">
         <Image
-          src="images/Icons/DefaultUserIcon.png"
+          src="/images/Icons/DefaultUserIcon.png" // Ruta absoluta corregida
           roundedCircle
           style={{
             width: "8rem",
@@ -65,22 +66,23 @@ export default function ConfigurationProfile() {
         <Tabs defaultActiveKey="pedido" id="fill-tab" className="mb-3" fill>
           <Tab
             eventKey="pedido"
-            title="Pedidos"
+            title="Mis Pedidos"
             style={{
               backgroundColor: "white",
               borderRadius: "10px",
               border: "1px solid black",
             }}
           >
+            {/* Componente Pedidos en modo Comprador (sin prop modoVendedor) */}
             <Pedidos usuario={usuario} />
           </Tab>
 
           <Tab
             eventKey="profile"
-            title="Perfil"
+            title="Mi Perfil"
             style={{
               backgroundColor: "white",
-              borderRadius: "10px"
+              borderRadius: "10px",
             }}
           >
             <UserCard />

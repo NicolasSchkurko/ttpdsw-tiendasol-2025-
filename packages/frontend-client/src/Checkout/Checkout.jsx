@@ -1,33 +1,28 @@
 import "./Checkout.css";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Entrega from "../Entrega/Entrega";
 import { useUser } from "../Context/UserContext";
 import { useCarrito } from "../Context/CarritoContext";
-import { useEffect } from "react";
 import { getProductsSlowly } from "../Service/ProductosService";
 import Loading from "../Components/Loading/Loading";
-import WarningAlert from "../Components/Alerts/WarningAlert";
+// 1. IMPORTAR ERRORMODAL (Reemplaza a WarningAlert)
+import ErrorModal from "../Components/Modals/ErrorModal";
 
 export default function Checkout() {
   const [mensajeAlerta, setMensajeAlerta] = useState("");
-  
   const [mostrarAlerta, setMostrarAlerta] = useState(false);
-
   const [loading, setLoading] = useState(true);
-
   const [productos, setProductos] = useState([]);
-
   const [mostrarEntrega, setMostrarEntrega] = useState(false);
 
   const { carrito, actualizarNuevoCarrito, limpiarCarrito } = useCarrito();
-
   const { usuario } = useUser();
 
   useEffect(() => {
     const cargarProductos = async () => {
       const prods = await getProductsSlowly();
-      console.log("Productos:", prods);
-      setProductos(prods.items);
+      // Aseguramos que prods.items exista, si no usamos prods (depende de tu API)
+      setProductos(prods.items || prods); 
       setLoading(false);
     };
     cargarProductos();
@@ -51,11 +46,20 @@ export default function Checkout() {
   };
 
   const handleConfirmar = () => {
+    // 2. VALIDACIÓN: CARRITO VACÍO
     if (carrito.length === 0) {
       setMensajeAlerta("Tu carrito está vacío.");
-      setMostrarAlerta(true)
+      setMostrarAlerta(true);
       return;
     }
+
+    // 3. VALIDACIÓN: USUARIO NO LOGUEADO (NUEVO)
+    if (!usuario) {
+      setMensajeAlerta("Para confirmar tu pedido, necesitas iniciar sesión o crear una cuenta.");
+      setMostrarAlerta(true);
+      return;
+    }
+
     setMostrarEntrega(true);
   };
 
@@ -81,10 +85,8 @@ export default function Checkout() {
     actualizarNuevoCarrito(nuevoCarrito);
   };
 
-
-const disminuirCantidad = (idProducto) => {
+  const disminuirCantidad = (idProducto) => {
     const producto = carrito.find((p) => p.id === idProducto);
-
     if (!producto) return;
 
     if (producto.cantidad === 1) {
@@ -100,24 +102,26 @@ const disminuirCantidad = (idProducto) => {
     }
   };
 
-
   const contarTotalAPagar = () => {
     return carrito.reduce((total, p) => total + p.precio * p.cantidad, 0);
   };
 
   if (loading) {
-    return <Loading></Loading>;
+    return <Loading />;
   }
 
   return (
     <div className="checkout-container" lang="es">
       <h1>Tu carrito de compras{usuario ? `, ${usuario.nombre}` : ""}</h1>
+      
+      {/* 4. MODAL DE ERROR (Sustituye a WarningAlert) */}
       {mostrarAlerta && (
-        <WarningAlert
-          tipoMensaje={mensajeAlerta}
+        <ErrorModal
+          message={mensajeAlerta}
           onClose={() => setMostrarAlerta(false)}
-        ></WarningAlert>
+        />
       )}
+
       <table className="checkout-table">
         <thead>
           <tr>

@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import "./Tienda.css";
 import Pedidos from "../Components/Pedido/Pedidos";
 import { useUser } from "../Context/UserContext";
@@ -6,8 +7,18 @@ import MisProductos from "../Components/misProductos/misProductos";
 
 const Tienda = () => {
   const { usuario } = useUser();
+  const navigate = useNavigate();
+  
   const [pestañaActiva, setPestañaActiva] = useState("pedidos");
   const [filtroEstado, setFiltroEstado] = useState("pendiente");
+
+  useEffect(() => {
+    if (!usuario) {
+      navigate("/"); 
+    }
+  }, [usuario, navigate]);
+
+  if (!usuario) return null; 
 
   return (
     <div className="tienda-contenedor">
