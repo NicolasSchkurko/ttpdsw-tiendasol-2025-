@@ -1,7 +1,6 @@
 export const TipoUsuario = {
   COMPRADOR: "COMPRADOR",
   VENDEDOR: "VENDEDOR",
-  ADMIN: "ADMIN",
 };
 
 export const TipoMoneda = {

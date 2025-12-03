@@ -32,7 +32,7 @@ const pathUsuario = "/usuarios";
  *           example: "1122334455"
  *         tipo:
  *           type: string
- *           description: "Tipo de usuario: 'comprador', 'vendedor' o 'admin'."
+ *           description: "Tipo de usuario: 'comprador' o 'vendedor'."
  *           example: "comprador"
  *         fechaAlta:
  *           type: string

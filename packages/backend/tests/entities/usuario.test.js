@@ -52,7 +52,7 @@ describe("Usuario", () => {
       "Carlos",
       "c@yahoo.com",
       "111",
-      "admin",
+      "comprador",
       fechaAlta,
     );
 

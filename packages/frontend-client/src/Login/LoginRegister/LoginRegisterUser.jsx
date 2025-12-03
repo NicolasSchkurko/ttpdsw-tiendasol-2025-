@@ -307,7 +307,6 @@ export default function LoginRegister() {
                 >
                   <option value="comprador">Comprador</option>
                   <option value="vendedor">Vendedor</option>
-                  <option value="admin">Administrador</option>
                 </Form.Select>
               </Form.Group>
             </div>

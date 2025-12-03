@@ -27,7 +27,7 @@ export const crearUsuarioSchema = z.object({
   email: z.email("El formato del email no es válido."),
   telefono: z.string().min(1, "El teléfono es requerido."),
   tipo: z.enum(
-    ["comprador", "vendedor", "admin"],
+    ["comprador", "vendedor"],
     "El tipo debe ser 'comprador' o 'vendedor'.",
   ),
 });

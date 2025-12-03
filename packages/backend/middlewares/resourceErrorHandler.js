@@ -12,9 +12,7 @@ import { NoEsVendedor } from "../errors/NoEsVendedor.js";
 
 import { StockInsuficiente } from "../errors/StockInsuficiente.js";
 
-// --- ESTE ERA EL QUE FALTABA ---
 import { ErrorItems } from "../errors/ErrorItems.js";
-// ------------------------------
 
 import { CredencialesInvalidas } from "../errors/CredencialesInvalidas.js";
 
