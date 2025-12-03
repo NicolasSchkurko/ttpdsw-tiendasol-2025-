@@ -1,7 +1,7 @@
 import "./ProductsPage.css";
 import ProductCarousel from "../Components/ProductCarousel/ProductCarousel";
 import { useEffect, useState } from "react"; 
-import { useSearchParams, useNavigate } from "react-router-dom"; // Importar useNavigate
+import { useSearchParams, useNavigate } from "react-router-dom";
 import { getProductsSlowly } from "../Service/ProductosService";
 import Loading from "../Components/Loading/Loading";
 import Filter from "../Components/Filters/Filter";
@@ -11,25 +11,31 @@ const ProductsPage = ({ appliedFilter }) => {
   const [products, setProducts] = useState([]);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(0);
-  const itemsPerPage = 8;
+  
+  // 1. CAMBIO: 8 PRODUCTOS POR PÁGINA
+  const itemsPerPage = 8; 
+  
   const [loading, setLoading] = useState(true);
 
   const [searchParams] = useSearchParams();
-  const navigate = useNavigate(); // Hook para cambiar la URL
+  const navigate = useNavigate();
 
   const categoriaURL = searchParams.get("categoria");
   const busquedaURL = searchParams.get("search"); 
 
   const [filtros, setFiltros] = useState({});
 
+  // Efecto: Sincronizar Categoría desde URL
   useEffect(() => {
     if (categoriaURL) {
-      setFiltros({ 
-        categoria: categoriaURL,
-        precioMin: undefined, 
-        precioMax: undefined 
-      });
+      // Si hay categoría en URL, la imponemos
+      setFiltros(prev => ({ 
+        ...prev, 
+        categoria: categoriaURL 
+      }));
     } else {
+      // Si NO hay categoría en URL (ej: fuimos a /productos), 
+      // quitamos la categoría del estado pero MANTENEMOS precios si existen.
       setFiltros((prev) => {
         const { categoria, ...rest } = prev;
         return rest;
@@ -38,17 +44,19 @@ const ProductsPage = ({ appliedFilter }) => {
     setPage(1);
   }, [categoriaURL]);
 
+  // Efecto: Sincronizar Búsqueda
   useEffect(() => {
     if(busquedaURL) setPage(1);
   }, [busquedaURL]);
 
+  // Efecto: Cargar Productos (Fetch)
   useEffect(() => {
     const fetchProducts = async () => {
       setLoading(true);
 
       const serviceFilters = {
         ...filtros,
-        ...(busquedaURL && { titulo: busquedaURL }),
+        ...(busquedaURL ? { titulo: busquedaURL } : {}),
       };
 
       try {
@@ -63,7 +71,7 @@ const ProductsPage = ({ appliedFilter }) => {
            setTotalPages(0);
         }
       } catch (error) {
-        console.error("Error fetching paginated products:", error);
+        console.error("Error fetching products:", error);
         setProducts([]);
       } finally {
         setLoading(false);
@@ -71,17 +79,24 @@ const ProductsPage = ({ appliedFilter }) => {
     };
 
     fetchProducts();
-  }, [page, filtros, busquedaURL]);
+  }, [page, filtros, busquedaURL]); 
 
   const handlePageChange = (newPage) => {
     setPage(newPage);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // --- FUNCIÓN CLAVE: Limpiar estado y URL ---
+  // --- FUNCIÓN LIMPIAR TODO (Corregida) ---
   const handleLimpiarTodo = () => {
-    setFiltros({}); // 1. Limpia los filtros internos (precio/cat)
-    navigate("/productos"); // 2. Limpia la URL (quita ?search=...)
+    // 1. Reseteo visual inmediato
+    setLoading(true);
+    setProducts([]); 
+    
+    // 2. Reseteo FUERTE del estado de filtros (Borramos todo)
+    setFiltros({}); 
+    
+    // 3. Limpiamos la URL
+    navigate("/productos");
   };
 
   if (loading && products.length === 0) {
@@ -95,7 +110,6 @@ const ProductsPage = ({ appliedFilter }) => {
           <Filter
             onFilterChange={setFiltros}
             categoriaInicial={categoriaURL || ""}
-            // Pasamos la función que limpia la URL
             onClearSearch={handleLimpiarTodo} 
           />
         </aside>
