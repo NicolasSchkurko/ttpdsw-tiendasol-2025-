@@ -27,7 +27,7 @@ const Footer = () => {
               <a href="/about">Sobre nosotros</a>
             </li>
             <li>
-              <a href="/products">Productos</a>
+              <a href="/productos">Productos</a>
             </li>
           </ul>
         </div>
