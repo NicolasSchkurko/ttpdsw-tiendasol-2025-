@@ -73,7 +73,6 @@ export default function ConfigurationProfile() {
               border: "1px solid black",
             }}
           >
-            {/* Componente Pedidos en modo Comprador (sin prop modoVendedor) */}
             <Pedidos usuario={usuario} />
           </Tab>
 
