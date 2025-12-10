@@ -9,7 +9,7 @@ class Producto {
    * @param {Categoria[]} categorias
    * @param {TipoMoneda} moneda
    * @param {Number} stock
-   * @param {String[]} fotos // Se van a guardar como urls supongo.
+   * @param {String[]} fotos // Se van a guardar como buffers
    * @param {Boolean} disponible
    */
   id;

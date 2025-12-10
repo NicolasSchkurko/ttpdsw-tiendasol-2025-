@@ -1,0 +1,104 @@
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+  animation: fadeIn 0.3s ease-out;
+  padding: 1rem; /* Margen de seguridad para que no toque los bordes de la pantalla */
+}
+
+.modal-content-error {
+  background-color: white;
+  padding: 2rem;
+  border-radius: 16px;
+  border: 3px solid black;
+  box-shadow: 8px 8px 0 black;
+  text-align: center;
+  max-width: 90%;
+  width: 400px;
+  animation: scaleUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-sizing: border-box; /* Asegura que el padding no rompa el ancho */
+}
+
+.modal-icon-error {
+  font-size: 4rem;
+  color: #ff4d4d; 
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.modal-title-error {
+  font-family: "Bagel Fat One", system-ui;
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  color: black;
+  line-height: 1.2; /* Mejor espaciado si el título es largo */
+}
+
+.modal-message-error {
+  font-size: 1.1rem;
+  color: #555;
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+  word-wrap: break-word; /* Evita que textos largos rompan el diseño */
+}
+
+.modal-close-btn {
+  background-color: #ff4d4d;
+  color: white;
+  border: 2px solid black;
+  padding: 0.6rem 1.5rem;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 black;
+  transition: all 0.1s ease;
+  
+  /* Asegura que no se desborde */
+  max-width: 100%; 
+  white-space: nowrap; 
+}
+
+.modal-close-btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 black;
+  background-color: #ff3333;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleUp {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* --- RESPONSIVE PARA MÓVILES --- */
+@media (max-width: 480px) {
+  .modal-content-error {
+    padding: 1.5rem; /* Menos padding interno para ganar espacio */
+    width: 95%; /* Ocupar casi toda la pantalla */
+    box-shadow: 5px 5px 0 black; /* Sombra un poco más chica */
+  }
+
+  .modal-title-error {
+    font-size: 1.5rem; /* Título un poco más chico */
+  }
+
+  .modal-close-btn {
+    width: 100%; /* Botón ocupa todo el ancho */
+    display: block; /* Asegura comportamiento de bloque */
+    padding: 0.8rem; /* Área táctil más grande */
+    font-size: 1.1rem;
+    white-space: normal; /* Permite que el texto baje si es muy largo */
+  }
+}

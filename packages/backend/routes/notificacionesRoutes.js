@@ -24,6 +24,15 @@ const pathNotificacion = `/notificaciones`;
  *         fechaAlta:
  *           type: string
  *           format: date-time
+ *     NotificacionList:
+ *       type: object
+ *       properties:
+ *         Notificaciones:
+ *           type: array
+ *           items:
+ *             $ref: '#/components/schemas/Notificacion'
+ *         Total:
+ *           type: number
  *   parameters:
  *     notificacionId:
  *       in: path
@@ -33,7 +42,6 @@ const pathNotificacion = `/notificaciones`;
  *         type: string
  *       description: El ID de la notificación.
  */
-
 export default function notificacionRoutes(notificacionController) {
   const router = express.Router();
 
@@ -61,6 +69,44 @@ export default function notificacionRoutes(notificacionController) {
   router.patch(
     `${pathNotificacion}/:id/leida`,
     notificacionController.marcarComoLeida.bind(notificacionController),
+  );
+
+  /**
+ * @swagger
+ * /notificaciones/no-leidas:
+ *   get:
+ *     summary: Lista de notificaciones no leídas
+ *     tags: [Notificaciones]
+ *     responses:
+ *       '200':
+ *         description: Lista de notificaciones no leídas con total.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/NotificacionList'
+ */
+  router.get(
+    `${pathNotificacion}/no-leidas`,
+    notificacionController.listarNoLeidas.bind(notificacionController),
+  );
+
+  /**
+ * @swagger
+ * /notificaciones/leidas:
+ *   get:
+ *     summary: Lista de notificaciones leídas
+ *     tags: [Notificaciones]
+ *     responses:
+ *       '200':
+ *         description: Lista de notificaciones leídas con total.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/NotificacionList'
+ */
+  router.get(
+    `${pathNotificacion}/leidas`,
+    notificacionController.listarLeidas.bind(notificacionController),
   );
 
   router.use(comercioErrorHandler);

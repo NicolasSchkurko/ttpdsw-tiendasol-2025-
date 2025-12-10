@@ -1,0 +1,66 @@
+.productcreator-card {
+  max-width: 600px;
+  margin: auto;
+  padding: 2rem;
+  box-shadow: 3px 3px 0 black!important;
+  border: 2px solid black!important;
+  border-radius: 1rem!important;
+  background-color: #fff!important;
+}
+
+.productcreator-title {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+
+.productcreator-error {
+  padding: 2rem;
+  text-align: center;
+  color: #dc3545;
+  font-weight: 600;
+}
+
+.productcreator-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.productcreator-preview-img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid #ddd;
+}
+
+.productcreator-button {
+  background-color: #00d0ff!important;
+  color: black!important;
+  font-weight: 600!important;
+  border: 2px solid black!important;
+  box-shadow: 2px 2px 0 black!important;
+  border-radius: 0.8rem!important;
+  padding: 0.7rem 1.2rem!important;
+  cursor: pointer!important;
+  transition: all 0.2s ease!important;
+}
+
+.productcreator-button:hover {
+  background-color: #ffd600;
+  border: 2px solid black;
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 black;
+}
+
+@media (max-width: 530px) {
+  .productcreator-card {
+    max-width: 90%;
+    padding: 1rem;
+  }
+
+}

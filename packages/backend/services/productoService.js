@@ -1,4 +1,5 @@
 import { Producto } from "../models/entities/Producto.js";
+import { NoEsVendedor } from "../errors/NoEsVendedor.js";
 
 export class ProductoService {
   constructor(productoRepository, usuarioService) {
@@ -6,25 +7,24 @@ export class ProductoService {
     this.usuarioService = usuarioService;
   }
 
-  /**
-   * Valida los datos del DTO y maneja la creación de un producto.
-   * @param {object} productoDto - DTO con los datos para crear un producto.
-   * @returns {Promise<Producto>} El producto creado.
-   */
+  eliminar(id) {
+    return this.productoRepository.eliminar(id);
+  }
+
+  actualizar(id, cambios) {
+    return this.productoRepository.actualizar(id, cambios);
+  }
+
   crear(productoDto) {
-    // Validate that the seller exists
     return this.usuarioService
       .buscarUsuarioPorId(productoDto.vendedorId)
       .then((vendedor) => {
         if (vendedor.tipo !== "vendedor") {
-          throw new Error(
-            `El usuario con ID ${productoDto.vendedorId} no es un vendedor.`,
-          );
+          throw new NoEsVendedor(productoDto.vendedorId);
         }
 
-        // Create the Producto entity with the seller
         const nuevoProducto = new Producto(
-          null, // The ID is assigned in the repository
+          null,
           vendedor,
           productoDto.titulo,
           productoDto.descripcion,
@@ -33,20 +33,14 @@ export class ProductoService {
           productoDto.moneda,
           productoDto.stock,
           productoDto.fotos,
-          productoDto.disponible,
+          productoDto.disponible
         );
 
-        // Persist the product
         return this.productoRepository.crear(nuevoProducto);
       });
   }
 
-  /**
-   * Busca todos los productos, aplicando filtros si existen en la query.
-   * @param {object} req - El objeto de la request de Express que contiene los query params.
-   * @returns {Promise<Producto[]>} Una lista de todos los productos.
-   */
-  buscarTodos(filtros = {}) {
+  async buscarTodos(filtros = {}) {
     const {
       titulo,
       categoria,
@@ -54,33 +48,155 @@ export class ProductoService {
       precioMin,
       precioMax,
       vendedor,
-      pagina,
-      limite,
+      pagina = 1,
+      limite = 10,
+      sortBy = "titulo",
+      sortOrder = "asc",
     } = filtros;
+
     const filtroDb = {};
 
-    if (titulo) filtroDb["titulo"] = titulo;
-    if (categoria) filtroDb.categorias = { $in: [categoria] };
-    if (descripcion) filtroDb["descripcion"] = descripcion;
-    if (precioMin || precioMax) {
-      filtroDb.precioUnitario = {};
-      if (precioMin) filtroDb.precioUnitario.$gte = Number(precioMin);
-      if (precioMax) filtroDb.precioUnitario.$lte = Number(precioMax);
+    if (titulo) {
+      filtroDb["titulo"] = { $regex: titulo, $options: "i" };
     }
-    if (vendedor) filtroDb["vendedor.id"] = vendedor;
 
-    return this.productoRepository.buscarTodos(filtroDb, {
-      pagina: Number(pagina),
-      limite: Number(limite),
-    });
+    if (categoria) filtroDb.categorias = { $in: [categoria] };
+    
+    if (descripcion) {
+      filtroDb["descripcion"] = { $regex: descripcion, $options: "i" };
+    }
+
+    if (precioMin !== undefined || precioMax !== undefined) {
+      filtroDb.precioUnitario = {};
+
+      if (precioMin !== undefined && precioMin !== null && precioMin !== "") {
+        filtroDb.precioUnitario.$gte = Number(precioMin);
+      }
+
+      if (precioMax !== undefined && precioMax !== null && precioMax !== "") {
+        filtroDb.precioUnitario.$lte = Number(precioMax);
+      }
+    }
+    
+    if (vendedor) filtroDb["vendedor"] = vendedor; 
+
+    const parsedPagina = Number(pagina) || 1;
+    const parsedLimite = Number(limite) || 10;
+    const offset = (parsedPagina - 1) * parsedLimite;
+
+    const opcionesRepo = {
+      limite: parsedLimite,
+      offset,
+      sortBy,
+      sortOrder,
+    };
+
+    return await this.productoRepository
+      .buscarTodos(filtroDb, opcionesRepo)
+      .then(({ items, total }) => {
+        return {
+          items,
+          paginacion: {
+            total,
+            pagina: parsedPagina,
+            limite: parsedLimite,
+            offset,
+            totalPaginas: Math.ceil(total / parsedLimite),
+          },
+        };
+      });
   }
 
-  /**
-   * Busca un producto por su ID.
-   * @param {string} id - El ID del producto a buscar.
-   * @returns {Promise<Producto>} El producto encontrado.
-   */
   buscarPorId(id) {
     return this.productoRepository.buscarProducto(id);
+  }
+
+  validarVendedor(productoId, vendedorId) {
+    return this.productoRepository
+      .buscarProducto(productoId)
+      .then((producto) => {
+        return producto.vendedor === vendedorId;
+      });
+  }
+
+  validarStock(productoId, cantidad) {
+    return this.productoRepository
+      .buscarProducto(productoId)
+      .then((producto) => {
+        return cantidad <= producto.stock;
+      });
+  }
+
+  validarProducto(productoId, vendedorId, cantidad) {
+    return this.productoRepository
+      .buscarProducto(productoId)
+      .then((producto) => {
+        const vendedorOk = producto.vendedor === vendedorId;
+        const stockOk = cantidad <= producto.stock;
+        return vendedorOk && stockOk;
+      });
+  }
+
+  getPrecioUnitario(productoId) {
+    return this.productoRepository
+      .buscarProducto(productoId)
+      .then((producto) => {
+        return producto.precioUnitario;
+      });
+  }
+
+  obtenerIdVendedor(productoId) {
+    return this.productoRepository
+      .buscarProducto(productoId)
+      .then((producto) => {
+        return producto.vendedor;
+      });
+  }
+
+  obtenerCategorias() {
+    return this.productoRepository.obtenerCategoriasUnicas();
+  }
+
+  obtenerRangoPrecios() {
+    return this.productoRepository.obtenerRangoPrecios();
+  }
+
+  validarYPrepararItems(itemsDto) {
+    if (!Array.isArray(itemsDto) || itemsDto.length === 0) {
+      return Promise.reject(
+        new Error("La lista de ítems está vacía o mal formada.")
+      );
+    }
+
+    const primerProductoId = itemsDto[0].productoId;
+
+    return this.productoRepository
+      .buscarProducto(primerProductoId)
+      .then((primerProducto) => {
+        const vendedorId = primerProducto.vendedor;
+        const validaciones = itemsDto.map((item) =>
+          this.validarProducto(item.productoId, vendedorId, item.cantidad).then(
+            (esValido) => {
+              if (!esValido) {
+                throw new Error(
+                  `Producto ${item.productoId} inválido o sin stock suficiente.`
+                );
+              }
+              return this.getPrecioUnitario(item.productoId).then(
+                (precioUnitario) => ({
+                  productoId: item.productoId,
+                  cantidad: item.cantidad,
+                  precioUnitario,
+                })
+              );
+            }
+          )
+        );
+
+        return Promise.all(validaciones).then((itemsValidados) => ({
+          vendedorId,
+          items: itemsValidados,
+        }));
+      });
   }
 }

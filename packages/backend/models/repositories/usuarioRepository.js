@@ -2,10 +2,20 @@ import { Usuario } from "../entities/Usuario.js";
 import { UsuarioNoExiste } from "../../errors/UsuarioNoExiste.js";
 import mongoose from "mongoose";
 import { usuarioSchema } from "../../schemas/pedidoSchemaMongo.js";
+import { DatosYaExistentes } from "../../errors/DatosYaExistentes.js";
 
 export class UsuarioRepository {
   constructor() {
     this.UsuarioModel = mongoose.model("Usuarios", usuarioSchema);
+  }
+
+  buscarPorEmail(email) {
+    return this.UsuarioModel.findOne({ email })
+      .lean()
+      .then((usuarioBuscado) => {
+        if (!usuarioBuscado) return null;
+        return mapToUsuario(usuarioBuscado);
+      });
   }
 
   /**
@@ -17,24 +27,24 @@ export class UsuarioRepository {
     return this.UsuarioModel.findOne()
       .sort({ id: -1 })
       .then((ultimoUsuario) => {
-        const maxId = ultimoUsuario ? parseInt(ultimoUsuario.id) : 0;
-        usuario.id = String(maxId + 1);
+        const maxId = ultimoUsuario ? ultimoUsuario.id : 0;
+        usuario.id = maxId + 1;
         return this.UsuarioModel.create(usuario.toJSON());
       })
       .then((newUser) => {
-        // Devolvemos un objeto plano (POJO) para evitar errores de serialización.
         return newUser.toJSON();
       });
   }
 
   /**
    * Busca un usuario por su ID en Mongo.
-   * @param {string} id - El ID del usuario a buscar.
+   * @param {number} id - El ID del usuario a buscar.
    * @returns {Promise<Usuario>} El usuario encontrado.
    * @throws {UsuarioNoExiste} Si no se encuentra el usuario.
    */
   buscarUsuario(id) {
-    return this.UsuarioModel.findOne({ id: String(id) })
+    console.log("Buscando usuario con ID:", id, "Tipo:", typeof id);
+    return this.UsuarioModel.findOne({ id: Number(id) })
       .lean()
       .then((usuarioBuscado) => {
         if (!usuarioBuscado) {
@@ -49,15 +59,34 @@ export class UsuarioRepository {
   }
 
   /**
-   * Devuelve todos los usuarios del sistema desde Mongo.
-   * @returns {Promise<Usuario[]>} Un array de instancias de Usuario.
+   * Devuelve los usuarios paginados y el total.
+   * @param {object} opciones - Parámetros de paginado y orden.
+   * @returns {Promise<{ items: Usuario[], total: number }>}
    */
-  buscarTodos() {
-    return this.UsuarioModel.find()
+  buscarTodos(opciones = {}) {
+    const { limite, offset, sortBy, sortOrder } = opciones;
+    const sort = { [sortBy]: sortOrder === "asc" ? 1 : -1 };
+    const totalPromise = this.UsuarioModel.countDocuments();
+    const usuariosPromise = this.UsuarioModel.find()
+      .sort(sort)
+      .skip(offset)
+      .limit(limite)
       .lean()
-      .then((usuarios) => {
-        return mapToUsuarios(usuarios);
-      });
+      .then((usuarios) => mapToUsuarios(usuarios));
+
+    return Promise.all([usuariosPromise, totalPromise]).then(
+      ([items, total]) => {
+        return { items, total };
+      },
+    );
+  }
+
+  chequeoRegistro(mail, telefono) {
+    return this.existeMailOTelefono(mail, telefono).then((usuario) => {
+      if (usuario) {
+        throw new DatosYaExistentes();
+      }
+    });
   }
 
   connectDB(uri) {
@@ -68,19 +97,28 @@ export class UsuarioRepository {
         console.error("Error de conexión en UsuarioRepository", err),
       );
   }
+
+  existeMailOTelefono(mail, telefono) {
+    const usuarioBuscado = this.UsuarioModel.findOne({
+      $or: [{ email: mail }, { telefono: telefono }],
+    }).lean();
+    return usuarioBuscado;
+  }
 }
 
 // --- Funciones de Mapeo ---
 
 function mapToUsuario(dataObject) {
   if (!dataObject) return null;
-  const { id, nombre, email, telefono, tipo, fechaAlta } = dataObject;
+  const { id, nombre, email, password, telefono, tipo, fechaAlta } = dataObject;
+  console.log(dataObject);
   return new Usuario(
-    String(id),
+    id,
     nombre,
     email,
     telefono,
     tipo,
+    password,
     new Date(fechaAlta),
   );
 }

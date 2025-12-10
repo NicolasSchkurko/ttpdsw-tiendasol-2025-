@@ -1,0 +1,315 @@
+.filters-sidebar {
+  flex-basis: 300px;
+  min-width: 300px;
+  padding: 1.5rem;
+  border-radius: 12px;
+  background-color: white;
+  border: 2px solid black;
+  box-shadow: 3px 3px 0 black;
+  height: fit-content;
+  min-height: 300px;
+  position: sticky;
+  top: 2rem;
+  transition: height 0.2s ease;
+  z-index: 50; 
+}
+
+.filters-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  color: black;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  position: relative; 
+}
+
+.filter-group label {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #000;
+}
+
+/* --- ESTILOS DEL NUEVO BOTÓN DESPLEGABLE --- */
+.custom-dropdown-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.category-dropdown-btn {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: white;
+  border: 2px solid black;
+  border-radius: 0.5rem;
+  padding: 0.6rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: black;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.category-dropdown-btn:hover {
+  border-color: #ffd600;
+  background-color: #fffff0;
+}
+
+.arrow-icon {
+  font-size: 0.8rem;
+  color: #ff5fc7; 
+}
+
+/* --- LISTA FLOTANTE CON SCROLL ROSA --- */
+.category-list-container.floating-list {
+  position: absolute;
+  top: 105%; 
+  left: 0;
+  width: 100%;
+  border: 2px solid black;
+  border-radius: 0.5rem;
+  background-color: white;
+  max-height: 200px; 
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0.2rem;
+  z-index: 100; 
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  
+  /* Soporte Firefox (Scroll Rosa) */
+  scrollbar-width: auto;
+  scrollbar-color: #ff5fc7 transparent;
+}
+
+.category-item {
+  padding: 0.5rem;
+  cursor: pointer;
+  border-radius: 4px;
+  font-weight: 500;
+  transition: background 0.2s;
+  margin-bottom: 2px;
+}
+
+.category-item:hover {
+  background-color: #ffd600;
+  color: black;
+}
+
+.category-item.selected {
+  background-color: #ff5fc7;
+  color: white;
+  font-weight: 700;
+  border: 2px solid black;
+}
+
+/* --- BARRA DE SCROLL DE CATEGORÍAS (Estilo Píldora Rosa) --- */
+.category-list-container::-webkit-scrollbar {
+  width: 20px;
+}
+
+/* AQUI ESTÁ EL CAMBIO: FONDO BLANCO */
+.category-list-container::-webkit-scrollbar-track {
+  background: white; /* Blanco opaco para evitar transparencia */
+  margin: 5px 0;
+}
+
+.category-list-container::-webkit-scrollbar-thumb {
+  background-color: #ff5fc7; /* ROSA */
+  border: 3px solid #ff5fc7; /* Borde Rosa */
+  border-radius: 20px;
+}
+.category-list-container::-webkit-scrollbar-thumb:hover {
+  background-color: #ffd600;
+  border-color: #ffd600;
+}
+/* ---------------------------------------------------- */
+
+.price-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: nowrap;
+  font-size: 0.9rem;
+  font-weight: bold;
+  margin-bottom: 0.8rem;
+  gap: 8px;
+  min-height: 1.5rem;
+}
+
+.price-header span {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: inline-block;
+  max-width: 85px;
+  vertical-align: middle;
+}
+
+.price-header .separator {
+  color: #999;
+  font-weight: normal;
+  flex-shrink: 0;
+}
+
+/* --- SLIDER DE PRECIOS (Todo Rosa) --- */
+.range-slider {
+  position: relative;
+  width: 100%;
+  height: 8px;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
+.range-slider::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background: #ff5fc7;
+  border: 1px solid black;
+  box-shadow: 0 2px black;
+  border-radius: 4px;
+  z-index: 1;
+  opacity: 0.5;
+}
+
+.range-slider::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  height: 100%;
+  background: #ff5fc7;
+  border: 1px solid black;
+  box-shadow: 0 2px black;
+  z-index: 2;
+  left: var(--left-pos, 0%);
+  right: var(--right-pos, 0%);
+  border-radius: 4px;
+}
+
+.range-slider input[type="range"] {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 0;
+  width: 100%;
+  height: 20px;
+  background: none;
+  pointer-events: none;
+  -webkit-appearance: none;
+  appearance: inherit;
+  z-index: 3;
+  margin: 0;
+}
+
+.range-slider input[type="range"]::-webkit-slider-runnable-track,
+.range-slider input[type="range"]::-moz-range-track {
+  background: transparent;
+  border: none;
+}
+
+.range-slider input[type="range"]::-webkit-slider-thumb {
+  pointer-events: auto;
+  -webkit-appearance: none;
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  background: #ff5fc7;
+  cursor: pointer;
+  border: 1px solid black;
+  box-shadow: 0 2px black;
+  position: relative;
+  z-index: 10;
+}
+.range-slider input[type="range"]::-webkit-slider-thumb:hover {
+  background: #ffd600;
+  transform: scale(1.1);
+}
+
+.range-slider input[type="range"]::-moz-range-thumb {
+  pointer-events: auto;
+  border: none;
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  background: #ff5fc7;
+  cursor: pointer;
+  border: 1px solid black;
+  box-shadow: 0 2px black;
+  position: relative;
+  z-index: 10;
+}
+.range-slider input[type="range"]::-moz-range-thumb:hover {
+  background: #ffd600;
+  transform: scale(1.1);
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.btn-aplicar,
+.btn-limpiar {
+  flex: 1;
+  padding: 0.75rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.btn-aplicar {
+  background-color: white;
+  color: black;
+  border: 2px solid black;
+  box-shadow: 3px 3px 0 black;
+}
+.btn-aplicar:hover {
+  background-color: #ffd600 !important;
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 black;
+}
+
+.btn-limpiar {
+  background-color: #6c757d;
+  color: black;
+  border: 2px solid black;
+  box-shadow: 3px 3px 0 black;
+}
+.btn-limpiar:hover {
+  background-color: #ffd600 !important;
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 black;
+}
+
+@media (max-width: 768px) {
+  .filters-sidebar {
+    position: static;
+    width: 100%;
+    flex-basis: auto;
+  }
+}
+
+@media (max-width: 460px) {
+  .filters-sidebar {
+    min-width: auto;
+    width: 90%;
+    margin:auto;
+    padding: 1rem;
+  }
+}

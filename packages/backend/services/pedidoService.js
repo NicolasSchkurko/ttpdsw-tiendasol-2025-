@@ -1,5 +1,8 @@
 import { Pedido } from "../models/entities/Pedido.js";
 import { ItemPedido } from "../models/entities/ItemPedido.js";
+import { notificacionTemplates } from "../utils/notificacionTemplates.js";
+import { Notificacion } from "../models/entities/Notificacion.js";
+import { ErrorDeValidacion } from "../errors/ErrorDeValidacion.js";
 
 export class PedidoService {
   constructor(
@@ -14,94 +17,175 @@ export class PedidoService {
     this.notificacionService = notificacionService;
   }
 
-  /**
-   * Crea un nuevo pedido a partir de un DTO.
-   * @param {object} pedidoDto - DTO con los datos del pedido.
-   * @returns {Promise<Pedido>} El pedido creado.
-   */
   crear(pedidoDto) {
+
     const compradorPromise = this.usuarioService.buscarUsuarioPorId(
       pedidoDto.compradorId,
     );
-
-    const itemsPedidosPromise = Promise.all(
-      pedidoDto.items.map((item) =>
-        this.productoService.buscarPorId(item.productoId).then((producto) => {
-          return new ItemPedido(producto, item.cantidad);
-        }),
-      ),
+    const itemsPreparadosPromise = this.productoService.validarYPrepararItems(
+      pedidoDto.items,
     );
 
-    return Promise.all([compradorPromise, itemsPedidosPromise]).then(
-      ([comprador, itemsPedidos]) => {
+    return Promise.all([compradorPromise, itemsPreparadosPromise]).then(
+      async ([comprador, { vendedorId, items }]) => {
+        const itemsPedidos = items.map((item) => new ItemPedido(item));
+        const vendedor =
+          await this.usuarioService.buscarUsuarioPorId(vendedorId);
+
+        console.log(vendedor.id, comprador.id);
+
+        if (String(vendedor.id) === String(comprador.id)) {
+          throw new ErrorDeValidacion(
+            "body",
+          )
+        }
         const nuevoPedido = new Pedido(
           null,
-          comprador,
+          comprador.id,
+          vendedor.id,
           itemsPedidos,
           pedidoDto.moneda,
           pedidoDto.direccionDeEntrega,
+          undefined,
         );
 
-        return this.pedidoRepository.crear(nuevoPedido).then((pedidoCreado) => {
-          return this.notificacionService
-            .notificarPedidoCreado({
-              vendedor: pedidoCreado.vendedor,
-              comprador: pedidoCreado.comprador,
-              items: pedidoCreado.itemsPedidos,
+        return this.pedidoRepository
+          .crear(nuevoPedido)
+          .then(async (pedidoCreado) => {
+            await Promise.all(
+              pedidoCreado.itemsPedidos.map((item) =>
+                this.productoService
+                  .buscarPorId(item.productoId)
+                  .then((producto) => {
+                    producto.stock -= item.cantidad;
+                    return this.productoService.actualizar(
+                      producto.id,
+                      producto.toJSON(),
+                    );
+                  }),
+              ),
+            );
+
+            const productos = await Promise.all(
+              itemsPedidos.map((item) =>
+                this.productoService.buscarPorId(item.productoId),
+              ),
+            );
+            const nombres = productos.map((p) => p.titulo);
+
+            await this.notificacionService.notificarPedidoCreado({
+              vendedorId: vendedor.id,
+              compradorId: comprador.id,
+              items: nombres,
               total: pedidoCreado.total,
               direccion: pedidoCreado.direccionDeEntrega,
-            })
-            .then(() => pedidoCreado);
-        });
+            });
+
+            return pedidoCreado;
+          });
       },
     );
   }
 
-  /**
-   * Cancela un pedido existente.
-   * @param {string} id - El ID del pedido a cancelar.
-   * @param {object} pedidoDto - DTO con el ID del usuario y el motivo de la cancelación.
-   * @returns {Promise<Pedido>} El pedido cancelado.
-   */
-  cancelar(id, pedidoDto) {
+  cancelar(pedidoId, pedidoDto) {
     const { usuarioId, motivo } = pedidoDto;
+    return this.usuarioService.buscarUsuarioPorId(usuarioId).then((usuario) =>
+      this.pedidoRepository
+        .cancelarPedido(pedidoId, usuario, motivo)
+        .then((pedidoCancelado) => {
+          const esVendedor = usuario.id === pedidoCancelado.vendedorId;
+          const destinatarioId = esVendedor
+            ? pedidoCancelado.compradorId
+            : pedidoCancelado.vendedorId;
 
-    const usuarioPromise = this.usuarioService.buscarUsuarioPorId(usuarioId);
+          const mensaje = esVendedor
+            ? notificacionTemplates.pedidoCanceladoPorVendedor(pedidoId)
+            : notificacionTemplates.pedidoCanceladoPorComprador(
+                pedidoCancelado.compradorId,
+                pedidoId,
+              );
 
-    return usuarioPromise.then((usuario) => {
-      return this.pedidoRepository.cancelarPedido(id, usuario, motivo);
-    });
+          const notificacion = new Notificacion(null, destinatarioId, mensaje);
+          return this.notificacionService.notificacionRepository
+            .crear(notificacion)
+            .then(() => pedidoCancelado);
+        }),
+    );
   }
-  /**
-   * Marca un pedido como enviado.
-   * @param {string} pedidoId - El ID del pedido.
-   * @param {string} usuarioId - El ID del usuario que realiza la acción.
-   * @returns {Promise<Pedido>} El pedido actualizado.
-   */
+
+  aceptar(pedidoId, usuarioId) {
+    return this.usuarioService
+      .buscarUsuarioPorId(usuarioId)
+      .then((usuario) =>
+        this.pedidoRepository
+          .aceptarPedido(pedidoId, usuario)
+          .then((pedidoAceptado) =>
+            this.notificacionService
+              .notificarPedidoPreparado(
+                pedidoAceptado.id,
+                pedidoAceptado.compradorId,
+              )
+              .then(() => pedidoAceptado),
+          ),
+      );
+  }
+
   enviar(pedidoId, usuarioId) {
-    const usuarioPromise = this.usuarioService.buscarUsuarioPorId(usuarioId);
-
-    return usuarioPromise.then((usuario) => {
-      return this.pedidoRepository.enviarPedido(pedidoId, usuario);
-    });
+    return this.usuarioService
+      .buscarUsuarioPorId(usuarioId)
+      .then((usuario) =>
+        this.pedidoRepository
+          .enviarPedido(pedidoId, usuario)
+          .then((pedidoEnviado) =>
+            this.notificacionService
+              .notificarPedidoEnviado(
+                pedidoEnviado.id,
+                pedidoEnviado.compradorId,
+              )
+              .then(() => pedidoEnviado),
+          ),
+      );
   }
 
-  /**
-   * Consulta un pedido por su ID.
-   * @param {string} id - El ID del pedido a consultar.
-   * @returns {Promise<Pedido>} El pedido encontrado.
-   */
+  confirmarRecepcion(pedidoId, usuarioId) {
+    return this.usuarioService.buscarUsuarioPorId(usuarioId).then((usuario) =>
+      this.pedidoRepository.buscarPedido(pedidoId).then((pedidoEntity) => {
+        pedidoEntity.marcarComoEntregado(usuario);
+        return this.pedidoRepository
+          .actualizar(pedidoEntity)
+          .then(() =>
+            this.notificacionService
+              .notificarRecepcionConfirmada(
+                pedidoEntity.id,
+                pedidoEntity.vendedorId,
+              )
+              .then(() => pedidoEntity),
+          );
+      }),
+    );
+  }
+
   consultar(id) {
     return this.pedidoRepository.buscarPedido(id);
   }
 
   buscarTodos(filtros = {}) {
-    const { usuarioId, estado, pagina, limite } = filtros;
-    const filtroDb = {};
+    const {
+      usuarioId,
+      estado,
+      pagina = 1,
+      limite = 10,
+      sortBy = "fechaCreacion",
+      sortOrder = "desc",
+    } = filtros;
 
+    const filtroDb = {};
     let usuarioPromise = Promise.resolve();
 
-    // Permite filtrar por id de usuario (comprador)
+    const parsedPagina = Number(pagina) || 1;
+    const parsedLimite = Number(limite) || 10;
+    const offset = (parsedPagina - 1) * parsedLimite;
+
     if (usuarioId) {
       usuarioPromise = this.usuarioService
         .buscarUsuarioPorId(usuarioId)
@@ -115,10 +199,25 @@ export class PedidoService {
         filtroDb.estadoPedido = estado;
       }
 
-      return this.pedidoRepository.buscarTodos(filtroDb, {
-        pagina: Number(pagina),
-        limite: Number(limite),
-      });
+      const opcionesRepo = {
+        limite: parsedLimite,
+        offset,
+        sortBy,
+        sortOrder,
+      };
+
+      return this.pedidoRepository
+        .buscarTodos(filtroDb, opcionesRepo)
+        .then(({ pedidos, total }) => ({
+          pedidos,
+          paginacion: {
+            total,
+            pagina: parsedPagina,
+            limite: parsedLimite,
+            offset,
+            totalPaginas: Math.ceil(total / parsedLimite),
+          },
+        }));
     });
   }
 }

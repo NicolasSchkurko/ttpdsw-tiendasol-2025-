@@ -1,35 +1,20 @@
 class ItemPedido {
   /**
-   * @param {Producto} producto
-   * @param {Number} cantidad
-   * @param {Double} precioUnitario
+   * @param {Object} params
+   * @param {number} params.productoId
+   * @param {number} params.cantidad
+   * @param {number} params.precioUnitario
    */
-
-  constructor(producto, cantidad) {
-    this.producto = producto;
+  constructor({ productoId, cantidad, precioUnitario }) {
+    this.productoId = productoId;
     this.cantidad = cantidad;
-    this.precioUnitario = this.producto.precioUnitario;
-
-    if (!this.haySuficienteStock()) {
-      throw new Error(`No hay suficiente stock del producto`);
-    }
-  }
-
-  subtotal() {
-    return this.cantidad * this.precioUnitario;
-  }
-
-  haySuficienteStock() {
-    return this.producto.tieneStock(this.cantidad);
-  }
-
-  get precioTotal() {
-    return this.subtotal();
+    this.precioUnitario = precioUnitario;
+    this.precioTotal = cantidad * precioUnitario; //se calcula nuevamente el total por seguridad
   }
 
   toJSON() {
     return {
-      producto: this.producto?.toJSON?.() ?? this.producto,
+      productoId: this.productoId,
       cantidad: this.cantidad,
       precioUnitario: this.precioUnitario,
       precioTotal: this.precioTotal,

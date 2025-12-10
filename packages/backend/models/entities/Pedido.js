@@ -2,17 +2,20 @@ import { TipoEstadoPedido } from "../../utils/enums.js";
 import { ItemPedido } from "./ItemPedido.js";
 import { CambioEstadoPedido } from "./CambioEstadoPedido.js";
 import { FactoryNotificacion } from "./FactoryNotificacion.js";
-import { PedidoEntregado } from "../../errors/PedidoEntregado.js";
-import { PedidoEnviado } from "../../errors/PedidoEnviado.js";
-import { PedidoCancelado } from "../../errors/PedidoCancelado.js";
 import { ErrorDeValidacionUser } from "../../errors/ErrorValidacionUser.js";
-import { ErrorItems } from "../../errors/ErrorItems.js";
-import { StockInsuficiente } from "../../errors/StockInsuficiente.js";
+import {
+  StateCancelado,
+  StateConfirmado,
+  StateEnPreparacion,
+  StateEntregado,
+  StateEnviado,
+  StatePendiente,
+} from "../../utils/statePedido.js";
 
 class Pedido {
-  // Declaracion de atributos
   id;
-  comprador;
+  compradorId;
+  vendedorId;
   itemsPedidos;
   total;
   moneda;
@@ -21,20 +24,63 @@ class Pedido {
   fechaCreacion;
   cambiosEstadoPedido;
   notificaciones;
+  statePedido;
 
-  constructor(id, comprador, itemsPedidos, moneda, direccionDeEntrega) {
+  constructor(
+    id,
+    compradorId,
+    vendedorId,
+    itemsPedidos,
+    moneda,
+    direccionDeEntrega,
+    estadoPedido = TipoEstadoPedido.PENDIENTE,
+  ) {
     this.id = id;
-    this.comprador = comprador;
+    this.compradorId = compradorId;
+    this.vendedorId = vendedorId;
     this.itemsPedidos = itemsPedidos;
-    this.esDelMismoVendedor(); // Se valida que todos los items sean del mismo vendedor
-    this.validarStocks();
     this.total = this.calcularTotal();
     this.moneda = moneda;
     this.direccionDeEntrega = direccionDeEntrega;
-    this.estadoPedido = TipoEstadoPedido.PENDIENTE;
-    this.fechaCreacion = new Date();
+    this.estadoPedido = estadoPedido;
+    
     this.cambiosEstadoPedido = [];
     this.notificaciones = [];
+    
+    this.settearEstado(); 
+    
+    this.fechaCreacion = new Date();
+  }
+
+  settearEstado() {
+    switch (this.estadoPedido) {
+      case TipoEstadoPedido.ENVIADO:
+        this.statePedido = StateEnviado.instancia;
+        break;
+      case TipoEstadoPedido.CANCELADO:
+        this.statePedido = StateCancelado.instancia;
+        break;
+      case TipoEstadoPedido.PENDIENTE:
+        this.statePedido = StatePendiente.instancia;
+        break;
+      case TipoEstadoPedido.ENTREGADO:
+        this.statePedido = StateEntregado.instancia;
+        break;
+      case TipoEstadoPedido.EN_PROCESO:
+        this.statePedido = StateEnPreparacion.instancia;
+        break;
+      case TipoEstadoPedido.CONFIRMADO:
+        this.statePedido = StateConfirmado.instancia;
+        break;
+      default:
+        console.warn(`Estado desconocido "${this.estadoPedido}", seteando PENDIENTE.`);
+        this.statePedido = StatePendiente.instancia;
+        break;
+    }
+  }
+
+  cambiarState(state) {
+    this.statePedido = state;
   }
 
   agregarItemPedido(itemPedido) {
@@ -42,7 +88,6 @@ class Pedido {
       throw new Error("El itemPedido debe ser una instancia de ItemPedido");
     }
     this.itemsPedidos.push(itemPedido);
-    this.esDelMismoVendedor(); // Se re-valida al agregar un nuevo item
   }
 
   calcularTotal() {
@@ -51,7 +96,6 @@ class Pedido {
 
   actualizarNuevoEstado(nuevoEstado, usuario, motivo) {
     this.estadoPedido = nuevoEstado;
-
     const fechaActual = new Date();
     const historialEstado = new CambioEstadoPedido(
       fechaActual,
@@ -60,9 +104,8 @@ class Pedido {
       usuario,
       motivo,
     );
-
     this.cambiosEstadoPedido.push(historialEstado);
-    this.nuevaNotificacion(this);
+    this.settearEstado();
   }
 
   nuevaNotificacion(pedido) {
@@ -71,84 +114,59 @@ class Pedido {
     this.notificaciones.push(notificacion);
   }
 
-  marcarComoEnviado(vendedor) {
-    const respuesta =
-      "El id del vendedor no coincide con el vendedor de el/los producto del pedido";
-    this.verificarEstado(this.vendedor.id, vendedor.id, respuesta);
+  // --- MÉTODOS CON VALIDACIÓN CORREGIDA (Uso de String()) ---
 
-    this.actualizarNuevoEstado(
-      TipoEstadoPedido.ENVIADO,
-      vendedor,
-      "El pedido ha sido enviado",
-    );
+  marcarComoEnviado(vendedor) {
+    // Validamos como String para evitar error si uno es '2' y el otro 2
+    if (String(vendedor.id) !== String(this.vendedorId)) {
+       throw new ErrorDeValidacionUser("Solo el vendedor puede marcar el pedido como enviado.");
+    }
+    this.statePedido.marcarComoEnviado(this, vendedor);
   }
 
   marcarComoCancelado(usuario, motivo) {
-    const respuesta = "El id del usuario no coincide con el usuario del pedido";
-    this.verificarEstado(this.comprador.id, usuario.id, respuesta);
+    const idUsuario = String(usuario.id);
+    const esComprador = idUsuario === String(this.compradorId);
+    const esVendedor = idUsuario === String(this.vendedorId);
 
-    this.actualizarNuevoEstado(TipoEstadoPedido.CANCELADO, usuario, motivo);
-  }
-
-  validarStocks() {
-    if (!this.itemsPedidos.every((item) => item.haySuficienteStock())) {
-      throw new StockInsuficiente(
-        "Alguno de los productos no tiene stock suficiente",
+    if (!esComprador && !esVendedor) {
+      throw new ErrorDeValidacionUser(
+        "Solo el comprador o vendedor pueden cancelar el pedido",
       );
     }
-    return true;
+    this.statePedido.marcarComoCancelado(this, usuario, motivo);
   }
 
-  get vendedor() {
-    if (!this.itemsPedidos || this.itemsPedidos.length === 0) {
-      return null;
+  marcarComoAceptado(usuario) {
+    if (String(usuario.id) !== String(this.vendedorId)) {
+      console.log(`Fallo auth: Usuario ${usuario.id} vs Vendedor ${this.vendedorId}`); // Debug opcional
+      throw new ErrorDeValidacionUser(
+        "Solo el vendedor puede aceptar el pedido.",
+      );
     }
-    return this.itemsPedidos[0].producto.vendedor;
+    this.statePedido.marcarComoAceptado(this, usuario);
   }
 
-  esDelMismoVendedor() {
-    if (this.itemsPedidos.length === 0) {
-      return true;
+  marcarComoEntregado(usuario) {
+    if (String(usuario.id) !== String(this.compradorId)) {
+      throw new ErrorDeValidacionUser(
+        "Solo el comprador puede confirmar la recepción.",
+      );
     }
-
-    const vendedorBaseId = this.vendedor.id;
-    const respuesta = this.itemsPedidos.every(
-      (item) => item.producto.vendedor.id === vendedorBaseId,
-    );
-
-    if (!respuesta) {
-      throw new ErrorItems(this.id);
-    }
-
-    return respuesta;
-  }
-
-  verificarEstado(id1, id2, respuesta) {
-    if (id1 !== id2) {
-      throw new ErrorDeValidacionUser(respuesta);
-    }
-
-    if (this.estadoPedido === TipoEstadoPedido.ENTREGADO) {
-      throw new PedidoEntregado(this.id);
-    }
-    if (this.estadoPedido === TipoEstadoPedido.ENVIADO) {
-      throw new PedidoEnviado(this.id);
-    }
-    if (this.estadoPedido === TipoEstadoPedido.CANCELADO) {
-      throw new PedidoCancelado(this.id);
-    }
+    this.statePedido.marcarComoEntregado(this, usuario);
   }
 
   toJSON() {
     return {
       id: this.id,
-      comprador: this.comprador.toJSON(),
+      compradorId: this.compradorId,
+      vendedorId: this.vendedorId,
       itemsPedidos: this.itemsPedidos.map((item) => item.toJSON?.() ?? item),
       total: this.total,
       moneda: this.moneda,
       direccionDeEntrega: this.direccionDeEntrega,
       estadoPedido: this.estadoPedido,
-      fechaCreacion: this.fechaCreacion.toISOString(),
+      fechaCreacion: this.fechaCreacion instanceof Date ? this.fechaCreacion.toISOString() : this.fechaCreacion,
     };
   }
 }

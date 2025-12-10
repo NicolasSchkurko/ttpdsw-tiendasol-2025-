@@ -1,5 +1,13 @@
 import swaggerJsdoc from "swagger-jsdoc";
 
+// 1. Definimos el puerto (por si estamos en local)
+const port = process.env.PORT || 3000;
+
+// 2. Definimos la URL Base
+// Si existe la variable de entorno SERVER_URL, úsala (Producción).
+// Si no, usa localhost (Desarrollo).
+const currentUrl = process.env.SERVER_URL || `http://localhost:${port}/api`;
+
 const options = {
   definition: {
     openapi: "3.0.0",
@@ -10,11 +18,11 @@ const options = {
     },
     servers: [
       {
-        url: "http://localhost:3000/api", // RUTA BASE DE LA API
+        url: currentUrl, // <--- AQUÍ ESTÁ LA CLAVE
+        description: "Servidor Principal",
       },
     ],
   },
-  // La ruta a los archivos que contienen la documentación de la API (tus controllers o routers)
   apis: [
     "./routes/pedidoRoutes.js",
     "./routes/productoRoutes.js",

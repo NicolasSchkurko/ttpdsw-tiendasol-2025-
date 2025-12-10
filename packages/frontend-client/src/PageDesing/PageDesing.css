@@ -1,0 +1,34 @@
+.page-layout {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.page-design {
+  flex: 1;
+  padding: 2rem 0;
+  background-color: rgba(255, 255, 255, 0.737);
+}
+
+.fondo-sticker {
+  position: absolute;
+  bottom: 0;
+  right: -90px;
+  width: 600px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 575px) {
+  .page-design {
+    flex: 1;
+    padding: 2rem 1rem;
+    background-color: rgba(255, 255, 255, 0.737);
+  }
+}

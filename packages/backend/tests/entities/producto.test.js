@@ -63,12 +63,16 @@ describe("Producto", () => {
 
   test("reducirStock lanza error si la cantidad es mayor al stock", () => {
     const producto = baseProducto();
-    expect(() => producto.reducirStock(6)).toThrow("No hay suficiente stock para el producto Laptop Gamer");
+    expect(() => producto.reducirStock(6)).toThrow(
+      "No hay suficiente stock para el producto Laptop Gamer",
+    );
   });
 
   test("reducirStock lanza error si la cantidad es negativa o cero", () => {
     const producto = baseProducto();
-    expect(() => producto.reducirStock(0)).toThrow("La cantidad debe ser mayor a 0");
+    expect(() => producto.reducirStock(0)).toThrow(
+      "La cantidad debe ser mayor a 0",
+    );
   });
 
   test("aumentarStock incrementa el stock y marca como disponible", () => {

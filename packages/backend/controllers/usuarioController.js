@@ -1,9 +1,30 @@
-import { idSchema, crearUsuarioSchema } from "../schemas/requestSchemas.js";
+import { idSchema, crearUsuarioSchema } from "../utils/requestSetter.js";
 import { ErrorDeValidacion } from "../errors/ErrorDeValidacion.js";
+import { loginUsuarioSchema } from "../utils/requestSetter.js";
 
 export class UsuarioController {
   constructor(usuarioService) {
     this.usuarioService = usuarioService;
+  }
+
+  login(req, res, next) {
+    const result = loginUsuarioSchema.safeParse(req.body);
+
+    if (!result.success) {
+      throw new ErrorDeValidacion("body", result.error.errors);
+    }
+
+    const { email, password } = req.body;
+
+    this.usuarioService
+      .login(email, password)
+      .then((usuario) => {
+        res.status(200).json({
+          message: "Login exitoso",
+          usuario,
+        });
+      })
+      .catch(next);
   }
 
   crear(req, res, next) {
@@ -23,11 +44,11 @@ export class UsuarioController {
       .catch(next);
   }
 
-  buscarTodos(_, res, next) {
+  buscarTodos(req, res, next) {
     this.usuarioService
-      .buscarTodos()
-      .then((usuarios) => {
-        res.status(200).json(usuarios);
+      .buscarTodos(req.query)
+      .then((resultado) => {
+        res.status(200).json(resultado);
       })
       .catch(next);
   }
@@ -38,9 +59,15 @@ export class UsuarioController {
       throw new ErrorDeValidacion("params", resultParams.error.errors);
     }
 
+
+    const idNumerico = Number(resultParams.data.id);
+
     this.usuarioService
-      .buscarUsuarioPorId(resultParams.data.id)
+      .buscarUsuarioPorId(idNumerico)
       .then((usuario) => {
+        if (!usuario) {
+          return res.status(404).json({ message: "Usuario no encontrado" });
+        }
         res.status(200).json(usuario);
       })
       .catch(next);
@@ -52,12 +79,13 @@ export class UsuarioController {
       throw new ErrorDeValidacion("params", resultParams.error.errors);
     }
 
-    const filtros = req.query; // Ej: /usuarios/1/notificaciones?estado=no-leida
+    // También aquí por si acaso usas notificaciones
+    const idNumerico = Number(resultParams.data.id);
 
     this.usuarioService
-      .listarNotificacionesDeUsuario(resultParams.data.id, filtros)
-      .then((notificaciones) => {
-        res.status(200).json(notificaciones);
+      .listarNotificacionesDeUsuario(idNumerico, req.query)
+      .then((resultado) => {
+        res.status(200).json(resultado);
       })
       .catch(next);
   }

@@ -1,53 +1,68 @@
 import { Pedido } from "../entities/Pedido.js";
-import { Usuario } from "../entities/Usuario.js";
-import { Producto } from "../entities/Producto.js";
 import { ItemPedido } from "../entities/ItemPedido.js";
 import { PedidoNoExiste } from "../../errors/PedidoNoExiste.js";
 import mongoose from "mongoose";
-import {
-  pedidoSchema,
-  notificacionSchema,
-} from "../../schemas/pedidoSchemaMongo.js";
+import { pedidoSchema } from "../../schemas/pedidoSchemaMongo.js";
+
+const counterSchema = new mongoose.Schema({
+  _id: { type: String, required: true },
+  seq: { type: Number, default: 0 },
+});
+
+const CounterModel =
+  mongoose.models.Counter || mongoose.model("Counter", counterSchema);
 
 export class PedidoRepository {
   constructor() {
     this.PedidoModel = mongoose.model("Pedidos", pedidoSchema);
-    this.NotificacionModel = mongoose.model(
-      "Notificaciones",
-      notificacionSchema,
-    );
   }
-  /**
-   * Crea un pedido en Mongo.
-   * @param {Pedido} pedido - El pedido a crear
-   * @returns {Promise<Pedido>} El pedido creado.
-   */
+
+  async crearID() {
+    const counterName = "pedido_id";
+
+    let counter = await CounterModel.findByIdAndUpdate(
+      counterName,
+      { $inc: { seq: 1 } },
+      { new: true }
+    );
+
+    if (!counter) {
+      const maxPedido = await this.PedidoModel.findOne().sort({ id: -1 });
+      const maxId = maxPedido ? maxPedido.id : 0;
+
+      try {
+        counter = await CounterModel.create({
+          _id: counterName,
+          seq: maxId + 1,
+        });
+      } catch (error) {
+        if (error.code === 11000) {
+          counter = await CounterModel.findByIdAndUpdate(
+            counterName,
+            { $inc: { seq: 1 } },
+            { new: true }
+          );
+        } else {
+          throw error;
+        }
+      }
+    }
+
+    return counter.seq;
+  }
+
   crear(pedido) {
-    return Promise.resolve(pedido.esDelMismoVendedor())
-      .then(() => this.crearID())
+    return this.crearID()
       .then((id) => {
         pedido.id = id;
         return this.PedidoModel.create(pedido.toJSON());
       })
-      .then((newPedido) => {
-        return mapToPedido(newPedido);
-      });
+      .then((newPedido) => mapToPedido(newPedido));
   }
 
-  /**
-   * Maneja la cancelación de un pedido.
-   * @param {string} idPedido - El ID del pedido a cancelar.
-   * @param {Usuario} usuario - El usuario que realiza la cancelación.
-   * @param {string} motivo - El motivo de la cancelación.
-   * @returns {Promise<Pedido>} El pedido actualizado.
-   */
   cancelarPedido(idPedido, usuario, motivo) {
     return this.buscarPedido(idPedido).then((pedidoEntity) => {
       return Promise.resolve(pedidoEntity.marcarComoCancelado(usuario, motivo))
-        .then(() => {
-          const notificacionNueva = pedidoEntity.notificaciones[0].toJSON(); //mejorable
-          return this.NotificacionModel.create(notificacionNueva);
-        })
         .then(() => {
           return this.PedidoModel.updateOne(
             { id: idPedido },
@@ -55,9 +70,18 @@ export class PedidoRepository {
             { strict: false },
           );
         })
-        .then(() => {
-          return pedidoEntity;
-        });
+        .then(() => pedidoEntity);
+    });
+  }
+
+  aceptarPedido(idPedido, usuario) {
+    return this.buscarPedido(idPedido).then((pedidoEntity) => {
+      pedidoEntity.marcarComoAceptado(usuario);
+      return this.PedidoModel.updateOne(
+        { id: idPedido },
+        { $set: pedidoEntity.toJSON() },
+        { strict: false },
+      ).then(() => pedidoEntity);
     });
   }
 
@@ -71,19 +95,20 @@ export class PedidoRepository {
             { strict: false },
           );
         })
-        .then(() => {
-          return pedidoEntity;
-        });
+        .then(() => pedidoEntity);
     });
   }
 
-  /**
-   * Busca un pedido por su ID en Mongo.
-   * @param {string} idPedido - El ID del pedido a buscar.
-   * @returns {Promise<Pedido>} El pedido solicitado como una entidad.
-   */
+  actualizar(pedidoEntity) {
+    return this.PedidoModel.updateOne(
+      { id: pedidoEntity.id },
+      { $set: pedidoEntity.toJSON() },
+      { strict: false },
+    ).then(() => pedidoEntity);
+  }
+
   buscarPedido(idPedido) {
-    return this.PedidoModel.findOne({ id: String(idPedido) }, { _id: 0 })
+    return this.PedidoModel.findOne({ id: idPedido })
       .lean()
       .then((pedidoBuscado) => {
         if (!pedidoBuscado) {
@@ -93,60 +118,27 @@ export class PedidoRepository {
       });
   }
 
-  /**
-   * Trae todos los pedidos desde Mongo.
-   * @param {object} filtroDb - Objeto con los criterios de busqueda.
-   * @returns {Promise<Pedido[]>} Una lista de todos los pedidos.
-   */
-  buscarTodos(filtroDb, opcionesPaginacion = {}) {
-    const { pagina = 1, limite } = opcionesPaginacion; // Valores predeterminados
-    let query;
+  buscarTodos(filtroDb, opciones = {}) {
+    const { limite, offset, sortBy, sortOrder } = opciones;
+    const sort = { [sortBy]: sortOrder === "asc" ? 1 : -1 };
+    const query = this.PedidoModel.find(filtroDb)
+      .sort(sort)
+      .skip(offset)
+      .limit(limite);
+    const totalPromise = this.PedidoModel.countDocuments(filtroDb);
+    const pedidosPromise = query.lean().then((pedidos) => mapToPedidos(pedidos));
 
-    if (!limite) {
-      // Si no se proporciona un límite, devuelve todos los resultados
-      query = this.PedidoModel.find(filtroDb);
-    } else {
-      const parsedLimite = parseInt(limite, 10);
-      const parsedPagina = parseInt(pagina, 10);
-      const skip = (parsedPagina - 1) * parsedLimite;
-      query = this.PedidoModel.find(filtroDb).skip(skip).limit(parsedLimite);
-    }
-
-    return query.lean().then((pedidos) => {
-      return mapToPedidos(pedidos);
-    });
+    return Promise.all([pedidosPromise, totalPromise]).then(
+      ([pedidos, total]) => {
+        return { pedidos, total };
+      },
+    );
   }
-  /**
-   * Busca el historial de pedidos para un usuario concreto en Mongo.
-   * @param {string} idUser - El ID del usuario a consultar.
-   * @returns {Promise<Pedido[]>} Una lista de los pedidos del usuario.
-   */
+
   historialUser(idUser) {
-    return this.PedidoModel.find({ "comprador.id": String(idUser) }, { _id: 0 })
+    return this.PedidoModel.find({ "comprador.id": idUser })
       .lean()
-      .then((pedidosUser) => {
-        return mapToPedidos(pedidosUser);
-      });
-  }
-
-  crearID() {
-    return this.PedidoModel.findOne()
-      .sort({ id: -1 })
-      .then((maxId) => {
-        const numberMaxId = maxId ? parseInt(maxId.id) + 1 : 1;
-        return String(numberMaxId);
-      });
-  }
-
-  subirNotificacion(pedido) {
-    return this.NotificacionModel.findOne()
-      .sort({ id: -1 })
-      .then((ultimoNotif) => {
-        const maxId = ultimoNotif ? parseInt(ultimoNotif.id) : 0;
-        const notificacionAsubir = pedido.notificaciones[0];
-        notificacionAsubir.id = String(maxId + 1);
-        return this.NotificacionModel.create(notificacionAsubir.toJSON());
-      });
+      .then((pedidosUser) => mapToPedidos(pedidosUser));
   }
 
   connectDB(uri) {
@@ -159,8 +151,6 @@ export class PedidoRepository {
   }
 }
 
-// --- Funciones de Mapeo ---
-
 function mapToPedidos(dataObjects) {
   return dataObjects.map(mapToPedido);
 }
@@ -168,52 +158,29 @@ function mapToPedidos(dataObjects) {
 function mapToPedido(dataObject) {
   if (!dataObject) return null;
 
-  const compradorPlano = dataObject.comprador;
-  const comprador = new Usuario(
-    compradorPlano.id,
-    compradorPlano.nombre,
-    compradorPlano.email,
-    compradorPlano.telefono,
-    compradorPlano.tipo,
-    new Date(compradorPlano.fechaAlta),
-  );
+  const compradorId =
+    dataObject.comprador?.id ?? dataObject.compradorId ?? null;
 
   const itemsPedidos = dataObject.itemsPedidos.map((item) => {
-    const productoPlano = item.producto;
-    const vendedorPlano = productoPlano.vendedor;
-    const vendedor = new Usuario(
-      vendedorPlano.id,
-      vendedorPlano.nombre,
-      vendedorPlano.email,
-      vendedorPlano.telefono,
-      vendedorPlano.tipo,
-      new Date(vendedorPlano.fechaAlta),
-    );
-    const producto = new Producto(
-      productoPlano.id,
-      vendedor,
-      productoPlano.titulo,
-      productoPlano.descripcion,
-      productoPlano.precioUnitario,
-      productoPlano.categorias,
-      productoPlano.moneda,
-      productoPlano.stock,
-      productoPlano.fotos,
-      productoPlano.disponible,
-    );
-    return new ItemPedido(producto, item.cantidad);
+    return new ItemPedido({
+      productoId: item.productoId ?? item.producto,
+      cantidad: item.cantidad,
+      precioUnitario: item.precioUnitario,
+    });
   });
 
   const pedido = new Pedido(
     dataObject.id,
-    comprador,
+    compradorId,
+    dataObject.vendedorId,
     itemsPedidos,
     dataObject.moneda,
     dataObject.direccionDeEntrega,
+    dataObject.estadoPedido,
   );
 
-  pedido.estadoPedido = dataObject.estadoPedido;
   pedido.fechaCreacion = new Date(dataObject.fechaCreacion);
+  pedido.settearEstado();
 
   return pedido;
 }

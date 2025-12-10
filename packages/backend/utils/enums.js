@@ -1,7 +1,6 @@
 export const TipoUsuario = {
   COMPRADOR: "COMPRADOR",
   VENDEDOR: "VENDEDOR",
-  ADMIN: "ADMIN",
 };
 
 export const TipoMoneda = {
@@ -13,7 +12,7 @@ export const TipoMoneda = {
 export const TipoEstadoPedido = {
   PENDIENTE: "PENDIENTE",
   CONFIRMADO: "CONFIRMADO",
-  EN_PREPARACION: "EN_PREPARACION",
+  EN_PROCESO: "EN_PROCESO",
   ENVIADO: "ENVIADO",
   ENTREGADO: "ENTREGADO",
   CANCELADO: "CANCELADO",

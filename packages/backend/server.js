@@ -2,6 +2,7 @@ import express from "express";
 import morgan from "morgan";
 import { setupHealthCheck } from "./setup/healthCheckSetup.js";
 import { setupSwagger } from "./setup/swaggerSetup.js";
+import cors from "cors";
 
 export class Server {
   routes = [];
@@ -13,9 +14,20 @@ export class Server {
 
     this.app.use(morgan(":method :url :status - :response-time ms"));
 
-    app.use(express.static("public"));
+    const envOrigins = process.env.FRONTEND_URL || "";
 
-    // 2. Llamamos a las funciones para que configuren la app
+    const allowedOrigins = envOrigins.split(",").map((url) => url.trim());
+
+    this.app.use(
+      cors({
+        origin: allowedOrigins,
+        methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+        credentials: true,
+      }),
+    );
+
+    this.app.use(express.static("public"));
+
     setupHealthCheck(this.app);
     setupSwagger(this.app);
   }
@@ -29,10 +41,11 @@ export class Server {
   }
 
   launch() {
-    this.app.listen(this.port, () => {
-      console.log(`Servidor corriendo en http://localhost:${this.port}`);
+    this.app.listen(this.port, "0.0.0.0", () => {
+      console.log(`🚀 Servidor corriendo en puerto ${this.port}`);
+      console.log(`🔒 CORS habilitado para: ${process.env.FRONTEND_URL}`);
       console.log(
-        `Documentación de API disponible en http://localhost:${this.port}/api-docs`
+        `📄 Documentación disponible en http://localhost:${this.port}/api-docs`,
       );
     });
   }

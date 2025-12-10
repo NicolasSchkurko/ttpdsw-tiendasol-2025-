@@ -15,8 +15,8 @@ export class NotificacionRepository {
     return this.NotificacionModel.findOne()
       .sort({ id: -1 })
       .then((ultimaNotif) => {
-        const maxId = ultimaNotif ? parseInt(ultimaNotif.id) : 0;
-        notificacion.id = String(maxId + 1);
+        const maxId = ultimaNotif ? ultimaNotif.id : 0;
+        notificacion.id = maxId + 1;
 
         return this.NotificacionModel.create(notificacion.toJSON());
       })
@@ -31,16 +31,35 @@ export class NotificacionRepository {
       .then((notificaciones) => notificaciones.map(mapToNotificacion));
   }
 
+  /**
+   * Devuelve las notificaciones paginadas y el total.
+   * @param {object} filtroDb - Filtros de búsqueda.
+   * @param {object} paginacion - Opciones de paginación.
+   * @param {number} paginacion.limit
+   * @param {number} paginacion.offset
+   * @returns {Promise<{ items: Notificacion[], total: number }>}
+   */
+  listaDeNotificaconesPaginadas(filtroDb = {}, paginacion = {}) {
+    const { limit = 10, offset = 0 } = paginacion;
+
+    return Promise.all([
+      this.NotificacionModel.countDocuments(filtroDb),
+      this.NotificacionModel.find(filtroDb).skip(offset).limit(limit).lean(),
+    ]).then(([total, notificaciones]) => ({
+      items: notificaciones.map(mapToNotificacion),
+      total,
+    }));
+  }
+
   marcarComoLeida(id) {
     return this.NotificacionModel.findOneAndUpdate(
-      { id: String(id) },
+      { id: id },
       { $set: { leida: true, fechaLeida: new Date() } },
       { new: true },
     )
       .lean()
       .then((notificacionActualizada) => {
         if (!notificacionActualizada) {
-          // Opcional: manejar el caso en que la notificación no se encuentra
           throw new Error(`Notificación con ID ${id} no encontrada.`);
         }
         return mapToNotificacion(notificacionActualizada);
@@ -59,23 +78,13 @@ export class NotificacionRepository {
   }
 }
 
-// --- Funciones de Mapeo ---
-
 function mapToNotificacion(dataObject) {
   if (!dataObject) return null;
 
-  const usuarioDestinoPlano = dataObject.usuarioDestino;
-  const usuarioDestino = new Usuario(
-    usuarioDestinoPlano.id,
-    usuarioDestinoPlano.nombre,
-    usuarioDestinoPlano.email,
-    usuarioDestinoPlano.telefono,
-    usuarioDestinoPlano.tipo,
-    new Date(usuarioDestinoPlano.fechaAlta),
-  );
+  const usuarioDestino = dataObject.usuarioDestino; 
 
   const notificacion = new Notificacion(
-    String(dataObject.id),
+    dataObject.id,
     usuarioDestino,
     dataObject.mensaje,
   );
