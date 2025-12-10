@@ -86,16 +86,12 @@ const ProductsPage = ({ appliedFilter }) => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // --- FUNCIÓN LIMPIAR TODO (Corregida) ---
   const handleLimpiarTodo = () => {
-    // 1. Reseteo visual inmediato
     setLoading(true);
     setProducts([]); 
-    
-    // 2. Reseteo FUERTE del estado de filtros (Borramos todo)
+
     setFiltros({}); 
     
-    // 3. Limpiamos la URL
     navigate("/productos");
   };
 

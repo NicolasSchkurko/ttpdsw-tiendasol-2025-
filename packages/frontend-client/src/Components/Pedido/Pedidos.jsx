@@ -2,7 +2,6 @@ import { useEffect, useState, useCallback } from "react";
 import Container from "react-bootstrap/Container";
 import Accordion from "react-bootstrap/Accordion";
 import Spinner from "react-bootstrap/Spinner";
-import AlertError from "../../Components/Alerts/ErrorAlert"; // Opcional, si lo usas
 import ErrorModal from "../../Components/Modals/ErrorModal";
 import SuccessOrderModal from "../../Components/Modals/SuccessOrderModal";
 import { getProductById } from "../../Service/ProductosService";

@@ -81,17 +81,15 @@ export default function ProductCreator({ onCreado }) {
       await crearProductoConImagen(formData);
       console.log("Producto creado exitosamente en backend.");
 
-      // --- AQUÍ ESTÁ LA CLAVE ---
+    
       console.log("Intentando cerrar modal. ¿Existe onCreado?:", !!onCreado);
       
       if (onCreado && typeof onCreado === 'function') {
-        onCreado(); // ESTO DEBE CERRAR EL MODAL EN EL PADRE
+        onCreado(); 
       } else {
         console.error("ERROR: No se recibió la función onCreado desde el padre.");
       }
 
-      // No hace falta limpiar el formulario si el modal se va a cerrar (desmontar),
-      // pero lo dejamos por si se usa fuera de un modal.
       setProducto({
         name: "",
         categoria: "",
